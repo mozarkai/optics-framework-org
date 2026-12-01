@@ -77,12 +77,13 @@ Each `<testcase>` has `kind`, `timestamp` (when it started), `time` (how long it
 
 `kind` tells you the role of the test case: `suite_setup`, `setup`, `test`, `teardown` or `suite_teardown`. Use it to filter setup and teardown out of your test counts. A `<failure>` or `<error>` has a `code` attribute with the error code, such as `E0201`, when the failure has a code. The `message` of a `<failure>` says why the step failed. Its text adds the hint on the next line.
 
-Inside each test case, every module is a `<kw type="setup">`, and each of its keywords is a `<kw>` inside it. Each `<kw>` has `status`, `starttime`, `endtime` and `elapsed`. A failed one also has a `message` and a `code`. A keyword that [AI self-heal](/docs/elements/self-heal#find-out-what-healed) completed has `healed="true"` and a `<heal>` element with the steps that the model did. CI tools that show nested steps display the same tree you saw in the terminal.
+Inside each test case, every module is a `<kw type="setup">`, and each of its keywords is a `<kw>` inside it. Each `<kw>` has `status`, `starttime`, `endtime` and `elapsed`. A failed one also has a `message` and a `code`. A keyword that [AI self-heal](/docs/elements/self-heal#find-out-what-healed) completed has `healed="true"` and a `<heal>` element with the steps that the model did. A keyword that looked for an element has one `<lookup>` for each locate strategy it ran. Its `time` is the seconds that strategy spent looking, found or not, so a slow step shows where it waited. CI tools that show nested steps display the same tree you saw in the terminal.
 
 ```xml
 <testcase name="Shopper can find a missing link" classname="birch-tests" kind="test" time="3.79" ... status="FAIL">
   <kw name="Verify Missing Link" type="setup" status="FAIL" ... code="E0201">
     <kw name="Assert Presence" status="FAIL" ... code="E0201" elapsed="3.01">
+      <lookup strategy="Text" time="0.157"/>
     ...
     </kw>
     <kw name="Validate Element" status="NOT_RUN"/>
