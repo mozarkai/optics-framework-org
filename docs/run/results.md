@@ -13,6 +13,7 @@ Every run writes its results to `execution_output/` inside the project folder. T
 ```tree
 birch-tests/execution_output/
 ├── junit_output.xml                              # pass/fail for every test, for CI
+├── timing.json                                   # where the time of each step went
 ├── 2026-10-09T14-02-11-…-pre_press_element.jpg  # the screen before each step
 ├── 2026-10-09T14-02-11-…-press_element_element_detection_result.jpg
 ├── 2026-10-09T14-02-14-…-failure_Shopper can sign in.jpg   # the screen of a failed test case
@@ -28,6 +29,7 @@ birch-tests/execution_output/
 | File | When it's written | Use it to |
 |---|---|---|
 | `junit_output.xml` | Every run | Show results in CI. Standard JUnit XML that GitHub Actions, GitLab, Jenkins and others read. |
+| `timing.json` | Every `optics execute` run, unless `timing_report: false` | Find the steps that are slow, and what they wait on. See [See where the time went](#see-where-the-time-went). |
 | `…pre_<keyword>.jpg` | Before each step that finds an element, with `save_captures: true` | See what was on screen when the step started. |
 | `…_detection_result.jpg` | When Optics found an element by position, with `save_captures: true` | See exactly what Optics found, boxed in green. When Optics cannot read the position of the element, it saves the screenshot with no box, and the step result does not change. |
 | `…_with_aoi.jpg` | When a step uses an [area of interest](/docs/elements/area-of-interest), with `save_captures: true` | Check the area covers the right part of the screen. It's drawn in blue. |
@@ -60,6 +62,49 @@ log_level: DEBUG    # more detail in the terminal and log files
 ```
 
 `log_level` takes `DEBUG`, `INFO` (the default), `WARNING` or `ERROR`. Use `WARNING` to keep the terminal quiet so the tree stands out.
+
+## See where the time went
+
+At the end of `optics execute`, Optics prints one line that says where the steps spent their time:
+
+```text
+Time in keywords 20.3 s: driver 69%, page source 21%, screenshot 8%, optics 2% (details: …/execution_output/timing.json)
+```
+
+`timing.json` has the details. Each keyword names its test case, module and status, and splits its seconds into these parts:
+
+| Part | What it holds |
+|---|---|
+| `driver` | Commands to the driver, such as find, tap, type, go back and start the session. `driver_commands` names each command. |
+| `page_source` | Reads of the UI tree. |
+| `screenshot` | Screenshots. |
+| `ocr` | Text that an OCR engine read. |
+| `image` | Image matching. |
+| `llm` | LLM calls, for example by AI self-heal. |
+| `wait` | Deliberate waits: `Sleep`, and the pauses between the looks of an assertion or a locator. |
+| `optics` | The rest: Optics' own work. |
+
+```json title="timing.json (one keyword)"
+{
+  "test_case": "Browse settings",
+  "module": "Browse",
+  "keyword": "Assert Presence",
+  "status": "PASS",
+  "total_s": 2.401,
+  "buckets": {
+    "page_source": {"s": 0.5576, "calls": 4},
+    "driver": {"s": 1.4436, "calls": 4},
+    "screenshot": {"s": 0.3265, "calls": 1},
+    "optics": {"s": 0.0733}
+  }
+}
+```
+
+- A step that is mostly `wait` looked again and again for something that was not there yet. Check its locator, or the step before it.
+- A step that is mostly `page_source` or `ocr` reads the screen many times. A more exact locator, such as an `id:` or an XPath, often needs fewer reads.
+- Compare two runs of the same suite to see whether a change made it faster.
+
+The Python SDK, `optics serve` and the MCP server do not write `timing.json`. To turn it off, add `timing_report: false` to `config.yaml`.
 
 ## Read the JUnit report
 

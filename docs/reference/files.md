@@ -403,6 +403,7 @@ Check it with `optics dry_run ./my_project`, then run it with `optics execute ./
 ```tree
 birch-tests/execution_output/
 ├── junit_output.xml
+├── timing.json                                    # timing_report: true (the default)
 ├── logs.json                                      # json_log: true
 ├── internal_logs.log                              # file_log: true
 ├── execution_logs.log                             # file_log: true
@@ -420,6 +421,7 @@ birch-tests/execution_output/
 | File | When it's written | What it holds |
 |---|---|---|
 | `junit_output.xml` | Every run that starts, including dry runs. It is also written when you stop the run with [[Ctrl]]+[[C]] or SIGTERM. | One test case per test, with each module and keyword, their status (`PASS`, `FAIL`, `ERROR` or `NOT_RUN`), start and end times, and log lines. The suite and every `classname` are named after the project folder. Error detection adds a failing `on-screen-error-detection` test case. If another session in the same process is already writing the file, Optics names it `junit_output_<session_id>.xml`. See [Read the results](/docs/run/results#read-the-junit-report). |
+| `timing.json` | Every `optics execute` run with `timing_report: true`, the default | For each keyword, its test case, module, status and seconds, split into driver commands, UI tree reads, screenshots, OCR, image matching, LLM calls, waits and Optics' own work. Run totals come first. See [See where the time went](/docs/run/results#see-where-the-time-went). |
 | `logs.json` | `json_log: true` | A JSON list of every test case, module and keyword event with status and timings. |
 | `internal_logs.log`, `execution_logs.log` | `file_log: true` | Text logs. Each rotates at 10 MB. |
 | `<time>-pre_<keyword>.jpg` | Every keyword that finds an element, with `save_captures: true` | The screen before Optics looked for the element. |
