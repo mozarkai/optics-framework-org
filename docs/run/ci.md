@@ -70,6 +70,40 @@ optics-web:
     reports:
       junit: birch-tests/execution_output/junit_output.xml
 ```
+::tab[Jenkins]
+```groovy title="Jenkinsfile"
+pipeline {
+    agent {
+        docker {
+            image 'python:3.12-bookworm'
+            args '-u root'
+        }
+    }
+
+    stages {
+        stage('Install Optics and the browser') {
+            steps {
+                sh '''
+                    pip install "optics-framework[playwright]"
+                    python -m playwright install --with-deps chromium
+                '''
+            }
+        }
+        stage('Run the suite') {
+            steps {
+                sh 'optics execute birch-tests'
+            }
+        }
+    }
+
+    post {
+        always {
+            junit testResults: 'birch-tests/execution_output/junit_output.xml', allowEmptyResults: true
+            archiveArtifacts artifacts: 'birch-tests/execution_output/**', allowEmptyArchive: true
+        }
+    }
+}
+```
 :::
 
 CI machines have no display, so set `headless: true` under the Playwright `capabilities` in `config.yaml`:
