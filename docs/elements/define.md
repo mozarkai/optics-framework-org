@@ -37,6 +37,7 @@ Optics decides what a value is from how it looks:
 |---|---|---|
 | Starts with `/`, `//` or `(` | XPath, looked up in the UI tree | `//*[@resource-id='login']` |
 | `id:` then an id | The element with this id: `@id` on the web and on a desktop, `@resource-id` on Android, `@name` on iOS | `id:login` |
+| `predicate=`, `classchain=` or `uiautomator=` then a query | The platform's own lookup. Appium on Android and iOS only | `predicate=text == 'Sign in'` |
 | Plain words | Text: UI tree first, then OCR on a screenshot | `Sign in` |
 | `text_only:` then words | Text, OCR only | `text_only:Sign in` |
 | Ends in `.png`, `.jpg`, `.jpeg` or `.bmp` | An image to match on a screenshot | `cart_icon.png` |
@@ -68,6 +69,27 @@ An XPath is a path through the app's UI tree. It's the fastest and most precise 
 To pick the second of several matches, wrap the XPath in parentheses and add an index: `(//android.widget.Button)[2]`.
 
 To find an element by its id on any platform, write `id:` and the id. Optics turns it into one XPath. On Android, `id:login` and `id:com.birch.shop:id/login` both find the element with the resource id `com.birch.shop:id/login`.
+
+### Platform locators
+
+Android and iOS each have a lookup of their own that is faster than XPath on a real device. Optics sends the query to the platform in front:
+
+| Write | Android (UiAutomator2) | iOS (XCUITest) |
+|---|---|---|
+| `predicate=` then a predicate | `predicate=text == 'Sign in'` (UiAutomator2 10.2.0 or later) | `predicate=label == 'Sign in' AND visible == 1` |
+| `classchain=` then a class chain | ``classchain=**/android.widget.Button[`text == 'Sign in'`]`` (UiAutomator2 10.1.0 or later) | ``classchain=**/XCUIElementTypeButton[`label == 'Sign in'`]`` |
+| `uiautomator=` then a UiSelector | `uiautomator=new UiSelector().text("Sign in")` | Not available |
+
+`uiautomator=` is for older UiAutomator2 servers. The Appium client deprecates it, so Optics logs once that `predicate=` replaces it.
+
+A platform locator that the platform in front cannot answer, or that matches nothing, is not found, and Optics tries the element's next value. Put a platform locator first and plain text after it, so the element still works where the locator does not:
+
+```yaml
+elements:
+  sign_in:
+    - predicate=text == 'Sign in'
+    - Sign in
+```
 
 ### Text
 
