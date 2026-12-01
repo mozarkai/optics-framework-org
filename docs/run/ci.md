@@ -70,6 +70,39 @@ optics-web:
     reports:
       junit: birch-tests/execution_output/junit_output.xml
 ```
+::tab[CircleCI]
+```yaml title=".circleci/config.yml"
+version: 2.1
+
+jobs:
+  optics-web:
+    docker:
+      - image: python:3.12-bookworm
+    steps:
+      - checkout
+      - run:
+          name: Install Optics and the browser
+          command: |
+            pip install "optics-framework[playwright]"
+            python -m playwright install --with-deps chromium
+      - run:
+          name: Run the suite
+          command: optics execute birch-tests
+      - store_test_results:
+          path: birch-tests/execution_output
+      - store_artifacts:
+          path: birch-tests/execution_output
+          destination: optics-output
+
+workflows:
+  optics:
+    jobs:
+      - optics-web
+```
+
+Save this file in your repository and connect the repository to a CircleCI project. Commit your web suite in `birch-tests`, or replace that path in the run and upload steps with your suite's folder. Set `headless: true` as shown below.
+
+CircleCI shows the JUnit report in the job's **Tests** tab and the run output under **Artifacts**. Both upload steps run even when the test step fails. Keep the test command's non-zero exit code so CircleCI marks the job as failed; do not add `|| true`.
 :::
 
 CI machines have no display, so set `headless: true` under the Playwright `capabilities` in `config.yaml`:
@@ -85,7 +118,7 @@ driver_sources:
 
 To use a browser grid instead of a local browser, set the Playwright `url` and keep the token in a CI secret. Then you do not need `playwright install`. See [Use a remote browser](/docs/platforms/web#use-a-remote-browser).
 
-The `permissions` block lets the report step post its check. Without it, the step logs `Resource not accessible by integration` and no check appears. Pull requests from forks always get a read-only token, so on those the results are in the job log only.
+In GitHub Actions, the `permissions` block lets the report step post its check. Without it, the step logs `Resource not accessible by integration` and no check appears. Pull requests from forks always get a read-only token, so on those the results are in the job log only.
 
 ## Run an Android suite
 
