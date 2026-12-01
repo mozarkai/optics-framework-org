@@ -88,8 +88,23 @@ jobs:
       - run:
           name: Run the suite
           command: optics execute birch-tests
+      - run:
+          name: Prepare CircleCI test results
+          when: always
+          command: |
+            python - <<'PY'
+            from pathlib import Path
+            import xml.etree.ElementTree as ET
+
+            report = ET.parse("birch-tests/execution_output/junit_output.xml")
+            for case in report.iter("testcase"):
+                for keyword in list(case.findall("kw")):
+                    case.remove(keyword)
+            Path("circleci-test-results").mkdir(exist_ok=True)
+            report.write("circleci-test-results/junit.xml", encoding="utf-8", xml_declaration=True)
+            PY
       - store_test_results:
-          path: birch-tests/execution_output
+          path: circleci-test-results
       - store_artifacts:
           path: birch-tests/execution_output
           destination: optics-output
@@ -103,6 +118,8 @@ workflows:
 Save this file in your repository and connect the repository to a CircleCI project. Commit your web suite in `birch-tests`, or replace that path in the run and upload steps with your suite's folder. Set `headless: true` as shown below.
 
 CircleCI shows the JUnit report in the job's **Tests** tab and the run output under **Artifacts**. Both upload steps run even when the test step fails. Keep the test command's non-zero exit code so CircleCI marks the job as failed; do not add `|| true`.
+
+Optics 1.11.7 includes keyword details (`<kw>`) that CircleCI's test-results parser rejects. The preparation step removes those details from a separate copy, preserving the test cases and their failures. The original report, screenshots, and logs remain in the artifacts. A missing report makes the preparation step fail.
 :::
 
 CI machines have no display, so set `headless: true` under the Playwright `capabilities` in `config.yaml`:
