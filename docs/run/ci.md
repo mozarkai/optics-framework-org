@@ -92,7 +92,7 @@ jobs:
           name: Prepare CircleCI test results
           when: always
           command: |
-            python - <<'PY'
+            python - \<<'PY'
             from pathlib import Path
             import xml.etree.ElementTree as ET
 
