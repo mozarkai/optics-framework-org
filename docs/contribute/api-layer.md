@@ -137,7 +137,7 @@ sequenceDiagram
 }
 ```
 
-`SessionConfig` also takes `ai_self_heal`, `llm_provider` and `llm_model` (self-heal for this session), `strict_element_match`, and `api_data` (inline API definitions; a file path is not accepted). It still accepts `project_path`, but `optics serve` refuses it with `E0501` because it names a folder on the server. Upload template images with `POST /v1/sessions/{session_id}/templates` instead. Only a local stdio MCP server (`optics mcp`) may read server files.
+`SessionConfig` also takes `ai_self_heal`, `llm_provider` and `llm_model` (self-heal for this session), `strict_element_match`, `ocr_while_waiting`, and `api_data` (inline API definitions; a file path is not accepted). It still accepts `project_path`, but `optics serve` refuses it with `E0501` because it names a folder on the server. Upload template images with `POST /v1/sessions/{session_id}/templates` instead. Only a local stdio MCP server (`optics mcp`) may read server files.
 
 **Response:**
 

@@ -219,6 +219,7 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `llm_provider` | string | The self-heal engine: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. |
 | `llm_model` | string | The self-heal model. Defaults to `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini. `openai` and `anthropic` need one. |
 | `strict_element_match` | boolean | Accepts only exact text matches. |
+| `ocr_while_waiting` | boolean | Reads text by OCR while a web lookup waits for it. Off by default. See [ocr_while_waiting](/docs/reference/config#ocr-while-waiting). |
 | `popup_rules` | list | Rules for popups that block a step. See [Popups over HTTP](#popups-over-http). |
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
 | `elements_csv` | string | Elements as CSV text, with the `Element_Name` and `Element_ID` columns, that the modules use. |

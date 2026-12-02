@@ -47,6 +47,7 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `exclude` | None | Skip these test cases. |
 | `ai_self_heal` | `false` | Lets an LLM try to recover when an element can't be found. See [ai_self_heal](#ai-self-heal). |
 | `strict_element_match` | `false` | Turns off fuzzy and partial text matching. See [strict_element_match](#strict-element-match). |
+| `ocr_while_waiting` | `false` | Reads text by OCR while a web lookup waits for it. See [ocr_while_waiting](#ocr-while-waiting). |
 | `popup_rules` | None | Rules for popups that block a step. See [popup_rules](#popup-rules). |
 | `permissions` | None | Android app permissions to grant or deny before the app opens. See [permissions](#permissions). |
 | `save_captures` | `true` | Whether Optics writes screenshots of steps and captures. See [save_captures](#save-captures). |
@@ -687,6 +688,16 @@ strict_element_match: true
 ```
 
 By default the page-source element sources (`appium_page_source`, `selenium_page_source`, `playwright_page_source`) accept close or partial text matches, so `Sign in` can match `Sign in with email`. OCR also finds text inside a longer word, so `Pay` can match `Payment`. Set `strict_element_match: true` to accept only exact matches, and complete words for OCR. See [How OCR matches text](/docs/elements/text-and-images#how-ocr-matches-text). Turn it on when similar labels make tests press the wrong element.
+
+## ocr_while_waiting
+
+```yaml
+ocr_while_waiting: true
+```
+
+A web lookup (`playwright_find_element`, `selenium_find_element`) waits up to `element_timeout_ms` for its element. When the text is only on the screen, for example on a canvas or in an image, OCR finds it only after that wait. With `ocr_while_waiting: true`, after one second of waiting Optics also reads the screen with OCR. When OCR finds the text and the text is still at the same place in a new screenshot, the step acts on it at once. A text that is in the page is found as before, with no OCR.
+
+It needs an OCR engine in `text_detection` that runs on your computer. Optics does not read early with `google_vision` or `remote_ocr`, because each read is a call to a remote service. It changes nothing for other element sources, such as Appium, which do not wait. It is off by default. `optics serve` and `optics mcp` take it per session.
 
 ## popup_rules
 
