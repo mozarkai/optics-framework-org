@@ -14,6 +14,7 @@ These pages start from a job, such as testing a TV app or letting an AI agent us
 - [Test macOS, Linux and Windows desktop apps with one framework](/docs/guides/desktop-apps): Test native desktop apps with the same CSV tests as phones and browsers. {New}
 - [Test apps that block screenshots](/docs/guides/protected-apps): Drive a locked phone through a Bluetooth dongle and read the screen with a camera. {Advanced}
 - [Let your AI agent drive a phone](/docs/guides/ai-agent-phone): Give Claude Code, Cursor or Codex a real device over MCP.
+- [Choose locators that last](/docs/guides/choosing-locators): Pick reliable locators for each platform, order fallbacks, and test them before saving.
 :::
 
 ## Compare

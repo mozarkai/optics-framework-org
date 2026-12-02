@@ -57,7 +57,7 @@
       "title": "Guides",
       "groups": [
         { "title": null, "pages": ["guides/index"] },
-        { "title": "Task guides", "pages": ["guides/smart-tv-apps", "guides/desktop-apps", "guides/protected-apps", "guides/ai-agent-phone"] },
+        { "title": "Task guides", "pages": ["guides/smart-tv-apps", "guides/desktop-apps", "guides/protected-apps", "guides/ai-agent-phone", "guides/choosing-locators"] },
         { "title": "Compare", "pages": ["guides/optics-vs-maestro", "guides/optics-and-appium"] }
       ]
     },
