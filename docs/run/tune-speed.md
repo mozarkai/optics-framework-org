@@ -24,7 +24,7 @@ Save a copy of `execution_output/junit_output.xml` after each run. Three runs gi
 
 Open a saved report and find the `<testcase>` for your selected case. Its `time` is the case duration in seconds. Inside it, a module is a `<kw type="setup">` and each step is a child `<kw>` with an `elapsed` time. Check Suite Setup and Suite Teardown too if the case itself is quick. They have their own results in the report. [Read the JUnit report](/docs/run/results#read-the-junit-report).
 
-For a slow element step, search `execution_logs.log` for the element's name. If the log shows several misses before a match, try putting a reliable locator first in the element's list. If the time is in `Launch App`, investigate browser or app startup before tuning that step's locators. [Define elements](/docs/elements/define).
+For a slow element step, search `execution_logs.log` for the element's name or its locator value. If the log shows several misses before a match, try putting a reliable locator first in the element's list. If the time is in `Launch App`, investigate browser or app startup before tuning that step's locators. [Define elements](/docs/elements/define).
 
 ## Measure one change
 
