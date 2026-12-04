@@ -59,7 +59,7 @@ Most keywords work on every platform. These are the exceptions:
 | Swipe, Scroll and other touch keywords | Fail with E0105 on Samsung Tizen and LG webOS. Press Element and Enter Text move the remote focus instead. |
 | Press Keycode | Takes Android key numbers on Android and Android TV, remote key names on Tizen and webOS, key names such as `Enter` on Playwright, and key combinations such as `primary+s` on a desktop. Not supported on Selenium or iOS. |
 | Swipe | Not supported on Selenium. On Playwright it scrolls the page up or down. |
-| Launch App | Opens a package, a bundle id or a URL on Appium, an app on a desktop, and a URL on Playwright. On Selenium it opens `browserURL`. Not supported on production devices. |
+| Launch App | Opens a package, a bundle id or a URL on Appium, an app on a desktop, and a URL on Playwright. On Selenium it opens a URL only when it starts the browser: go to another page with Launch Other App. Not supported on production devices. |
 | Go Back | Goes back one page in a browser, and presses Back on Android. On iOS it taps the navigation bar's back button. Fails with E0105 on TVs, desktops and production devices. |
 | XPath and UI-tree text | Not available on production devices, which only have camera pictures. Use OCR and images. |
 | [Error detection](/docs/run/error-detection) | Needs the page source, so it doesn't run on production devices. |
