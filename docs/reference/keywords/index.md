@@ -165,7 +165,7 @@ Cart,Assert Text,${cart_total},${price}
 
 These keywords return a value:
 
-- Launch App, Get App Version and Get Driver Session Id
+- Launch App, Get App Version, Get Logs and Get Driver Session Id
 - Get Text, Execute Script and Execute Main Script
 - Get Window Titles, Get Dialog Message and Wait For Download
 - Assert Presence, Assert Visibility and Validate Screen, which return `True` or `False`, and Assert Equality, which returns `True`
@@ -190,6 +190,7 @@ Over [`optics serve`](/docs/reference/cli), MCP and [Python](/docs/create/python
 | Close And Terminate App | End the session and close the app or browser | [Close And Terminate App](/docs/reference/keywords/app#close-and-terminate-app) |
 | Force Terminate App | Kill a specific app | [Force Terminate App](/docs/reference/keywords/app#force-terminate-app) |
 | Get App Version | Read the installed app's version | [Get App Version](/docs/reference/keywords/app#get-app-version) |
+| Get Logs | Read the browser's console messages and page errors | [Get Logs](/docs/reference/keywords/app#get-logs) |
 | Get Driver Session Id | Return the current driver session id | [Get Driver Session Id](/docs/reference/keywords/app#get-driver-session-id) |
 | Get Window Titles | List the titles of the windows or tabs | [Get Window Titles](/docs/reference/keywords/app#get-window-titles) |
 | Switch Window | Go to a window or tab by its title | [Switch Window](/docs/reference/keywords/app#switch-window) |

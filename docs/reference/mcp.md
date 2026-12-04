@@ -557,6 +557,7 @@ Resources are read-only data your agent can fetch by URI.
 | `optics://session/{session_id}/source` | JSON | `{"page_source", "timestamp"}`: the UI tree or HTML. |
 | `optics://session/{session_id}/elements` | JSON | The elements on the screen as `{i, label, cls, bounds, act, rid, loc, offscreen}`. Appium, Appium web and Playwright only. It has no refs. |
 | `optics://session/{session_id}/screen_elements` | JSON | `{"screenshot", "elements"}`: a base64 PNG and the elements in the same frame. |
+| `optics://session/{session_id}/logs` | JSON | The newest 200 warning and error lines of the app's or browser's log, as `{timestamp, level, source, message}`, with secrets masked. Appium on Android and iOS, Playwright, and Selenium with Chrome. Reading it does not move the `since_last_call` place of [Get Logs](/docs/reference/keywords/app#get-logs). |
 | `optics://session/{session_id}/steps` | JSON | The steps the session ran, with the module and element CSV rows to replay them. It stays readable after the session ends. |
 
 There are no MCP prompts.
@@ -674,6 +675,7 @@ To use one, ask for the task in your own words, for example "Migrate the Playwri
 - **`observe` or the `source` resource fails.** An element source is usually missing. See [Element sources decide what works](#element-sources-decide-what-works).
 - **A call timed out, and the next call says the session is busy.** The driver call still runs, and it cannot be cancelled. Wait, then call `observe`. If your client allows longer calls, raise `OPTICS_MCP_CALL_TIMEOUT_S`.
 - **The device cannot be reached, or the driver does not run.** The server only talks to the driver server at the `url` you pass. Make sure that server runs and can see the device. For Appium with Android, the Appium host needs the Android SDK; the MCP server needs none. Run `optics doctor` on that host to check its tools.
+- **A tap changed nothing, and the screen shows no error.** Read `optics://session/{session_id}/logs`, or call `run_keyword` with `get_logs` and `{"level": "error", "since_last_call": "true"}`. A script error, a failed request or an app crash (`FATAL EXCEPTION` on Android) often shows there first.
 - **Where do the suites go?** Where you write them. The server has no folder of its own. Write the CSV project at a path you choose, as `optics://project-format` describes, and run it with `optics execute`.
 
 ## Errors
