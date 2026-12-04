@@ -291,9 +291,13 @@ Put what the provider needs, such as a browser version, an OS or session options
 
 Check the docs of each provider for its current endpoint and options.
 
-`${NAME}` in `url` or in a header is read from that environment variable when the browser starts, so your credentials stay out of the suite. Optics puts in the value as it is, so in a URL-encoded query write the reference itself without encoding. If the variable is not set or is empty, the run stops and names it. The log shows only the host of the url, and connect errors mask secret values and the path and query of the url. `Close And Terminate App`, or the end of the run, closes the connection, which ends the session at the provider.
+`${NAME}` in `url` or in a header is read from that environment variable when the browser starts, so your credentials stay out of the suite. Optics puts in the value as it is, so in a URL-encoded query write the reference itself without encoding. If the variable is not set or is empty, the run stops and names it. The log shows only the host of the url, and connect errors mask secret values and the path and query of the url.
+
+Optics disconnects when the run ends or when you use `Close And Terminate App`. Some grids end their browser session on disconnect. A browser with its own lifecycle can stay running. Use the provider's controls when you want to stop that browser.
 
 Optics opens a new context in the remote browser, with the configured `viewport`. Set `context: existing` to use the browser's own context and its open tab instead. Use it when a provider documents `browser.contexts[0]` because its session settings or recording are there, when a browser cannot make new contexts, or to use a profile that is signed in. The page then keeps the browser's own window size, Optics does not apply `viewport`, and at the end of the run Optics disconnects without closing the tabs of that context.
+
+For example, to reuse a running Cloudbrowser workspace browser, put the full address from its [CDP connection guide](https://cloudbrowser.tv/docs/connections) in the `BROWSER_CDP_URL` environment variable. Set `url: "${BROWSER_CDP_URL}"` on the Playwright driver and set `protocol: cdp` and `context: existing` under `capabilities`. You can use the same URL to reconnect after Optics disconnects.
 
 ## Dialogs, files, downloads and tabs
 
