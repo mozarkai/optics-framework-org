@@ -143,6 +143,7 @@ Shopper can add a backpack,Add the backpack
 | Test id | `testid=save-btn`, `data-testid=save-btn` | Yes | No |
 | Exact text | `text="Save"` | Yes. It does not match `Save changes`. | No |
 | Locators from other agent browsers | `loc=css:button.save`, `loc=role:button[name="Save changes"]`, `loc=href:/next` | Yes | No |
+| Inside an iframe | `frame=#payment >> Pay`, `frame=//iframe[@name='checkout'] >> css=#card` | Yes | No |
 | Image | `cart_icon.png` | With image matching on | With image matching on |
 
 We recommend XPath for web elements. It's the one kind of value that works the same way with both drivers, so you can switch drivers without editing elements.
@@ -150,6 +151,8 @@ We recommend XPath for web elements. It's the one kind of value that works the s
 A prefix can be in any case. `Get Interactive Elements` lists an element with a pointer cursor as tappable, even when it has no role, link or click attribute.
 
 On Playwright, actions wait up to 10 seconds for the element to show. When a locator matches several elements, the log names the count and the one Optics used. Add `index=` or a more specific locator to pick another.
+
+Playwright looks for an element in the page first, then in each iframe on it, so an element that only an iframe holds needs no prefix. When the page and an iframe both hold a match, the page's wins; name the iframe with `frame=`, its CSS selector or XPath, `>>` and the element. Frames nest: `frame=#outer >> frame=#inner >> Pay`. `Get Interactive Elements` and the MCP `elements` resource list an iframe's elements with their place on the page and a `frame=` locator, so a recorded step replays as it is.
 
 To see an element's id or attributes, right-click it in Chrome and choose **Inspect**. [Define elements](/docs/elements/define) explains each kind of value.
 
