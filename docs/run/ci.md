@@ -70,6 +70,44 @@ optics-web:
     reports:
       junit: birch-tests/execution_output/junit_output.xml
 ```
+::tab[Jenkins]
+```groovy title="Jenkinsfile"
+pipeline {
+  agent {
+    docker {
+      image 'python:3.12-bookworm'
+    }
+  }
+  options {
+    timeout(time: 30, unit: 'MINUTES')
+  }
+  stages {
+    stage('Install Optics') {
+      steps {
+        sh 'pip install "optics-framework[playwright]"'
+      }
+    }
+    stage('Install Chromium') {
+      steps {
+        sh 'python -m playwright install --with-deps chromium'
+      }
+    }
+    stage('Run the suite') {
+      steps {
+        sh 'optics execute birch-tests'
+      }
+    }
+  }
+  post {
+    always {
+      junit allowEmptyResults: true, testResults: 'birch-tests/execution_output/junit_output.xml'
+    }
+    failure {
+      archiveArtifacts artifacts: 'birch-tests/execution_output/**', allowEmptyArchive: true
+    }
+  }
+}
+```
 :::
 
 CI machines have no display, so set `headless: true` under the Playwright `capabilities` in `config.yaml`:
@@ -86,6 +124,8 @@ driver_sources:
 To use a browser grid instead of a local browser, set the Playwright `url` and keep the token in a CI secret. Then you do not need `playwright install`. See [Use a remote browser](/docs/platforms/web#use-a-remote-browser).
 
 The `permissions` block lets the report step post its check. Without it, the step logs `Resource not accessible by integration` and no check appears. Pull requests from forks always get a read-only token, so on those the results are in the job log only.
+
+On Jenkins, the `junit` step publishes the report on the build page. The `failure` block keeps `execution_output/` only when the suite fails, so a green build stays small. The example uses the Docker Pipeline plugin, so the agent needs Docker.
 
 ## Run an Android suite
 
