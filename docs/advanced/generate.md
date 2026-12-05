@@ -59,6 +59,14 @@ $ cd birch-tests/generated/Tests
 $ pytest test_generated.py
 ```
 
+A Robot Framework file runs from the same folder with the `robot` command. A Robot export lists `robotframework` in `generated/requirements.txt`, so the same install covers it:
+
+```shell
+$ pip install -r birch-tests/generated/requirements.txt
+$ cd birch-tests/generated/Tests
+$ robot checkout.robot
+```
+
 ## What isn't converted
 
 - **Only the first value of each element** is used. Fallbacks are dropped. Pass a list to keep them: `optics.press_element([ELEMENTS['login_button'], 'Login'])`.
