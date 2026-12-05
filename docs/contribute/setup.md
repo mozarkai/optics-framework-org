@@ -92,21 +92,23 @@ Put your feature, bug fix or documentation change in the correct directory:
 
 Make your changes to the source code in the `optics_framework/` directory.
 
-Obey the coding standards of the project. Use Ruff for linting and formatting:
+Obey the coding standards of the project. Use Ruff for linting:
 
 ```bash
 poetry run ruff check .
-poetry run ruff format .
 ```
 
-To fix the lint problems automatically, and then format:
+To fix the lint problems automatically:
 
 ```bash
 poetry run ruff check --fix .
-poetry run ruff format .
 ```
 
-Ruff fixes problems automatically where it can. The pre-commit hook runs `ruff check --fix` on each commit, but not `ruff format`, so run `ruff format .` yourself.
+Ruff fixes problems automatically where it can. The pre-commit hook runs `ruff check --fix` on each commit.
+
+:::warning[Do not run `ruff format`]
+Nothing formats the source: no pre-commit hook and no CI job runs `ruff format`, and the lint rules (`E4`, `E7`, `E9`, `F`) leave line length alone. `ruff format .` rewrites most of the repository, and even one file that you touched gains dozens of changed lines that have nothing to do with your work. Keep your diff to your own change.
+:::
 
 ### Documentation changes
 
@@ -133,6 +135,15 @@ The optics-framework repository used to hold the docs in its own `docs/` folder,
 :::
 
 ### Run tests
+
+The tests import the optional engines, so install their extras first. This is what CI installs:
+
+```bash
+poetry install --with dev,test --extras appium --extras selenium --extras playwright --extras google-vision --extras llm --extras mcp --extras ble
+poetry run pip install --only-binary=:all: robotframework==7.5.1
+```
+
+Without them, pytest stops while it collects the tests and reports `ModuleNotFoundError` for `appium`, `selenium`, `playwright` or `fastmcp`.
 
 Run the tests to make sure that your changes do not break existing functions:
 
