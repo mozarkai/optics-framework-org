@@ -854,6 +854,7 @@ class Config(BaseModel):
     halt_duration: float = 0.1
     ai_self_heal: bool = False
     strict_element_match: bool = False
+    ocr_while_waiting: bool = True
     nl_agent: NLAgentConfig = Field(default_factory=NLAgentConfig)
 ```
 
