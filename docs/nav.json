@@ -31,7 +31,7 @@
       "id": "run",
       "title": "Run and report",
       "groups": [
-        { "title": null, "pages": ["run/index", "run/results", "run/error-detection"] },
+        { "title": null, "pages": ["run/index", "run/results", "run/error-detection", "run/trajectory"] },
         { "title": "Run every day", "pages": ["run/ci", "run/checklist"] }
       ]
     },

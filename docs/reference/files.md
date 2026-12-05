@@ -413,6 +413,7 @@ birch-tests/execution_output/
 ├── ...-end_of_run.jpg
 ├── page_sources_log.xml
 ├── failed_steps_elements.json                     # when a step fails
+├── trajectory/                                    # export_trajectory: true and a step healed
 ├── popup_<run>_<n>_before.png                     # when a popup rule acts
 └── detected_errors_<session_id>.json              # only when error definitions match
 ```
@@ -433,6 +434,7 @@ birch-tests/execution_output/
 | `page_sources_log.xml` | Appium page source reads and the end of the run | Each UI tree, with a timestamp. |
 | `page_sources_log.html` | Web page source reads and the end of the run | Each page's HTML, with a timestamp. |
 | `failed_steps_elements.json` | A step failed, with `save_captures: true` | For each failed step: the test case, the step and the elements on the screen, with secrets masked. Use it to fix the locator. |
+| `trajectory/trajectory.json`, `trajectory/images/` | A step was healed by AI self-heal, with `export_trajectory: true` | Each heal as an ATIF trajectory: the failed step, each keyword the model chose, its result and the screens. See [Export a session as a trajectory](/docs/run/trajectory). |
 | `popup_<run>_<n>_before.png`, `_after.png` | A popup rule acted, or a popup with no rule stopped a step, with `save_captures: true` | The screen before and after the rule's action. See [Handle popups](/docs/advanced/popups#evidence-and-events). |
 | `popup_<run>_<n>_source.xml` | A popup stopped a step or the run, with `save_captures: true` | The page source when the popup stopped it. |
 | `interactable_elements.json` | `Get Interactive Elements`, `Get Screen Elements` | The latest list of elements on screen. |

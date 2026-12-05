@@ -143,7 +143,7 @@ A press on a different row can lead to the target, such as a press on a menu or 
 
 ## Find out what healed
 
-A healed step passes. The tree of `optics execute` and the history of `optics live` show it as passed. `optics execute` records each heal in its report and its events:
+A healed step passes. The tree of `optics execute` and the history of `optics live` show it as passed. To keep every heal with the screens the model saw, its reasons and each keyword it tried, set `export_trajectory: true`. See [Export a session as a trajectory](/docs/run/trajectory). `optics execute` records each heal in its report and its events:
 
 - `junit_output.xml` marks the `<kw>` of the step with `healed="true"`. Its `<heal>` element gives a summary and each step that the model did. When a step of the model uses a value of the element in the failed step, its `<arg>` shows the element name, such as `${sign_in}`:
 

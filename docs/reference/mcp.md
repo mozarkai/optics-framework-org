@@ -558,6 +558,7 @@ Resources are read-only data your agent can fetch by URI.
 | `optics://session/{session_id}/elements` | JSON | The elements on the screen as `{i, label, cls, bounds, act, rid, loc, offscreen}`. Appium, Appium web and Playwright only. It has no refs. |
 | `optics://session/{session_id}/screen_elements` | JSON | `{"screenshot", "elements"}`: a base64 PNG and the elements in the same frame. |
 | `optics://session/{session_id}/steps` | JSON | The steps the session ran, with the module and element CSV rows to replay them. It stays readable after the session ends. |
+| `optics://session/{session_id}/trajectory` | JSON | Every call of the session, passed or failed, with its result and the screen after it as text rows, as an [ATIF trajectory](/docs/run/trajectory). Secrets are masked. It stays readable after the session ends, until the server stops. |
 
 There are no MCP prompts.
 

@@ -46,6 +46,7 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `include` | None | Run only these test cases. See [include and exclude](#include-and-exclude). |
 | `exclude` | None | Skip these test cases. |
 | `ai_self_heal` | `false` | Lets an LLM try to recover when an element can't be found. See [ai_self_heal](#ai-self-heal). |
+| `export_trajectory` | `false` | Writes each AI self-heal to `execution_output/trajectory/` as a trajectory. See [export_trajectory](#export-trajectory). |
 | `strict_element_match` | `false` | Turns off fuzzy and partial text matching. See [strict_element_match](#strict-element-match). |
 | `popup_rules` | None | Rules for popups that block a step. See [popup_rules](#popup-rules). |
 | `permissions` | None | Android app permissions to grant or deny before the app opens. See [permissions](#permissions). |
@@ -679,6 +680,17 @@ llm_models:
 - When the step uses `${name}`, Optics sends the element name to the model with the screen. Any engine works, also your own model server with an OpenAI-compatible API. See [Choose a model](/docs/elements/self-heal#choose-a-model).
 
 `optics serve` and `optics mcp` ignore this key. They use per-session fields and the `OPTICS_AI_SELF_HEAL` variable instead. See [Self-heal](/docs/elements/self-heal).
+
+## export_trajectory
+
+With `export_trajectory: true`, `optics execute` writes every AI self-heal of the run to `execution_output/trajectory/trajectory.json`, with the screenshots the model saw in `images/`. Each heal is the failed step, each keyword the model chose with its reason and result, and why it stopped. Optics rewrites the file after each heal, so a run that stops keeps the heals before it.
+
+```yaml
+ai_self_heal: true
+export_trajectory: true
+```
+
+`optics serve` and `optics mcp` ignore this key; an MCP session gives its trajectory as a resource instead. See [Export a session as a trajectory](/docs/run/trajectory).
 
 ## strict_element_match
 

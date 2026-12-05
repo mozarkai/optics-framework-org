@@ -100,6 +100,7 @@ When a password field is on screen, `/save` also hides a value that you type int
 | `/save <test_case> <module>` | Save the recorded steps as a module in a test case. |
 | `/elements` | Show every element defined in the project, with its locators, in a popup. |
 | `/screenshot` | Save a screenshot to `screenshots/`. The history shows the path. |
+| `/export [folder]` | Write every step of the session, passed or failed, with its result, as a trajectory in `traces/session_<time>/` or in `[folder]`. Each step has the screen after it, up to the most recent 100 and none after a secret is typed. Secrets are masked. See [Export a session as a trajectory](/docs/run/trajectory). |
 | `/device` | List the Android (`adb`) and iOS (`idevice_id`) devices on this computer and pick one (Appium only). `/device <id>` switches directly. The device must match the platform in config.yaml. |
 | `/help` | Show help. |
 | `/quit`, `/exit` | Close the app, end the session and leave. `quit` and `exit` without the slash work too. If you have unsaved steps, Optics warns you once; `/quit` again discards them. |
