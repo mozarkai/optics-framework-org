@@ -166,7 +166,16 @@ The query has parts separated by `;`:
 - A filter such as `tier == 'gold'` keeps the matching rows. Several filters must all match.
 - `${name}` inside the query is replaced with its value in single quotes, so write `email == ${email}`.
 
-A filter compares columns with values. You can use `== != < <= > >=`, `and`, `or`, `not`, and `column in ['a', 'b']` or `not in`. Put a column name that has spaces between backticks: `` `user tier` == 'gold' ``. The pandas operators `&`, `|` and `~` also work, as `and`, `or` and `not`. Optics refuses arithmetic on columns and function calls, with E0406.
+A filter compares columns with values. You can use `== != < <= > >=`, `and`, `or`, `not`, `in` and `not in`. Membership works in four forms, each with a `not in` form too:
+
+- `tier in ['gold', 'silver']` keeps rows whose `tier` is one of the values.
+- `['gold', 'silver'] in tier` does the same, written the other way round.
+- `'gold' in tier` keeps rows whose `tier` is `gold`.
+- `tier in plan` keeps rows whose `tier` is a value anywhere in the `plan` column.
+
+`tier in 'gold'` fails with E0403, because a text on the right of `in` is almost always a missing `[...]`.
+
+Put a column name that has spaces between backticks: `` `user tier` == 'gold' ``. The pandas operators `&`, `|` and `~` also work, as `and`, `or` and `not`. Optics refuses arithmetic on columns and function calls, with E0406.
 
 Given this data file:
 
