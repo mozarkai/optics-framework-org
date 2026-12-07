@@ -23,6 +23,7 @@ Optics runs the same tests on phones, TVs, browsers, desktop apps and locked pro
 | Web (Selenium) | `selenium` | `selenium_find_element`, `selenium_page_source`, `selenium_screenshot` | Needs a WebDriver server or Grid. Chrome or Firefox. |
 | Electron apps | `playwright` with `app` | `playwright_find_element`, `playwright_page_source`, `playwright_screenshot` | Starts the app from its folder or package. Reads its pages over CDP and runs JavaScript in its main process. |
 | Desktop (macOS, Linux, Windows) | `appium` (`automationName: Xa11y`) | `appium_find_element`, `appium_page_source`, `appium_screenshot` | Needs Appium and appium-xa11y-driver on the computer that shows the app. Windows is experimental. |
+| Mainframe (IBM 3270) | `tn3270` | `tn3270_screen` | Unreleased: on `main`, not in a release yet. Connects as a TN3270E terminal, with TLS or through an SSH port forward. No emulator and no server. |
 | Production devices (BLE + camera) | `ble` | `camera_screenshot`, plus OCR or image matching | Taps, types and opens apps through an airhand dongle that the device sees as a Bluetooth keyboard and pointer, and sees the screen through a camera. iOS, Android, macOS, Windows and Linux. Without a camera, position and key keywords still work. |
 
 Enable one driver and the element sources whose names start with that driver's name. The [config.yaml reference](/docs/reference/config) lists every key, and the [engines reference](/docs/reference/engines) lists what each engine installs.
@@ -75,5 +76,6 @@ The [keyword reference](/docs/reference/keywords/) lists each keyword's behavior
 - [Mobile web](/docs/platforms/mobile-web): Test Chrome, Safari and WebViews on a real phone.
 - [TV](/docs/platforms/tv): Drive Android TV, Samsung Tizen and LG webOS with remote keys.
 - [Desktop](/docs/platforms/desktop): Test native apps on macOS, Linux and Windows. {New}
+- [Mainframe](/docs/platforms/mainframe): Test IBM 3270 green screens over TN3270E. {Unreleased}
 - [Production devices](/docs/platforms/production): Test locked devices through Bluetooth and a camera. {Advanced}
 :::
