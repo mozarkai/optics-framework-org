@@ -103,6 +103,8 @@ Choose **Maestro** when you want:
 ## See also
 
 - [What Optics adds to Appium](https://optics-framework.org/docs/guides/optics-and-appium)
+- [Appium alternatives for mobile testing](https://optics-framework.org/docs/guides/appium-alternatives)
+- [Best open-source mobile test automation frameworks in 2026](https://optics-framework.org/docs/guides/best-open-source-mobile-test-frameworks)
 - [Get started with Optics](https://optics-framework.org/docs/get-started/)
 - [Frequently asked questions](https://optics-framework.org/docs/help/faq)
 

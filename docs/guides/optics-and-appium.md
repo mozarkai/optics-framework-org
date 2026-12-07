@@ -93,6 +93,7 @@ Optics has no importer for Appium scripts. Rebuild each flow by [recording](http
 - [Test desktop apps](https://optics-framework.org/docs/platforms/desktop): Run native apps on macOS, Linux and Windows.
 - [Test TV apps](https://optics-framework.org/docs/platforms/tv): Drive Android TV, Samsung Tizen and LG webOS.
 - [Optics vs Maestro](https://optics-framework.org/docs/guides/optics-vs-maestro): Compare Optics with a framework that doesn't use Appium.
+- [Appium alternatives for mobile testing](https://optics-framework.org/docs/guides/appium-alternatives): See what each alternative gives up, and when to keep Appium.
 
 ---
 

@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/platforms/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/platforms/android</loc>
@@ -207,6 +207,10 @@
   <url>
     <loc>https://optics-framework.org/docs/platforms/electron</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://optics-framework.org/docs/platforms/mainframe</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/platforms/production</loc>
@@ -246,7 +250,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/guides/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/guides/smart-tv-apps</loc>
@@ -265,12 +269,20 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
+    <loc>https://optics-framework.org/docs/guides/appium-alternatives</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://optics-framework.org/docs/guides/best-open-source-mobile-test-frameworks</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://optics-framework.org/docs/guides/optics-vs-maestro</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/guides/optics-and-appium</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/</loc>
