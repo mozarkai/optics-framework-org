@@ -105,5 +105,7 @@ Choose **Maestro** when you want:
 ## See also
 
 - [What Optics adds to Appium](/docs/guides/optics-and-appium)
+- [Appium alternatives for mobile testing](/docs/guides/appium-alternatives)
+- [Best open-source mobile test automation frameworks in 2026](/docs/guides/best-open-source-mobile-test-frameworks)
 - [Get started with Optics](/docs/get-started/)
 - [Frequently asked questions](/docs/help/faq)

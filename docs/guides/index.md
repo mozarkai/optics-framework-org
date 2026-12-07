@@ -19,6 +19,8 @@ These pages start from a job, such as testing a TV app or letting an AI agent us
 ## Compare
 
 :::cards{cols="2"}
+- [Appium alternatives for mobile testing](/docs/guides/appium-alternatives): What to use when Appium tests take too long to write or to fix, and what each choice gives up.
+- [Best open-source mobile test automation frameworks in 2026](/docs/guides/best-open-source-mobile-test-frameworks): Seven options compared on platforms, test format and fit.
 - [Optics vs Maestro](/docs/guides/optics-vs-maestro): Platforms, test format, finding elements, TV, AI agents and licence, side by side.
 - [What Optics adds to Appium](/docs/guides/optics-and-appium): Optics runs on Appium. See what it adds on top.
 :::
