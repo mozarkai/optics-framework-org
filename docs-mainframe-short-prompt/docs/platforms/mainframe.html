@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test mainframe screens (TN3270) · Optics Framework docs</title>
+  <meta name="description" content="Automate IBM mainframe 3270 green-screen testing with Optics, an open-source framework. Install from the main branch, connect over TN3270E, with TLS or through SSH, and test CICS, TSO and ISPF screens with CSV steps.">
+  <meta name="ai-summary" content="Automate IBM mainframe 3270 green-screen testing with Optics, an open-source framework. Install from the main branch, connect over TN3270E, with TLS or through SSH, and test CICS, TSO and ISPF screens with CSV steps.">
+  <link rel="canonical" href="https://optics-framework.org/docs/platforms/mainframe">
+  <link rel="alternate" type="text/markdown" href="mainframe.md" title="This page as Markdown">
+  <meta property="og:title" content="Test mainframe screens (TN3270) · Optics Framework docs">
+  <meta property="og:description" content="Automate IBM mainframe 3270 green-screen testing with Optics, an open-source framework. Install from the main branch, connect over TN3270E, with TLS or through SSH, and test CICS, TSO and ISPF screens with CSV steps.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=c548e0b52e">
+  <link rel="stylesheet" href="../../docs.css?v=7516d5b34c">
+  <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
+</head>
+<body class="docs " data-docs-root="../../docs/"><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav docs-nav">
+    <div class="docs-bar">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="../../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <a class="docs-label" href="../../docs/">Docs</a>
+      <button class="search-open" type="button" aria-haspopup="dialog" aria-label="Search the docs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span class="search-ph">Search the docs</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+      <div class="nav-actions">
+        <a class="nav-text" href="https://github.com/mozarkai/optics-framework">GitHub</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="dtabs" aria-label="Documentation sections"><a class="dtab" href="../../docs/get-started/">Get started</a><a class="dtab" href="../../docs/create/">Create tests</a><a class="dtab" href="../../docs/elements/">Find elements</a><a class="dtab" href="../../docs/run/">Run and report</a><a class="dtab on" href="../../docs/platforms/" aria-current="true">Platforms</a><a class="dtab" href="../../docs/advanced/">Advanced</a><a class="dtab" href="../../docs/guides/">Guides</a><a class="dtab" href="../../docs/reference/">Reference</a><a class="dtab" href="../../docs/contribute/">Contribute</a><a class="dtab" href="../../docs/help/">Help</a></nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <div class="sidebar-inner"><div class="side-section" data-section="get-started"><p class="side-title">Get started</p><ul><li><a href="../../docs/get-started/">Overview</a></li><li><a href="../../docs/get-started/quickstart">Quickstart</a></li><li><a href="../../docs/get-started/install">Install</a></li><li><a href="../../docs/get-started/examples">Examples</a></li></ul><p class="side-group">Learn the basics</p><ul><li><a href="../../docs/get-started/first-test">Write your first test</a></li><li><a href="../../docs/get-started/concepts">Core concepts</a></li><li><a href="../../docs/get-started/next-steps">Next steps</a></li></ul></div><div class="side-section" data-section="create"><p class="side-title">Create tests</p><ul><li><a href="../../docs/create/">Overview</a></li></ul><p class="side-group">No code</p><ul><li><a href="../../docs/create/write">Write it</a></li><li><a href="../../docs/create/record">Record it</a></li><li><a href="../../docs/create/describe">Describe it</a></li></ul><p class="side-group">With an AI agent</p><ul><li><a href="../../docs/create/agent">Delegate it</a></li></ul><p class="side-group">In code</p><ul><li><a href="../../docs/create/python">Python</a></li><li><a href="../../docs/create/robot">Robot Framework</a></li></ul><p class="side-group">Organise a suite</p><ul><li><a href="../../docs/create/organise">Organise a suite</a></li><li><a href="../../docs/create/yaml">YAML format</a></li></ul></div><div class="side-section" data-section="elements"><p class="side-title">Find elements</p><ul><li><a href="../../docs/elements/">Overview</a></li><li><a href="../../docs/elements/define">Define elements</a></li></ul><p class="side-group">When the UI tree is not enough</p><ul><li><a href="../../docs/elements/text-and-images">Text and images</a></li><li><a href="../../docs/elements/area-of-interest">Area of interest</a></li><li><a href="../../docs/elements/self-heal">AI self-heal</a></li></ul></div><div class="side-section" data-section="run"><p class="side-title">Run and report</p><ul><li><a href="../../docs/run/">Overview</a></li><li><a href="../../docs/run/results">Results</a></li><li><a href="../../docs/run/error-detection">Error detection</a></li></ul><p class="side-group">Run every day</p><ul><li><a href="../../docs/run/ci">Run tests in CI</a></li><li><a href="../../docs/run/checklist">Readiness checklist</a></li></ul></div><div class="side-section open" data-section="platforms"><p class="side-title">Platforms</p><ul><li><a href="../../docs/platforms/">Overview</a></li></ul><p class="side-group">Targets</p><ul><li><a href="../../docs/platforms/android">Android</a></li><li><a href="../../docs/platforms/ios">iOS</a></li><li><a href="../../docs/platforms/web">Web</a></li><li><a href="../../docs/platforms/mobile-web">Mobile web</a></li><li><a href="../../docs/platforms/tv">TV</a></li><li><a href="../../docs/platforms/desktop">Desktop</a></li><li><a href="../../docs/platforms/electron">Electron</a></li><li><a href="../../docs/platforms/mainframe" aria-current="page">Mainframe</a></li><li><a href="../../docs/platforms/production">Production devices</a></li></ul></div><div class="side-section" data-section="advanced"><p class="side-title">Advanced</p><ul><li><a href="../../docs/advanced/">Overview</a></li></ul><p class="side-group">Logic and data</p><ul><li><a href="../../docs/advanced/variables">Variables</a></li><li><a href="../../docs/advanced/data-driven">Data-driven tests</a></li><li><a href="../../docs/advanced/conditions">Conditions and loops</a></li><li><a href="../../docs/advanced/popups">Popups</a></li><li><a href="../../docs/advanced/api-calls">Call APIs</a></li></ul><p class="side-group">Integrate</p><ul><li><a href="../../docs/advanced/http-api">HTTP API</a></li><li><a href="../../docs/advanced/generate">Generate code</a></li></ul></div><div class="side-section" data-section="guides"><p class="side-title">Guides</p><ul><li><a href="../../docs/guides/">Overview</a></li></ul><p class="side-group">Task guides</p><ul><li><a href="../../docs/guides/smart-tv-apps">Smart TV apps</a></li><li><a href="../../docs/guides/desktop-apps">Desktop apps</a></li><li><a href="../../docs/guides/protected-apps">Apps that block screenshots</a></li><li><a href="../../docs/guides/ai-agent-phone">AI agent on a phone</a></li></ul><p class="side-group">Compare</p><ul><li><a href="../../docs/guides/appium-alternatives">Appium alternatives</a></li><li><a href="../../docs/guides/best-open-source-mobile-test-frameworks">Best open-source frameworks</a></li><li><a href="../../docs/guides/optics-vs-maestro">Optics vs Maestro</a></li><li><a href="../../docs/guides/optics-and-appium">Optics and Appium</a></li></ul></div><div class="side-section" data-section="reference"><p class="side-title">Reference</p><ul><li><a href="../../docs/reference/">Reference</a></li></ul><p class="side-group">Keywords</p><ul><li><a href="../../docs/reference/keywords/">Keywords</a></li><li><a href="../../docs/reference/keywords/app">App management</a></li><li><a href="../../docs/reference/keywords/actions">Actions</a></li><li><a href="../../docs/reference/keywords/verification">Verification</a></li><li><a href="../../docs/reference/keywords/flow">Flow control</a></li></ul><p class="side-group">Tools and files</p><ul><li><a href="../../docs/reference/cli">CLI</a></li><li><a href="../../docs/reference/config">config.yaml</a></li><li><a href="../../docs/reference/files">Project files</a></li><li><a href="../../docs/reference/engines">Engines and extras</a></li><li><a href="../../docs/reference/mcp">MCP server reference</a></li><li><a href="../../docs/reference/http-api">HTTP API reference</a></li><li><a href="../../docs/reference/errors">Error codes</a></li></ul></div><div class="side-section" data-section="contribute"><p class="side-title">Contribute</p><ul><li><a href="../../docs/contribute/">Overview</a></li><li><a href="../../docs/contribute/setup">Development setup</a></li></ul><p class="side-group">How Optics is built</p><ul><li><a href="../../docs/contribute/architecture">Architecture</a></li><li><a href="../../docs/contribute/components">Components</a></li><li><a href="../../docs/contribute/engines">Engines</a></li><li><a href="../../docs/contribute/strategies">Strategies</a></li><li><a href="../../docs/contribute/execution">Execution</a></li><li><a href="../../docs/contribute/events">Event system</a></li><li><a href="../../docs/contribute/errors">Error handling</a></li><li><a href="../../docs/contribute/logging">Logging</a></li></ul><p class="side-group">Entry points</p><ul><li><a href="../../docs/contribute/cli-layer">CLI layer</a></li><li><a href="../../docs/contribute/api-layer">REST API layer</a></li><li><a href="../../docs/contribute/library-layer">Python library layer</a></li></ul><p class="side-group">Change Optics</p><ul><li><a href="../../docs/contribute/extending">Extend Optics</a></li><li><a href="../../docs/contribute/decisions">Decisions</a></li><li><a href="../../docs/contribute/roadmap">Help wanted</a></li></ul></div><div class="side-section" data-section="help"><p class="side-title">Help</p><ul><li><a href="../../docs/help/">Overview</a></li><li><a href="../../docs/help/troubleshooting">Troubleshooting</a></li><li><a href="../../docs/help/faq">FAQ</a></li><li><a href="../../docs/help/glossary">Glossary</a></li></ul></div></div>
+    </aside>
+    <div class="scrim" hidden></div>
+
+    <main id="main" class="doc">
+      <article class="doc-article">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/">Docs</a><span class="sep" aria-hidden="true">/</span><a href="../../docs/platforms/">Platforms</a><span class="sep" aria-hidden="true">/</span><span>Targets</span></nav>
+        <header class="doc-head">
+          <h1>Test mainframe screens (TN3270)</h1>
+          <p class="doc-summary">Test IBM z/OS green screens with CSV steps. Optics connects as a TN3270E terminal and reads each screen as fields and PF keys.</p>
+          <div class="doc-meta">
+            <span class="doc-status">Unreleased</span><p class="doc-level">Intermediate, about 20 min</p>
+            <div class="page-actions">
+              <button class="page-copy" type="button" data-md="mainframe.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                <span>Copy page</span>
+              </button>
+              <a class="page-md" href="mainframe.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15V9l2.5 3L12 9v6M15.5 9v6m0 0L13.5 13m2 2 2-2"/></svg>
+                <span>View as Markdown</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <div class="prose">
+<p>Optics tests IBM 3270 green-screen apps, such as CICS, TSO and ISPF. It uses the same CSV files, keywords and reports as for phones and browsers. It connects to your mainframe over the network as a TN3270E terminal. You need no terminal emulator, no Appium server and no Java.</p>
+<p>Mainframe support is on the <code class="ic">main</code> branch of Optics. No release has it yet, so <a href="#install-from-main">install from main</a> first.</p>
+<h2 id="set-up-with-one-prompt">Set up with one prompt<a class="anchor" href="#set-up-with-one-prompt" aria-label="Link to this section">#</a></h2>
+<p>Paste this prompt into Claude Code, Codex, Cursor or any agent that runs commands. The agent reads this page as Markdown, installs Optics from <code class="ic">main</code> in a new folder, runs a demo on a built-in simulator, and connects to your mainframe. It asks you for the host, the port, TLS and the SSH jump host, if you use one. It does not change your other Optics installs.</p>
+<figure class="code doc-code has-title" data-lang="prompt"><figcaption><span>Setup prompt for your agent</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="Read https://optics-framework.org/docs/platforms/mainframe.md and follow its &quot;Steps for an agent&quot; section to set up Optics for mainframe (TN3270) testing on this computer.">Copy</button><pre><code>Read https://optics-framework.org/docs/platforms/mainframe.md and follow its "Steps for an agent" section to set up Optics for mainframe (TN3270) testing on this computer.</code></pre></figure>
+<details class="doc-details"><summary>Steps for an agent</summary><div class="details-body"><p>Do the steps in order. Before each step, check if it is done. If it is, skip it.</p>
+<p>Rules:</p>
+<ul><li><p>Do the work yourself. Ask the person only for what you cannot do: the details of the mainframe, a password, a passphrase or a one-time code, and a command that needs <code class="ic">sudo</code>.</p></li><li><p>Never write a password, a key or a passphrase in a file, a command line or a commit. Read secrets from environment variables.</p></li><li><p>Work in a folder named <code class="ic">optics-mainframe</code>. Run each Optics command inside the project folder it is about, so that the logs stay there.</p></li><li><p>Do not change other Optics installs. Do not change any MCP configuration, unless step 8 says so.</p></li></ul>
+<ol><li>Run <code class="ic">python3 --version</code> and <code class="ic">git --version</code>. Optics needs Python 3.12 or newer, and pip needs git. If <code class="ic">python3</code> is older, look for <code class="ic">python3.12</code> or <code class="ic">python3.13</code>. Call the Python that you use PYTHON. If Python 3.12 or newer or git is missing, tell the person how to install it, and stop.</li><li>In <code class="ic">optics-mainframe</code>, run <code class="ic">PYTHON -m venv .venv</code>. Follow <a href="#install-from-main">Install from main</a> with the pip of <code class="ic">.venv</code> and the extras <code class="ic">[tn3270,mcp]</code>. Also run the force-reinstall command under "An environment that has Optics already". Call the <code class="ic">optics</code> command of <code class="ic">.venv</code> OPTICS, and its <code class="ic">python</code> command VENVPY. Use absolute paths from now on.</li><li>Run <code class="ic">OPTICS setup --list</code>. The list must contain <code class="ic">tn3270</code>. The release does not have it, so this proves that the code is from <code class="ic">main</code>. Do not check the version number. If <code class="ic">tn3270</code> is not in the list, stop and tell the person.</li><li>In <code class="ic">optics-mainframe</code>, follow <a href="#try-it-without-a-mainframe">Try it without a mainframe</a> with VENVPY. Start the simulator in the background and stop it by its process ID. If port 3270 is busy, use another free port and set <code class="ic">MAINFRAME_URL</code>, as that section says. <code class="ic">doctor</code> prints warnings about tools for other platforms, such as Appium, adb and Playwright. Ignore the warnings. Its summary line must show 0 failures, and four test cases must pass. Stop the simulator when the run ends.</li><li>Ask the person for the host name, the port (usually 23, or 992 with TLS), and TLS or no TLS. Ask if the person reaches it directly or through an SSH jump host (<code class="ic">user@host</code>, or a name from the ssh config). If the person has no mainframe, go to step 9.</li><li>For a jump host, follow <a href="#connect-through-ssh">Connect through SSH</a> with local port 3270, or another free port if 3270 is busy. Call it LOCALPORT. If the socket <code class="ic">/tmp/optics-mainframe.sock</code> exists, close it first. On Windows, ask the person to run the <code class="ic">ssh -N -L</code> command in a separate terminal and to keep it open. If ssh asks for a password, a passphrase or a code, ask the person to run the command in their own terminal. Ask the person to tell you when the port forward is open. The URL is then <code class="ic">tn3270://127.0.0.1:LOCALPORT</code>. With TLS, it is <code class="ic">tn3270s://NAME:LOCALPORT</code>. NAME is a host name that the certificate lists. Map NAME to <code class="ic">127.0.0.1</code> in the hosts file (this needs <code class="ic">sudo</code>). Do not set <code class="ic">verify_tls</code> to false, unless the person says that this is a lab host.</li><li>If <code class="ic">my-mainframe</code> does not exist, run <code class="ic">OPTICS init my-mainframe --template mainframe</code> in <code class="ic">optics-mainframe</code>. If it exists, do not run <code class="ic">init</code> again: fix only the URL, the modules and the test cases. Unset <code class="ic">MAINFRAME_URL</code> for all later commands: it overrides <code class="ic">config.yaml</code>. Follow <a href="#connect-to-your-mainframe">Connect to your mainframe</a>. Replace the whole value of <code class="ic">url</code> with the person's URL, or with the URL from step 6. Delete the line <code class="ic">settle_quiet_ms</code> from the capabilities, so that the default applies: the sample sets a low value for the simulator. Leave the other sample files as they are. Ask for one short text that shows on the first screen. In <code class="ic">modules/modules.csv</code>, keep the header line and replace the sample steps with one module named <code class="ic">Check First Screen</code>: <code class="ic">Launch App</code>, then <code class="ic">Assert Presence</code> with that text and the timeout <code class="ic">10</code>. In <code class="ic">test_cases/test_cases.csv</code>, keep the header line and one test case named <code class="ic">First Screen Check</code> that runs the module. Do not add sign-on steps, unless the person asks for them. If so, read the password from an environment variable, as in <a href="#passwords">Passwords</a>. Go into <code class="ic">my-mainframe</code>, and run <code class="ic">OPTICS doctor . --check</code> and <code class="ic">OPTICS execute .</code>. Ignore the <code class="ic">doctor</code> warnings, as in step 4. The test case must pass. If it fails, read the error code in <a href="#troubleshooting">Troubleshooting</a>.</li><li>Ask the person if you must drive the screens yourself, with the Optics MCP server. If not, go to step 9. If so, follow <a href="#let-an-agent-drive-the-screen">Let an agent drive the screen</a>: register a stdio MCP server named <code class="ic">optics-mainframe</code>, with the command OPTICS and the argument <code class="ic">mcp</code>. In Claude Code, run <code class="ic">claude mcp add optics-mainframe -- OPTICS mcp</code> in <code class="ic">my-mainframe</code>. For another client, add the same name, command and argument to its MCP JSON file. Do not run <code class="ic">optics mcp install</code>: it replaces the person's <code class="ic">optics</code> entry. Tell the person to start a new session in <code class="ic">my-mainframe</code>, because a client loads MCP servers when a session starts.</li><li>Tell the person the path of OPTICS, what you installed and the files you wrote. Give the commands that run the tests, and say what is left to do. If you opened a port forward, give the command that opens it again and the command that closes it, with the same ssh options as in step 6: <code class="ic">ssh -S /tmp/optics-mainframe.sock -O exit USER@JUMPHOST</code>. Close it when your work ends, unless the person says to keep it. A port forward does not survive a reboot.</li></ol></div></details>
+<p>To type the commands yourself, follow the next sections.</p>
+<h2 id="install-from-main">Install from main<a class="anchor" href="#install-from-main" aria-label="Link to this section">#</a></h2>
+<p>You need Python 3.12 or newer and git. pip uses git to read the code from GitHub.</p>
+<div class="doc-tabs" data-group="os"><div class="os" role="tablist"><button class="os-tab" role="tab" id="tabs-os-t0" aria-controls="tabs-os-p0" aria-selected="true"  data-tab="macOS and Linux">macOS and Linux</button><button class="os-tab" role="tab" id="tabs-os-t1" aria-controls="tabs-os-p1" aria-selected="false" tabindex="-1" data-tab="Windows">Windows</button></div><div class="tab-pane" role="tabpanel" id="tabs-os-p0" aria-labelledby="tabs-os-t0"><figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="mkdir optics-mainframe &amp;&amp; cd optics-mainframe
+python3.12 -m venv .venv
+.venv/bin/pip install &quot;optics-framework[tn3270] @ git+https://github.com/mozarkai/optics-framework.git@main&quot;
+. .venv/bin/activate
+optics setup --list">Copy</button><pre><code><span class="prompt">$</span> <b>mkdir</b> optics-mainframe &amp;&amp; cd optics-mainframe
+<span class="prompt">$</span> <b>python3.12</b> <span class="c-info">-m</span> venv .venv
+<span class="prompt">$</span> <b>.venv/bin/pip</b> install "optics-framework[tn3270] @ git+https://github.com/mozarkai/optics-framework.git@main"
+<span class="prompt">$</span> <b>.</b> .venv/bin/activate
+<span class="prompt">$</span> <b>optics</b> setup <span class="c-info">--list</span></code></pre></figure></div><div class="tab-pane" role="tabpanel" id="tabs-os-p1" aria-labelledby="tabs-os-t1" hidden><figure class="code doc-code" data-lang="powershell"><button class="copy" type="button" aria-label="Copy code" data-copy="mkdir optics-mainframe; cd optics-mainframe
+py -3.12 -m venv .venv
+.venv\Scripts\pip install &quot;optics-framework[tn3270] @ git+https://github.com/mozarkai/optics-framework.git@main&quot;
+.venv\Scripts\Activate.ps1
+optics setup --list">Copy</button><pre><code><span class="prompt">PS&gt;</span> <b>mkdir</b> optics-mainframe; cd optics-mainframe
+<span class="prompt">PS&gt;</span> <b>py</b> <span class="c-info">-3</span>.12 <span class="c-info">-m</span> venv .venv
+<span class="prompt">PS&gt;</span> <b>.venv\Scripts\pip</b> install "optics-framework[tn3270] @ git+https://github.com/mozarkai/optics-framework.git@main"
+<span class="prompt">PS&gt;</span> <b>.venv\Scripts\Activate.ps1</b>
+<span class="prompt">PS&gt;</span> <b>optics</b> setup <span class="c-info">--list</span></code></pre></figure></div></div>
+<p>The list must show a <code class="ic">tn3270</code> line. The version cannot tell you the build: <code class="ic">main</code> and the release both say <code class="ic">1.11.7</code>. The extra <code class="ic">tn3270</code> installs the <code class="ic">tnz</code> and <code class="ic">ebcdic</code> packages. Use <code class="ic">[tn3270,mcp]</code> to let an agent drive the screens.</p>
+<aside class="callout callout-warning"><p class="callout-title">An environment that has Optics already</p><p><code class="ic">pip install</code> keeps the release when the environment has 1.11.7, because both builds have the same version. Run this command to force the code of <code class="ic">main</code>. Run it again to update:</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="pip install --force-reinstall --no-deps &quot;optics-framework @ git+https://github.com/mozarkai/optics-framework.git@main&quot;">Copy</button><pre><code><span class="prompt">$</span> <b>pip</b> install <span class="c-info">--force-reinstall</span> <span class="c-info">--no-deps</span> "optics-framework @ git+https://github.com/mozarkai/optics-framework.git@main"</code></pre></figure></aside>
+<h2 id="try-it-without-a-mainframe">Try it without a mainframe<a class="anchor" href="#try-it-without-a-mainframe" aria-label="Link to this section">#</a></h2>
+<p>Optics includes a sample project and a bank simulator. The simulator is a small TN3270E host that runs on your computer. It needs only Python.</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="optics init bank-demo --template mainframe
+cd bank-demo
+python mock_mainframe.py --port 3270">Copy</button><pre><code><span class="prompt">$</span> <b>optics</b> init bank-demo <span class="c-info">--template</span> mainframe
+<span class="prompt">$</span> <b>cd</b> bank-demo
+<span class="prompt">$</span> <b>python</b> mock_mainframe.py <span class="c-info">--port</span> 3270
+SimBank TN3270E listening at tn3270://127.0.0.1:3270 (demo creds: IBMUSER / SYS1)</code></pre></figure>
+<p>Leave the simulator open. In a second terminal, in the <code class="ic">bank-demo</code> folder, run:</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="optics doctor . --check
+optics dry_run .
+optics execute .">Copy</button><pre><code><span class="prompt">$</span> <b>optics</b> doctor . <span class="c-info">--check</span>
+<span class="prompt">$</span> <b>optics</b> dry_run .
+<span class="prompt">$</span> <b>optics</b> execute .</code></pre></figure>
+<p><code class="ic">doctor</code> shows that the host answers, and <code class="ic">execute</code> passes four test cases:</p>
+<figure class="code doc-code" data-lang="text"><button class="copy" type="button" aria-label="Copy code" data-copy="Mainframe
+  ✅ tn3270 host                    reachable at 127.0.0.1:3270
+
+PASS     test case &quot;Mainframe Suite Setup&quot; (2.4s)
+PASS     test case &quot;Account Balance Inquiry&quot; (0.3s)
+PASS     test case &quot;Invalid Account Check&quot; (0.3s)
+PASS     test case &quot;Mainframe Suite Teardown&quot; (0.1s)">Copy</button><pre><code>Mainframe
+  ✅ tn3270 host                    reachable at 127.0.0.1:3270
+
+<span class="c-pass">PASS</span>     test case "Mainframe Suite Setup" (2.4s)
+<span class="c-pass">PASS</span>     test case "Account Balance Inquiry" (0.3s)
+<span class="c-pass">PASS</span>     test case "Invalid Account Check" (0.3s)
+<span class="c-pass">PASS</span>     test case "Mainframe Suite Teardown" (0.1s)</code></pre></figure>
+<p>If port 3270 is busy, start the simulator on another port and put <code class="ic">MAINFRAME_URL=tn3270://127.0.0.1:&lt;port&gt;</code> before each command.</p>
+<h2 id="connect-to-your-mainframe">Connect to your mainframe<a class="anchor" href="#connect-to-your-mainframe" aria-label="Link to this section">#</a></h2>
+<p>Optics needs the details that a 3270 emulator needs: the host name, the port and the TLS setting. Some hosts also need a terminal model, a codepage or an LU name. Ask your mainframe team if you do not have them.</p>
+<p>Set the URL in <code class="ic">config.yaml</code>. The sample reads it from the variable <code class="ic">MAINFRAME_URL</code>. A developer or a CI job can then use another host without a change to the file:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="driver_sources:
+  - tn3270:
+      enabled: true
+      url: &quot;${MAINFRAME_URL:-tn3270://zos.example.com:23}&quot;
+      capabilities:
+        model: IBM-3278-2-E
+        codepage: cp037
+
+elements_sources:
+  - tn3270_screen:
+      enabled: true">Copy</button><pre><code><span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">tn3270</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"<span class="c-var">${MAINFRAME_URL:-tn3270://zos.example.com:23}</span>"</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">model</span><span class="c-dim">:</span> IBM-3278-2-E
+        <span class="c-mod">codepage</span><span class="c-dim">:</span> cp037
+
+<span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">tn3270_screen</span><span class="c-dim">:</span>
+      <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span></code></pre></figure>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="MAINFRAME_URL=tn3270s://zos.example.com:992 optics doctor . --check
+MAINFRAME_URL=tn3270s://zos.example.com:992 optics execute .">Copy</button><pre><code><span class="prompt">$</span> <b>MAINFRAME_URL=tn3270s://zos.example.com:992</b> optics doctor . <span class="c-info">--check</span>
+<span class="prompt">$</span> <b>MAINFRAME_URL=tn3270s://zos.example.com:992</b> optics execute .</code></pre></figure>
+<p><code class="ic">tn3270://</code> is plain text. <code class="ic">tn3270s://</code> is TLS. The <code class="ic">tn3270 host</code> line of <code class="ic">doctor</code> says <code class="ic">reachable</code> when a TCP connection opens. It does not sign on.</p>
+<h3 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h3>
+<p>Put these keys under <code class="ic">capabilities</code>. A key that is not in this table fails with E0503.</p>
+<div class="table-wrap"><table><thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">model</code></td><td><code class="ic">IBM-3278-2-E</code></td><td>The screen size that the terminal asks for: <code class="ic">-2</code> is 24 by 80, <code class="ic">-3</code> is 32 by 80, <code class="ic">-4</code> is 43 by 80 and <code class="ic">-5</code> is 27 by 132. The host can choose a different size.</td></tr><tr><td><code class="ic">codepage</code></td><td><code class="ic">cp037</code></td><td>The EBCDIC codepage of the host, such as <code class="ic">cp037</code>, <code class="ic">cp500</code>, <code class="ic">cp1047</code> or <code class="ic">cp1140</code>.</td></tr><tr><td><code class="ic">use_tn3270e</code></td><td><code class="ic">true</code></td><td>Set <code class="ic">false</code> for a host that speaks only basic TN3270.</td></tr><tr><td><code class="ic">lu_name</code></td><td>None</td><td>The LU name to ask the host for.</td></tr><tr><td><code class="ic">connect_timeout_ms</code></td><td><code class="ic">30000</code></td><td>How long to wait for the connection and the first screen.</td></tr><tr><td><code class="ic">aid_timeout_ms</code></td><td><code class="ic">15000</code></td><td>How long to wait for the keyboard to unlock after a key. Raise it for a slow host.</td></tr><tr><td><code class="ic">settle_quiet_ms</code></td><td><code class="ic">150</code></td><td>How long the screen must stay quiet before Optics reads it.</td></tr><tr><td><code class="ic">settle_timeout_ms</code></td><td><code class="ic">3000</code></td><td>The longest wait for the screen to go quiet.</td></tr><tr><td><code class="ic">back_key</code></td><td><code class="ic">PF3</code></td><td>The key that Go Back presses.</td></tr><tr><td><code class="ic">scroll_keys</code></td><td><code class="ic">up: PF7</code>, <code class="ic">down: PF8</code>, <code class="ic">left: PF10</code>, <code class="ic">right: PF11</code></td><td>The keys that Scroll presses.</td></tr><tr><td><code class="ic">strict_overflow</code></td><td><code class="ic">true</code></td><td>A value that is longer than its field fails with E0403.</td></tr></tbody></table></div>
+<h3 id="use-tls">Use TLS<a class="anchor" href="#use-tls" aria-label="Link to this section">#</a></h3>
+<p>Use a <code class="ic">tn3270s://</code> URL. Optics checks the certificate of the host. Set one of these keys when the check fails:</p>
+<div class="table-wrap"><table><thead><tr><th>Host</th><th>Setting</th></tr></thead><tbody><tr><td>A private certificate authority</td><td><code class="ic">ca_cert: certs/ca.pem</code>. A relative path starts at the project folder.</td></tr><tr><td>A client certificate is required</td><td><code class="ic">client_cert</code>, <code class="ic">client_key</code> and, for an encrypted key, <code class="ic">client_key_password</code>.</td></tr><tr><td>A lab host with a self-signed certificate</td><td><code class="ic">verify_tls: false</code>. Do not use it for a real host.</td></tr></tbody></table></div>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="      url: &quot;tn3270s://zos.example.com:992&quot;
+      capabilities:
+        ca_cert: certs/ca.pem
+        client_cert: certs/client.pem
+        client_key: certs/client.key
+        client_key_password: ${TN3270_KEY_PASS}">Copy</button><pre><code>      <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"tn3270s://zos.example.com:992"</span>
+      <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+        <span class="c-mod">ca_cert</span><span class="c-dim">:</span> certs/ca.pem
+        <span class="c-mod">client_cert</span><span class="c-dim">:</span> certs/client.pem
+        <span class="c-mod">client_key</span><span class="c-dim">:</span> certs/client.key
+        <span class="c-mod">client_key_password</span><span class="c-dim">:</span> <span class="c-var">${TN3270_KEY_PASS}</span></code></pre></figure>
+<p>Keep the key password in the environment, as here. Optics masks it in all output.</p>
+<h3 id="see-your-screens">See your screens<a class="anchor" href="#see-your-screens" aria-label="Link to this section">#</a></h3>
+<p>Each run saves its screens in <code class="ic">execution_output</code>: a picture of each step (<code class="ic">.jpg</code>) and <code class="ic">page_sources_log.xml</code>, which lists each field with its caption and position. Use them to find the locator of a field. An agent can read the same screen live: see <a href="#let-an-agent-drive-the-screen">Let an agent drive the screen</a>.</p>
+<h2 id="connect-through-ssh">Connect through SSH<a class="anchor" href="#connect-through-ssh" aria-label="Link to this section">#</a></h2>
+<p>Optics speaks TN3270 on a TCP port. It does not open an SSH session. When only a jump host can reach your mainframe, forward a local port to the mainframe with <code class="ic">ssh -L</code>, and point Optics at the local port.</p>
+<div class="doc-tabs" data-group="os"><div class="os" role="tablist"><button class="os-tab" role="tab" id="tabs-os-2-t0" aria-controls="tabs-os-2-p0" aria-selected="true"  data-tab="macOS and Linux">macOS and Linux</button><button class="os-tab" role="tab" id="tabs-os-2-t1" aria-controls="tabs-os-2-p1" aria-selected="false" tabindex="-1" data-tab="Windows">Windows</button></div><div class="tab-pane" role="tabpanel" id="tabs-os-2-p0" aria-labelledby="tabs-os-2-t0"><figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="ssh -fN -M -S /tmp/optics-mainframe.sock -L 3270:zos.example.com:23 you@jump.example.com
+MAINFRAME_URL=tn3270://127.0.0.1:3270 optics doctor . --check
+MAINFRAME_URL=tn3270://127.0.0.1:3270 optics execute .
+ssh -S /tmp/optics-mainframe.sock -O exit you@jump.example.com">Copy</button><pre><code><span class="prompt">$</span> <b>ssh</b> <span class="c-info">-fN</span> <span class="c-info">-M</span> <span class="c-info">-S</span> /tmp/optics-mainframe.sock <span class="c-info">-L</span> 3270:zos.example.com:23 you@jump.example.com
+<span class="prompt">$</span> <b>MAINFRAME_URL=tn3270://127.0.0.1:3270</b> optics doctor . <span class="c-info">--check</span>
+<span class="prompt">$</span> <b>MAINFRAME_URL=tn3270://127.0.0.1:3270</b> optics execute .
+<span class="prompt">$</span> <b>ssh</b> <span class="c-info">-S</span> /tmp/optics-mainframe.sock <span class="c-info">-O</span> exit you@jump.example.com</code></pre></figure></div><div class="tab-pane" role="tabpanel" id="tabs-os-2-p1" aria-labelledby="tabs-os-2-t1" hidden><figure class="code doc-code" data-lang="powershell"><button class="copy" type="button" aria-label="Copy code" data-copy="ssh -N -L 3270:zos.example.com:23 you@jump.example.com">Copy</button><pre><code><span class="prompt">PS&gt;</span> <b>ssh</b> <span class="c-info">-N</span> <span class="c-info">-L</span> 3270:zos.example.com:23 you@jump.example.com</code></pre></figure>
+<p>Keep this terminal open. In a second terminal, run <code class="ic">optics doctor</code> and <code class="ic">optics execute</code> with <code class="ic">MAINFRAME_URL</code> set to <code class="ic">tn3270://127.0.0.1:3270</code>. Press Ctrl+C in the first terminal to close the port forward.</p></div></div>
+<ul><li><code class="ic">-L 3270:zos.example.com:23</code> listens on port 3270 of your computer. The jump host connects to <code class="ic">zos.example.com</code> on port 23. Write the host as the jump host sees it.</li><li><code class="ic">-f</code> moves ssh to the background after the login. <code class="ic">-M -S</code> makes a control socket, so that <code class="ic">-O exit</code> can close the port forward.</li><li>If port 3270 is busy, use another local port in <code class="ic">-L</code> and in the URL.</li><li>ssh asks for your password, key passphrase or one-time code in your own terminal. Do not put them in a file. A person must run the command when it asks.</li></ul>
+<aside class="callout callout-mistake"><p class="callout-title">doctor says reachable, but the run fails</p><p><code class="ic">doctor</code> checks only the local end of the port forward. When the jump host cannot reach the mainframe, <code class="ic">doctor</code> still says <code class="ic">reachable</code>, and the run fails at once with E0102. Check the host name and the port as the jump host sees them.</p></aside>
+<p>With TLS, the certificate must list the name in the URL. A URL with <code class="ic">127.0.0.1</code> fails with <code class="ic">IP address mismatch</code>. Use the host name of the certificate in the URL, and add a line to your hosts file that maps it to <code class="ic">127.0.0.1</code>:</p>
+<figure class="code doc-code has-title" data-lang="text"><figcaption><span>hosts</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="127.0.0.1  zos.example.com">Copy</button><pre><code>127.0.0.1  zos.example.com</code></pre></figure>
+<h2 id="write-the-steps">Write the steps<a class="anchor" href="#write-the-steps" aria-label="Link to this section">#</a></h2>
+<p>A 3270 screen is a grid of fields. Optics reads each field with its caption, its position and its attributes. It pairs a caption with the input field next to it. A step names a field by its caption, its position or the PF key legend at the bottom of the screen.</p>
+<p>The sample project shows the files. The elements file gives each field one or more locators, and Optics tries them in turn:</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>test_data/elements.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="Element_Name,Element_ID,Element_ID_2
+userid_field,label=USERID,&quot;pos=8,25&quot;
+password_field,label=PASSWORD,id:r10c25
+account_field,field=ACCOUNT NUMBER,&quot;pos=5,31&quot;
+balance_region,&quot;region=9,27,9,35&quot;,id:r9c27
+inquiry_key,key=Inquiry,key=PF1
+exit_key,key=Exit,key=PF3">Copy</button><pre><code><span class="c-dim">Element_Name,Element_ID,Element_ID_2</span>
+<span class="c-mod">userid_field</span><span class="c-dim">,</span><b>label=USERID</b><span class="c-dim">,</span>"pos=8,25"
+<span class="c-mod">password_field</span><span class="c-dim">,</span><b>label=PASSWORD</b><span class="c-dim">,</span>id:r10c25
+<span class="c-mod">account_field</span><span class="c-dim">,</span><b>field=ACCOUNT NUMBER</b><span class="c-dim">,</span>"pos=5,31"
+<span class="c-mod">balance_region</span><span class="c-dim">,</span><b>"region=9,27,9,35"</b><span class="c-dim">,</span>id:r9c27
+<span class="c-mod">inquiry_key</span><span class="c-dim">,</span><b>key=Inquiry</b><span class="c-dim">,</span>key=PF1
+<span class="c-mod">exit_key</span><span class="c-dim">,</span><b>key=Exit</b><span class="c-dim">,</span>key=PF3</code></pre></figure>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>modules/modules.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="module_name,module_step,param_1,param_2,param_3
+Connect And Sign On,Launch App
+Connect And Sign On,Assert Presence,FIRST NATIONAL BANK,10
+Connect And Sign On,Enter Text,${userid_field},IBMUSER
+Connect And Sign On,Enter Text,${password_field},@:SYS1
+Connect And Sign On,Press Keycode,ENTER
+Connect And Sign On,Assert Presence,SIMBANK MAIN MENU,10
+Open Account Inquiry,Press Element,${inquiry_key}
+Verify Account 1001 Balance,Enter Text,${account_field},1001
+Verify Account 1001 Balance,Press Keycode,ENTER
+Verify Account 1001 Balance,Assert Text,${balance_region},1250.00,10">Copy</button><pre><code><span class="c-dim">module_name,module_step,param_1,param_2,param_3</span>
+<span class="c-mod">Connect And Sign On</span><span class="c-dim">,</span><b>Launch App</b>
+<span class="c-mod">Connect And Sign On</span><span class="c-dim">,</span><b>Assert Presence</b><span class="c-dim">,</span>FIRST NATIONAL BANK<span class="c-dim">,</span>10
+<span class="c-mod">Connect And Sign On</span><span class="c-dim">,</span><b>Enter Text</b><span class="c-dim">,</span><span class="c-var">${userid_field}</span><span class="c-dim">,</span>IBMUSER
+<span class="c-mod">Connect And Sign On</span><span class="c-dim">,</span><b>Enter Text</b><span class="c-dim">,</span><span class="c-var">${password_field}</span><span class="c-dim">,</span>@:SYS1
+<span class="c-mod">Connect And Sign On</span><span class="c-dim">,</span><b>Press Keycode</b><span class="c-dim">,</span>ENTER
+<span class="c-mod">Connect And Sign On</span><span class="c-dim">,</span><b>Assert Presence</b><span class="c-dim">,</span>SIMBANK MAIN MENU<span class="c-dim">,</span>10
+<span class="c-mod">Open Account Inquiry</span><span class="c-dim">,</span><b>Press Element</b><span class="c-dim">,</span><span class="c-var">${inquiry_key}</span>
+<span class="c-mod">Verify Account 1001 Balance</span><span class="c-dim">,</span><b>Enter Text</b><span class="c-dim">,</span><span class="c-var">${account_field}</span><span class="c-dim">,</span>1001
+<span class="c-mod">Verify Account 1001 Balance</span><span class="c-dim">,</span><b>Press Keycode</b><span class="c-dim">,</span>ENTER
+<span class="c-mod">Verify Account 1001 Balance</span><span class="c-dim">,</span><b>Assert Text</b><span class="c-dim">,</span><span class="c-var">${balance_region}</span><span class="c-dim">,</span>1250.00<span class="c-dim">,</span>10</code></pre></figure>
+<h3 id="locators">Locators<a class="anchor" href="#locators" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Locator</th><th>Finds</th></tr></thead><tbody><tr><td><code class="ic">label=USERID</code> or <code class="ic">field=USERID</code></td><td>The input field with this caption.</td></tr><tr><td><code class="ic">pos=8,25</code></td><td>The field at row 8, column 25. Rows and columns start at 1.</td></tr><tr><td><code class="ic">id:r8c25</code></td><td>The field that starts at row 8, column 25.</td></tr><tr><td><code class="ic">region=9,27,9,35</code></td><td>A block of the screen, from row 9, column 27 to row 9, column 35. Read only. Use it with Assert Text.</td></tr><tr><td><code class="ic">key=Inquiry</code> or <code class="ic">key=PF1</code></td><td>A PF key. Optics reads the legend, such as <code class="ic">PF1=Inquiry</code>.</td></tr><tr><td><code class="ic">//field[@label="USERID"]</code></td><td>An XPath over the screen XML.</td></tr><tr><td><code class="ic">USERID</code></td><td>Plain text. Optics matches the text of a field.</td></tr></tbody></table></div>
+<h3 id="keys">Keys<a class="anchor" href="#keys" aria-label="Link to this section">#</a></h3>
+<p>Press Keycode takes <code class="ic">ENTER</code>, <code class="ic">CLEAR</code>, <code class="ic">ATTN</code>, <code class="ic">PF1</code> to <code class="ic">PF24</code>, <code class="ic">PA1</code> to <code class="ic">PA3</code>, <code class="ic">TAB</code>, <code class="ic">BACKTAB</code>, <code class="ic">HOME</code>, <code class="ic">END</code>, <code class="ic">NEWLINE</code>, <code class="ic">ERASEEOF</code>, <code class="ic">BACKSPACE</code>, <code class="ic">DELETE</code>, <code class="ic">UP</code>, <code class="ic">DOWN</code>, <code class="ic">LEFT</code> and <code class="ic">RIGHT</code>.</p>
+<h3 id="keywords">Keywords<a class="anchor" href="#keywords" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Keyword</th><th>On a mainframe</th></tr></thead><tbody><tr><td>Launch App</td><td>Opens the connection to the <code class="ic">url</code> and waits for the first screen. <code class="ic">Launch App,tn3270://host:23</code> connects to another host.</td></tr><tr><td>Enter Text</td><td>Erases the field, then types in it. Fails with E0405 for a protected field, and with E0403 for a value that is too long.</td></tr><tr><td>Enter Text Using Keyboard</td><td>Types at the cursor. Use it for a command line or a prompt with no caption. A key in angle brackets, such as <code class="ic">&lt;ENTER&gt;</code>, presses that key.</td></tr><tr><td>Clear Element Text</td><td>Erases a field.</td></tr><tr><td>Press Element</td><td>On a <code class="ic">key=</code> locator, presses the PF key. On a field, moves the cursor to it.</td></tr><tr><td>Press Keycode</td><td>Presses a key.</td></tr><tr><td>Go Back</td><td>Presses <code class="ic">back_key</code>, <code class="ic">PF3</code> by default.</td></tr><tr><td>Scroll</td><td>Presses the scroll key for <code class="ic">up</code>, <code class="ic">down</code>, <code class="ic">left</code> or <code class="ic">right</code>.</td></tr><tr><td>Assert Presence, Assert Text</td><td>Check the text of the screen, a field or a region.</td></tr><tr><td>Close And Terminate App</td><td>Closes the connection.</td></tr></tbody></table></div>
+<p>Keywords for touch screens and apps, such as Swipe and Launch Other App, fail with E0105.</p>
+<h3 id="passwords">Passwords<a class="anchor" href="#passwords" aria-label="Link to this section">#</a></h3>
+<p>Start a secret with <code class="ic">@:</code>. Optics types the value without the prefix and masks it in the logs, the screen XML and the JUnit report. A hidden 3270 field is blank in the pictures too. The CSV keeps the value, so read a real secret from the environment:</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>modules/modules.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="module_name,module_step,param_1,param_2
+Connect And Sign On,Read Data,${password},ENV:MF_PASS
+Connect And Sign On,Enter Text,${password_field},@:${password}">Copy</button><pre><code><span class="c-dim">module_name,module_step,param_1,param_2</span>
+<span class="c-mod">Connect And Sign On</span><span class="c-dim">,</span><b>Read Data</b><span class="c-dim">,</span><span class="c-var">${password}</span><span class="c-dim">,</span>ENV:MF_PASS
+<span class="c-mod">Connect And Sign On</span><span class="c-dim">,</span><b>Enter Text</b><span class="c-dim">,</span><span class="c-var">${password_field}</span><span class="c-dim">,</span>@:<span class="c-var">${password}</span></code></pre></figure>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="MF_PASS=&lt;your password&gt; optics execute .">Copy</button><pre><code><span class="prompt">$</span> <b>MF_PASS=&lt;your</b> password&gt; optics execute .</code></pre></figure>
+<h3 id="popups">Popups<a class="anchor" href="#popups" aria-label="Link to this section">#</a></h3>
+<p>A host can show a message that needs a key before the next screen: a broadcast notice, <code class="ic">PRESS ENTER TO CONTINUE</code> or <code class="ic">MORE...</code>. A popup rule presses the key for you. The sample rule does this:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="popup_rules:
+  - name: Broadcast
+    detect:
+      text_contains:
+        - BROADCAST MESSAGE
+    action:
+      type: key
+      target: ENTER
+    then: retry_step">Copy</button><pre><code><span class="c-mod">popup_rules</span><span class="c-dim">:</span>
+  - <span class="c-mod">name</span><span class="c-dim">:</span> Broadcast
+    <span class="c-mod">detect</span><span class="c-dim">:</span>
+      <span class="c-mod">text_contains</span><span class="c-dim">:</span>
+        - BROADCAST MESSAGE
+    <span class="c-mod">action</span><span class="c-dim">:</span>
+      <span class="c-mod">type</span><span class="c-dim">:</span> key
+      <span class="c-mod">target</span><span class="c-dim">:</span> ENTER
+    <span class="c-mod">then</span><span class="c-dim">:</span> retry_step</code></pre></figure>
+<p><code class="ic">key</code> presses the PF or AID key in <code class="ic">target</code>. <a href="../../docs/advanced/popups">Popups</a> explains the other fields. That page says that rules need Appium. This is true for released Optics. On <code class="ic">main</code>, the <code class="ic">tn3270</code> driver runs them too.</p>
+<h3 id="error-screens">Error screens<a class="anchor" href="#error-screens" aria-label="Link to this section">#</a></h3>
+<p>List the texts that mean an error. Optics reads the last screen of the run. When it holds a text of the list, the run fails and the JUnit report names the error:</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>test_data/error_definitions.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="error_code,match_string,description,severity
+CICS_ABEND,ABEND,Mainframe transaction abended abnormally,critical
+CICS_TXN,DFHAC2001,CICS transaction identifier not recognized,high
+RACF_AUTH,ICH408I,RACF authorization failure on z/OS,high">Copy</button><pre><code><span class="c-dim">error_code,match_string,description,severity</span>
+<span class="c-mod">CICS_ABEND</span><span class="c-dim">,</span><b>ABEND</b><span class="c-dim">,</span>Mainframe transaction abended abnormally<span class="c-dim">,</span>critical
+<span class="c-mod">CICS_TXN</span><span class="c-dim">,</span><b>DFHAC2001</b><span class="c-dim">,</span>CICS transaction identifier not recognized<span class="c-dim">,</span>high
+<span class="c-mod">RACF_AUTH</span><span class="c-dim">,</span><b>ICH408I</b><span class="c-dim">,</span>RACF authorization failure on z/OS<span class="c-dim">,</span>high</code></pre></figure>
+<p><a href="../../docs/run/error-detection">Catch error screens</a> has the details.</p>
+<h2 id="let-an-agent-drive-the-screen">Let an agent drive the screen<a class="anchor" href="#let-an-agent-drive-the-screen" aria-label="Link to this section">#</a></h2>
+<p>Install with <code class="ic">[tn3270,mcp]</code>, then register <code class="ic">optics mcp</code> of that environment with your agent. <a href="../../docs/reference/mcp#connect-your-agent">Connect your agent</a> shows each client. Use the absolute path of <code class="ic">optics</code> in the environment, and a name that is not <code class="ic">optics</code>, so that your other install keeps working.</p>
+<p>The agent starts a session with <code class="ic">driver</code> set to <code class="ic">tn3270</code> and gets the screen as rows:</p>
+<figure class="code doc-code" data-lang="json"><button class="copy" type="button" aria-label="Copy code" data-copy="{&quot;driver&quot;: &quot;tn3270&quot;, &quot;url&quot;: &quot;tn3270://127.0.0.1:3270&quot;}">Copy</button><pre><code>{<span class="c-mod">"driver"</span>: <span class="c-lit">"tn3270"</span>, <span class="c-mod">"url"</span>: <span class="c-lit">"tn3270://127.0.0.1:<span class="c-info">3270</span>"</span>}</code></pre></figure>
+<figure class="code doc-code" data-lang="text"><button class="copy" type="button" aria-label="Copy code" data-copy="session 77da0296-001b-44a8-99f2-c7feabae0fe2 (tn3270)
+launch_app &quot;tn3270://127.0.0.1:3270&quot; -&gt; ok · verified: unknown (add expect_present/expect_absent to verify)
+screen 0f1752 · 4 rows
+e1 FieldText &quot;FIRST NATIONAL BANK&quot; #r1c25
+e2 FieldText &quot;MAINFRAME BANKING SYSTEM&quot; #r2c23
+e3 FieldInput &quot;USERID&quot; [input] #r8c25
+e4 SecretField &quot;PASSWORD&quot; [input] #r10c25">Copy</button><pre><code>session 77da0296-001b-44a8-99f2-c7feabae0fe2 (tn3270)
+launch_app "tn3270://127.0.0.1:3270" -&gt; ok · verified: unknown (add expect_present/expect_absent to verify)
+screen 0f1752 · 4 rows
+e1 FieldText "FIRST NATIONAL BANK" #r1c25
+e2 FieldText "MAINFRAME BANKING SYSTEM" #r2c23
+e3 FieldInput "USERID" [input] #r8c25
+e4 SecretField "PASSWORD" [input] #r10c25</code></pre></figure>
+<p><code class="ic">type_text</code> fills a field and <code class="ic">press_key</code> takes a key name such as <code class="ic">ENTER</code> or <code class="ic">PF3</code>:</p>
+<figure class="code doc-code" data-lang="json"><button class="copy" type="button" aria-label="Copy code" data-copy="{&quot;target&quot;: &quot;PASSWORD&quot;, &quot;text&quot;: &quot;&lt;your password&gt;&quot;}">Copy</button><pre><code>{<span class="c-mod">"target"</span>: <span class="c-lit">"PASSWORD"</span>, <span class="c-mod">"text"</span>: <span class="c-lit">"&lt;your password&gt;"</span>}</code></pre></figure>
+<figure class="code doc-code" data-lang="text"><button class="copy" type="button" aria-label="Copy code" data-copy="type_text e4 &quot;PASSWORD&quot; -&gt; ok (XPath) · verified: unknown (add expect_present/expect_absent to verify)
+screen 9bd1b0 · changed (+0 -0 ~1)
+~ e4 SecretField &quot;PASSWORD&quot; [input] (filled) #r10c25">Copy</button><pre><code>type_text e4 "PASSWORD" -&gt; ok (XPath) · verified: unknown (add expect_present/expect_absent to verify)
+screen 9bd1b0 · changed (+0 -0 ~1)
+~ e4 SecretField "PASSWORD" [input] (filled) #r10c25</code></pre></figure>
+<p>A session has no popup rules. When a broadcast or <code class="ic">PRESS ENTER TO CONTINUE</code> screen appears, the agent must press <code class="ic">ENTER</code> itself:</p>
+<figure class="code doc-code" data-lang="json"><button class="copy" type="button" aria-label="Copy code" data-copy="{&quot;key&quot;: &quot;ENTER&quot;, &quot;expect_present&quot;: [&quot;SIMBANK MAIN MENU&quot;]}">Copy</button><pre><code>{<span class="c-mod">"key"</span>: <span class="c-lit">"ENTER"</span>, <span class="c-mod">"expect_present"</span>: [<span class="c-lit">"SIMBANK MAIN MENU"</span>]}</code></pre></figure>
+<figure class="code doc-code" data-lang="text"><button class="copy" type="button" aria-label="Copy code" data-copy="press_key ENTER -&gt; ok · verified: unknown
+check present &quot;SIMBANK MAIN MENU&quot;: not met
+screen 952d0d · new screen
+e5 FieldText &quot;BROADCAST MESSAGE - SCHEDULED MAINTENANCE&quot; #r6c11
+e6 FieldText &quot;PRESS ENTER TO CONTINUE&quot; #r10c11">Copy</button><pre><code>press_key ENTER -&gt; ok · verified: unknown
+check present "SIMBANK MAIN MENU": not met
+screen 952d0d · new screen
+e5 FieldText "BROADCAST MESSAGE - SCHEDULED MAINTENANCE" #r6c11
+e6 FieldText "PRESS ENTER TO CONTINUE" #r10c11</code></pre></figure>
+<p>The typed password comes back as <code class="ic">&lt;redacted&gt;</code> in the recorded steps. When the agent ends the session, it can turn the steps into a suite, as in <a href="../../docs/create/agent">Let your AI agent build tests</a>.</p>
+<h2 id="limits-and-security">Limits and security<a class="anchor" href="#limits-and-security" aria-label="Link to this section">#</a></h2>
+<ul><li>Optics is tested against the bundled simulator, a CICS simulator (Galasa SimBank) and a Hercules MVS 3.8j system (TK5). It is not yet tested against a production IBM z/OS system. <a href="https://github.com/mozarkai/optics-framework/issues" rel="noopener">Tell us what you find</a>.</li><li>TN5250 (IBM i, AS/400) is not supported.</li><li>The <code class="ic">tnz</code> library writes <code class="ic">tnz.log</code> in the folder where you run Optics. Add it to <code class="ic">.gitignore</code>.</li><li><code class="ic">optics serve</code> and an HTTP MCP server refuse every TN3270 target, until the operator lists the allowed hosts in <code class="ic">OPTICS_TN3270_ALLOWED_HOSTS</code>: a comma-separated list of hosts, <code class="ic">host:port</code>, <code class="ic">*.domain</code> patterns or IP ranges. Without it, a request fails with E0501 and HTTP 400. Set <code class="ic">OPTICS_TN3270_REQUIRE_TLS=1</code> to also require <code class="ic">tn3270s://</code> with <code class="ic">verify_tls</code> on. A local <code class="ic">optics execute</code> and a local stdio MCP server have no such limit.</li></ul>
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>What you see</th><th>What it means and what to do</th></tr></thead><tbody><tr><td><code class="ic">E0102</code> Could not connect, <code class="ic">Connect call failed</code></td><td>The host or port is wrong, a firewall blocks it, or the port forward is closed. Run <code class="ic">optics doctor . --check</code>.</td></tr><tr><td><code class="ic">E0102</code> with <code class="ic">CERTIFICATE_VERIFY_FAILED</code></td><td>Optics does not trust the host certificate. Set <code class="ic">ca_cert</code>.</td></tr><tr><td><code class="ic">E0102</code> with <code class="ic">IP address mismatch</code></td><td>The URL names an IP address that the certificate does not list. Use a host name that it lists.</td></tr><tr><td><code class="ic">E0102</code> Timed out waiting for the initial screen, after 30 seconds</td><td>The URL and the port do not agree on TLS, for example <code class="ic">tn3270s://</code> for a port without TLS. Use <code class="ic">tn3270://</code> or the TLS port of the host.</td></tr><tr><td><code class="ic">E0501</code> URL must use <code class="ic">tn3270://</code> or <code class="ic">tn3270s://</code></td><td>The URL has another scheme, such as <code class="ic">http://</code>.</td></tr><tr><td><code class="ic">E0503</code> Invalid tn3270 capabilities</td><td>A key is not in the <a href="#settings">settings</a> table, or a value is wrong, such as an unknown codepage.</td></tr><tr><td><code class="ic">E0405</code> Field is protected and has no paired input field</td><td>The locator found text, not an input. Use <code class="ic">label=</code> or <code class="ic">pos=</code> of an input field.</td></tr><tr><td><code class="ic">E0405</code> Timed out waiting for the keyboard to unlock</td><td>The host is slow. Raise <code class="ic">aid_timeout_ms</code>.</td></tr><tr><td><code class="ic">E0403</code> Text length exceeds field capacity</td><td>The value is longer than the field. Shorten it.</td></tr><tr><td><code class="ic">E0105</code> Not supported by the Tn3270 driver</td><td>The keyword needs a touch screen or an app, such as Swipe.</td></tr><tr><td><code class="ic">E0201</code> Not on the screen</td><td>The screen is not the one that the step expects. Open the <code class="ic">.jpg</code> of the step in <code class="ic">execution_output</code>. Add a popup rule when a broadcast screen is in the way.</td></tr><tr><td><code class="ic">E0106</code> Session lost</td><td>The host closed the connection.</td></tr></tbody></table></div>
+        </div>
+        <footer class="doc-foot">
+          <div class="helpful" data-issue="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Test%20mainframe%20screens%20(TN3270)&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fplatforms%2Fmainframe%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">
+            <p>Was this page helpful?</p>
+            <div class="helpful-btns">
+              <button type="button" data-vote="yes">Yes</button>
+              <button type="button" data-vote="no">No</button>
+            </div>
+            <p class="helpful-thanks" hidden>Thanks for telling us. <a href="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Test%20mainframe%20screens%20(TN3270)&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fplatforms%2Fmainframe%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">Tell us what was missing</a> and we will fix it.</p>
+          </div>
+          <nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="../../docs/platforms/electron"><span>Previous</span>Electron</a><a class="pager-next" href="../../docs/platforms/production"><span>Next</span>Production devices</a></nav>
+          <p class="doc-edit"><a href="https://github.com/mozarkai/optics-framework-org/edit/main/docs/platforms/mainframe.md">Edit this page on GitHub</a><a href="https://github.com/mozarkai/optics-framework/issues">Ask a question</a></p>
+        </footer>
+      </article>
+      <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#set-up-with-one-prompt">Set up with one prompt</a></li><li class="toc-l2"><a href="#install-from-main">Install from main</a></li><li class="toc-l2"><a href="#try-it-without-a-mainframe">Try it without a mainframe</a></li><li class="toc-l2"><a href="#connect-to-your-mainframe">Connect to your mainframe</a></li><li class="toc-l3"><a href="#settings">Settings</a></li><li class="toc-l3"><a href="#use-tls">Use TLS</a></li><li class="toc-l3"><a href="#see-your-screens">See your screens</a></li><li class="toc-l2"><a href="#connect-through-ssh">Connect through SSH</a></li><li class="toc-l2"><a href="#write-the-steps">Write the steps</a></li><li class="toc-l3"><a href="#locators">Locators</a></li><li class="toc-l3"><a href="#keys">Keys</a></li><li class="toc-l3"><a href="#keywords">Keywords</a></li><li class="toc-l3"><a href="#passwords">Passwords</a></li><li class="toc-l3"><a href="#popups">Popups</a></li><li class="toc-l3"><a href="#error-screens">Error screens</a></li><li class="toc-l2"><a href="#let-an-agent-drive-the-screen">Let an agent drive the screen</a></li><li class="toc-l2"><a href="#limits-and-security">Limits and security</a></li><li class="toc-l2"><a href="#troubleshooting">Troubleshooting</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../../#install">Install</a></li><li><a href="../../playground">Playground</a></li><li><a href="../../releases">Releases</a></li><li><a href="../../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../../docs/get-started/">Get started</a></li><li><a href="../../docs/guides/">Guides</a></li><li><a href="../../docs/reference/keywords/">Keyword reference</a></li><li><a href="../../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../../blog">Blog</a></li><li><a href="../../leaderboard">Leaderboard</a></li><li><a href="../../feed.xml">RSS feed</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../../agents.md">Agent setup</a></li><li><a href="../../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../../about">About</a><a href="../../contact">Contact</a><a href="../../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" aria-label="Search the docs">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="search-input" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <button class="search-close" type="button" aria-label="Close search">Esc</button>
+    </div>
+    <ul class="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty" hidden>No pages match. Try a keyword name such as <code class="ic">Press Element</code> or a command such as <code class="ic">optics live</code>.</p>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../../app.js?v=aaa72e04a3" defer></script>
+  <script src="../../track.js?v=213b98788c" defer></script>
+  <script src="../../docs.js?v=096cddadbf" defer></script>
+  <script src="../../scenes.js?v=6b863b536f" defer></script>
+  <script src="../../scene-defs.js?v=6a4fa428af" defer></script>
+<!--/email_off--></body>
+</html>
