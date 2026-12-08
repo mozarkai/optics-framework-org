@@ -34,14 +34,14 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `elements_sources` | All disabled | Where Optics looks for elements: the driver's UI tree, its locators, or its screenshots. `element_sources` is accepted as an alias in each command, `optics doctor` included. If the file has both keys, Optics uses `elements_sources`. |
 | `text_detection` | All disabled | OCR engines for finding elements by on-screen text. |
 | `image_detection` | All disabled | Engines for finding elements by image templates. |
-| `llm_models` | All disabled | The LLM for AI self-heal, the plain-English mode of `optics live` and `Assert Speech Means`. |
+| `llm_models` | All disabled | The LLM for AI self-heal, the plain-English mode of `optics live` and `Assert Speech Means` (unreleased). |
 | `nl_agent` | See [nl_agent](#nl-agent) | Settings for the plain-English mode of `optics live`. |
-| `audio_sources` | None | The sources that record the sound of the device and play sound into it. See [Audio](#audio). |
-| `audio_buffer_s` | `120` | The seconds of sound that Optics keeps for each device. |
-| `speech_to_text` | `faster_whisper` | The engine that turns the speech of the device into words. |
-| `text_to_speech` | `system_voice` | The engine that turns the text of `Speak` into speech. |
-| `speech_match` | `near` | How exactly `Assert Speech` compares words: `near` or `exact`. |
-| `speech_audio_to_llm` | `false` | Gives the sound of the reply, with its words, to the LLM of `Assert Speech Means`. |
+| `audio_sources` | None | Unreleased. The sources that record the sound of the device and play sound into it. See [Audio](#audio). |
+| `audio_buffer_s` | `120` | Unreleased. The seconds of sound that Optics keeps for each device. |
+| `speech_to_text` | `faster_whisper` | Unreleased. The engine that turns the speech of the device into words. |
+| `text_to_speech` | `system_voice` | Unreleased. The engine that turns the text of `Speak` into speech. |
+| `speech_match` | `near` | Unreleased. How exactly `Assert Speech` compares words: `near` or `exact`. |
+| `speech_audio_to_llm` | `false` | Unreleased. Gives the sound of the reply, with its words, to the LLM of `Assert Speech Means`. |
 | `log_level` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`, any case. Unknown values become `INFO`. |
 | `file_log` | `false` | Writes `internal_logs.log` and `execution_logs.log` to the output folder. |
 | `log_path` | None | One file for both logs instead of two. Used only with `file_log: true`. |
@@ -615,7 +615,7 @@ image_detection:
 | `host` | None | The Bluetooth name or address of the paired device to drive. The dongle lets only that device connect. A device that the dongle cannot choose stops the run with `E0501`. See [`ble` driver](/docs/platforms/production#ble-driver). |
 | `launch` | The default of the platform | The methods that `Launch App` tries, in sequence: `launcher_key`, `drawer_search`, `drawer_tap`, `search_key`, `home_icon`, `drawer_list`. See [Open apps](/docs/platforms/production#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
-| `media_volume` | `full` | Android only. When an `airhand` audio source starts to record, the driver sets the media volume of the phone to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. |
+| `media_volume` | `full` | Unreleased. Android only. When an `airhand` audio source starts to record, the driver sets the media volume of the phone to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. |
 
 The driver refuses the settings of the driver before 1.11.5: `device_id`, `pixel_width`, `pixel_height`, `mickeys_width`, `mickeys_height`, `x_invert` and `y_invert`. See [Migrate from the v1 driver](/docs/platforms/production#migrate-from-the-v1-driver).
 
@@ -698,7 +698,7 @@ Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot
 
 ## Audio
 
-Audio settings let a test hear the device and speak to it. See [Hear and speak to a device](/docs/guides/audio).
+Unreleased: not in a release yet. Audio settings let a test hear the device and speak to it. See [Hear and speak to a device](/docs/guides/audio).
 
 ```yaml title="config.yaml"
 audio_sources:

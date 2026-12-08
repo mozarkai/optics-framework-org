@@ -47,8 +47,8 @@ The server does not read config.yaml or the test files of your project. Each ses
 | `POST` | `/v1/sessions/start` | Starts a session from a [SessionConfig](#sessionconfig) and launches the app. Returns `{"session_id", "driver_id", "status": "created"}`. |
 | `POST` | `/v1/sessions/{id}/action` | Runs one keyword from an [ExecuteRequest](#executerequest). Returns `{"execution_id", "status": "SUCCESS", "data"}`. |
 | `POST` | `/v1/sessions/{id}/templates` | Uploads an image template: `{"name", "image_base64"}`. The image can be raw base64 or a `data:` URL. Use the name as an element for the rest of the session. Returns `{"name", "status": "ok"}`. |
-| `POST` | `/v1/sessions/{id}/recordings` | Uploads a recording for `Speak` and `Assert Sound`: `{"name", "audio_base64"}`. See [Audio over HTTP](#audio-over-http). |
-| `GET` | `/v1/sessions/{id}/audio?last=N` | Returns the sound of the device of the last `N` seconds as a WAV file. See [Audio over HTTP](#audio-over-http). |
+| `POST` | `/v1/sessions/{id}/recordings` | Unreleased. Uploads a recording for `Speak` and `Assert Sound`: `{"name", "audio_base64"}`. See [Audio over HTTP](#audio-over-http). |
+| `GET` | `/v1/sessions/{id}/audio?last=N` | Unreleased. Returns the sound of the device of the last `N` seconds as a WAV file. See [Audio over HTTP](#audio-over-http). |
 | `PUT` | `/v1/sessions/{id}/popup_rules` | Replaces the session's popup rules: `{"popup_rules": [...]}`. Returns `{"popup_rules": <count>}`. See [Popups over HTTP](#popups-over-http). |
 | `PUT` | `/v1/sessions/{id}/modules` | Replaces the session's modules and adds elements: `{"modules_csv", "elements_csv"}`. Returns `{"modules": <count>, "elements": <count>}`. |
 | `PUT` | `/v1/sessions/{id}/appium_settings` | Changes Appium settings of the running session: `{"settings": {...}}`. Returns `{"settings": [<names>]}`. Appium sessions only. |
@@ -200,7 +200,7 @@ Each request to `/action` starts a new popup run, so `max_per_run` counts within
 
 ### Audio over HTTP
 
-The [audio keywords](/docs/reference/keywords/audio) work over HTTP. Name the audio source and the speech engines when you start the session:
+Unreleased: not in a release yet. The [audio keywords](/docs/reference/keywords/audio) work over HTTP. Name the audio source and the speech engines when you start the session:
 
 ```json
 {
@@ -276,11 +276,11 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `llm_provider` | string | The self-heal engine: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. |
 | `llm_model` | string | The self-heal model. Defaults to `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini. `openai` and `anthropic` need one. |
 | `strict_element_match` | boolean | Accepts only exact text matches. |
-| `audio_sources` | list | Audio sources by name, for example `["airhand"]`. See [Audio over HTTP](#audio-over-http). |
-| `audio_buffer_s` | number | The seconds of sound that Optics keeps, default `120`. |
-| `speech_to_text` | list | Speech engines, for example `["faster_whisper"]`. See [Audio over HTTP](#audio-over-http) for the settings that a caller can give. |
-| `text_to_speech` | list | Voice engines, for example `["system_voice"]`. |
-| `speech_match` | string | `near` or `exact`. See [speech_match](/docs/reference/config#speech-match). |
+| `audio_sources` | list | Unreleased. Audio sources by name, for example `["airhand"]`. See [Audio over HTTP](#audio-over-http). |
+| `audio_buffer_s` | number | Unreleased. The seconds of sound that Optics keeps, default `120`. |
+| `speech_to_text` | list | Unreleased. Speech engines, for example `["faster_whisper"]`. See [Audio over HTTP](#audio-over-http) for the settings that a caller can give. |
+| `text_to_speech` | list | Unreleased. Voice engines, for example `["system_voice"]`. |
+| `speech_match` | string | Unreleased. `near` or `exact`. See [speech_match](/docs/reference/config#speech-match). |
 | `popup_rules` | list | Rules for popups that block a step. See [Popups over HTTP](#popups-over-http). |
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
 | `elements_csv` | string | Elements as CSV text, with the `Element_Name` and `Element_ID` columns, that the modules use. |

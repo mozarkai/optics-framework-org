@@ -232,6 +232,9 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 | `audio_sources` | `[]` | To hear and speak to the device: `["airhand"]` for the board of the `ble` driver, or a config.yaml entry such as `host_sound` with its capabilities. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 | `speech_to_text` | `faster_whisper` | The speech engine, as in [config.yaml](/docs/reference/config#speech-to-text). For another language: `[{"faster_whisper": {"capabilities": {"language": "hi"}}}]`. |
 | `text_to_speech` | `system_voice` | The voice engine, as in [config.yaml](/docs/reference/config#text-to-speech). |
+| `audio_sources` | `[]` | Unreleased. To hear and speak to the device: `["airhand"]` for the board of the `ble` driver, or a config.yaml entry such as `host_sound` with its capabilities. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| `speech_to_text` | `faster_whisper` | Unreleased. The speech engine, as in [config.yaml](/docs/reference/config#speech-to-text). For another language: `[{"faster_whisper": {"capabilities": {"language": "hi"}}}]`. |
+| `text_to_speech` | `system_voice` | Unreleased. The voice engine, as in [config.yaml](/docs/reference/config#text-to-speech). |
 
 The reply starts with the session id and the driver. Over `http`, the first line also gives the idle lease, such as `· idle lease 900 s`. When a newer Optics release is out, the first `start_session` reply of the server adds the line ``Tell the user once: Optics <newest> is out (you have 1.11.5). Run `optics upgrade`.`` When the driver does not support some keywords, the next line names them. With `app`, the reply then opens the app and shows the first screen. This is the reply to `{"driver": "playwright", "app": "https://example.com", "capabilities": {"headless": true}}`:
 
@@ -348,11 +351,11 @@ See [Test production devices](/docs/platforms/production) for the dongle and the
 
 ### Hear and speak to the device
 
-With `audio_sources`, the [audio keywords](/docs/reference/keywords/audio) are in `run_keyword`. The start reply names them:
+Unreleased: not in a release yet. With `audio_sources`, the [audio keywords](/docs/reference/keywords/audio) are in `run_keyword`. The start reply names them:
 
 ```text
 session 5f0c2a1e-6b7d-4c58-9e43-2a8d1b7f0c11 (ble)
-sound through airhand: run_keyword answer_call, assert_silence, assert_sound, assert_speech, assert_speech_means, dial, end_call, get_speech, send_tones, speak, start_assistant
+sound through airhand: run_keyword answer_call, assert_silence, assert_sound, …
 ```
 
 Without `audio_sources`, `run_keyword` refuses the keywords that listen and speak. The board keywords, such as `dial`, still run on the `ble` driver.
@@ -459,7 +462,7 @@ After an action, the server reads the screen until it stops changing. A screen w
 
 #### Loops
 
-The same action can run three times in a row without progress. The fourth try is refused with a `loop` error, and the keyword does not run. Progress is a `pass` verdict or a screen change. `observe`, `check` or a different action resets the count. `press_key`, keywords that only read, `press_keycode`, `sleep` and the audio keywords that act, such as `speak` and `send_tones`, do not count.
+The same action can run three times in a row without progress. The fourth try is refused with a `loop` error, and the keyword does not run. Progress is a `pass` verdict or a screen change. `observe`, `check` or a different action resets the count. `press_key`, keywords that only read, `press_keycode`, `sleep` and the unreleased audio keywords that act, such as `speak` and `send_tones`, do not count.
 
 #### Self-heal reports
 
@@ -525,7 +528,7 @@ result: Picked for you
 screen 622118 · unchanged
 ```
 
-The `optics://keywords` resource lists every keyword that `run_keyword` accepts. Flow control, deprecated keywords and the coordinate keywords are not in it. The [audio keywords](/docs/reference/keywords/audio) are in it for a session with `audio_sources`. See [Hear and speak to the device](#hear-and-speak-to-the-device). With one session open, it also leaves out the keywords that the session's driver does not support. `start_session` names them, and `run_keyword` refuses them as `unsupported`. When a call has one parameter name that the keyword does not have, and the keyword still needs exactly one parameter, `run_keyword` uses the value for that parameter, for example `script` for `script_or_json`. Optics caps a `timeout` parameter at 60 seconds. Clients see `run_keyword` marked as destructive, because it can run `force_terminate_app`, `close_and_terminate_app`, `execute_script` and `dial`.
+The `optics://keywords` resource lists every keyword that `run_keyword` accepts. Flow control, deprecated keywords and the coordinate keywords are not in it. The unreleased [audio keywords](/docs/reference/keywords/audio) are in it for a session with `audio_sources`. See [Hear and speak to the device](#hear-and-speak-to-the-device). With one session open, it also leaves out the keywords that the session's driver does not support. `start_session` names them, and `run_keyword` refuses them as `unsupported`. When a call has one parameter name that the keyword does not have, and the keyword still needs exactly one parameter, `run_keyword` uses the value for that parameter, for example `script` for `script_or_json`. Optics caps a `timeout` parameter at 60 seconds. Clients see `run_keyword` marked as destructive, because it can run `force_terminate_app`, `close_and_terminate_app`, `execute_script` and, when it is released, `dial`.
 
 ### send_feedback
 
@@ -691,7 +694,7 @@ The list is at [optics-framework.org/skills.md](https://optics-framework.org/ski
 | Create tests | `migrate-to-optics`, `write-a-suite`, `explore-an-app`, `reproduce-a-bug`, `data-driven-tests`, `export-to-code` |
 | Keep tests green | `fix-a-failed-run`, `harden-locators`, `handle-popups`, `detect-error-screens`, `enable-self-heal`, `run-in-ci` |
 | Reach the target | `set-up-android`, `set-up-ios`, `set-up-desktop`, `set-up-tv`, `set-up-bluetooth`, `test-mobile-web`, `find-by-text-and-image`, `sign-in-and-secrets` |
-| Test sound and voice | `test-a-voice-assistant`, `test-a-phone-call` |
+| Test sound and voice (unreleased) | `test-a-voice-assistant`, `test-a-phone-call` |
 
 To use one, ask for the task in your own words, for example "Migrate the Playwright tests in this folder to Optics". If your agent does not find the skill, give it the address of the list.
 
@@ -745,6 +748,8 @@ screen b5dfb4 · no row of 7 holds "Sign in"
 | `no_locator` | `run_keyword` got the ref of a row that has no locator that matches only it. Pass a locator or the label. | |
 | `invalid_params` | A parameter is missing or wrong, such as `type_text` on a row without `input`. The reply gives the real parameters and an example call. | |
 | `silent_failure` | The keyword reported an error but did not fail (`E0401` or `E0405`). The screen change follows. Read the screen before you continue. | `[E0401] <keyword> reported an error: …` |
+| `not_heard` | Unreleased. A listening keyword did not hear what it expects. Listen longer, or read what the device said with `get_speech`. | `[E0207] Did not hear 'your balance is'; the device said: <words>` |
+| `no_sound` | Unreleased. No sound reached the server, so the step knows nothing of that time. This is not silence. Check the sound link of the device. | `[E0109] …` |
 | `unsupported` | The platform does not support the keyword. | `[E0105] <tool> is not supported on this platform.` |
 | `loop` | The same action ran 3 times in a row without progress. The fourth try does not run. | `<action> ran 3 times in a row without progress; not run again.` |
 | `timeout` | The call took longer than `OPTICS_MCP_CALL_TIMEOUT_S`. | |

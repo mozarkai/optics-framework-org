@@ -242,7 +242,7 @@ With `E0305`, Optics saves the frame as `camera_blind_<time>.jpg`. `Press Elemen
 | `host` | None | The Bluetooth name or address of the paired device to drive, as `airhand hosts` shows it. The dongle lets only that device connect. A name that no paired device has, or that two devices have, stops the run with `E0501`. A device that does not connect in 20 seconds also stops the run with `E0501`. This needs airhand firmware 0.1.6 or later. |
 | `launch` | The default of the platform | The methods that `Launch App` tries, in sequence. See [Open apps](#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
-| `media_volume` | `full` | Android only. When the `airhand` audio source starts to record, the driver sets the media volume to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| `media_volume` | `full` | Unreleased. Android only. When the `airhand` audio source starts to record, the driver sets the media volume to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 
 ### Open apps
 
@@ -328,8 +328,8 @@ A frame server receives the line `screenshot`. It replies with the size of the p
 | Get Text | Not available. OCR and image matching give a position, not the text of an element. |
 | XPath, CSS and UI-tree text | There is no UI tree. Use visible text or images. |
 | [Error detection](/docs/run/error-detection) | It needs a page source. Add `Assert Presence` checks for the error messages that you know. |
-| Start Assistant, Dial, Answer Call, End Call, Send Tones | Headset commands through the board. The phone must be connected to **airhand audio**. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
-| Speak, Assert Speech, Get Speech, Assert Sound, Assert Silence | With the `airhand` audio source. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| Start Assistant, Dial, Answer Call, End Call, Send Tones | Unreleased. Headset commands through the board. The phone must be connected to **airhand audio**. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| Speak, Assert Speech, Get Speech, Assert Sound, Assert Silence | Unreleased. With the `airhand` audio source. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 
 On the iOS home screen, tap the icon of an app, not its name. Use an image of the icon, give `Press Element` on the name an `offset_y` up to the icon, or use `Launch App`.
 
@@ -380,7 +380,7 @@ Know these limits:
 
 ## Hear and speak to the device
 
-The airhand board can also carry the sound of the phone. With the `airhand` audio source, a test checks what the phone says and plays, speaks to its voice assistant, and controls a call with no tap on the screen. Use a board with an original ESP32 module and airhand firmware 0.2.2 or later. On the phone, select **airhand audio** in the Bluetooth settings too.
+Unreleased: not in a release yet. The airhand board can also carry the sound of the phone. With the `airhand` audio source, a test checks what the phone says and plays, speaks to its voice assistant, and controls a call with no tap on the screen. Use a board with an original ESP32 module and airhand firmware 0.2.2 or later. On the phone, select **airhand audio** in the Bluetooth settings too.
 
 ```yaml title="config.yaml"
 audio_sources:

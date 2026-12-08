@@ -79,7 +79,7 @@ Each engine reads its API key from `capabilities.api_key` in config.yaml, else f
 
 ## Audio
 
-Audio engines let a test hear the device and speak to it. Enable them under `audio_sources`, `speech_to_text` and `text_to_speech`. See [Hear and speak to a device](/docs/guides/audio).
+Unreleased: not in a release yet. Audio engines let a test hear the device and speak to it. Enable them under `audio_sources`, `speech_to_text` and `text_to_speech`. See [Hear and speak to a device](/docs/guides/audio).
 
 | Name in config | Kind | Extra | What it's for | Platforms |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ A bundle installs several extras at once.
 | `web` | `selenium`, `playwright` |
 | `vision` | `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision` |
 | `llm` | `gemini`, `openai`, `anthropic` |
-| `audio` | `host_sound`, `faster_whisper`, `kokoro` |
+| `audio` | Unreleased. `host_sound`, `faster_whisper`, `kokoro` |
 | `all` | `appium`, `ble`, `selenium`, `playwright`, `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`. Not `mcp` and not the audio engines. |
 
 ## Install with optics setup
@@ -155,17 +155,11 @@ LLM Engines:
   openai          (openai)
   anthropic       (anthropic)
 
-Audio Engines:
-  host_sound      (sounddevice)
-  faster_whisper  (faster-whisper)
-  kokoro          (kokoro-onnx)
-
 Bundles (install several at once):
   mobile          (appium)
   web             (selenium, playwright)
   vision          (apple-vision, rapidocr, easyocr, pytesseract, google-vision)
   llm             (gemini, openai, anthropic)
-  audio           (host_sound, faster_whisper, kokoro)
   all             (appium, ble, selenium, playwright, apple-vision, rapidocr, easyocr, pytesseract, google-vision, gemini, openai, anthropic)
 ```
 

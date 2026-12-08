@@ -52,7 +52,7 @@ A value like `css=#cart` stays positional, because `css` is not a parameter name
 
 ### Every value is a string
 
-Each keyword receives its parameters as text and converts them itself. Timeouts, counts, `index`, `repeat`, lengths and swipe percentages must be whole numbers. A decimal such as `2.5` fails the step. The exceptions are the `aoi_*` values, the `timeout` of Assert Text and Select Dropdown Option, and the number values of the [audio keywords](/docs/reference/keywords/audio#values). Timeouts are always in seconds.
+Each keyword receives its parameters as text and converts them itself. Timeouts, counts, `index`, `repeat`, lengths and swipe percentages must be whole numbers. A decimal such as `2.5` fails the step. The exceptions are the `aoi_*` values, the `timeout` of Assert Text and Select Dropdown Option, and the number values of the unreleased [audio keywords](/docs/reference/keywords/audio#values). Timeouts are always in seconds.
 
 ## Element arguments {#element-arguments}
 
@@ -167,7 +167,7 @@ These keywords return a value:
 
 - Launch App, Get App Version and Get Driver Session Id
 - Get Text, Execute Script and Execute Main Script
-- Get Speech, which returns the words that the device said
+- Get Speech (unreleased), which returns the words that the device said
 - Get Window Titles, Get Dialog Message and Wait For Download
 - Assert Presence, Assert Visibility and Validate Screen, which return `True` or `False`, and Assert Equality, which returns `True`
 - Capture Screenshot, Capture Pagesource, Get Interactive Elements and Get Screen Elements
@@ -250,6 +250,8 @@ Over [`optics serve`](/docs/reference/cli), MCP and [Python](/docs/create/python
 
 ### Audio
 
+Unreleased: not in a release yet.
+
 | Keyword | What it does | Page |
 |---|---|---|
 | Speak | Say words to the device, or play a WAV file into it | [Speak](/docs/reference/keywords/audio#speak) |
@@ -283,7 +285,7 @@ Press Checkbox and Press Radio Button still work but log a warning. Use [Press E
 ## Where each keyword works
 
 - **CSV and YAML suites, `optics live` and `optics serve`** have every keyword on this page.
-- **The MCP server** gives a small set of core tools by default. Its `run_keyword` tool runs most other keywords, but not the flow control keywords. The audio keywords need a session with `audio_sources`. See [MCP server](/docs/reference/mcp).
+- **The MCP server** gives a small set of core tools by default. Its `run_keyword` tool runs most other keywords, but not the flow control keywords. The unreleased audio keywords need a session with `audio_sources`. See [MCP server](/docs/reference/mcp).
 - **Python and Robot Framework** have every keyword except Execute Module, Initialise Setup and the three deprecated ones. Some parameters differ. See [Write tests in Python](/docs/create/python).
 - **`optics generate`** skips flow-control keywords and a few others when it converts a suite to code.
 
