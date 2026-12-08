@@ -242,7 +242,7 @@ audio_sources:
 - Leave out `input` for a source that only plays, or `output` for a source that only records.
 - A name that your computer does not list stops the run with E0501, and the message lists the names that it has.
 - Give each session its own sound device. Two sessions on one microphone hear each other.
-- A microphone in a room also hears `Speak`. After `Speak`, a step listens from the end of your speech, so it does not hear it. With `last=N`, the step also hears your own speech.
+- A microphone in a room also hears `Speak`. When one `host_sound` source records and plays, Optics removes the time of your own speech from what it records. Thus no step hears your question, also with `last=N`. The removed time is silent in the saved WAV file.
 
 ## Read the results
 
