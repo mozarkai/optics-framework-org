@@ -312,5 +312,5 @@ Each listening step saves the sound that it judged as a WAV file in the output f
 
 - **CSV and YAML suites and `optics live`** have every audio keyword.
 - **Python and Robot Framework** have every audio keyword. See [Write tests in Python](/docs/create/python).
-- **`optics serve`** has every audio keyword. A WAV file needs a project folder, so over HTTP give `Speak` text, and use `Assert Sound` in a project. See [Audio over HTTP](/docs/reference/http-api#audio-over-http).
+- **`optics serve`** has every audio keyword. Upload the WAV files of `Speak` and `Assert Sound` to the session first. See [Audio over HTTP](/docs/reference/http-api#audio-over-http).
 - **The MCP server** does not have them. An agent writes the audio steps in a project and runs it with `optics execute`. See [Hear and speak to a device](/docs/guides/audio#let-an-agent-write-audio-tests).

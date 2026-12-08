@@ -47,6 +47,8 @@ The server does not read config.yaml or the test files of your project. Each ses
 | `POST` | `/v1/sessions/start` | Starts a session from a [SessionConfig](#sessionconfig) and launches the app. Returns `{"session_id", "driver_id", "status": "created"}`. |
 | `POST` | `/v1/sessions/{id}/action` | Runs one keyword from an [ExecuteRequest](#executerequest). Returns `{"execution_id", "status": "SUCCESS", "data"}`. |
 | `POST` | `/v1/sessions/{id}/templates` | Uploads an image template: `{"name", "image_base64"}`. The image can be raw base64 or a `data:` URL. Use the name as an element for the rest of the session. Returns `{"name", "status": "ok"}`. |
+| `POST` | `/v1/sessions/{id}/recordings` | Uploads a recording for `Speak` and `Assert Sound`: `{"name", "audio_base64"}`. See [Audio over HTTP](#audio-over-http). |
+| `GET` | `/v1/sessions/{id}/audio?last=N` | Returns the sound of the device of the last `N` seconds as a WAV file. See [Audio over HTTP](#audio-over-http). |
 | `PUT` | `/v1/sessions/{id}/popup_rules` | Replaces the session's popup rules: `{"popup_rules": [...]}`. Returns `{"popup_rules": <count>}`. See [Popups over HTTP](#popups-over-http). |
 | `PUT` | `/v1/sessions/{id}/modules` | Replaces the session's modules and adds elements: `{"modules_csv", "elements_csv"}`. Returns `{"modules": <count>, "elements": <count>}`. |
 | `PUT` | `/v1/sessions/{id}/appium_settings` | Changes Appium settings of the running session: `{"settings": {...}}`. Returns `{"settings": [<names>]}`. Appium sessions only. |
@@ -220,9 +222,33 @@ $ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/action" \
 
 - The server permits the `airhand` source, because it hears only the device under test. It opens only a board whose USB serial the server lists in `OPTICS_BLE_SERIALS`.
 - The server refuses `host_sound` with E0501, because it would record the room of the server.
-- `speech_to_text` and `text_to_speech` take engine names only. The engines use their defaults, and `speech_server` reads its address from `OPTICS_SPEECH_SERVER_URL` on the server.
-- `Speak` takes text. A WAV file needs a project folder, so check a known sound with `Assert Sound` in a project.
-- The server saves no sound files.
+- An item of `speech_to_text` and `text_to_speech` is an engine name, or a name with settings: `{"faster_whisper": {"capabilities": {"model": "small", "language": "hi"}}}`. A caller sets `model` and `language` of `faster_whisper` and `speech_server`, and `voice` of `system_voice`. The server sets the rest, and refuses a `url` or another setting with E0501. `speech_server` reads its address from `OPTICS_SPEECH_SERVER_URL` on the server.
+- The server saves no sound files. To get the sound, use `GET /v1/sessions/{id}/audio`.
+
+#### Upload a recording
+
+`Speak` plays a recording, and `Assert Sound` finds one, by the name that you upload it with:
+
+```shell
+$ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/recordings" \
+>   -H "Content-Type: application/json" \
+>   -d "{\"name\": \"chime.wav\", \"audio_base64\": \"$(base64 < chime.wav | tr -d '\n')\"}"
+```
+
+- The name ends in `.wav`. The file is a 16-bit WAV file of at most 60 seconds and 12 MiB, else the server answers `400`.
+- A second upload with the same name replaces the first. The server deletes the files when the session ends.
+
+#### Get the sound
+
+`GET /v1/sessions/{id}/audio?last=N` returns the sound of the last `N` seconds as a 16-bit mono WAV file:
+
+```shell
+$ curl -s -D headers.txt -o last.wav "http://127.0.0.1:8000/v1/sessions/$SID/audio?last=10"
+```
+
+- The `X-Audio-Gaps` header lists the parts, in seconds from the start of the file, where no sound reached the server, such as `2.10-3.40`. The file holds zeros there. These parts are not silence.
+- `X-Audio-Cut` is `true` when the server holds less than `N` seconds, for example at the start of the session.
+- The server answers `400` when the session has no audio source that records, or when `N` is more than `audio_buffer_s`. It answers `503` with E0109 when no sound reached the server in that time.
 
 ### Keyword list
 
@@ -252,8 +278,8 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `strict_element_match` | boolean | Accepts only exact text matches. |
 | `audio_sources` | list | Audio sources by name, for example `["airhand"]`. See [Audio over HTTP](#audio-over-http). |
 | `audio_buffer_s` | number | The seconds of sound that Optics keeps, default `120`. |
-| `speech_to_text` | list | Speech engines by name, for example `["faster_whisper"]`. |
-| `text_to_speech` | list | Voice engines by name, for example `["system_voice"]`. |
+| `speech_to_text` | list | Speech engines, for example `["faster_whisper"]`. See [Audio over HTTP](#audio-over-http) for the settings that a caller can give. |
+| `text_to_speech` | list | Voice engines, for example `["system_voice"]`. |
 | `speech_match` | string | `near` or `exact`. See [speech_match](/docs/reference/config#speech-match). |
 | `popup_rules` | list | Rules for popups that block a step. See [Popups over HTTP](#popups-over-http). |
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
