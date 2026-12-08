@@ -615,6 +615,7 @@ image_detection:
 | `host` | None | The Bluetooth name or address of the paired device to drive. The dongle lets only that device connect. A device that the dongle cannot choose stops the run with `E0501`. See [`ble` driver](/docs/platforms/production#ble-driver). |
 | `launch` | The default of the platform | The methods that `Launch App` tries, in sequence: `launcher_key`, `drawer_search`, `drawer_tap`, `search_key`, `home_icon`, `drawer_list`. See [Open apps](/docs/platforms/production#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
+| `media_volume` | `full` | Android only. When an `airhand` audio source starts to record, the driver sets the media volume of the phone to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. |
 
 The driver refuses the settings of the driver before 1.11.5: `device_id`, `pixel_width`, `pixel_height`, `mickeys_width`, `mickeys_height`, `x_invert` and `y_invert`. See [Migrate from the v1 driver](/docs/platforms/production#migrate-from-the-v1-driver).
 

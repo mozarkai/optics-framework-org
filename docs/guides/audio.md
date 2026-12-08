@@ -262,7 +262,7 @@ The MCP server does not have the audio keywords. An agent that uses Optics write
 ## Tips
 
 - **Keep the phone connected to airhand audio.** A phone that is not connected plays from its loudspeaker, and Optics records no sound.
-- **Set the media volume of an Android phone to full.** Android sends its media sound to the board at the media volume. iOS sends it at full level.
+- **Let Optics set the media volume.** Android sends its media sound to the board at the media volume, so the `ble` driver sets it to full when the recording starts. To keep the volume of the phone, set the `ble` capability [`media_volume: null`](/docs/reference/config#ble-and-camera).
 - **Give a reply enough time.** An assistant can take a few seconds to answer. Set the `timeout` of `Assert Speech` to the longest time that the reply can take.
 - **Speak to apps that use a headset.** Calls, call apps and voice assistants listen to the headset microphone of the board. For other apps, use a loudspeaker with `host_sound`.
 - **Record a reference on the same link.** Call sound is at 8 or 16 kHz, so a chime with only high tones can score low there.

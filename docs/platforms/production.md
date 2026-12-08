@@ -242,6 +242,7 @@ With `E0305`, Optics saves the frame as `camera_blind_<time>.jpg`. `Press Elemen
 | `host` | None | The Bluetooth name or address of the paired device to drive, as `airhand hosts` shows it. The dongle lets only that device connect. A name that no paired device has, or that two devices have, stops the run with `E0501`. A device that does not connect in 20 seconds also stops the run with `E0501`. This needs airhand firmware 0.1.6 or later. |
 | `launch` | The default of the platform | The methods that `Launch App` tries, in sequence. See [Open apps](#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
+| `media_volume` | `full` | Android only. When the `airhand` audio source starts to record, the driver sets the media volume to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 
 ### Open apps
 
