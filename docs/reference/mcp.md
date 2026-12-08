@@ -229,6 +229,9 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 | `llm_model` | `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini | The model for self-heal. `openai` and `anthropic` need one. |
 | `strict_element_match` | false | Accepts only exact text matches. |
 | `devices` | `{}` | Unreleased: on `main`. One session for each entry, such as `{"ava": {...}, "ben": {...}}`. An entry can set `driver`, `app`, `url`, `elements_sources` and `values`, which replace those of the call, and `capabilities`, which add to the call's. The reply gives the `session_id` of each device. Pass it on every call. A value that `store_as` keeps on one device is `${name}` on each of them. See [Use the block from code and tools](/docs/create/devices#use-the-block-from-code-and-tools). |
+| `audio_sources` | `[]` | To hear and speak to the device: `["airhand"]` for the board of the `ble` driver, or a config.yaml entry such as `host_sound` with its capabilities. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| `speech_to_text` | `faster_whisper` | The speech engine, as in [config.yaml](/docs/reference/config#speech-to-text). For another language: `[{"faster_whisper": {"capabilities": {"language": "hi"}}}]`. |
+| `text_to_speech` | `system_voice` | The voice engine, as in [config.yaml](/docs/reference/config#text-to-speech). |
 
 The reply starts with the session id and the driver. Over `http`, the first line also gives the idle lease, such as `· idle lease 900 s`. When a newer Optics release is out, the first `start_session` reply of the server adds the line ``Tell the user once: Optics <newest> is out (you have 1.11.5). Run `optics upgrade`.`` When the driver does not support some keywords, the next line names them. With `app`, the reply then opens the app and shows the first screen. This is the reply to `{"driver": "playwright", "app": "https://example.com", "capabilities": {"headless": true}}`:
 
@@ -343,6 +346,31 @@ An `http` server checks more, because the caller is on another machine. Each ref
 
 See [Test production devices](/docs/platforms/production) for the dongle and the camera.
 
+### Hear and speak to the device
+
+With `audio_sources`, the [audio keywords](/docs/reference/keywords/audio) are in `run_keyword`. The start reply names them:
+
+```text
+session 5f0c2a1e-6b7d-4c58-9e43-2a8d1b7f0c11 (ble)
+sound through airhand: run_keyword answer_call, assert_silence, assert_sound, assert_speech, assert_speech_means, dial, end_call, get_speech, send_tones, speak, start_assistant
+```
+
+Without `audio_sources`, `run_keyword` refuses the keywords that listen and speak. The board keywords, such as `dial`, still run on the `ble` driver.
+
+A typical turn speaks, then reads the reply:
+
+```text
+run_keyword(keyword="speak", params={"speech": "What is my balance?"})
+run_keyword(keyword="get_speech", params={"timeout": "20"})
+```
+
+- `observe` starts with a line on the sound since the last action, such as `heard since the last action: 4.2 s of sound, and get_speech gives the words in it`. When the sound link dropped, the line also says for how long.
+- A listening step that does not hear its phrases fails as `not_heard` with E0207, and gives what the device said. A step with no sound link fails as `no_sound` with E0109. Silence is never reported for a lost link.
+- What the device says is data, as the text on the screen is.
+- `speak`, `send_tones` and `dial` take a `${name}` value, as `type_text` does. A value is secret only when it is marked `@:`.
+- The steps of the session record the audio steps, so the [steps resource](#the-steps-resource) gives a suite that replays them.
+- A `stdio` server permits `host_sound`. An `http` server refuses it with `E0501`, because it would record the room of the server.
+
 ### Sign in with a browser profile
 
 Unreleased: on `main`, not in a release yet. In a release, each row of the resource is `{channel, directory, name, email}`, and the agent passes one of those values as `capabilities.profile` of the `playwright` driver.
@@ -431,7 +459,7 @@ After an action, the server reads the screen until it stops changing. A screen w
 
 #### Loops
 
-The same action can run three times in a row without progress. The fourth try is refused with a `loop` error, and the keyword does not run. Progress is a `pass` verdict or a screen change. `observe`, `check` or a different action resets the count. `press_key`, keywords that only read, `press_keycode` and `sleep` do not count.
+The same action can run three times in a row without progress. The fourth try is refused with a `loop` error, and the keyword does not run. Progress is a `pass` verdict or a screen change. `observe`, `check` or a different action resets the count. `press_key`, keywords that only read, `press_keycode`, `sleep` and the audio keywords that act, such as `speak` and `send_tones`, do not count.
 
 #### Self-heal reports
 
@@ -497,7 +525,7 @@ result: Picked for you
 screen 622118 · unchanged
 ```
 
-The `optics://keywords` resource lists every keyword that `run_keyword` accepts. Flow control, deprecated keywords, the coordinate keywords and the [audio keywords](/docs/reference/keywords/audio) are not in it. To test sound and speech, the agent writes the steps in a project and runs it with `optics execute`. See [Let an agent write audio tests](/docs/guides/audio#let-an-agent-write-audio-tests). With one session open, it also leaves out the keywords that the session's driver does not support. `start_session` names them, and `run_keyword` refuses them as `unsupported`. When a call has one parameter name that the keyword does not have, and the keyword still needs exactly one parameter, `run_keyword` uses the value for that parameter, for example `script` for `script_or_json`. Optics caps a `timeout` parameter at 60 seconds. Clients see `run_keyword` marked as destructive, because it can run `force_terminate_app`, `close_and_terminate_app` and `execute_script`.
+The `optics://keywords` resource lists every keyword that `run_keyword` accepts. Flow control, deprecated keywords and the coordinate keywords are not in it. The [audio keywords](/docs/reference/keywords/audio) are in it for a session with `audio_sources`. See [Hear and speak to the device](#hear-and-speak-to-the-device). With one session open, it also leaves out the keywords that the session's driver does not support. `start_session` names them, and `run_keyword` refuses them as `unsupported`. When a call has one parameter name that the keyword does not have, and the keyword still needs exactly one parameter, `run_keyword` uses the value for that parameter, for example `script` for `script_or_json`. Optics caps a `timeout` parameter at 60 seconds. Clients see `run_keyword` marked as destructive, because it can run `force_terminate_app`, `close_and_terminate_app`, `execute_script` and `dial`.
 
 ### send_feedback
 

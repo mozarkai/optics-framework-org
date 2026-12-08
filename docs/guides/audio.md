@@ -258,11 +258,11 @@ Each listening step saves the sound that it judged as a WAV file in the output f
 
 - **`optics live`** has the audio keywords when the project's config.yaml has an audio source.
 - **Python and Robot Framework** have the audio keywords. Put `audio_sources` in the config of `Setup`. See [Write tests in Python](/docs/create/python).
-- **`optics serve`** has the audio keywords. A session takes `audio_sources` and the speech engines by name. See [Audio over HTTP](/docs/reference/http-api#audio-over-http).
+- **`optics serve`** has the audio keywords. A session takes `audio_sources` and the speech engines, and you can upload recordings and get the sound. See [Audio over HTTP](/docs/reference/http-api#audio-over-http).
 
 ### Let an agent write audio tests
 
-The MCP server does not have the audio keywords. An agent that uses Optics writes the audio steps in a project, checks them with `optics dry_run`, and runs them with `optics execute`. The skills [test-a-voice-assistant](https://optics-framework.org/.well-known/agent-skills/test-a-voice-assistant/SKILL.md) and [test-a-phone-call](https://optics-framework.org/.well-known/agent-skills/test-a-phone-call/SKILL.md) give the agent each step.
+An agent that uses the [MCP server](/docs/reference/mcp#hear-and-speak-to-the-device) starts a session with `audio_sources` and runs the audio keywords with `run_keyword`. Thus it can speak to an assistant or walk a voice menu, read each reply with `get_speech`, and save the steps as a suite. The skills [test-a-voice-assistant](https://optics-framework.org/.well-known/agent-skills/test-a-voice-assistant/SKILL.md) and [test-a-phone-call](https://optics-framework.org/.well-known/agent-skills/test-a-phone-call/SKILL.md) give the agent each step.
 
 ## Tips
 

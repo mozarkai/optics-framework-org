@@ -11,7 +11,7 @@ The test is complete when these conditions are true:
 - `optics execute <folder>` exits with code 0 two times.
 - One wrong expected phrase makes it exit with code 1.
 
-The Optics MCP server does not have the audio keywords. Write the steps in a project and run it with the `optics` command. [Hear and speak to a device](https://optics-framework.org/docs/guides/audio.md) explains each step, and [Audio keywords](https://optics-framework.org/docs/reference/keywords/audio.md) gives each parameter.
+Write the steps in a project and run it with the `optics` command. [Hear and speak to a device](https://optics-framework.org/docs/guides/audio.md) explains each step, and [Audio keywords](https://optics-framework.org/docs/reference/keywords/audio.md) gives each parameter.
 
 ## 1. Get the board and the phone ready
 

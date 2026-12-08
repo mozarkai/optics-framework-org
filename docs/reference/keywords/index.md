@@ -283,7 +283,7 @@ Press Checkbox and Press Radio Button still work but log a warning. Use [Press E
 ## Where each keyword works
 
 - **CSV and YAML suites, `optics live` and `optics serve`** have every keyword on this page.
-- **The MCP server** gives a small set of core tools by default. Its `run_keyword` tool runs most other keywords, but not the flow control and audio keywords. See [MCP server](/docs/reference/mcp).
+- **The MCP server** gives a small set of core tools by default. Its `run_keyword` tool runs most other keywords, but not the flow control keywords. The audio keywords need a session with `audio_sources`. See [MCP server](/docs/reference/mcp).
 - **Python and Robot Framework** have every keyword except Execute Module, Initialise Setup and the three deprecated ones. Some parameters differ. See [Write tests in Python](/docs/create/python).
 - **`optics generate`** skips flow-control keywords and a few others when it converts a suite to code.
 

@@ -11,7 +11,7 @@ The test is complete when these conditions are true:
 - `optics execute <folder>` exits with code 0 two times.
 - One wrong expected prompt makes it exit with code 1.
 
-The Optics MCP server does not have the audio keywords. Write the steps in a project and run it with the `optics` command. [Hear and speak to a device](https://optics-framework.org/docs/guides/audio.md) explains each step, and [Audio keywords](https://optics-framework.org/docs/reference/keywords/audio.md) gives each parameter.
+Write the steps in a project and run it with the `optics` command. [Hear and speak to a device](https://optics-framework.org/docs/guides/audio.md) explains each step, and [Audio keywords](https://optics-framework.org/docs/reference/keywords/audio.md) gives each parameter.
 
 ## 1. Get the number
 
@@ -69,6 +69,8 @@ Learn,End Call
 ```
 
 Run `optics execute <name> --output plain`. The log gives the words of the prompt. To learn the next prompt, add the tones or the speech that the menu asks for before `Get Speech`, and run again. Ask the person which path through the menu to test.
+
+With the Optics MCP server, you can learn the menu in a session instead: call `start_session` with `driver` `ble`, the capabilities of the project and `audio_sources` `["airhand"]`. Then call `run_keyword` with `dial`, `get_speech`, `send_tones` or `speak`, and `end_call` at the end. Each `get_speech` reply gives the words of a prompt.
 
 The step is complete when you have the words of each prompt on the path.
 
