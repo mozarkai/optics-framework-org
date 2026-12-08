@@ -81,15 +81,16 @@ Each engine reads its API key from `capabilities.api_key` in config.yaml, else f
 
 Audio engines let a test hear the device and speak to it. Enable them under `audio_sources`, `speech_to_text` and `text_to_speech`. See [Hear and speak to a device](/docs/guides/audio).
 
-| Name in config | Kind | Package | What it's for | Platforms |
+| Name in config | Kind | Extra | What it's for | Platforms |
 |---|---|---|---|---|
-| `airhand` | Audio source | `airhand`, from the `ble` extra | Records the media and call sound of a phone through the airhand board of the `ble` driver, and plays into its headset microphone. | All |
-| `host_sound` | Audio source | `sounddevice` | Records from a sound input of this computer and plays through a sound output. Works with every driver. | All |
-| `faster_whisper` | Speech to text | `faster-whisper` | Turns speech into words on this computer. The default. Downloads its model the first time that it runs. | All |
+| `airhand` | Audio source | `ble` | Records the media and call sound of a phone through the airhand board of the `ble` driver, and plays into its headset microphone. | All |
+| `host_sound` | Audio source | `host_sound` | Records from a sound input of this computer and plays through a sound output. Works with every driver. | All |
+| `faster_whisper` | Speech to text | `faster_whisper` | Turns speech into words on this computer. The default. Downloads its model the first time that it runs. | All |
 | `speech_server` | Speech to text | None | Sends the sound to a server that takes the OpenAI transcription request. Set its `url`. | All |
 | `system_voice` | Text to speech | None | Says the text of `Speak` with the voice of macOS. The default. | macOS |
+| `kokoro` | Text to speech | `kokoro` | Says the text of `Speak` with the Kokoro model on this computer. Downloads its model, about 120 MB, the first time that it runs. Use it on Linux and Windows. Needs Python 3.12 or 3.13. | All |
 
-See [Audio](/docs/reference/config#audio) for the settings of each engine.
+The `audio` bundle installs `host_sound`, `faster_whisper` and `kokoro`. See [Audio](/docs/reference/config#audio) for the settings of each engine.
 
 ## Other extras
 
@@ -107,7 +108,8 @@ A bundle installs several extras at once.
 | `web` | `selenium`, `playwright` |
 | `vision` | `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision` |
 | `llm` | `gemini`, `openai`, `anthropic` |
-| `all` | `appium`, `ble`, `selenium`, `playwright`, `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`. Not `mcp`. |
+| `audio` | `host_sound`, `faster_whisper`, `kokoro` |
+| `all` | `appium`, `ble`, `selenium`, `playwright`, `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`. Not `mcp` and not the audio engines. |
 
 ## Install with optics setup
 
@@ -153,11 +155,17 @@ LLM Engines:
   openai          (openai)
   anthropic       (anthropic)
 
+Audio Engines:
+  host_sound      (sounddevice)
+  faster_whisper  (faster-whisper)
+  kokoro          (kokoro-onnx)
+
 Bundles (install several at once):
   mobile          (appium)
   web             (selenium, playwright)
   vision          (apple-vision, rapidocr, easyocr, pytesseract, google-vision)
   llm             (gemini, openai, anthropic)
+  audio           (host_sound, faster_whisper, kokoro)
   all             (appium, ble, selenium, playwright, apple-vision, rapidocr, easyocr, pytesseract, google-vision, gemini, openai, anthropic)
 ```
 

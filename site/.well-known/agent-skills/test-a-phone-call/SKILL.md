@@ -29,7 +29,7 @@ The person does these steps on the hardware.
 2. The phone can make calls: it has a SIM card or a call service.
 3. In the Bluetooth settings of the phone, **airhand HID** and **airhand audio** are both connected.
 
-Then run `pip install faster-whisper` with the pip of the Python environment that runs Optics. The step is complete when the person confirms the three points.
+Then run `optics setup --install ble audio`. The step is complete when the person confirms the three points.
 
 ## 3. Write the project
 
@@ -50,7 +50,7 @@ speech_to_text:
       enabled: true
       capabilities: {language: en}
 text_to_speech:
-  - system_voice: {enabled: true}
+  - system_voice: {enabled: true}   # kokoro on Linux and Windows
 ```
 
 Write the number and the values of the menu in `test_data/elements.csv`, such as `line,+15555550123` and `account,12345678`.

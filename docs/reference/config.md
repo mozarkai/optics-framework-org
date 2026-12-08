@@ -759,7 +759,8 @@ Optics uses the first enabled entry. With no entry, it uses `system_voice`.
 
 | Name | Settings |
 |---|---|
-| `system_voice` | The voice of macOS. It needs nothing installed. `capabilities.voice`: a voice name that `say -v '?'` lists. Without it, Optics uses the voice that macOS selects. On other systems, the engine stops with E0501: give `Speak` a WAV file. |
+| `system_voice` | The voice of macOS. It needs nothing installed. `capabilities.voice`: a voice name that `say -v '?'` lists. Without it, Optics uses the voice that macOS selects. On other systems, the engine stops with E0501: use `kokoro`. |
+| `kokoro` | The Kokoro model, on this computer, on all systems. `capabilities.voice`: a Kokoro voice, default `af_heart`. The first letter of the voice gives the language: `a` US English, `b` British English, `e` Spanish, `f` French, `h` Hindi, `i` Italian, `j` Japanese, `p` Brazilian Portuguese, `z` Mandarin. `capabilities.language` sets the language in place of the voice: `en-us`, `en-gb`, `es`, `fr-fr`, `hi`, `it`, `ja`, `pt-br` or `cmn`. The model downloads to `$OPTICS_HOME/kokoro` (`~/.optics/kokoro` by default) the first time that it runs. An unknown voice stops the run with E0501, and the message lists the voices. |
 
 ### speech_match
 

@@ -35,21 +35,20 @@ Use `airhand` when Optics drives the phone over Bluetooth. Use `host_sound` with
 - **For `airhand`:** a board with an original ESP32 module, such as the ESP32-WROVER-E or the ESP32-WROOM-32E, and the [airhand](https://github.com/chinmayajha/airhand) firmware 0.2.2 or later. Audio uses Classic Bluetooth, which the ESP32-S3, C3 and C6 do not have.
 - **For `host_sound`:** a sound input, a sound output, or both, that your computer lists.
 - **To check speech:** a speech engine. `faster_whisper` runs on your computer. It downloads its model, about 150 MB, the first time that it runs.
-- **To speak text:** a voice engine. `system_voice` uses the voice of macOS and needs nothing installed. On Linux and Windows, give `Speak` a WAV file.
+- **To speak text:** a voice engine. `system_voice` uses the voice of macOS and needs nothing installed. On Linux and Windows, use `kokoro`. It runs on your computer and downloads its model, about 120 MB, the first time that it runs.
 
 ## Set up
 
 :::steps
 ### Install the engines
 
-Install the `ble` engine and the speech engine into the Python environment of Optics:
+Install the `ble` engine and the audio engines into the Python environment of Optics:
 
 ```shell
-$ optics setup --install ble
-$ pip install faster-whisper
+$ optics setup --install ble audio
 ```
 
-For `host_sound`, also install `sounddevice`.
+The `audio` bundle installs `host_sound`, `faster_whisper` and `kokoro`. To install fewer, name them, such as `optics setup --install ble faster_whisper`.
 
 ### Pair the audio of the board
 
@@ -74,7 +73,7 @@ speech_to_text:
       enabled: true
       capabilities: {language: en}
 text_to_speech:
-  - system_voice: {enabled: true}
+  - system_voice: {enabled: true}   # kokoro on Linux and Windows
 ```
 
 A test of sound and speech needs no camera, so this file has no element source. Add a [camera](/docs/platforms/production#set-up) when the test also taps on the screen. [Audio](/docs/reference/config#audio) lists every setting.
@@ -225,7 +224,7 @@ A later step reads the words as `${status}`. `Get Speech` fails only when the de
 Ask,Speak,greeting.wav
 ```
 
-Use a recording for a voice that the voice engine does not have, for a language, or on Linux and Windows. The file must be a 16-bit WAV file. Optics finds it by name anywhere in the project folder, as it finds an image.
+Use a recording for a voice or a language that the voice engine does not have. The file must be a 16-bit WAV file. Optics finds it by name anywhere in the project folder, as it finds an image.
 
 ## Use a sound card with Appium
 

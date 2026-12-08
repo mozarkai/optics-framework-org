@@ -23,11 +23,11 @@ The person does these steps on the hardware.
 
 The step is complete when the person confirms all three.
 
-## 2. Install the speech engine
+## 2. Install the audio engines
 
-Run `pip install faster-whisper` with the pip of the Python environment that runs Optics. The model downloads at the first run, about 150 MB.
+Run `optics setup --install ble audio`. The speech model downloads at the first run, about 150 MB.
 
-On macOS, `Speak` uses the system voice and needs nothing more. On Linux and Windows, record each question as a 16-bit WAV file in the project, and give `Speak` the file name.
+On macOS, `Speak` uses `system_voice`. On Linux and Windows, set `text_to_speech` to `kokoro` in the next step.
 
 ## 3. Write the project
 
@@ -48,7 +48,7 @@ speech_to_text:
       enabled: true
       capabilities: {language: en}
 text_to_speech:
-  - system_voice: {enabled: true}
+  - system_voice: {enabled: true}   # kokoro on Linux and Windows
 ```
 
 - `platform` is `ios` or `android`. `frame` is the screen size of the phone in pixels.

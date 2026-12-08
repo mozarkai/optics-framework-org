@@ -229,7 +229,7 @@ optics setup [--install NAME [NAME ...]] [--list]
 
 The command installs the matching extras of `optics-framework`, pinned to the Optics version you have. `optics setup --install appium easyocr` is the same as `pip install "optics-framework[appium,easyocr]"`. Use the names that `optics setup --list` shows.
 
-Names are case-insensitive. You can use an engine name (`appium`, `ble`, `selenium`, `playwright`, `apple-vision`, `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`, `mcp`), a display name (`Gemini`, `Google Vision`) or a bundle (`mobile`, `web`, `vision`, `llm`, `all`). The `all` bundle does not include `mcp`. Pin the engine's main package with a standard specifier, for example for reproducible CI:
+Names are case-insensitive. You can use an engine name (`appium`, `ble`, `selenium`, `playwright`, `apple-vision`, `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`, `host_sound`, `faster_whisper`, `kokoro`, `mcp`), a display name (`Gemini`, `Google Vision`) or a bundle (`mobile`, `web`, `vision`, `llm`, `audio`, `all`). The `all` bundle does not include `mcp` or the audio engines. Pin the engine's main package with a standard specifier, for example for reproducible CI:
 
 ```shell
 $ optics setup --install appium==6.1.2 "easyocr>=1.7,<2.0"
@@ -711,7 +711,7 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | Variable | Used by | What it does |
 |---|---|---|
 | `OPTICS_SKIP_PREFLIGHT` | `execute` | Set to `1` or `true` to skip the server and device check before a run. |
-| `OPTICS_HOME` | `optics` | Folder for the first-run marker and the update check. Default `~/.optics`. |
+| `OPTICS_HOME` | `optics` | Folder for the first-run marker, the update check and the `kokoro` voice model. Default `~/.optics`. |
 | `OPTICS_NO_UPDATE_CHECK` | `optics` | Set to `1` to stop the daily update check. See [Global behavior](#global-behavior). |
 | `OPTICS_NO_FEEDBACK` | `mcp` | Set to `1` to remove the `send_feedback` tool. See [send_feedback](/docs/reference/mcp#send-feedback). |
 | `DO_NOT_TRACK` | `optics`, `mcp` | Set to `1` to stop the update check and remove the `send_feedback` tool. |
