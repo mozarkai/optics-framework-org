@@ -52,7 +52,7 @@ A value like `css=#cart` stays positional, because `css` is not a parameter name
 
 ### Every value is a string
 
-Each keyword receives its parameters as text and converts them itself. Timeouts, counts, `index`, `repeat`, lengths and swipe percentages must be whole numbers. A decimal such as `2.5` fails the step. The exceptions are the `aoi_*` values and the `timeout` of Assert Text and Select Dropdown Option. Timeouts are always in seconds.
+Each keyword receives its parameters as text and converts them itself. Timeouts, counts, `index`, `repeat`, lengths and swipe percentages must be whole numbers. A decimal such as `2.5` fails the step. The exceptions are the `aoi_*` values, the `timeout` of Assert Text and Select Dropdown Option, and the number values of the [audio keywords](/docs/reference/keywords/audio#values). Timeouts are always in seconds.
 
 ## Element arguments {#element-arguments}
 
@@ -167,6 +167,7 @@ These keywords return a value:
 
 - Launch App, Get App Version and Get Driver Session Id
 - Get Text, Execute Script and Execute Main Script
+- Get Speech, which returns the words that the device said
 - Get Window Titles, Get Dialog Message and Wait For Download
 - Assert Presence, Assert Visibility and Validate Screen, which return `True` or `False`, and Assert Equality, which returns `True`
 - Capture Screenshot, Capture Pagesource, Get Interactive Elements and Get Screen Elements
@@ -247,6 +248,21 @@ Over [`optics serve`](/docs/reference/cli), MCP and [Python](/docs/create/python
 | Get Interactive Elements | List the elements you can tap or type into | [Get Interactive Elements](/docs/reference/keywords/verification#get-interactive-elements) |
 | Get Screen Elements | Take a screenshot and list every element | [Get Screen Elements](/docs/reference/keywords/verification#get-screen-elements) |
 
+### Audio
+
+| Keyword | What it does | Page |
+|---|---|---|
+| Speak | Say words to the device, or play a WAV file into it | [Speak](/docs/reference/keywords/audio#speak) |
+| Start Assistant | Start the voice assistant of the phone | [Start Assistant](/docs/reference/keywords/audio#start-assistant) |
+| Dial | Start a call from the phone | [Dial](/docs/reference/keywords/audio#dial) |
+| Answer Call | Answer the call that rings | [Answer Call](/docs/reference/keywords/audio#answer-call) |
+| End Call | End the call, or refuse the call that rings | [End Call](/docs/reference/keywords/audio#end-call) |
+| Send Tones | Press keypad keys during a call | [Send Tones](/docs/reference/keywords/audio#send-tones) |
+| Assert Speech | Fail unless the device says the phrases | [Assert Speech](/docs/reference/keywords/audio#assert-speech) |
+| Get Speech | Return the words that the device said | [Get Speech](/docs/reference/keywords/audio#get-speech) |
+| Assert Sound | Fail unless the device plays a known sound | [Assert Sound](/docs/reference/keywords/audio#assert-sound) |
+| Assert Silence | Fail unless the device becomes silent | [Assert Silence](/docs/reference/keywords/audio#assert-silence) |
+
 ### Flow control
 
 | Keyword | What it does | Page |
@@ -266,7 +282,7 @@ Press Checkbox and Press Radio Button still work but log a warning. Use [Press E
 ## Where each keyword works
 
 - **CSV and YAML suites, `optics live` and `optics serve`** have every keyword on this page.
-- **The MCP server** gives a small set of core tools by default. Its `run_keyword` tool runs most other keywords, but not the flow control keywords. See [MCP server](/docs/reference/mcp).
+- **The MCP server** gives a small set of core tools by default. Its `run_keyword` tool runs most other keywords, but not the flow control and audio keywords. See [MCP server](/docs/reference/mcp).
 - **Python and Robot Framework** have every keyword except Execute Module, Initialise Setup and the three deprecated ones. Some parameters differ. See [Write tests in Python](/docs/create/python).
 - **`optics generate`** skips flow-control keywords and a few others when it converts a suite to code.
 

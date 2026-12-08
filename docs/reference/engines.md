@@ -1,6 +1,6 @@
 ---
 title: Engines and extras
-summary: Learn which drivers, element sources, OCR, image matching and LLM engines Optics supports, and which pip extra installs each one.
+summary: Learn which drivers, element sources, OCR, image matching, LLM and audio engines Optics supports, and which pip extra installs each one.
 layout: wide
 ---
 
@@ -76,6 +76,20 @@ An LLM powers [AI self-heal](/docs/elements/self-heal) and the plain-English mod
 | `anthropic` | `anthropic` | Claude, through the Claude API, Amazon Bedrock or Google Vertex AI. | All |
 
 Each engine reads its API key from `capabilities.api_key` in config.yaml, else from the environment. See [llm_models](/docs/reference/config#llm-models) for its settings and credentials.
+
+## Audio
+
+Audio engines let a test hear the device and speak to it. Enable them under `audio_sources`, `speech_to_text` and `text_to_speech`. See [Hear and speak to a device](/docs/guides/audio).
+
+| Name in config | Kind | Package | What it's for | Platforms |
+|---|---|---|---|---|
+| `airhand` | Audio source | `airhand`, from the `ble` extra | Records the media and call sound of a phone through the airhand board of the `ble` driver, and plays into its headset microphone. | All |
+| `host_sound` | Audio source | `sounddevice` | Records from a sound input of this computer and plays through a sound output. Works with every driver. | All |
+| `faster_whisper` | Speech to text | `faster-whisper` | Turns speech into words on this computer. The default. Downloads its model the first time that it runs. | All |
+| `speech_server` | Speech to text | None | Sends the sound to a server that takes the OpenAI transcription request. Set its `url`. | All |
+| `system_voice` | Text to speech | None | Says the text of `Speak` with the voice of macOS. The default. | macOS |
+
+See [Audio](/docs/reference/config#audio) for the settings of each engine.
 
 ## Other extras
 

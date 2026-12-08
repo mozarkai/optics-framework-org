@@ -1,0 +1,292 @@
+---
+title: Audio keywords
+nav: Audio
+summary: Learn how to speak to a device, start a call or its voice assistant, and check the speech, the sounds and the silence that it gives back.
+status: Unreleased
+---
+
+Audio keywords hear the device and speak to it. They need an audio source in config.yaml, such as the airhand board or a sound card of your computer. [Hear and speak to a device](/docs/guides/audio) shows the setup.
+
+```csv title="modules/modules.csv"
+module_name,module_step,param_1,param_2,param_3
+Ask The Time,Start Assistant
+Ask The Time,Speak,What time is it?
+Ask The Time,Assert Speech,the time is|it's,any,15
+```
+
+See [Keywords](/docs/reference/keywords/) for the rules all keywords share.
+
+## Which sound a step judges {#which-sound-a-step-judges}
+
+A step that listens judges the sound from a start time until the step ends. It does not judge all the sound of the session. Optics finds the start time with the first rule that applies:
+
+| Rule | The sound starts |
+|---|---|
+| The step has `last=N` | `N` seconds before the step starts. |
+| The last acting step of this test case is `Speak` to the same device | At the end of that speech. Thus the step does not hear your own prompt. |
+| The test case has an acting step | At the start of the last acting step. |
+| The test case has no acting step yet | At the start of the recording. |
+
+Then the step goes on listening until its rule is met or its `timeout` ends.
+
+- **Acting steps** are the [app management](/docs/reference/keywords/app) and [action](/docs/reference/keywords/actions) keywords, `Invoke API`, and `Speak`, `Start Assistant`, `Dial`, `Answer Call`, `End Call` and `Send Tones`. `Sleep` and `Initialise Setup` do not act.
+- **Reading steps** do not move the start time. These are the keywords whose names start with `Get`, `Assert` or `Validate`, and `Is Element`. Two listening steps in a row judge the same sound.
+- A step inside `Execute Module`, `Run Loop` or `Condition` is a step of its own and follows the same rules.
+- These do not move the start time: the next value of a `${name}` that Optics tries, a [popup rule](/docs/advanced/popups) and its module, a step of [AI self-heal](/docs/elements/self-heal), and the presses inside one keyword.
+- `Assert Silence` does not look back. It watches the sound from the start of its own step.
+
+Optics keeps the last `audio_buffer_s` seconds of sound, 120 by default. A start time that is older than the buffer starts at the oldest sound that Optics keeps.
+
+:::mistake
+An acting step between the sound and the check moves the start time. In this module, `Press Element` comes after the chime, so `Assert Sound` does not hear the chime:
+
+```csv
+Pay,Press Element,Pay now
+Pay,Press Element,Done
+Pay,Assert Sound,paid.wav
+```
+
+Put the check right after the step that makes the sound, or add `last=10` to listen to the last 10 seconds.
+:::
+
+## Silence and a lost link
+
+Optics knows the difference between a device that plays nothing and sound that did not arrive:
+
+- **Silence.** The link to the device is up, and the device plays nothing. The step hears silence. `Assert Silence` can pass.
+- **A lost link.** The device is not connected to the audio source, the link dropped, or sound was lost on the way. Optics does not judge this time as silence or as sound.
+
+`Assert Silence` fails with [E0109](/docs/reference/errors#e01-driver-and-session) when the link drops while it watches. The other listening steps fail with E0109 when no link was up for the time that they listened. When the link was up for part of the time, they judge the sound that arrived.
+
+## Values
+
+Each value is text, as for every keyword. The number values of audio keywords, such as `timeout`, `last`, `threshold` and `duration`, take decimals: `last=2.5` is correct. Timeouts are in seconds. A `last` that is more than `audio_buffer_s` fails with E0403.
+
+The listening keywords take `source`. Leave it empty. When you set it, it must be the name of the audio source that records the device, such as `airhand`. A device has one source that records: the first source in `audio_sources` that can record.
+
+## Speak and control the device
+
+### Speak
+
+Says words to the device, or plays a WAV file into it. The step ends when the speech ends.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `speech` | Required | The text to say, or the name of a WAV file of the project. |
+| `source` | Empty | The audio source to play through. Empty tries each source in `audio_sources` in turn. |
+
+```csv
+Ask,Speak,What is my balance?
+Ask,Speak,greeting.wav
+Ask,Speak,${question}
+```
+
+```yaml
+- Speak "What is my balance?"
+```
+
+Good to know:
+
+- A value that ends in `.wav` is a file. Optics finds a file name anywhere in the project folder, as it finds an image. A value that starts with `./` is a path from the project folder. The file must be a 16-bit WAV file.
+- Other values are text. The first enabled engine in [`text_to_speech`](/docs/reference/config#text-to-speech) makes the speech before Optics plays it. Thus an assistant that waits for words gets no pause.
+- Optics tries each source that can play. On the airhand board, the speech goes into the phone's headset microphone. The phone opens it only during a call, or after `Start Assistant`. The board waits up to 3 seconds for it, then Optics tries the next source. When no source can play, the step fails with E0401 and gives the reason of each source.
+- Empty text fails with E0403. A file that is not in the project fails with E0501.
+
+### Start Assistant
+
+Starts the voice assistant of the phone, as the button of a headset does. The step ends when the assistant listens.
+
+```csv
+Ask,Start Assistant
+Ask,Speak,What time is it?
+```
+
+Good to know:
+
+- It works with the `ble` driver and the airhand board. Other drivers fail with E0105.
+- The step waits up to 5 seconds for the phone to open its headset microphone. If the phone does not open it, the step fails with E0405.
+- When the phone has no hands-free link to the board, the step fails with E0109.
+- On an iPhone, the assistant is Siri. With Siri off, iOS starts Voice Control.
+
+### Dial
+
+Starts a call from the phone, as a headset does. No tap on the screen is necessary.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `number` | Required | The number to call: digits, with `+`, `*` and `#`. |
+
+```csv
+Call,Dial,+15555550123
+```
+
+Good to know:
+
+- It works with the `ble` driver and the airhand board. Other drivers fail with E0105.
+- The step waits up to 5 seconds for the call to start. If it does not start, the step fails with E0405.
+- A number with other characters, such as spaces or dashes, fails with E0403.
+- Call only numbers that you own, or that you have permission to record.
+
+### Answer Call
+
+Answers the call that rings on the phone.
+
+```csv
+Incoming,Answer Call
+```
+
+The step waits up to 5 seconds for the call to be active, else it fails with E0405. It works with the `ble` driver only.
+
+### End Call
+
+Ends the call. When a call rings, End Call refuses it.
+
+```csv
+Hang Up,End Call
+```
+
+The step waits up to 5 seconds for the phone to have no call, else it fails with E0405. It works with the `ble` driver only.
+
+### Send Tones
+
+Presses keys of the keypad during a call, for a voice menu that takes tones.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `digits` | Required | The keys to press: `0` to `9`, `*` and `#`. |
+
+```csv
+Menu,Send Tones,2
+Menu,Send Tones,1234#
+```
+
+Other characters fail with E0403. It works with the `ble` driver only.
+
+## Check speech
+
+The speech keywords turn the sound into words with the first enabled engine in [`speech_to_text`](/docs/reference/config#speech-to-text).
+
+### Assert Speech
+
+Fails unless the device says the phrases. The step stops as soon as it hears them.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `phrases` | Required | One phrase, or several separated by `\|`. |
+| `rule` | `all` | `all` needs every phrase. `any` needs one of them. |
+| `timeout` | `15` | Seconds to go on listening. |
+| `last` | Empty | Listen to the last `N` seconds. See [Which sound a step judges](#which-sound-a-step-judges). |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Balance,Assert Speech,your balance is
+Balance,Assert Speech,five hundred rupees|thank you,all,20
+Menu,Assert Speech,press 1|press one,any,10,last=10
+```
+
+```yaml
+- Assert Speech "your balance is" all 20
+```
+
+Good to know:
+
+- Each phrase must be in what the device said, as words in sequence. The phrases can come in any order.
+- Optics ignores case and punctuation. It reads number words as digits, so `five hundred` and `500` are the same. `$5` is the same as `5 dollars`.
+- With `speech_match: near` (default), a word of four letters or more can have one letter more, less or different: `rupee` matches `rupees`. Numbers must be the same. Set `speech_match: exact` to compare each word exactly. See [speech_match](/docs/reference/config#speech-match).
+- When the timeout ends without the phrases, the step fails with [E0207](/docs/reference/errors#e02-elements). The message gives what the device said. E0207 is in the `E02` family, so Optics tries the next value of a `${name}`, on the same sound.
+- A phrase that ends in `.wav` fails with E0403. To find a sound, use [Assert Sound](#assert-sound).
+
+### Get Speech
+
+Gives the words that the device said, when it stops speaking.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `timeout` | `30` | Seconds to wait for the device to speak and stop. |
+| `last` | Empty | Listen to the last `N` seconds. |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Ask,Get Speech,store_as=reply
+Ask,Get Speech,20,last=30,store_as=reply
+```
+
+```yaml
+- Get Speech store_as=reply
+```
+
+Good to know:
+
+- The step waits for speech, then for 1.5 seconds with no speech. A reply that goes on at the timeout is returned as it is.
+- Add [`store_as=name`](/docs/reference/keywords/#store-as) to keep the words. A later step reads them as `${name}`.
+- It fails with E0207 only when the device said nothing. It never fails on what the device said.
+
+## Check sound
+
+### Assert Sound
+
+Fails unless the device plays a known sound, such as a chime, a ringtone or a jingle. It finds the same recording played again. It does not find speech in another voice.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `sound` | Required | A WAV file of the project, from 0.2 to 30 seconds long. |
+| `threshold` | `0.6` | The lowest score, from 0 to 1, that counts as the same sound. |
+| `timeout` | `15` | Seconds to go on listening. |
+| `last` | Empty | Listen to the last `N` seconds. |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Pay,Press Element,Pay now
+Pay,Assert Sound,paid.wav
+Pay,Assert Sound,paid.wav,0.7,10
+```
+
+```yaml
+- Assert Sound paid.wav 0.7 10
+```
+
+Good to know:
+
+- Optics compares the pattern of frequencies of the file with each part of the sound. A louder or a softer copy gets the same score.
+- The log gives the score and the time where Optics found the sound. When the step fails with E0207, the message gives the best score.
+- Cut the file from a recording of the device, with no silence before or after the sound. The clip that a step saves is a good start. See [Results](#results).
+- A file that is shorter than 0.2 seconds or longer than 30 seconds fails with E0403. A file that is not in the project fails with E0501.
+- Sound on a call is at 8 or 16 kHz. A sound that has only high tones can score low there. Record the reference on the same link.
+
+### Assert Silence
+
+Fails unless the device becomes silent and stays silent, after the step starts.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `duration` | `2` | The seconds of silence that are necessary, from `0.2`. |
+| `timeout` | `15` | Seconds to wait for that silence. |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Pause,Press Element,Pause
+Pause,Assert Silence,2,10
+```
+
+```yaml
+- Assert Silence 2 10
+```
+
+Good to know:
+
+- Silence is a level below -50 dBFS in each block of 100 ms. A quiet hum is silence. Speech and music are not.
+- It does not look back. It passes when the last `duration` seconds that it watched are silent.
+- When the timeout ends first, the step fails with E0207. The message says how long ago the last sound was.
+- When the link drops while it watches, it fails with E0109. Optics does not count lost sound as silence.
+- A `duration` that is longer than the `timeout` fails with E0403.
+
+## Results {#results}
+
+Each listening step saves the sound that it judged as a WAV file in the output folder, such as `2026-12-09_14-02-05-123456-assert_speech.wav`. The log gives what the device said, or the score. Turn this off with [`save_captures: false`](/docs/reference/config#save-captures).
+
+## Where audio keywords work
+
+- **CSV and YAML suites and `optics live`** have every audio keyword.
+- **Python and Robot Framework** have every audio keyword. See [Write tests in Python](/docs/create/python).
+- **`optics serve`** has every audio keyword. A WAV file needs a project folder, so over HTTP give `Speak` text, and use `Assert Sound` in a project. See [Audio over HTTP](/docs/reference/http-api#audio-over-http).
+- **The MCP server** does not have them. An agent writes the audio steps in a project and runs it with `optics execute`. See [Hear and speak to a device](/docs/guides/audio#let-an-agent-write-audio-tests).

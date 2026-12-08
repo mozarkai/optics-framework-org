@@ -196,6 +196,34 @@ $ curl -s -X PUT "http://127.0.0.1:8000/v1/sessions/$SID/appium_settings" \
 
 Each request to `/action` starts a new popup run, so `max_per_run` counts within one request. Sessions save no screenshots or page sources for popups.
 
+### Audio over HTTP
+
+The [audio keywords](/docs/reference/keywords/audio) work over HTTP. Name the audio source and the speech engines when you start the session:
+
+```json
+{
+  "driver_sources": [{"ble": {"capabilities": {"platform": "ios", "serial": "<board serial>", "frame": {"width": 1170, "height": 2532}}}}],
+  "elements_sources": [],
+  "audio_sources": ["airhand"],
+  "speech_to_text": ["faster_whisper"],
+  "text_to_speech": ["system_voice"]
+}
+```
+
+Then run the keywords as usual:
+
+```shell
+$ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/action" \
+>   -H "Content-Type: application/json" \
+>   -d '{"mode": "keyword", "keyword": "Assert Speech", "params": {"phrases": "the time is", "timeout": "20"}}'
+```
+
+- The server permits the `airhand` source, because it hears only the device under test. It opens only a board whose USB serial the server lists in `OPTICS_BLE_SERIALS`.
+- The server refuses `host_sound` with E0501, because it would record the room of the server.
+- `speech_to_text` and `text_to_speech` take engine names only. The engines use their defaults, and `speech_server` reads its address from `OPTICS_SPEECH_SERVER_URL` on the server.
+- `Speak` takes text. A WAV file needs a project folder, so check a known sound with `Assert Sound` in a project.
+- The server saves no sound files.
+
 ### Keyword list
 
 Each item of `/v1/keywords` has the keyword's name, slug, description and parameters:
@@ -222,6 +250,11 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `llm_provider` | string | The self-heal engine: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. |
 | `llm_model` | string | The self-heal model. Defaults to `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini. `openai` and `anthropic` need one. |
 | `strict_element_match` | boolean | Accepts only exact text matches. |
+| `audio_sources` | list | Audio sources by name, for example `["airhand"]`. See [Audio over HTTP](#audio-over-http). |
+| `audio_buffer_s` | number | The seconds of sound that Optics keeps, default `120`. |
+| `speech_to_text` | list | Speech engines by name, for example `["faster_whisper"]`. |
+| `text_to_speech` | list | Voice engines by name, for example `["system_voice"]`. |
+| `speech_match` | string | `near` or `exact`. See [speech_match](/docs/reference/config#speech-match). |
 | `popup_rules` | list | Rules for popups that block a step. See [Popups over HTTP](#popups-over-http). |
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
 | `elements_csv` | string | Elements as CSV text, with the `Element_Name` and `Element_ID` columns, that the modules use. |

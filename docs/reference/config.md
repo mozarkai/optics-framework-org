@@ -36,6 +36,11 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `image_detection` | All disabled | Engines for finding elements by image templates. |
 | `llm_models` | All disabled | The LLM for AI self-heal and the plain-English mode of `optics live`. |
 | `nl_agent` | See [nl_agent](#nl-agent) | Settings for the plain-English mode of `optics live`. |
+| `audio_sources` | None | The sources that record the sound of the device and play sound into it. See [Audio](#audio). |
+| `audio_buffer_s` | `120` | The seconds of sound that Optics keeps for each device. |
+| `speech_to_text` | `faster_whisper` | The engine that turns the speech of the device into words. |
+| `text_to_speech` | `system_voice` | The engine that turns the text of `Speak` into speech. |
+| `speech_match` | `near` | How exactly `Assert Speech` compares words: `near` or `exact`. |
 | `log_level` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`, any case. Unknown values become `INFO`. |
 | `file_log` | `false` | Writes `internal_logs.log` and `execution_logs.log` to the output folder. |
 | `log_path` | None | One file for both logs instead of two. Used only with `file_log: true`. |
@@ -133,7 +138,7 @@ A Playwright `url` and `capabilities.headers` are the exception. The driver reso
 
 ## Engine lists
 
-`driver_sources`, `elements_sources`, `text_detection`, `image_detection` and `llm_models` are lists. Each item is an engine name with its settings:
+`driver_sources`, `elements_sources`, `text_detection`, `image_detection`, `llm_models`, `audio_sources`, `speech_to_text` and `text_to_speech` are lists. Each item is an engine name with its settings:
 
 ```yaml
 driver_sources:
@@ -688,6 +693,79 @@ Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot
 - With a `devices` block, no driver can be enabled at the top level.
 - Two devices cannot use the same phone, dongle or camera: the same `udid`, `serial`, `port`, `camera_index` or camera `url`.
 - `devices: {$from: $NAME}` reads the entries from an environment variable that holds JSON. Entries in the file replace entries of the same name. See [Take devices from the environment](/docs/create/devices#take-devices-from-the-environment).
+
+## Audio
+
+Audio settings let a test hear the device and speak to it. See [Hear and speak to a device](/docs/guides/audio).
+
+```yaml title="config.yaml"
+audio_sources:
+  - airhand: {enabled: true}
+speech_to_text:
+  - faster_whisper:
+      enabled: true
+      capabilities: {language: en}
+text_to_speech:
+  - system_voice: {enabled: true}
+speech_match: near
+audio_buffer_s: 120
+```
+
+A project with no `audio_sources` loads no audio engine. Then the [audio keywords](/docs/reference/keywords/audio) fail with E0501, and the board keywords such as `Dial` still work on the `ble` driver.
+
+### audio_sources
+
+| Name | Needs driver | What it does |
+|---|---|---|
+| `airhand` | `ble` | Records the media sound and the call sound of the phone through the airhand board, and plays into the headset microphone of the phone. It takes no capabilities. Without an enabled `ble` driver, the run stops with E0501. The board needs airhand firmware 0.2.2 or later. |
+| `host_sound` | Any | Records from a sound input of this computer and plays through a sound output. Set `capabilities.input` and `capabilities.output` to the device names that the computer lists, such as `USB Audio Device`. Leave one out for a source that only records or only plays. A name that the computer does not list stops the run with E0501, and the message lists the names. |
+
+The first source in the list that can record records the device. `Speak` tries each source that can play, in list order. `optics serve` refuses `host_sound`, because it would record the room of the server.
+
+### audio_buffer_s
+
+```yaml
+audio_buffer_s: 300
+```
+
+The seconds of sound that Optics keeps in memory for each device, default `120`. A step that listens further back than the buffer starts at the oldest sound. A `last` value that is more than `audio_buffer_s` fails with E0403. A value of `0` or less stops the run before it starts.
+
+### speech_to_text
+
+Optics uses the first enabled entry. With no entry, it uses `faster_whisper` with its defaults.
+
+| Name | Settings |
+|---|---|
+| `faster_whisper` | `capabilities.model`: `tiny`, `base` (default), `small`, `medium`, `large-v3` or `turbo`. A larger model is more accurate and slower. `capabilities.language`: the language of the speech, such as `en`. Without it, the model finds the language. The model runs on this computer and downloads the first time that it runs. All sessions of one process share it. |
+| `speech_server` | Any server that takes the OpenAI transcription request, on this computer or in the cloud. `url`: the full address of the transcription endpoint, such as `http://127.0.0.1:8000/v1/audio/transcriptions`. Without it, Optics reads `capabilities.url`, then `OPTICS_SPEECH_SERVER_URL`. `capabilities.model` (`whisper-1`), `capabilities.language`, `capabilities.api_key` or `capabilities.api_key_env` (`OPENAI_API_KEY`), and `capabilities.timeout_s` (`60`). |
+
+```yaml
+speech_to_text:
+  - speech_server:
+      enabled: true
+      url: http://127.0.0.1:8000/v1/audio/transcriptions
+      capabilities:
+        model: whisper-1
+        language: en
+```
+
+`speech_server` sends the sound of each step to the server. `faster_whisper` keeps it on this computer.
+
+### text_to_speech
+
+Optics uses the first enabled entry. With no entry, it uses `system_voice`.
+
+| Name | Settings |
+|---|---|
+| `system_voice` | The voice of macOS. It needs nothing installed. `capabilities.voice`: a voice name that `say -v '?'` lists. Without it, Optics uses the voice that macOS selects. On other systems, the engine stops with E0501: give `Speak` a WAV file. |
+
+### speech_match
+
+```yaml
+speech_match: exact
+```
+
+`near` (default) lets a word of four letters or more in `Assert Speech` have one letter more, less or different, so `rupee` matches `rupees`. Numbers must always be the same. `exact` compares each word exactly. In both, Optics ignores case and punctuation and reads number words as digits.
 
 ## include and exclude
 

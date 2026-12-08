@@ -58,7 +58,7 @@
       "title": "Guides",
       "groups": [
         { "title": null, "pages": ["guides/index"] },
-        { "title": "Task guides", "pages": ["guides/smart-tv-apps", "guides/desktop-apps", "guides/protected-apps", "guides/ai-agent-phone"] },
+        { "title": "Task guides", "pages": ["guides/smart-tv-apps", "guides/desktop-apps", "guides/protected-apps", "guides/audio", "guides/ai-agent-phone"] },
         { "title": "Compare", "pages": ["guides/appium-alternatives", "guides/best-open-source-mobile-test-frameworks", "guides/optics-vs-maestro", "guides/optics-and-appium"] }
       ]
     },
@@ -67,7 +67,7 @@
       "title": "Reference",
       "groups": [
         { "title": null, "pages": ["reference/index"] },
-        { "title": "Keywords", "pages": ["reference/keywords/index", "reference/keywords/app", "reference/keywords/actions", "reference/keywords/verification", "reference/keywords/flow"] },
+        { "title": "Keywords", "pages": ["reference/keywords/index", "reference/keywords/app", "reference/keywords/actions", "reference/keywords/verification", "reference/keywords/audio", "reference/keywords/flow"] },
         { "title": "Tools and files", "pages": ["reference/cli", "reference/config", "reference/files", "reference/engines", "reference/mcp", "reference/http-api", "reference/errors"] }
       ]
     },

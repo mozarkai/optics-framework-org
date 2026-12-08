@@ -414,6 +414,7 @@ birch-tests/execution_output/
 ├── page_sources_log.xml
 ├── failed_steps_elements.json                     # when a step fails
 ├── popup_<run>_<n>_before.png                     # when a popup rule acts
+├── 2026-12-09_14-02-05-123456-assert_speech.wav   # each audio step that listens
 └── detected_errors_<session_id>.json              # only when error definitions match
 ```
 
@@ -438,6 +439,7 @@ birch-tests/execution_output/
 | `interactable_elements.json` | `Get Interactive Elements`, `Get Screen Elements` | The latest list of elements on screen. |
 | `api_details.log`, `api_details.har` | `Invoke API` | Each request and response. |
 | `detected_errors_<session_id>.json` | Error definitions matched at the end of the run | The codes, matched text, descriptions and severities. |
+| `<time>-<keyword>.wav` | Each audio step that listens, with `save_captures: true` | The sound that the step judged, as mono 16-bit WAV. See [Audio keywords](/docs/reference/keywords/audio#results). |
 
 Screenshots are JPEG files named `<timestamp>-<name>.jpg`.
 
