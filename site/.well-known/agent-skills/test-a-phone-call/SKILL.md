@@ -55,6 +55,8 @@ text_to_speech:
 
 Write the number and the values of the menu in `test_data/elements.csv`, such as `line,+15555550123` and `account,12345678`.
 
+Run `optics doctor <name>`. The step is complete when each row of the **Audio** section shows ✅. A ⚠️ row gives the fix after `→`; a row that says a model downloads at the first step is correct.
+
 ## 4. Learn the menu
 
 Write a module that calls, keeps the first prompt and ends the call, and a test case that runs it:

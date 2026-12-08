@@ -54,6 +54,8 @@ text_to_speech:
 - `platform` is `ios` or `android`. `frame` is the screen size of the phone in pixels.
 - With more than one board plugged in, add `serial` to the `ble` capabilities.
 
+Run `optics doctor <name>`. The step is complete when each row of the **Audio** section shows ✅. A ⚠️ row gives the fix after `→`; a row that says a model downloads at the first step is correct.
+
 ## 4. Write the steps
 
 ```csv

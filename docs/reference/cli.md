@@ -54,7 +54,7 @@ There are no flags. The command asks these questions in order:
 2. **Install the engine now?** Appium for mobile and desktop; Playwright and Selenium for web. If you decline, it prints the `optics setup --install` command to run later.
 3. **Start from a sample?** The `android` sample for mobile, the `browser` sample for web, the `mac_local` sample for desktop and the `ble_camera` sample for bluetooth. Decline to pick an empty project or another sample.
 4. **Project name** (default `my-optics-project`) and **where it should live** (default: the current folder). If the folder exists, it asks for another name.
-5. **Config questions.** If the sample ships its own config.yaml, you choose whether to overwrite it. The default is yes for mobile and desktop, and no for web. For desktop, it asks which desktop (`Mac`, `Linux` or `Windows`, default: this computer's OS), the app to launch (default `com.apple.TextEdit`, `gedit` or `notepad.exe`) and the Appium server URL.
+5. **Config questions.** If the sample ships its own config.yaml, you choose whether to overwrite it. The default is yes for mobile and desktop, and no for web and for a sample with `audio_sources`. The answers include the audio question of [`optics configure`](#optics-configure). When the answers need audio engines that are not installed, quickstart offers to install them. For desktop, it asks which desktop (`Mac`, `Linux` or `Windows`, default: this computer's OS), the app to launch (default `com.apple.TextEdit`, `gedit` or `notepad.exe`) and the Appium server URL.
 6. It runs `optics doctor` on the new project and shows the report.
 7. If the report shows no blocking problems, it offers to run your first test with `optics execute`.
 
@@ -109,6 +109,8 @@ Or replace it with a sample: optics init birch-tests --force --template <sample>
   mobile_web       Mobile Web
   ble_camera       BLE With Camera
   ble_usb          BLE With USB Screenshot
+  ble_assistant    BLE Voice Assistant
+  ble_voice_menu   BLE Voice Menu Call
   mac_local        Mac Local
   mac_cloud        Mac Cloud
   windows_cloud    Windows Cloud
@@ -120,6 +122,7 @@ Or replace it with a sample: optics init birch-tests --force --template <sample>
 | `android_tv`, `lg_tv`, `samsung_tv` | Android TV Settings, and an app on an LG webOS or Samsung Tizen TV |
 | `browser`, `browser_profile`, `mobile_web` | A website in Playwright, the same with a signed-in Chrome profile, and Chrome on Android |
 | `ble_camera`, `ble_usb` | A phone driven over Bluetooth, seen through a webcam or over USB |
+| `ble_assistant`, `ble_voice_menu` | The voice assistant of a phone, and a call to a voice menu, through the sound of the airhand board |
 | `mac_local`, `mac_cloud`, `windows_cloud` | TextEdit on this Mac, and Calculator on a cloud Mac or Windows VM |
 
 [Start from an example](/docs/get-started/examples) shows what each sample does and what to change for your app.
@@ -157,7 +160,7 @@ optics configure [folder] [--edit]
 | `web-selenium` | Selenium server URL (`http://127.0.0.1:4444/wd/hub`) |
 | `web-playwright` | Browser (`chromium`), headless (no) |
 
-For `android`, `ios` and `desktop`, Optics also enables the `appium_web` element source. It has no effect on a desktop app. Every platform then asks whether to also find elements by on-screen text with the fastest local OCR engine: an installed one, else `apple_vision` on macOS and `rapidocr` on other systems. The default is no, or yes when you gave a camera URL. Then it asks for the log level: `DEBUG`, `INFO` (default), `WARNING` or `ERROR`. If config.yaml already exists, Optics asks before overwriting it.
+For `android`, `ios` and `desktop`, Optics also enables the `appium_web` element source. It has no effect on a desktop app. Every platform then asks whether to also find elements by on-screen text with the fastest local OCR engine: an installed one, else `apple_vision` on macOS and `rapidocr` on other systems. The default is no, or yes when you gave a camera URL. Then it asks for the log level: `DEBUG`, `INFO` (default), `WARNING` or `ERROR`. Last, it asks **Hear and speak to the device?**: `no` (default), `computer` for a sound input and output of this computer, or `board` for the airhand board on `bluetooth`. For `computer`, it lists the sound devices of this computer. Optics then writes `audio_sources`, `speech_to_text` (`faster_whisper`) and `text_to_speech` (`system_voice` on macOS, `kokoro` on other systems). See [Hear and speak to a device](/docs/guides/audio). If config.yaml already exists, Optics asks before overwriting it.
 
 :::warning
 The `web-selenium` answer writes `capabilities: {}`, which Selenium can't start with. Add `browserName: chrome` (or `firefox`) under `capabilities` before you run. See [config.yaml](/docs/reference/config#examples-by-platform).
@@ -193,7 +196,8 @@ Doctor prints one row per check: ✅ ok, ⚠️ warning (optional or not yet nee
 | Mobile | `adb` on your PATH, connected Android devices, and whether the Appium server answers (the project's URL, or `127.0.0.1:4723`). A project that does not drive Android gets a warning, not a failure, for `adb`. |
 | Desktop | Whether the Appium server answers, appium-xa11y-driver in `APPIUM_HOME` (default `~/.appium`), and on macOS an ℹ️ row for the Accessibility and Screen Recording permissions. When the driver is missing, the hint is `appium driver install --source=npm appium-xa11y-driver`. For a project with `platformName` `Mac`, `Linux` or `Windows`, a missing driver is a blocking problem. See [Check and run](/docs/platforms/desktop#check-and-run). |
 | Web | The Playwright Chromium browser, and `chromedriver` or `geckodriver` on your PATH. If the project's Playwright entry has a `url`, the row shows ✅ "remote browser configured; no local download needed". |
-| Project | With a folder: config.yaml parses and every `${NAME}` environment variable it uses is set. A ❌ `config: references` row names a missing variable. Exactly one driver is enabled, its element sources are enabled, and it has the settings it needs (for example `url`, `platformName`, `bundleId` on iOS, and `app` or `appName` on a desktop). |
+| Audio | With a project that has `audio_sources`: the sound links of the phone to the airhand board and one second of what the board hears, the input and output of `host_sound` and one second of what the input hears, and the speech engines. Doctor makes a short phrase with the voice engine and reads it with the speech engine. It downloads no model: a row says when the first step downloads one. |
+| Project | With a folder: config.yaml parses and every `${NAME}` environment variable it uses is set. A ❌ `config: references` row names a missing variable. Exactly one driver is enabled, its element sources are enabled, and it has the settings it needs (for example `url`, `platformName`, `bundleId` on iOS, and `app` or `appName` on a desktop). The audio entries name known engines, `airhand` has an enabled `ble` driver, and `host_sound` has an `input` or an `output`. |
 
 Only project rows can be ❌. Environment rows are ✅ or ⚠️. Without `--check`, doctor always exits with 0.
 

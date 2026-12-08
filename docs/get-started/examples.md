@@ -53,6 +53,8 @@ flowchart LR
 | `mobile_web` | Searches Wikipedia in Chrome on Android. | Appium, and an Android emulator or phone |
 | `ble_camera` | Opens Settings on an iPhone over Bluetooth, and reads the screen through a webcam. | An airhand dongle and a webcam |
 | `ble_usb` | Opens Settings on an Android phone over Bluetooth, and reads the screen over USB. | An airhand dongle, `adb` and USB debugging |
+| `ble_assistant` | Starts the voice assistant of an Android phone, asks a question and checks the spoken answer. | An airhand board with an original ESP32 and the audio engines |
+| `ble_voice_menu` | Calls a voice menu from an Android phone, answers it by tone and by voice, and checks each prompt. | An airhand board with an original ESP32, a phone that can call, and the audio engines |
 | `mac_local` | Types a note in TextEdit, checks it and clears it. | Appium and appium-xa11y-driver on your Mac |
 | `mac_cloud` | Adds 7 and 8 in Calculator on a cloud Mac. | A Mac Host with Appium and an SSH tunnel |
 | `windows_cloud` | Adds 7 and 8 in Calculator on a Windows VM. | A Windows Host with Appium and an SSH tunnel |
@@ -95,6 +97,8 @@ The `ble` samples drive a device that has nothing installed. The dongle taps and
 |---|---|---|
 | `ble_camera` | A webcam aimed at the phone, with `find_screen: brightness` | `frame` equals `out_width` × `out_height` |
 | `ble_usb` | `adb` screenshots over USB | `frame` equals the size of the phone's screenshot |
+
+`ble_assistant` and `ble_voice_menu` need no screen: they use the sound of the board. Put the number of your menu in `test_data/elements.csv` of `ble_voice_menu`. [Hear and speak to a device](/docs/guides/audio) covers the setup.
 
 Each step that taps waits first with Assert Presence, because a camera frame shows the screen only at one moment. [Test production devices](/docs/platforms/production) covers the camera, the dongle and the setup.
 

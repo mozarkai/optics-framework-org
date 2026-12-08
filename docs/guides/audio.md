@@ -77,6 +77,12 @@ text_to_speech:
 ```
 
 A test of sound and speech needs no camera, so this file has no element source. Add a [camera](/docs/platforms/production#set-up) when the test also taps on the screen. [Audio](/docs/reference/config#audio) lists every setting.
+
+To start from a complete project, run `optics init my-voice-tests --template ble_assistant`, or `--template ble_voice_menu` for a call. `optics configure` also asks if the test hears and speaks to the device, and writes these settings.
+
+### Check the setup
+
+Run `optics doctor` on the project. The **Audio** rows show the media link and the hands-free link of the phone, a level of what the board hears, and the speech engines. Doctor makes a short phrase with the voice engine and reads it back with the speech engine.
 :::
 
 ## Know which sound a step judges
