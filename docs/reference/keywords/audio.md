@@ -89,7 +89,7 @@ Good to know:
 
 - A value that ends in `.wav` is a file. Optics finds a file name anywhere in the project folder, as it finds an image. A value that starts with `./` is a path from the project folder. The file must be a 16-bit WAV file.
 - Other values are text. The first enabled engine in [`text_to_speech`](/docs/reference/config#text-to-speech) makes the speech before Optics plays it. Thus an assistant that waits for words gets no pause.
-- Optics tries each source that can play. On the airhand board, the speech goes into the phone's headset microphone. The phone opens it only during a call, or after `Start Assistant`. The board waits up to 3 seconds for it, then Optics tries the next source. When no source can play, the step fails with E0401 and gives the reason of each source.
+- Optics tries each source that can play. On the airhand board, the speech goes into the phone's headset microphone. The phone opens it only during a call, or after `Start Assistant`. The board waits up to 3 seconds for it, then Optics tries the next source. When no source can play, the step fails with [E0109](/docs/reference/errors#e01-driver-and-session) and gives the reason of each source. Optics does not say the text again.
 - Empty text fails with E0403. A file that is not in the project fails with E0501.
 
 ### Start Assistant
@@ -194,6 +194,7 @@ Good to know:
 - Optics ignores case and punctuation. It reads number words as digits, so `five hundred` and `500` are the same. `$5` is the same as `5 dollars`.
 - With `speech_match: near` (default), a word of four letters or more can have one letter more, less or different: `rupee` matches `rupees`. Numbers must be the same. Set `speech_match: exact` to compare each word exactly. See [speech_match](/docs/reference/config#speech-match).
 - When the timeout ends without the phrases, the step fails with [E0207](/docs/reference/errors#e02-elements). The message gives what the device said. E0207 is in the `E02` family, so Optics tries the next value of a `${name}`, on the same sound.
+- A step that passes returns what the device said. An HTTP or MCP caller gets it as the result.
 - A phrase that ends in `.wav` fails with E0403. To find a sound, use [Assert Sound](#assert-sound).
 
 ### Assert Speech Means
@@ -272,7 +273,7 @@ Pay,Assert Sound,paid.wav,0.7,10
 Good to know:
 
 - Optics compares the pattern of frequencies of the file with each part of the sound. A louder or a softer copy gets the same score.
-- The log gives the score and the time where Optics found the sound. When the step fails with E0207, the message gives the best score.
+- The log gives the score and the time where Optics found the sound. A step that passes returns the score. When the step fails with E0207, the message gives the best score.
 - Cut the file from a recording of the device, with no silence before or after the sound. The clip that a step saves is a good start. See [Results](#results).
 - A file that is shorter than 0.2 seconds or longer than 30 seconds fails with E0403. A file that is not in the project fails with E0501.
 - Sound on a call is at 8 or 16 kHz. A sound that has only high tones can score low there. Record the reference on the same link.

@@ -83,7 +83,7 @@ Run `optics execute <name> --output plain`. Each listening step saves the sound 
 | --- | --- |
 | `Start Assistant` fails with E0405 | The phone did not open its microphone. The person turns on the assistant, and unlocks the phone. |
 | A step fails with E0109 | The phone is not connected to **airhand audio**. The person connects it, and keeps the phone near the board. |
-| `Speak` fails with E0401 | No source could play: the assistant did not listen. Put `Start Assistant` right before `Speak`. |
+| `Speak` fails with E0109 | No source could play: the assistant did not listen. Put `Start Assistant` right before `Speak`. |
 | `Assert Speech` fails with E0207 | Read the words in the message. Correct the phrase, raise the `timeout`, or remove an acting step between `Speak` and the check. |
 | A step fails with E0501 | Read the message: the speech engine is not installed, or `audio_sources` is missing. |
 

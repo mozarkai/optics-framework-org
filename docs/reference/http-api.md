@@ -222,7 +222,7 @@ $ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/action" \
 
 - The server permits the `airhand` source, because it hears only the device under test. It opens only a board whose USB serial the server lists in `OPTICS_BLE_SERIALS`.
 - The server refuses `host_sound` with E0501, because it would record the room of the server.
-- An item of `speech_to_text` and `text_to_speech` is an engine name, or a name with settings: `{"faster_whisper": {"capabilities": {"model": "small", "language": "hi"}}}`. A caller sets `model` and `language` of `faster_whisper` and `speech_server`, and `voice` of `system_voice`. The server sets the rest, and refuses a `url` or another setting with E0501. `speech_server` reads its address from `OPTICS_SPEECH_SERVER_URL` on the server.
+- An item of `speech_to_text` and `text_to_speech` is an engine name, or a name with settings: `{"faster_whisper": {"capabilities": {"model": "small", "language": "hi"}}}`. A caller sets `model` and `language` of `faster_whisper` and `speech_server`, `voice` of `system_voice`, and `voice` and `language` of `kokoro`. The server sets the rest, and refuses a `url` or another setting with E0501. `speech_server` reads its address from `OPTICS_SPEECH_SERVER_URL` on the server.
 - The server saves no sound files. To get the sound, use `GET /v1/sessions/{id}/audio`.
 
 #### Upload a recording
