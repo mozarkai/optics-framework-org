@@ -13,6 +13,7 @@ Optics can hear a device and speak to it. A test can check that an app plays its
 | To | Use |
 |---|---|
 | Check the words that the device says | [Assert Speech](/docs/reference/keywords/audio#assert-speech), [Get Speech](/docs/reference/keywords/audio#get-speech) |
+| Check what a reply means, when its words can change | [Assert Speech Means](/docs/reference/keywords/audio#assert-speech-means) |
 | Check a known sound, such as a chime | [Assert Sound](/docs/reference/keywords/audio#assert-sound) |
 | Check that the device becomes silent | [Assert Silence](/docs/reference/keywords/audio#assert-silence) |
 | Speak to the device | [Speak](/docs/reference/keywords/audio#speak) |
@@ -136,6 +137,19 @@ Ask The Time,Assert Speech,the time is|it's,any,15
 ```
 
 `Assert Speech` passes when it hears one of the phrases, because `rule` is `any`. Optics ignores case and punctuation, and reads number words as digits. On an iPhone with Siri off, iOS starts Voice Control in place of Siri.
+
+## Judge what a reply means
+
+An assistant can give the same answer in different words. `Assert Speech Means` gives the words of the reply to an LLM, with a statement, and passes when the LLM judges the statement true:
+
+```csv title="modules/modules.csv"
+module_name,module_step,param_1,param_2
+Ask The Weather,Start Assistant
+Ask The Weather,Speak,Will it rain tomorrow?
+Ask The Weather,Assert Speech Means,It gives a forecast for tomorrow,30
+```
+
+It needs an engine in [`llm_models`](/docs/reference/config#llm-models). When the statement is false, the step fails with E0207 and gives the reason of the LLM. Use `Assert Speech` when you know the words: it needs no LLM and gives the same result each time.
 
 ## Check a sound and silence
 

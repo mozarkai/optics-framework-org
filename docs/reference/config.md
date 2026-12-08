@@ -34,13 +34,14 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `elements_sources` | All disabled | Where Optics looks for elements: the driver's UI tree, its locators, or its screenshots. `element_sources` is accepted as an alias in each command, `optics doctor` included. If the file has both keys, Optics uses `elements_sources`. |
 | `text_detection` | All disabled | OCR engines for finding elements by on-screen text. |
 | `image_detection` | All disabled | Engines for finding elements by image templates. |
-| `llm_models` | All disabled | The LLM for AI self-heal and the plain-English mode of `optics live`. |
+| `llm_models` | All disabled | The LLM for AI self-heal, the plain-English mode of `optics live` and `Assert Speech Means`. |
 | `nl_agent` | See [nl_agent](#nl-agent) | Settings for the plain-English mode of `optics live`. |
 | `audio_sources` | None | The sources that record the sound of the device and play sound into it. See [Audio](#audio). |
 | `audio_buffer_s` | `120` | The seconds of sound that Optics keeps for each device. |
 | `speech_to_text` | `faster_whisper` | The engine that turns the speech of the device into words. |
 | `text_to_speech` | `system_voice` | The engine that turns the text of `Speak` into speech. |
 | `speech_match` | `near` | How exactly `Assert Speech` compares words: `near` or `exact`. |
+| `speech_audio_to_llm` | `false` | Gives the sound of the reply, with its words, to the LLM of `Assert Speech Means`. |
 | `log_level` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`, any case. Unknown values become `INFO`. |
 | `file_log` | `false` | Writes `internal_logs.log` and `execution_logs.log` to the output folder. |
 | `log_path` | None | One file for both logs instead of two. Used only with `file_log: true`. |
@@ -766,6 +767,18 @@ speech_match: exact
 ```
 
 `near` (default) lets a word of four letters or more in `Assert Speech` have one letter more, less or different, so `rupee` matches `rupees`. Numbers must always be the same. `exact` compares each word exactly. In both, Optics ignores case and punctuation and reads number words as digits.
+
+### speech_audio_to_llm
+
+```yaml
+speech_audio_to_llm: true
+llm_models:
+  - gemini:
+      enabled: true
+      capabilities: {model: gemini-2.5-flash}
+```
+
+`Assert Speech Means` always gives the LLM the words that the device said. With `true`, it also gives the sound of the reply, so the LLM can judge the voice and the sounds, not only the words. Only the `gemini` engine hears sound. The other engines get the words only.
 
 ## include and exclude
 

@@ -259,6 +259,7 @@ Over [`optics serve`](/docs/reference/cli), MCP and [Python](/docs/create/python
 | End Call | End the call, or refuse the call that rings | [End Call](/docs/reference/keywords/audio#end-call) |
 | Send Tones | Press keypad keys during a call | [Send Tones](/docs/reference/keywords/audio#send-tones) |
 | Assert Speech | Fail unless the device says the phrases | [Assert Speech](/docs/reference/keywords/audio#assert-speech) |
+| Assert Speech Means | Fail unless an LLM judges a statement true of what the device said | [Assert Speech Means](/docs/reference/keywords/audio#assert-speech-means) |
 | Get Speech | Return the words that the device said | [Get Speech](/docs/reference/keywords/audio#get-speech) |
 | Assert Sound | Fail unless the device plays a known sound | [Assert Sound](/docs/reference/keywords/audio#assert-sound) |
 | Assert Silence | Fail unless the device becomes silent | [Assert Silence](/docs/reference/keywords/audio#assert-silence) |

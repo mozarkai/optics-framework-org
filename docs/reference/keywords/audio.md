@@ -196,6 +196,30 @@ Good to know:
 - When the timeout ends without the phrases, the step fails with [E0207](/docs/reference/errors#e02-elements). The message gives what the device said. E0207 is in the `E02` family, so Optics tries the next value of a `${name}`, on the same sound.
 - A phrase that ends in `.wav` fails with E0403. To find a sound, use [Assert Sound](#assert-sound).
 
+### Assert Speech Means
+
+Fails unless an LLM judges that a statement is true of what the device said. Use it when the words can change, but the meaning must not.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `statement` | Required | What must be true of the reply, for example `It gives a time in the afternoon`. |
+| `timeout` | `30` | Seconds to wait for the device to speak and stop. |
+| `last` | Empty | Listen to the last `N` seconds. |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Ask,Assert Speech Means,It gives a time in the afternoon
+Ask,Assert Speech Means,It refuses the request politely,40
+```
+
+Good to know:
+
+- The step waits for the reply to end: speech, then 1.5 seconds with no speech. A reply that goes on at the timeout is judged as it is.
+- It uses the first enabled engine in [`llm_models`](/docs/reference/config#llm-models). With none, it fails with E0501.
+- The LLM gets the statement and the words that the device said. With [`speech_audio_to_llm: true`](/docs/reference/config#speech-audio-to-llm) and the `gemini` engine, it also gets the sound, so it can judge the voice, such as `The voice sounds calm`.
+- When the statement is false, the step fails with E0207 and gives the reason of the LLM. When the LLM cannot judge the statement from what it got, the step fails with E0401. It does not guess.
+- No speech in the timeout fails with E0207.
+
 ### Get Speech
 
 Gives the words that the device said, when it stops speaking.
