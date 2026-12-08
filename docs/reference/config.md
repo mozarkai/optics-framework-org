@@ -39,7 +39,7 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `audio_sources` | None | Unreleased. The sources that record the sound of the device and play sound into it. See [Audio](#audio). |
 | `audio_buffer_s` | `120` | Unreleased. The seconds of sound that Optics keeps for each device. |
 | `speech_to_text` | `faster_whisper` | Unreleased. The engine that turns the speech of the device into words. |
-| `text_to_speech` | `system_voice` | Unreleased. The engine that turns the text of `Speak` into speech. |
+| `text_to_speech` | `system_voice` on macOS, `kokoro` elsewhere | Unreleased. The engine that turns the text of `Speak` into speech. |
 | `speech_match` | `near` | Unreleased. How exactly `Assert Speech` compares words: `near` or `exact`. |
 | `speech_audio_to_llm` | `false` | Unreleased. Gives the sound of the reply, with its words, to the LLM of `Assert Speech Means`. |
 | `log_level` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`, any case. Unknown values become `INFO`. |
@@ -730,7 +730,7 @@ The first source in the list that can record records the device. `Speak` tries e
 audio_buffer_s: 300
 ```
 
-The seconds of sound that Optics keeps in memory for each device, default `120`. A step that listens further back than the buffer starts at the oldest sound. A `last` value that is more than `audio_buffer_s` fails with E0403. A value of `0` or less stops the run before it starts.
+The seconds of sound that Optics keeps in memory for each device, default `120`. A step that listens further back than the buffer starts at the oldest sound. A `last` value that is more than `audio_buffer_s` fails with E0403. The value is more than `0` and at most `600`; another value stops the run before it starts.
 
 ### speech_to_text
 
@@ -739,7 +739,7 @@ Optics uses the first enabled entry. With no entry, it uses `faster_whisper` wit
 | Name | Settings |
 |---|---|
 | `faster_whisper` | `capabilities.model`: `tiny`, `base` (default), `small`, `medium`, `large-v3` or `turbo`. A larger model is more accurate and slower. `capabilities.language`: the language of the speech, such as `en`. Without it, the model finds the language. The model runs on this computer and downloads the first time that it runs. All sessions of one process share it. |
-| `speech_server` | Any server that takes the OpenAI transcription request, on this computer or in the cloud. `url`: the full address of the transcription endpoint, such as `http://127.0.0.1:8000/v1/audio/transcriptions`. Without it, Optics reads `capabilities.url`, then `OPTICS_SPEECH_SERVER_URL`. `capabilities.model` (`whisper-1`), `capabilities.language`, `capabilities.api_key` or `capabilities.api_key_env` (`OPENAI_API_KEY`), and `capabilities.timeout_s` (`60`). |
+| `speech_server` | Any server that takes the OpenAI transcription request, on this computer or in the cloud. `url`: the full address of the transcription endpoint, such as `http://127.0.0.1:8000/v1/audio/transcriptions`. Without it, Optics reads `capabilities.url`, then `OPTICS_SPEECH_SERVER_URL`. `capabilities.model` (`whisper-1`), `capabilities.language`, `capabilities.api_key` or `capabilities.api_key_env`, and `capabilities.timeout_s` (`60`). Optics sends the `OPENAI_API_KEY` of your environment only to `https://api.openai.com`. For another server that needs a key, name its variable in `capabilities.api_key_env`. |
 
 ```yaml
 speech_to_text:
@@ -755,12 +755,12 @@ speech_to_text:
 
 ### text_to_speech
 
-Optics uses the first enabled entry. With no entry, it uses `system_voice`.
+Optics uses the first enabled entry. With no entry, it uses `system_voice` on macOS and `kokoro` on Linux and Windows.
 
 | Name | Settings |
 |---|---|
 | `system_voice` | The voice of macOS. It needs nothing installed. `capabilities.voice`: a voice name that `say -v '?'` lists. Without it, Optics uses the voice that macOS selects. On other systems, the engine stops with E0501: use `kokoro`. |
-| `kokoro` | The Kokoro model, on this computer, on all systems. `capabilities.voice`: a Kokoro voice, default `af_heart`. The first letter of the voice gives the language: `a` US English, `b` British English, `e` Spanish, `f` French, `h` Hindi, `i` Italian, `j` Japanese, `p` Brazilian Portuguese, `z` Mandarin. `capabilities.language` sets the language in place of the voice: `en-us`, `en-gb`, `es`, `fr-fr`, `hi`, `it`, `ja`, `pt-br` or `cmn`. The model downloads to `$OPTICS_HOME/kokoro` (`~/.optics/kokoro` by default) the first time that it runs. An unknown voice stops the run with E0501, and the message lists the voices. |
+| `kokoro` | The Kokoro model, on this computer, on all systems. `capabilities.voice`: a Kokoro voice, default `af_heart`. The first letter of the voice gives the language: `a` US English, `b` British English, `e` Spanish, `f` French, `h` Hindi, `i` Italian, `j` Japanese, `p` Brazilian Portuguese, `z` Mandarin. `capabilities.language` sets the language in place of the voice: `en-us`, `en-gb`, `es`, `fr-fr`, `hi`, `it`, `ja`, `pt-br` or `cmn`. The model downloads to `$OPTICS_HOME/kokoro` (`~/.optics/kokoro` by default) the first time that it runs. An unknown voice stops the run with E0501, and the message lists the voices. The `kokoro` extra installs a phonemizer under the GPL-3.0 license: check that this agrees with how you ship your tests. |
 
 ### speech_match
 

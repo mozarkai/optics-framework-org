@@ -60,7 +60,7 @@ Optics knows the difference between a device that plays nothing and sound that d
 
 ## Values
 
-Each value is text, as for every keyword. The number values of audio keywords, such as `timeout`, `last`, `threshold` and `duration`, take decimals: `last=2.5` is correct. Timeouts are in seconds. A `last` that is more than `audio_buffer_s` fails with E0403.
+Each value is text, as for every keyword. The number values of audio keywords, such as `timeout`, `last`, `threshold` and `duration`, take decimals: `last=2.5` is correct. Timeouts are in seconds, at most `3600`. A `last` that is more than `audio_buffer_s` fails with E0403, as does a value that is not a number.
 
 The listening keywords take `source`. Leave it empty. When you set it, it must be the name of the audio source that records the device, such as `airhand`. A device has one source that records: the first source in `audio_sources` that can record.
 

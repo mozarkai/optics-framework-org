@@ -87,8 +87,8 @@ Unreleased: not in a release yet. Audio engines let a test hear the device and s
 | `host_sound` | Audio source | `host_sound` | Records from a sound input of this computer and plays through a sound output. Works with every driver. | All |
 | `faster_whisper` | Speech to text | `faster_whisper` | Turns speech into words on this computer. The default. Downloads its model the first time that it runs. | All |
 | `speech_server` | Speech to text | None | Sends the sound to a server that takes the OpenAI transcription request. Set its `url`. | All |
-| `system_voice` | Text to speech | None | Says the text of `Speak` with the voice of macOS. The default. | macOS |
-| `kokoro` | Text to speech | `kokoro` | Says the text of `Speak` with the Kokoro model on this computer. Downloads its model, about 120 MB, the first time that it runs. Use it on Linux and Windows. Needs Python 3.12 or 3.13. | All |
+| `system_voice` | Text to speech | None | Says the text of `Speak` with the voice of macOS. The default on macOS. | macOS |
+| `kokoro` | Text to speech | `kokoro` | Says the text of `Speak` with the Kokoro model on this computer. Downloads its model, about 120 MB, the first time that it runs. The default on Linux and Windows. Needs Python 3.12 or 3.13. | All |
 
 The `audio` bundle installs `host_sound`, `faster_whisper` and `kokoro`. See [Audio](/docs/reference/config#audio) for the settings of each engine.
 

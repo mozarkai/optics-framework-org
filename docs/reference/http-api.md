@@ -248,7 +248,7 @@ $ curl -s -D headers.txt -o last.wav "http://127.0.0.1:8000/v1/sessions/$SID/aud
 
 - The `X-Audio-Gaps` header lists the parts, in seconds from the start of the file, where no sound reached the server, such as `2.10-3.40`. The file holds zeros there. These parts are not silence.
 - `X-Audio-Cut` is `true` when the server holds less than `N` seconds, for example at the start of the session.
-- The server answers `400` when the session has no audio source that records, or when `N` is more than `audio_buffer_s`. It answers `503` with E0109 when no sound reached the server in that time.
+- The server answers `400` when the session has no audio source that records, or when `N` is more than `audio_buffer_s` (at most `600`). It answers `503` with E0109 when no sound reached the server in that time.
 
 ### Keyword list
 
@@ -273,7 +273,7 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `project_path` | string | Refused with `400` and E0501. Upload templates with `POST /v1/sessions/{id}/templates`. |
 | `api_data` | object | API definitions for `Invoke API`, inline. File paths aren't supported. |
 | `ai_self_heal` | boolean | Turns on [AI self-heal](/docs/elements/self-heal). Defaults to `OPTICS_AI_SELF_HEAL`, else off. |
-| `llm_provider` | string | The self-heal engine: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. |
+| `llm_provider` | string | The engine for self-heal: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. `Assert Speech Means` uses it too: name it to use that keyword with self-heal off. |
 | `llm_model` | string | The self-heal model. Defaults to `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini. `openai` and `anthropic` need one. |
 | `strict_element_match` | boolean | Accepts only exact text matches. |
 | `audio_sources` | list | Unreleased. Audio sources by name, for example `["airhand"]`. See [Audio over HTTP](#audio-over-http). |
@@ -281,6 +281,7 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `speech_to_text` | list | Unreleased. Speech engines, for example `["faster_whisper"]`. See [Audio over HTTP](#audio-over-http) for the settings that a caller can give. |
 | `text_to_speech` | list | Unreleased. Voice engines, for example `["system_voice"]`. |
 | `speech_match` | string | Unreleased. `near` or `exact`. See [speech_match](/docs/reference/config#speech-match). |
+| `speech_audio_to_llm` | boolean | Unreleased. Gives the sound of the reply to the LLM of `Assert Speech Means`. See [speech_audio_to_llm](/docs/reference/config#speech-audio-to-llm). |
 | `popup_rules` | list | Rules for popups that block a step. See [Popups over HTTP](#popups-over-http). |
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
 | `elements_csv` | string | Elements as CSV text, with the `Element_Name` and `Element_ID` columns, that the modules use. |
