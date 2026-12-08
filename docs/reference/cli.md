@@ -730,6 +730,7 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | `OPTICS_SERVE_CLIENT_IDLE_S` | `serve` | Unreleased: on `main`. Seconds with no request after which `optics serve` stops keeping a client's devices awake. Default `900`. `0` keeps them awake. |
 | `OPTICS_API_TOKEN` | `serve` | A token that every request but `/` and `/health` must send as `Authorization: Bearer <token>`. None by default. |
 | `OPTICS_API_TOKENS` | `serve` | Unreleased: on `main`. One `name:token` pair for each caller, separated by commas, in place of `OPTICS_API_TOKEN`. A caller then sees only the sessions it started. |
+| `OPTICS_REMOTE_WHISPER_MODELS` | `serve`, `mcp` over HTTP | Unreleased. The `faster_whisper` models that a caller can select, separated by spaces or commas. Default `tiny base small`. |
 | `OPTICS_EVENT_DRAIN_TIMEOUT_S` | `execute`, `serve` | Seconds to wait for events to flush at the end of a run. Default `2.0`. Raise it if `junit_output.xml` is cut short on long runs. |
 | `PLAYWRIGHT_BROWSERS_PATH` | `doctor`, Playwright | Where Playwright browsers are installed. |
 | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Gemini | API key for the Gemini Developer API. `capabilities.api_key` in config.yaml wins over it. |
