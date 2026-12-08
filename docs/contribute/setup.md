@@ -10,6 +10,17 @@ This developer guide tells you how to set up the Optics source code on your comp
 
 You need Python 3.12 or later, [pipx](https://pipx.pypa.io/) and git.
 
+## Use a dev container
+
+The framework checkout includes a [dev-container configuration](https://github.com/mozarkai/optics-framework/blob/main/.devcontainer/devcontainer.json). Use it with VS Code's Dev Containers extension and Docker, or create a GitHub Codespace from the repository.
+
+1. Clone the repository and open its folder in VS Code.
+2. Run **Dev Containers: Reopen in Container** from the Command Palette.
+3. Wait for the post-create command to finish. It selects Python 3.12, installs the project with Poetry and installs the pre-commit hooks.
+4. Run `poetry run optics --help` in the container terminal. Then follow the testing instructions below and install the extras your tests need.
+
+Keep your changes in the mounted checkout and use the container terminal for its Poetry environment. Connect device tests to an Appium server the container can reach. For the REST and MCP deployment images and their ports, see [Run Optics in Docker](/docs/run/docker).
+
 ## Setting up the development environment
 
 ### Clone the repository

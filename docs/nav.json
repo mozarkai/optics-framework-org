@@ -32,7 +32,7 @@
       "title": "Run and report",
       "groups": [
         { "title": null, "pages": ["run/index", "run/results", "run/error-detection"] },
-        { "title": "Run every day", "pages": ["run/ci", "run/checklist"] }
+        { "title": "Run every day", "pages": ["run/ci", "run/docker", "run/checklist"] }
       ]
     },
     {

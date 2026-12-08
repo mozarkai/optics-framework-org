@@ -9,6 +9,8 @@ A suite earns its keep when it runs on every change. In CI, Optics needs the sam
 
 ::scene{name="ci" caption="Every push installs Optics, runs the suite, and publishes the JUnit report as a check on the pull request."}
 
+To run the REST or MCP server in a container, see [Run Optics in Docker](/docs/run/docker).
+
 ## Run a web suite
 
 Web suites are the easiest to run in CI, because the browser runs on the CI machine itself.

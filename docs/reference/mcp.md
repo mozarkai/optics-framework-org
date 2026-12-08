@@ -134,6 +134,8 @@ For the `http` transport, point the agent at the URL instead:
 
 ### Run the server in Docker
 
+For REST images, local-wheel builds and the complete port list, see [Run Optics in Docker](/docs/run/docker).
+
 The optics-framework repository has two images for the MCP server, in `Docker/mcp/`. Both install the `mcp` extra and run the `http` transport on port 8090 in the container, bound to `0.0.0.0`. A container never uses `stdio`. Run the commands from the root of an optics-framework checkout.
 
 The `mcp` service is the production image, which installs Optics from PyPI. It listens on host port 8090:
