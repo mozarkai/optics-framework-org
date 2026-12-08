@@ -327,6 +327,8 @@ A frame server receives the line `screenshot`. It replies with the size of the p
 | Get Text | Not available. OCR and image matching give a position, not the text of an element. |
 | XPath, CSS and UI-tree text | There is no UI tree. Use visible text or images. |
 | [Error detection](/docs/run/error-detection) | It needs a page source. Add `Assert Presence` checks for the error messages that you know. |
+| Start Assistant, Dial, Answer Call, End Call, Send Tones | Headset commands through the board. The phone must be connected to **airhand audio**. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| Speak, Assert Speech, Get Speech, Assert Sound, Assert Silence | With the `airhand` audio source. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 
 On the iOS home screen, tap the icon of an app, not its name. Use an image of the icon, give `Press Element` on the name an `offset_y` up to the icon, or use `Launch App`.
 
@@ -374,6 +376,24 @@ Know these limits:
 - **iOS is slow.** Each screenshot takes 1 to 2.5 seconds, and it needs a Mac with Xcode.
 
 `optics serve` and `optics mcp` refuse `usb_screenshot` from a remote session, because the server would read a phone attached to it. A local stdio MCP server permits it.
+
+## Hear and speak to the device
+
+The airhand board can also carry the sound of the phone. With the `airhand` audio source, a test checks what the phone says and plays, speaks to its voice assistant, and controls a call with no tap on the screen. Use a board with an original ESP32 module and airhand firmware 0.2.2 or later. On the phone, select **airhand audio** in the Bluetooth settings too.
+
+```yaml title="config.yaml"
+audio_sources:
+  - airhand: {enabled: true}
+```
+
+```csv title="modules/modules.csv"
+module_name,module_step,param_1,param_2,param_3
+Ask The Time,Start Assistant
+Ask The Time,Speak,What time is it?
+Ask The Time,Assert Speech,the time is|it's,any,15
+```
+
+[Hear and speak to a device](/docs/guides/audio) gives the setup, the rule for which sound a step judges, and examples for media sound and calls.
 
 ## Use it in optics live, serve and MCP
 

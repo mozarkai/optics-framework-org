@@ -734,6 +734,8 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `GOOGLE_APPLICATION_CREDENTIALS` | Gemini, Google Vision | Use Vertex AI and Google Cloud credentials instead of an API key. |
 | `OPENAI_API_KEY` | `openai` engine | API key for OpenAI. `capabilities.api_key` in config.yaml wins over it. Set `api_key_env` to read another variable. |
 | `OPENAI_BASE_URL` | `openai` engine | The server to call when the entry has no `url`, such as OpenRouter or a local Ollama. |
+| `OPTICS_SPEECH_SERVER_URL` | `speech_server` engine | The transcription endpoint when the entry has no `url`. It also reads its key from `OPENAI_API_KEY`, unless `capabilities.api_key` or `api_key_env` is set. See [speech_to_text](/docs/reference/config#speech-to-text). |
+| `OPTICS_BLE_SERIALS` | `serve`, `mcp` over HTTP | The USB serial numbers of the airhand boards that a remote session can open, separated by commas. |
 | `ANTHROPIC_API_KEY` | `anthropic` engine | API key for the Claude API. `capabilities.api_key` in config.yaml wins over it. Set `api_key_env` to read another variable. |
 | Any name in `${NAME}` | Playwright | A `${NAME}` in the Playwright `url` or in a `headers` value is read from the environment. If it is not set, the run stops with [E0501](/docs/reference/errors#e05-files-and-config). |
 

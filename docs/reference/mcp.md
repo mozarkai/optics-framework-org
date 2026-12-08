@@ -497,7 +497,7 @@ result: Picked for you
 screen 622118 · unchanged
 ```
 
-The `optics://keywords` resource lists every keyword that `run_keyword` accepts. Flow control, deprecated keywords and the coordinate keywords are not in it. With one session open, it also leaves out the keywords that the session's driver does not support. `start_session` names them, and `run_keyword` refuses them as `unsupported`. When a call has one parameter name that the keyword does not have, and the keyword still needs exactly one parameter, `run_keyword` uses the value for that parameter, for example `script` for `script_or_json`. Optics caps a `timeout` parameter at 60 seconds. Clients see `run_keyword` marked as destructive, because it can run `force_terminate_app`, `close_and_terminate_app` and `execute_script`.
+The `optics://keywords` resource lists every keyword that `run_keyword` accepts. Flow control, deprecated keywords, the coordinate keywords and the [audio keywords](/docs/reference/keywords/audio) are not in it. To test sound and speech, the agent writes the steps in a project and runs it with `optics execute`. See [Let an agent write audio tests](/docs/guides/audio#let-an-agent-write-audio-tests). With one session open, it also leaves out the keywords that the session's driver does not support. `start_session` names them, and `run_keyword` refuses them as `unsupported`. When a call has one parameter name that the keyword does not have, and the keyword still needs exactly one parameter, `run_keyword` uses the value for that parameter, for example `script` for `script_or_json`. Optics caps a `timeout` parameter at 60 seconds. Clients see `run_keyword` marked as destructive, because it can run `force_terminate_app`, `close_and_terminate_app` and `execute_script`.
 
 ### send_feedback
 
@@ -663,6 +663,7 @@ The list is at [optics-framework.org/skills.md](https://optics-framework.org/ski
 | Create tests | `migrate-to-optics`, `write-a-suite`, `explore-an-app`, `reproduce-a-bug`, `data-driven-tests`, `export-to-code` |
 | Keep tests green | `fix-a-failed-run`, `harden-locators`, `handle-popups`, `detect-error-screens`, `enable-self-heal`, `run-in-ci` |
 | Reach the target | `set-up-android`, `set-up-ios`, `set-up-desktop`, `set-up-tv`, `set-up-bluetooth`, `test-mobile-web`, `find-by-text-and-image`, `sign-in-and-secrets` |
+| Test sound and voice | `test-a-voice-assistant`, `test-a-phone-call` |
 
 To use one, ask for the task in your own words, for example "Migrate the Playwright tests in this folder to Optics". If your agent does not find the skill, give it the address of the list.
 

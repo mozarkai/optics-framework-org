@@ -23,6 +23,7 @@ To install Optics and connect its MCP server, follow https://optics-framework.or
 - Error codes: https://optics-framework.org/docs/reference/errors.md
 - Mobile web (Chrome, Safari, WebViews): https://optics-framework.org/docs/platforms/mobile-web.md
 - Desktop apps (macOS, Linux, Windows): https://optics-framework.org/docs/platforms/desktop.md
+- Sound and speech (hear and speak to a device): https://optics-framework.org/docs/guides/audio.md
 
 ## Drive a device or browser over MCP
 
