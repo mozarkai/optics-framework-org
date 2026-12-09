@@ -28,6 +28,8 @@ Optics runs the same tests on phones, TVs, browsers, desktop apps and locked pro
 
 Enable one driver and the element sources whose names start with that driver's name. The [config.yaml reference](/docs/reference/config) lists every key, and the [engines reference](/docs/reference/engines) lists what each engine installs.
 
+Unreleased: on `main`, one test case can also drive several devices of any of these platforms, such as a phone and a browser. See [Use several devices in one test](/docs/create/devices).
+
 ## Choose a driver for web
 
 We recommend **Playwright** for most people. It needs no server, `optics setup` installs its browser for you, and it runs on your own machine.

@@ -63,15 +63,15 @@ $ pytest test_generated.py
 
 - **Only the first value of each element** is used. Fallbacks are dropped. Pass a list to keep them: `optics.press_element([ELEMENTS['login_button'], 'Login'])`.
 - **Flow-control keywords** (Run Loop, Condition, Read Data, Evaluate, Invoke API and others) and a few more, such as Select Dropdown Option, aren't converted. Steps that use them are left out of the generated code silently. Check the output against your modules.
-- **`store_as` cells** are passed to the method as plain text, such as `get_text(..., 'store_as=price')`, which breaks the call. Use the return value instead. See [Use Optics from Python](/docs/create/python).
+- **`store_as` cells** are passed to the method as plain text, such as `get_text(..., 'store_as=price')`, which breaks the call. Use the return value instead. See [Use Optics from Python](/docs/create/python). Unreleased: on `main`, a `store_as` cell becomes `optics.store_element('price', lambda: optics.get_text(...))`.
 - **`${name}` inside other text** is written as typed: `'Hi ${first}!'`.
-- **Every `${name}` comes from the elements file.** A suite that sets values during the run, with Evaluate, Date Evaluate or `store_as`, runs as it is with `optics execute`.
+- **Every `${name}` comes from the elements file.** A suite that sets values during the run, with Evaluate, Date Evaluate or `store_as`, runs as it is with `optics execute`. Unreleased: on `main`, the code keeps `${name}` as written, and Optics reads the value when the step runs, also a value that an earlier step stored.
 - **Suite Setup and Suite Teardown** become ordinary tests.
 - **Image templates** are copied only if they're in an `input_templates/` folder at the project's top level.
 
 ## Several devices
 
-Unreleased: on `main`. For a project with a [`devices` block](/docs/create/devices), the code runs each step on its device: `pick_a_shoe(optics.device('ava'))` in pytest, and a `Use Device    ava` line before the step in Robot. A `store_as` cell becomes `optics.store_element(...)`, so later steps on any device read the value. For a suite with no `device` column, `--on ava` writes the code for that one device.
+Unreleased: on `main`. For a project with a [`devices` block](/docs/create/devices), the code runs each step on its device: `pick_a_shoe(optics.device('ava'))` in pytest, and a `Use Device    ava` line before the step in Robot. A value that a step stores on one device is `${name}` on every device. For a suite with no `device` column, `--on ava` writes the code for that one device.
 
 ## See also
 
