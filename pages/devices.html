@@ -1,0 +1,45 @@
+      <h1 class="h2">Two devices, one run <span class="play-status label">Unreleased</span></h1>
+      <p class="lede">Birch is a real web app. On {{dev:date}}, Optics from the main branch ran two projects against it, in two phone-sized browsers: Ava’s and Ben’s. In the first, they share a shoe in one test case. In the second, one suite runs on both at once.</p>
+
+      <div class="pg rp dv" data-devices data-base="../">
+        <noscript><p class="rp-noscript body-text">The replay needs JavaScript. The files of the runs are listed below.</p></noscript>
+      </div>
+
+      <h2 class="h3">Run it yourself</h2>
+      <ol class="run-steps">
+        <li>
+          <p class="body-text">Install Optics from the main branch, with Playwright and Chromium. The release does not have the <code class="ic">devices</code> block yet.</p>
+          {{dev:install}}
+        </li>
+        <li>
+          <p class="body-text">Download the two projects. Each is four files.</p>
+          {{dev:fetch}}
+        </li>
+        <li>
+          <p class="body-text">Run them against Birch on this site. The first exits with 0. The second exits with 1, because Ben’s checkout fails.</p>
+          {{dev:execute}}
+        </li>
+      </ol>
+      <p class="body-text">The runs above used commit <code class="ic">{{dev:commit}}</code> of the main branch. Your timings will differ. See <a href="docs/create/devices">Use several devices in one test</a> and <a href="docs/run/devices">Run a suite on many devices</a>.</p>
+
+      <h2 class="h3">The projects</h2>
+      <p class="body-text">Both projects name their devices in a <code class="ic">devices</code> block in <code class="ic">config.yaml</code>, each with its own values. In <code class="ic">birch-devices</code>, the <code class="ic">device</code> column of <code class="ic">test_cases.csv</code> says where each module runs. <code class="ic">birch-shoppers</code> has no such column, so <code class="ic">--on</code> runs every test case on each device.</p>
+      <div class="run-files">
+{{dev:suite}}
+      </div>
+
+      <h2 class="h3">What is real</h2>
+      <ul class="run-real">
+        <li><b>The app.</b> Birch is the page at <a href="birch/">birch/</a>. Ben’s release 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
+        <li><b>The screenshots.</b> Each one is a JPEG that Optics wrote, converted to WebP. The green box is the one Optics drew.</li>
+        <li><b>The numbers.</b> Devices, statuses, timings and stored values come from <code class="ic">logs.json</code>. The terminal is the <code class="ic">--output plain</code> output.</li>
+        <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/devices-run.py">scripts/devices-run.py</a> runs both projects and writes this page’s data.</li>
+      </ul>
+
+      <h2 class="h3">Every file the runs wrote</h2>
+      <div class="run-out">
+{{dev:outputs}}
+      </div>
+
+      <script src="runs/devices-run.js" defer></script>
+      <script src="devices.js" defer></script>

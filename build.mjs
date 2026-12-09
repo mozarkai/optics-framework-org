@@ -10,6 +10,7 @@ import { loadProof, proofBand, proofMarkdown } from "./lib/proof.mjs";
 import { releasesBody, releasesMarkdown } from "./lib/releases.mjs";
 import { leaderboardBody, leaderboardMarkdown, loadLeaderboard } from "./lib/leaderboard.mjs";
 import { loadRun, runBody, runCard, runMarkdown } from "./lib/run.mjs";
+import { devicesBody, devicesMarkdown, loadDevicesRun } from "./lib/devices-run.mjs";
 import { nested, playTabs, playUrl } from "./lib/play.mjs";
 import { STAR_NOTE, siteFooter } from "./lib/footer.mjs";
 import { buildEngine } from "./lib/engine.mjs";
@@ -120,6 +121,15 @@ const RUN_PAGE = {
   styles: ["replay.css"],
 };
 writePlay(RUN_PAGE, runBody(readFileSync("pages/run.html", "utf8"), run, ORIGIN), runMarkdown(run, ORIGIN));
+// Real runs of the two Birch device projects on two devices, replayed from the files Optics wrote.
+const devicesRun = loadDevicesRun();
+const DEVICES_PAGE = {
+  path: "devices",
+  title: "Two devices, one Optics run",
+  description: "Optics from the main branch ran two Birch projects on two phone-sized browsers: two shoppers who share a shoe in one test case, and one suite on both devices at once. Step through what each device saw and the values they shared.",
+  styles: ["replay.css", "devices.css"],
+};
+writePlay(DEVICES_PAGE, devicesBody(readFileSync("pages/devices.html", "utf8"), devicesRun, ORIGIN), devicesMarkdown(devicesRun, ORIGIN));
 // The playground runs the real engine in the page, loaded from out/engine/ when asked.
 const PLAYGROUND = {
   src: "pages/playground.html",
@@ -329,6 +339,7 @@ writeFileSync(
     { loc: `${ORIGIN}/blog`, lastmod: lastModified("content/blog.json") },
     ...articles.map((item) => ({ loc: `${ORIGIN}/blog/${item.slug}`, lastmod: lastModified(articleSrc(item)) })),
     { loc: `${ORIGIN}/playground/run`, lastmod: lastModified("site/runs/birch-run.js") },
+    { loc: `${ORIGIN}/playground/devices`, lastmod: lastModified("site/runs/devices-run.js") },
     { loc: `${ORIGIN}/playground/explain`, lastmod: lastModified(EXPLAIN_PAGE.src) },
     { loc: `${ORIGIN}/releases`, lastmod: proof.github.releases[0].date },
     { loc: `${ORIGIN}/leaderboard`, lastmod: leaderboard.updated },

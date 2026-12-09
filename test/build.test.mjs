@@ -159,7 +159,7 @@ test("sitemap.xml lists every indexable page with a lastmod date", () => {
   const urls = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
   const locs = urls.map(([, loc]) => loc);
   const articles = loadBlog().items.filter((i) => i.slug).map((i) => itemUrl(i, ORIGIN));
-  const head = [`${ORIGIN}/`, ...TRUST_PAGES.map((p) => `${ORIGIN}/${p}`), `${ORIGIN}/playground`, ...["popups", "ship", "hard-targets"].map((p) => `${ORIGIN}/playground/${p}`), `${ORIGIN}/blog`, ...articles, `${ORIGIN}/playground/run`, `${ORIGIN}/playground/explain`, `${ORIGIN}/releases`, `${ORIGIN}/leaderboard`];
+  const head = [`${ORIGIN}/`, ...TRUST_PAGES.map((p) => `${ORIGIN}/${p}`), `${ORIGIN}/playground`, ...["popups", "ship", "hard-targets"].map((p) => `${ORIGIN}/playground/${p}`), `${ORIGIN}/blog`, ...articles, `${ORIGIN}/playground/run`, `${ORIGIN}/playground/devices`, `${ORIGIN}/playground/explain`, `${ORIGIN}/releases`, `${ORIGIN}/leaderboard`];
   assert.deepEqual(locs.slice(0, head.length), head);
   assert.deepEqual(locs.slice(head.length), docsPages().map((p) => `${ORIGIN}/${p.url}`));
   for (const [, loc, lastmod] of urls) {
@@ -533,7 +533,7 @@ test("every HTML page has a Markdown twin for agents", () => {
 });
 
 test("every playground page opens on the same tab row, with its own tab current", () => {
-  const pages = ["playground", "popups", "run", "ship", "hard-targets", "explain"];
+  const pages = ["playground", "popups", "run", "devices", "ship", "hard-targets", "explain"];
   assert.match(read("index.html"), /<nav class="nav-links"[^>]*>[\s\S]*?href="playground">Playground<\/a>/);
   const at = (page) => (page === "playground" ? "playground" : `playground/${page}`);
   for (const page of pages) {
