@@ -166,7 +166,7 @@ Report: birch-shoppers/execution_output/report.html</code></pre></figure>
 <span class="c-pass">PASS</span>     test case "Shopper can add trail runners" on ava (0.5s)
 <span class="c-fail">FAIL</span>     test case "Shopper can check out" on ben (6.4s) [E0201]
 3 test case runs on 2 devices in 11.7s (7.1s of test case time)</code></pre></figure>
-<p>The <code class="ic">Setup (…)</code> lines are left out here.</p>
+<p>Only the test case lines are shown here, without the time at the start of each line.</p>
 <ul><li>The longest test cases go first, so no device is left with a long one at the end. Optics takes the times from the last <code class="ic">junit_output.xml</code>. A test case with no time gets the mean.</li><li>When a device is lost during a test case, the test case goes back to the queue once, and another device runs it. The report notes that it moved.</li><li>When the Suite Setup of a device fails, that device takes no more test cases, and the others go on.</li><li>The run passes when every test case passed, whichever device ran it.</li></ul>
 <h2 id="read-the-report">Read the report<a class="anchor" href="#read-the-report" aria-label="Link to this section">#</a></h2>
 <p>A pool run writes one <code class="ic">junit_output.xml</code>, with one <code class="ic">&lt;testsuite&gt;</code> for each device (<code class="ic">birch-shoppers on ava</code>), and <code class="ic">report.html</code>:</p>

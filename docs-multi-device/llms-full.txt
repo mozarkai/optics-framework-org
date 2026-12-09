@@ -3412,12 +3412,12 @@ Rules:
 - Work in a folder named `optics-devices`. Do not change other Optics installs or any MCP configuration.
 
 1. Run `python3 --version` and `git --version`. Optics needs Python 3.12 or newer, and pip needs git. Call the Python that you use PYTHON. If one is missing, tell the person how to install it, and stop.
-2. In `optics-devices`, run `PYTHON -m venv .venv`. Follow [Install from main](#install-from-main) with the pip of `.venv`, including the force-reinstall command. Call the `optics` command of `.venv` OPTICS. Use absolute paths from now on.
+2. In `optics-devices`, run `PYTHON -m venv .venv`. Follow [Install from main](#install-from-main) with the pip of `.venv`. If `.venv` had Optics before, also run the force-reinstall command with that pip. pip clones the repository first, which can take a few minutes; do not add `-q`, so that you see its progress. `playwright install` puts Chromium in the cache folder of Playwright, outside `optics-devices`. Call the `optics` command of `.venv` OPTICS. Use absolute paths from now on.
 3. Run `OPTICS execute --help`. The output must show `--on`. The release does not have it, so this proves that the code is from `main`. If `--on` is missing, stop and tell the person.
 4. In `optics-devices`, follow [Try it with two browsers](#try-it-with-two-browsers). In `demo/config.yaml`, set `headless: true` for both devices if the computer has no display. The test case must pass.
 5. Ask the person which devices the test needs (phones, browsers, TVs), a short name for each, and the app. If the person has no devices yet, go to step 8.
-6. Run `OPTICS init my-devices` in `optics-devices`. Write a `devices` block in `my-devices/config.yaml`, as [Name your devices](#name-your-devices) shows: one entry for each device, each with its own driver. For phones, take the `udid` of each from `adb devices` or `xcrun simctl list devices booted`. Run `OPTICS doctor my-devices`: each device must have its own rows with no failure.
-7. Write one module that opens the app, and one test case that runs it on each device, as [Say where each step runs](#say-where-each-step-runs) shows. Run `OPTICS dry_run my-devices`, then `OPTICS execute my-devices`. The test case must pass. If it fails, read [Troubleshooting](#troubleshooting).
+6. Run `OPTICS init my-devices` in `optics-devices`. Ignore the next steps that `init` prints. Replace `my-devices/config.yaml` with a config like the one in [Name your devices](#name-your-devices): the element sources of the driver turned on, and a `devices` block with one entry for each device, each with its own driver. For phones, take the `udid` of each from `adb devices` or `xcrun simctl list devices booted`. Run `OPTICS doctor my-devices`: each device must have its own rows with no failure.
+7. Write one module that opens the app and asserts a short text of its first screen, and one test case that runs it on each device, as [Say where each step runs](#say-where-each-step-runs) shows. Run `OPTICS dry_run my-devices`, then `OPTICS execute my-devices`. The test case must pass. If it fails, read [Troubleshooting](#troubleshooting).
 8. Tell the person the path of OPTICS, the files you wrote and the commands that run the tests.
 
 To type the commands yourself, follow the next sections.
@@ -3481,7 +3481,7 @@ PASS       module "Search The Remembered Article" on second (1.5s)
 PASS     test case "Two Readers Share An Article" (5.2s)
 ```
 
-The plain lines also show each keyword. They are left out here.
+Each plain line also starts with the time, and the plain lines also show each keyword. They are left out here.
 
 ## Name your devices
 
@@ -3650,14 +3650,16 @@ Run the project. Each module line names its device:
 ```shell
 $ optics execute birch-devices --output plain
 RUNNING  test case "Ava shares a shoe with Ben"
-PASS       module "Open Birch" on ava (0.0s)
-PASS       module "Open Birch" on ben (0.0s)
-PASS       module "Sign In" on ava (0.6s)
+PASS       module "Open Birch" on ava (2.1s)
+PASS       module "Open Birch" on ben (0.8s)
+PASS       module "Sign In" on ava (3.2s)
 PASS       module "Sign In" on ben (0.3s)
 PASS       module "Pick A Shoe" on ava (0.2s)
 PASS       module "Find The Same Shoe" on ben (0.3s)
-PASS     test case "Ava shares a shoe with Ben" (1.4s)
+PASS     test case "Ava shares a shoe with Ben" (6.9s)
 ```
+
+Here, and in the other examples on this page, the time at the start of each line and the keyword lines are left out.
 
 ## Use the block from code and tools
 
@@ -5644,7 +5646,7 @@ FAIL     test case "Shopper can check out" on ben (6.4s) [E0201]
 3 test case runs on 2 devices in 11.7s (7.1s of test case time)
 ```
 
-The `Setup (…)` lines are left out here.
+Only the test case lines are shown here, without the time at the start of each line.
 
 - The longest test cases go first, so no device is left with a long one at the end. Optics takes the times from the last `junit_output.xml`. A test case with no time gets the mean.
 - When a device is lost during a test case, the test case goes back to the queue once, and another device runs it. The report notes that it moved.

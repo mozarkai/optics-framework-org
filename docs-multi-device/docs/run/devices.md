@@ -92,7 +92,7 @@ FAIL     test case "Shopper can check out" on ben (6.4s) [E0201]
 3 test case runs on 2 devices in 11.7s (7.1s of test case time)
 ```
 
-The `Setup (…)` lines are left out here.
+Only the test case lines are shown here, without the time at the start of each line.
 
 - The longest test cases go first, so no device is left with a long one at the end. Optics takes the times from the last `junit_output.xml`. A test case with no time gets the mean.
 - When a device is lost during a test case, the test case goes back to the queue once, and another device runs it. The report notes that it moved.
