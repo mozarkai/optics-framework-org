@@ -49,6 +49,7 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `save_captures` | `true` | Whether Optics writes screenshots of steps and captures. See [save_captures](#save-captures). |
 | `halt_duration` | `0.1` | Seconds to wait after a keyword fails every fallback. It isn't a pause between steps. |
 | `event_attributes_json` | None | Path to a JSON file of event attributes, for example `./creds/event_attributes.json`. When it includes an `eventUrl`, events you label with `event_name` are sent there at the end of the session. See [Event attributes file](https://optics-framework.org/docs/contribute/events#event-attributes-file) for the format. |
+| `devices` | None | Unreleased: on `main`, not in a release yet. Named devices, each with its own driver and values. See [devices](#devices). |
 | `project_path` | The project folder | The CLI always sets this to the folder you pass, so leave it out. It only matters for the Python SDK. |
 
 **Note:**
@@ -639,6 +640,45 @@ A frame must arrive within 15 seconds. An HTTP reply or a TCP frame larger than 
 `usb_screenshot` reads the screen of a phone on USB and does no taps. See [Screen over USB](https://optics-framework.org/docs/platforms/production#screen-over-usb).
 
 There is no UI tree over Bluetooth, so XPath and UI-tree text do not work. Use text that OCR can read, or image templates. A project with `elements_sources: []` uses positions and keys only.
+
+## devices
+
+Unreleased: on `main`, not in a release yet. Names the devices of a test that uses several devices, or of a [pool run](https://optics-framework.org/docs/run/devices). See [Use several devices in one test](https://optics-framework.org/docs/create/devices).
+
+```yaml
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, device: "Pixel 7"}
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, device: "iPhone 15"}
+    values:
+      email: ben@birch.shop
+```
+
+Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot differ only by case or by a `-`. Each entry takes these keys, and no other:
+
+| Key | Default | What it does |
+|---|---|---|
+| `driver_sources` | Required | The driver of this device. One must be enabled. |
+| `elements_sources` | The top-level list | Element sources for this device. |
+| `text_detection`, `image_detection`, `llm_models`, `permissions` | The top-level value | The same keys as at the top level, for this device only. |
+| `popup_rules` | None | Rules for this device. They come before the top-level rules, and replace a top-level rule of the same name. |
+| `values` | None | Text values that this device reads as `${name}`. Write numbers in quotes. |
+| `lease` | None | Lease the devices of this entry from a provider. See [Lease devices from BrowserStack](https://optics-framework.org/docs/run/devices#lease-devices-from-browserstack). |
+
+`lease` takes `provider` (`browserstack`), `count` (default `1`, at most `100`), `wait_s` (default `600`) and `api`, the provider's API when it is not the default.
+
+- With a `devices` block, no driver can be enabled at the top level.
+- Two devices cannot use the same phone, dongle or camera: the same `udid`, `serial`, `port`, `camera_index` or camera `url`.
+- `devices: {$from: $NAME}` reads the entries from an environment variable that holds JSON. Entries in the file replace entries of the same name. See [Take devices from the environment](https://optics-framework.org/docs/create/devices#take-devices-from-the-environment).
 
 ## include and exclude
 

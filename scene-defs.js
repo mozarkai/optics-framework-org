@@ -1039,6 +1039,138 @@
     },
   };
 
+  // ------------------------------------------------------------------ devices (one test case, two phones)
+  // Each row of test_cases.csv names the phone that runs it. Ava's phone keeps the
+  // product name with store_as=shoe, and Ben's phone types ${shoe}: one store of values.
+  S.devices = {
+    w: 880, h: 500, narrow: { w: 440, h: 740 }, hold: 3400,
+    build: function (w, tl, _k, o) {
+      var n = o.narrow, PS = n ? 0.54 : 0.72;
+      var M = function (x) { return '<span class="t-mod">' + x + "</span>"; };
+      var D = function (x) { return '<span class="t-lit">' + x + "</span>"; };
+      var done = '<span class="sc-done">✓</span>';
+      var rows = [["Open Birch", "ava"], ["Open Birch", "ben"], ["Sign In", "ava"], ["Sign In", "ben"], ["Pick A Shoe", "ava"], ["Find The Same Shoe", "ben"]];
+      var fx = n ? 12 : 20, fw = n ? 416 : 410;
+      var file = K.file(w, { x: fx, y: n ? 12 : 20, w: fw, title: "test_cases/test_cases.csv", rows: ['<span class="t-dim">test_case,test_step,device</span>'].concat(rows.map(function (r) { return "Ava shares a shoe…," + M(r[0]) + "," + D(r[1]) + done; })) });
+      var vy = n ? 238 : 252;
+      var vals = K.file(w, { x: fx, y: vy, w: fw, title: "values", rows: [D("ava") + '&nbsp;&nbsp;<span class="t-dim">email =</span>&nbsp;ava@birch.shop', D("ben") + '&nbsp;&nbsp;<span class="t-dim">email =</span>&nbsp;ben@birch.shop'] });
+      var ax = n ? 52 : 470, bx = n ? 236 : 676, py = n ? 404 : 52;
+      label(w, ax + 4, py - 24, "ava");
+      label(w, bx + 4, py - 24, "ben");
+      var A = K.phone(w, ax, py, PS), B = K.phone(w, bx, py, PS);
+      A.start("login"); B.start("login");
+      var at = function (px, box) { var b = K.BOX[box] || box; return [px + (9 + b[0]) * PS, py + (9 + b[1]) * PS]; };
+      var fly = function (from, to, t) {
+        var c = abs(w, from[0], from[1], '<div class="sc-chip mono" style="transition:left .9s ease,top .9s ease,opacity .3s"><span style="color:var(--sc-ink2)">shoe</span>&nbsp;Trail Runner 2</div>');
+        c.style.opacity = "0";
+        tl.css(c, { opacity: "1" }, t);
+        tl.css(c, { left: to[0] + "px", top: to[1] + "px" }, t + 250);
+        tl.css(c, { opacity: "0" }, t + 1250);
+        return t + 1300;
+      };
+      var run = function (i, t, act) {
+        var r = file.rows[i + 1];
+        tl.add(r, "hl", t);
+        var e = act(t + 350);
+        tl.rm(r, "hl", e + 200); tl.add(r, "done", e + 200);
+        return e + 450;
+      };
+      var signIn = function (P, email) {
+        return function (t) {
+          t = P.typeField(tl, ".f-email", email, t, 34);
+          t = P.typeField(tl, ".f-pass", "••••••••••", t + 150, 40);
+          P.tap(tl, "signin", t + 200);
+          return P.screen(tl, "home", t + 450) + 300;
+        };
+      };
+      var t = run(0, 500, function (t) { return t + 300; });
+      t = run(1, t, function (t) { return t + 300; });
+      t = run(2, t, signIn(A, "ava@birch.shop"));
+      t = run(3, t, signIn(B, "ben@birch.shop"));
+      var store = [fx + 40, vy + 32 + 27 * 2];
+      t = run(4, t, function (t) {
+        A.tap(tl, "card0", t);
+        A.screen(tl, "product", t + 300);
+        A.lock(tl, "title", "store_as=shoe", t + 800);
+        var e = fly(at(ax, "title"), store, t + 1300);
+        vals.add(tl, D("store") + '&nbsp;&nbsp;<span class="t-dim">shoe =</span>&nbsp;Trail Runner 2', e - 100, "hl");
+        A.unlock(tl, e);
+        return e;
+      });
+      t = run(5, t, function (t) {
+        var e = fly(store, at(bx, "search"), t);
+        B.lock(tl, "search", "${shoe}", e - 300);
+        e = B.typeSearch(tl, "Trail Runner 2", e);
+        B.unlock(tl, e + 100);
+        B.filter(tl, 0, e + 250);
+        B.tap(tl, "card0", e + 800);
+        B.screen(tl, "product", e + 1100);
+        B.tap(tl, "add", e + 1700);
+        return tl.add(B.toast, "in", e + 1950) + 400;
+      });
+      tl.end = t + 400;
+    },
+  };
+
+  // ------------------------------------------------------------------ pool (--on and --split)
+  // The real output of the Birch pool: --on runs each test case on both phones, and only
+  // Ben's phone fails at checkout. --split gives each test case to one phone.
+  S.pool = {
+    w: 880, h: 500, narrow: { w: 440, h: 700 }, hold: 3600,
+    build: function (w, tl, _k, o) {
+      var n = o.narrow, pad = n ? 12 : 24, W = o.w - 2 * pad, TH = n ? 330 : 262;
+      var T = K.term(w, { x: pad, y: pad, w: W, h: TH, title: "~/birch", top: true });
+      T.body.style.whiteSpace = "pre";
+      T.body.style.fontSize = n ? "10.5px" : "12px";
+      var p = '<span class="t-ok">~/birch</span> <span class="t-mod">❯</span>';
+      var ok = function (s) { return '<span class="t-ok">' + s + "</span>"; };
+      var bad = function (s) { return '<span class="t-bad">' + s + "</span>"; };
+      var dim = function (s) { return '<span class="t-dim">' + s + "</span>"; };
+      var LY = pad + TH + (n ? 28 : 22), LX = pad + (n ? 44 : 56), LW = o.w - pad - LX, lane = n ? 44 : 50, scale = LW / 8.6;
+      var title = label(w, pad, LY - 18, "");
+      ["ava", "ben"].forEach(function (d, i) {
+        label(w, pad, LY + 8 + i * (lane + 10) + lane / 2 - 14, d);
+        abs(w, LX, LY + 8 + i * (lane + 10), '<div style="width:' + LW + "px;height:" + lane + 'px;border:1px dashed var(--sc-line)"></div>');
+      });
+      var shown = [];
+      var block = function (dev, start, dur, name, fail, t) {
+        var y = LY + 8 + dev * (lane + 10) + 4;
+        var b = abs(w, LX + start * scale, y, '<div class="sc-chip ' + (fail ? "bad" : "ok") + '" style="height:' + (lane - 8) + "px;width:0;padding:0;opacity:0;overflow:hidden;font-size:" + (n ? 10 : 11.5) + 'px;transition:width .5s ease"><span style="padding:0 6px">' + name + "</span></div>");
+        tl.css(b, { opacity: "1", width: Math.max(dur * scale - 4, 18) + "px" }, t);
+        shown.push(b);
+        return t + 260;
+      };
+      var clearBlocks = function (t) { shown.splice(0).forEach(function (b) { tl.css(b, { opacity: "0" }, t); }); };
+      var grid = n ? ["Test case            ava        ben", "─────────────────────────────────────", "Add trail runners    " + ok("PASS") + " 0.5s  " + ok("PASS") + " 0.5s", "See one price        " + ok("PASS") + " 0.2s  " + ok("PASS") + " 0.3s", "Check out            " + ok("PASS") + " 0.8s  " + bad("FAIL") + " 6.4s"]
+        : ["Test case                       ava         ben", "─────────────────────────────────────────────────────", "Shopper can add trail runners   " + ok("PASS") + " 0.5s   " + ok("PASS") + " 0.5s", "Shoppers see one price          " + ok("PASS") + " 0.2s   " + ok("PASS") + " 0.3s", "Shopper can check out           " + ok("PASS") + " 0.8s   " + bad("FAIL") + " 6.4s"];
+      var t = T.cmd(tl, p, "optics execute birch-shoppers --on ava ben", 300, 30);
+      tl.html(title, "--on: every test case on every device", t);
+      T.line(tl, grid[0], t + 200); T.line(tl, grid[1], t + 260);
+      var u = t + 500;
+      block(0, 0, 0.9, "add", false, u); block(1, 0, 0.9, "add", false, u);
+      T.line(tl, grid[2], u + 500);
+      block(0, 0.9, 0.5, "price", false, u + 800); block(1, 0.9, 0.6, "price", false, u + 800);
+      T.line(tl, grid[3], u + 1200);
+      block(0, 1.4, 1.0, "check out", false, u + 1500); block(1, 1.5, 6.6, "check out", true, u + 1700);
+      T.line(tl, grid[4], u + 2600);
+      T.line(tl, "6 test case runs on 2 devices in 12.0s", u + 3000);
+      T.line(tl, " ", u + 3050);
+      T.line(tl, "Differs by device:", u + 3300);
+      T.line(tl, '  "Shopper can check out": ' + ok("PASS") + " on ava; " + bad("FAIL") + " on ben", u + 3500);
+      t = u + 6400;
+      T.clear(tl, t); clearBlocks(t);
+      t = T.cmd(tl, p, "optics execute birch-shoppers --on ava ben --split", t + 200, 30);
+      tl.html(title, "--split: each test case on one device", t);
+      block(1, 0, 0.6, "price", false, t + 300); block(0, 0, 0.9, "add", false, t + 300);
+      T.line(tl, ok("PASS") + '     test case "Shoppers see one price" on ben ' + dim("(0.2s)"), t + 600);
+      T.line(tl, ok("PASS") + '     test case "Shopper can add trail runners" on ava ' + dim("(0.5s)"), t + 1000);
+      block(1, 0.6, 6.6, "check out", true, t + 1300);
+      T.line(tl, bad("FAIL") + '     test case "Shopper can check out" on ben ' + dim("(6.4s) [E0201]"), t + 2400);
+      T.line(tl, "3 test case runs on 2 devices in 11.7s " + dim("(7.1s of test case time)"), t + 2800);
+      tl.end = t + 3200;
+    },
+  };
+
   window.OPTICS_TERM_SCENE = termScene;
   S.terminal = termScene;
 })();

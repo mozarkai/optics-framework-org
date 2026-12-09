@@ -783,6 +783,8 @@ flowchart LR
     Q -->|"a website"| W["browser · browser_profile · mobile_web"]
     Q -->|"a device you cannot install on"| B["ble_camera · ble_usb"]
     Q -->|"a desktop app"| D["mac_local · mac_cloud · windows_cloud"]
+    Q -->|"a mainframe"| M["mainframe"]
+    Q -->|"two devices in one test"| S["two_browsers"]
 ```
 
 | Sample | What the suite does | What you need |
@@ -800,6 +802,8 @@ flowchart LR
 | `mac_local` | Types a note in TextEdit, checks it and clears it. | Appium and appium-xa11y-driver on your Mac |
 | `mac_cloud` | Adds 7 and 8 in Calculator on a cloud Mac. | A Mac Host with Appium and an SSH tunnel |
 | `windows_cloud` | Adds 7 and 8 in Calculator on a Windows VM. | A Windows Host with Appium and an SSH tunnel |
+| `two_browsers` | Unreleased: on `main`. Two browsers search Wikipedia in one test case. The second searches for the article that the first read. See [Use several devices in one test](https://optics-framework.org/docs/create/devices). | Nothing more: Playwright starts Chromium |
+| `mainframe` | Unreleased: on `main`. Signs on to a bank on a 3270 terminal and checks two accounts. See [Mainframe](https://optics-framework.org/docs/platforms/mainframe). | The bank simulator in the sample, which needs only Python |
 
 The TV samples drive Birch, the sample shoe store of these docs. Tizen and webOS drive only a debug build of your own app, so replace the app id and the text in `elements.csv` with the values of your app.
 
@@ -1259,6 +1263,7 @@ Optics gives you several ways to turn a user flow into a test. They all end in t
 
 - [Write it](https://optics-framework.org/docs/create/write): List the steps in a spreadsheet or text editor. Anyone can read and review them. (No code)
 - [Record it](https://optics-framework.org/docs/create/record): Run steps one at a time against the live app in `optics live`. What works is saved. (No code)
+- [Build it in the browser](https://optics-framework.org/docs/create/builder): Pick elements on the live screen, see which locators hold, and save the steps. (Unreleased)
 - [Describe it](https://optics-framework.org/docs/create/describe): Type what you want in plain English. An AI model drives the app and keeps the steps. (AI)
 - [Delegate it](https://optics-framework.org/docs/create/agent): Connect your AI agent with `optics mcp`. It explores the app and writes the suite. (AI)
 - [Code it in Python](https://optics-framework.org/docs/create/python): Call keywords from pytest or any Python script. (Code)
@@ -1500,7 +1505,7 @@ Source: https://optics-framework.org/docs/create/record
 
 ## Before you begin
 
-You need a project with a working `config.yaml` that has **exactly one** driver enabled. Any project from `optics quickstart` or the [first test tutorial](https://optics-framework.org/docs/get-started/first-test) works. For a phone, start the Appium server and your emulator first. See [Android](https://optics-framework.org/docs/platforms/android) or [iOS](https://optics-framework.org/docs/platforms/ios).
+You need a project with a working `config.yaml` that has **exactly one** driver enabled. Any project from `optics quickstart` or the [first test tutorial](https://optics-framework.org/docs/get-started/first-test) works. Unreleased: on `main`, a project with a [`devices` block](https://optics-framework.org/docs/create/devices) works too: Optics opens every device, and `/device <name>` chooses the device that the steps run on. For a phone, start the Appium server and your emulator first. See [Android](https://optics-framework.org/docs/platforms/android) or [iOS](https://optics-framework.org/docs/platforms/ios).
 
 ## Start a session
 
@@ -1586,7 +1591,7 @@ When a password field is on screen, `/save` also hides a value that you type int
 | `/save <test_case> <module>` | Save the recorded steps as a module in a test case. |
 | `/elements` | Show every element defined in the project, with its locators, in a popup. |
 | `/screenshot` | Save a screenshot to `screenshots/`. The history shows the path. |
-| `/device` | List the Android (`adb`) and iOS (`idevice_id`) devices on this computer and pick one (Appium only). `/device <id>` switches directly. The device must match the platform in config.yaml. |
+| `/device` | List the Android (`adb`) and iOS (`idevice_id`) devices on this computer and pick one (Appium only). `/device <id>` switches directly. The device must match the platform in config.yaml. Unreleased: on `main`, with a `devices` block, `/device` lists the devices of the block and switches between them, on any driver. Save the steps of one device before you switch: `/save` writes that device in the `device` column. |
 | `/help` | Show help. |
 | `/quit`, `/exit` | Close the app, end the session and leave. `quit` and `exit` without the slash work too. If you have unsaved steps, Optics warns you once; `/quit` again discards them. |
 
@@ -1633,6 +1638,116 @@ On Android, plugging in a new phone during a session switches to it automaticall
 - [Describe a test in plain English](https://optics-framework.org/docs/create/describe)
 - [Write a test suite](https://optics-framework.org/docs/create/write)
 - [Keyword reference](https://optics-framework.org/docs/reference/keywords/)
+
+---
+
+Source: https://optics-framework.org/docs/create/builder
+
+# Build steps in the browser
+
+> Pick an element on the live screen, see which locators hold, run each step, and save the steps into your project from a browser page.
+
+The builder is a page of `optics serve`. It shows the live screen of a session. You pick an element, and Optics measures every locator that can find it, on more than one look at the screen. You add steps, run each one, and save them into your project folder as modules, elements and test cases.
+
+The builder is on the `main` branch of Optics. No release has it yet, so [install from main](https://optics-framework.org/docs/create/devices#install-from-main) first.
+
+![The Optics test builder: the live screen of the Birch shop on the left, the elements on the screen in the middle, with h1 "Trail Runner 2" chosen, and its locators below. Each locator shows its kind and how many of three looks it held. The Steps panel and the Save into the project panel are on the right.](https://optics-framework.org/media/docs/builder-locators.webp)
+
+### Start the server
+
+```shell
+$ optics serve
+```
+
+### Open the builder
+
+Open `http://127.0.0.1:8000/builder` in Chrome or Edge. Other browsers can pick, run and measure, but only Chrome and Edge can write files into a folder.
+
+### Open your project
+
+Click **Open project folder** and choose the folder of your suite. The builder reads its modules, elements and test cases. Nothing is sent to a file until you click **Write files**.
+
+### Start a session
+
+Click **Start session**. The builder takes the drivers and sources from the project's `config.yaml`. To change them, open **Session sources**. To use a session that runs already, paste its id and click **Use session**. For a [`devices` block](https://optics-framework.org/docs/create/devices), paste the session id of one device, such as `<id>-ava`.
+
+### Pick an element
+
+Click an element on the screen, or choose it in **Elements on the screen**. The builder gives it a name and measures its locators.
+
+### Add and run steps
+
+Choose a keyword. The element is already in its first param. Click **Add and run** to run the step on the device, or **Add step** to add it without running it.
+
+### Save into the project
+
+Type a **Module** name. To add the module to a test case too, type the **Test case** name, and for a `devices` block, the **Device** of the step. Click **Preview changes** to see each line that the builder adds, then **Write files**.
+
+## Read the locators
+
+The builder asks Optics for every locator of the element: its id and other attributes, its text, its class, the source's own XPath, and OCR text and an image where those engines are set up. Then it looks at the screen again and counts which locators still find the same element:
+
+| Look | What changes |
+|---|---|
+| `now` | Nothing. The screen as it is. |
+| `reread` | Optics reads the screen again. A locator that finds a different element now depends on something that moves. |
+| `scroll` | The screen scrolls and comes back. |
+
+The **Held** column counts the looks on which the locator found one element, the same one. The builder ticks the best one. The order is: held on most looks, then one match on every look, then fewest matches, then the kind (data attribute, id, attribute, text, source, class, OCR, image, position). Tick more than one locator to save a fallback list for the element.
+
+## Secret values
+
+For a password field, the builder ticks **is secret: never save it** under the typed value. Tick it for any other value that must stay out of the files, and type the name of an environment variable. The value runs on the device, but the builder keeps it only in the page's memory. The saved test reads it from that variable with a `Read Data` step, and the logs mask it.
+
+## Save rules
+
+- The builder only adds lines. It does not change or remove a line that the project has.
+- It keeps each file's own format: its line endings, quotes and indentation.
+- A new step goes after the last step of its module, in the file that defines the module.
+- Before it writes, the builder reads each file again. If a file changed since you opened the folder, it writes nothing, and you open the folder again.
+- Optics reads the result as a run would. It refuses a change that would make the project mean something else.
+
+## Check locators over HTTP
+
+The builder uses one route of the [HTTP API](https://optics-framework.org/docs/reference/http-api#check-locators), which your own tools can call too. Give it exactly one of `at` (a point), `locator` or `element` (a name of the session):
+
+```shell
+$ curl -s -X POST http://127.0.0.1:8000/v1/sessions/$SID/locators \
+>   -H 'Content-Type: application/json' -d '{"locator": "Trail Runner 2"}'
+```
+
+```json
+{
+  "target": {"label": "Trail Runner 2", "cls": "h1", "bounds": [18, 322, 394, 359], "secret": false},
+  "looks": [
+    {"name": "now", "ran": true},
+    {"name": "reread 1", "ran": true, "target": "followed", "agree": "5 of 5"},
+    {"name": "scroll", "ran": true, "target": "followed", "agree": "5 of 5"}
+  ],
+  "candidates": [
+    {"locator": "xpath=//h1[@tabindex=\"-1\"]", "kind": "attribute", "saved": false,
+     "results": [{"look": "now", "count": 1, "found": "same"}, {"look": "reread 1", "count": 1, "found": "same"},
+                 {"look": "scroll", "count": 1, "found": "same"}],
+     "survived": 3, "checked": 3, "broke_on": []},
+    {"locator": "Trail Runner 2", "kind": "text", "saved": false, "results": ["…"], "survived": 3, "checked": 3, "broke_on": []}
+  ],
+  "order": [0, 1, 2, 4, 3],
+  "tie_break": "kind: data-attr, id, attribute, text, source, class, ocr, image, position"
+}
+```
+
+`order` lists the candidates from best to worst. `broke_on` names each look on which a locator lost the element. Add `viewport` (`{"name": "viewport", "size": [390, 844]}`), `color_scheme` or `reload` to `looks` to test more. `reload` loses what the page held, such as typed text.
+
+## Protect the server
+
+`optics serve` has no token by default, so use it on your own machine. On a shared machine, set `OPTICS_API_TOKEN` before you start it, and paste the same token into **API token** in the builder. Every `/v1/` route then needs it.
+
+## See also
+
+- [Record a test](https://optics-framework.org/docs/create/record): Record steps from the terminal with `optics live`.
+- [Define elements](https://optics-framework.org/docs/elements/define): Names, locators and fallback lists.
+- [Run keywords over HTTP](https://optics-framework.org/docs/advanced/http-api): The server that the builder uses.
+- [Use several devices in one test](https://optics-framework.org/docs/create/devices): Save steps for each device of a test case.
 
 ---
 
@@ -2591,6 +2706,8 @@ optics1.quit()
 optics2.quit()
 ```
 
+Unreleased: on `main`, one config can name several devices in a `devices` block. One `Optics` object then drives all of them, and they share one store of values: `optics.device("ava").press_element("Sign in")`. See [Use several devices in one test](https://optics-framework.org/docs/create/devices#use-the-block-from-code-and-tools).
+
 ## Handle errors
 
 Most failures raise `OpticsError`. It has the error `code`, a `message`, a `hint` with the next step, and `details` that can be `None`. `str(e)` is the code and the reason, such as `E0201: None of '//button[@id='a']' and 'Nope' is on the screen.` Compare `code` with the `Code` enum:
@@ -2914,6 +3031,23 @@ Good to know:
 - Optics doesn't look up `${name}` in action keywords. Pass the list that `Get Element Value` returns, or a Robot variable that holds the locator.
 - `Condition` and `Run Loop` run modules that you define with `Add Module`. `Add Module` takes a list of `(keyword, [values])` pairs. Here, `BuiltIn.Evaluate` builds that list. A plain `Evaluate` or `Sleep` runs the Optics keyword.
 - `Read Data`, `Evaluate` and `Date Evaluate` return their value. Add `store_as=name` to keep it as `${name}` for later Optics steps. `Invoke API` takes `collection.api`.
+
+## Use several devices
+
+Unreleased: on `main`. With a `devices` block in the config, `Use Device` sets the device of the keywords that follow it:
+
+```robot
+*** Test Cases ***
+Ava shares a shoe with Ben
+    Use Device    ava
+    Press Element    Trail Runner 2
+    ${shoe}=    Get Text    css=.pinfo h1
+    Store Element    shoe    ${shoe}
+    Use Device    ben
+    Enter Text    css=#search    ${shoe}
+```
+
+See [Use several devices in one test](https://optics-framework.org/docs/create/devices).
 
 ## Organize suites
 
@@ -3248,6 +3382,471 @@ Quote XPaths. They contain characters YAML treats specially, such as `[`, `@` an
 
 ---
 
+Source: https://optics-framework.org/docs/create/devices
+
+# Use several devices in one test
+
+> One test case drives several phones, browsers or TVs in turn. Each step names its device, and the devices share the values they read.
+
+Some flows need more than one device. A rider books a ride on one phone and a driver accepts it on another. A buyer pays in a browser and the seller sees the order on a tablet. A phone casts to a TV. With Optics, one test case drives all of them, in one run and one report.
+
+Multi-device runs are on the `main` branch of Optics. No release has them yet, so [install from main](#install-from-main) first.
+
+## Set up with one prompt
+
+Paste this prompt into Claude Code, Codex, Cursor or any agent that runs commands. The agent reads this page as Markdown, installs Optics from `main` in a new folder, runs a demo with two browsers, and then writes a `devices` block for your own devices.
+
+`Setup prompt for your agent`:
+
+```prompt
+Read https://optics-framework.org/docs/create/devices.md and follow its "Steps for an agent" section to set up Optics for tests that use several devices on this computer.
+```
+
+**Steps for an agent**
+Do the steps in order. Before each step, check if it is done. If it is, skip it.
+
+Rules:
+
+- Do the work yourself. Ask the person only for what you cannot do: which devices to use, the app, credentials, and a command that needs `sudo`.
+- Never write a password or a key in a file, a command line or a commit. Read secrets from environment variables.
+- Work in a folder named `optics-devices`. Do not change other Optics installs or any MCP configuration.
+
+1. Run `python3 --version` and `git --version`. Optics needs Python 3.12 or newer, and pip needs git. Call the Python that you use PYTHON. If one is missing, tell the person how to install it, and stop.
+2. In `optics-devices`, run `PYTHON -m venv .venv`. Follow [Install from main](#install-from-main) with the pip of `.venv`. If `.venv` had Optics before, also run the force-reinstall command with that pip. pip clones the repository first, which can take a few minutes; do not add `-q`, so that you see its progress. `playwright install` puts Chromium in the cache folder of Playwright, outside `optics-devices`. Call the `optics` command of `.venv` OPTICS. Use absolute paths from now on.
+3. Run `OPTICS execute --help`. The output must show `--on`. The release does not have it, so this proves that the code is from `main`. If `--on` is missing, stop and tell the person.
+4. In `optics-devices`, follow [Try it with two browsers](#try-it-with-two-browsers). In `demo/config.yaml`, set `headless: true` for both devices if the computer has no display. The test case must pass.
+5. Ask the person which devices the test needs (phones, browsers, TVs), a short name for each, and the app. If the person has no devices yet, go to step 8.
+6. Run `OPTICS init my-devices` in `optics-devices`. Ignore the next steps that `init` prints. Replace `my-devices/config.yaml` with a config like the one in [Name your devices](#name-your-devices): the element sources of the driver turned on, and a `devices` block with one entry for each device, each with its own driver. For phones, take the `udid` of each from `adb devices` or `xcrun simctl list devices booted`. Run `OPTICS doctor my-devices`: each device must have its own rows with no failure.
+7. Write one module that opens the app and asserts a short text of its first screen, and one test case that runs it on each device, as [Say where each step runs](#say-where-each-step-runs) shows. Run `OPTICS dry_run my-devices`, then `OPTICS execute my-devices`. The test case must pass. If it fails, read [Troubleshooting](#troubleshooting).
+8. Tell the person the path of OPTICS, the files you wrote and the commands that run the tests.
+
+To type the commands yourself, follow the next sections.
+
+## Install from main
+
+You need Python 3.12 or newer and git.
+
+**macOS and Linux**
+
+```shell
+$ mkdir optics-devices && cd optics-devices
+$ python3.12 -m venv .venv
+$ .venv/bin/pip install "optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main"
+$ .venv/bin/python -m playwright install chromium
+$ . .venv/bin/activate
+$ optics execute --help | grep -- --on
+```
+
+**Windows**
+
+```powershell
+PS> mkdir optics-devices; cd optics-devices
+PS> py -3.12 -m venv .venv
+PS> .venv\Scripts\pip install "optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main"
+PS> .venv\Scripts\python -m playwright install chromium
+PS> .venv\Scripts\Activate.ps1
+PS> optics execute --help | Select-String -Pattern '--on'
+```
+
+The help must show `--on`. The version cannot tell you the build: `main` and the release both say `1.11.7`. Add the extras of your other devices, such as `[playwright,appium]`.
+
+**An environment that has Optics already:**
+`pip install` keeps the release when the environment has 1.11.7, because both builds have the same version. Run this command to force the code of `main`. Run it again to update:
+
+```shell
+$ pip install --force-reinstall --no-deps "optics-framework @ git+https://github.com/mozarkai/optics-framework.git@main"
+```
+
+## Try it with two browsers
+
+The `two_browsers` sample needs no phone. Two Chromium windows search Wikipedia. The first reads the title of its article, and the second searches for that title.
+
+```shell
+$ optics init demo --template two_browsers
+$ optics execute demo --output plain
+```
+
+Each line names the device that ran it:
+
+```text
+RUNNING  test case "Two Readers Share An Article"
+RUNNING    module "Search My Topic" on first
+PASS       module "Search My Topic" on first (1.8s)
+RUNNING    module "Search My Topic" on second
+PASS       module "Search My Topic" on second (1.9s)
+RUNNING    module "Remember The Article" on first
+PASS       module "Remember The Article" on first (0.1s)
+RUNNING    module "Search The Remembered Article" on second
+PASS       module "Search The Remembered Article" on second (1.5s)
+PASS     test case "Two Readers Share An Article" (5.2s)
+```
+
+Each plain line also starts with the time, and the plain lines also show each keyword. They are left out here.
+
+## Name your devices
+
+Add a `devices` block to `config.yaml`. Each key is a name that you choose, such as `ava` and `ben`, or `rider` and `driver`. Each entry has its own driver and, if you need them, its own values.
+
+The examples on this page use [Birch](https://optics-framework.org/birch/), a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is [`birch-devices`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices). The [devices playground](https://optics-framework.org/playground/devices) replays a real run of it, step by step, with the screen of each device.
+
+**Two browsers**
+
+`config.yaml`:
+
+```yaml
+elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source: {enabled: true}
+  - playwright_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "Pixel 7"}
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "iPhone 15"}
+    values:
+      email: ben@birch.shop
+```
+
+**Two phones**
+
+The same block for your own app on an Android emulator and an iPhone simulator:
+
+`config.yaml`:
+
+```yaml
+elements_sources:
+  - appium_find_element: {enabled: true}
+  - appium_page_source: {enabled: true}
+  - appium_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - appium:
+          enabled: true
+          url: "http://127.0.0.1:4723"
+          capabilities:
+            platformName: Android
+            automationName: UiAutomator2
+            udid: emulator-5554
+            appPackage: com.birch.shop
+            appActivity: .MainActivity
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - appium:
+          enabled: true
+          url: "http://127.0.0.1:4723"
+          capabilities:
+            platformName: iOS
+            automationName: XCUITest
+            udid: "<udid of the simulator>"
+            bundleId: com.birch.shop
+    values:
+      email: ben@birch.shop
+```
+
+Take each `udid` from `adb devices` or `xcrun simctl list devices booted`.
+
+- **Names** start with a letter or a digit and hold letters, digits, `-` and `_`. Two names cannot differ only by case or by a `-`, because the names go into file names.
+- **Drivers**: each device needs its own enabled driver. Do not enable a driver at the top level of a file that has a `devices` block.
+- **Shared settings**: `elements_sources`, `text_detection`, `image_detection`, `llm_models` and `permissions` at the top level are for every device. A device can set its own. A device does not get the element sources of a driver that it does not use, so one list can serve a phone and a browser.
+- **Values** are text that only this device reads as `${name}`. Write a number in quotes, such as `"0123"`, because YAML reads `0123` as the number 83.
+- **Own hardware**: two devices cannot use the same phone, dongle or camera. Give each its own `udid` (Appium), `serial` or `port` (BLE), `serial` (`usb_screenshot`), or `camera_index` or `url` (`camera_screenshot`). An Appium device can leave out its `udid`: then its server or device farm picks the phone.
+
+Devices can mix platforms: a phone and a browser, a phone and a TV, or a browser and a [mainframe](https://optics-framework.org/docs/platforms/mainframe) terminal.
+
+## Say where each step runs
+
+Add a `device` column to `test_cases.csv`. Each row names the device that runs that module:
+
+`test_cases/test_cases.csv`:
+
+```csv
+test_case,test_step,device
+Ava shares a shoe with Ben,Open Birch,ava
+Ava shares a shoe with Ben,Open Birch,ben
+Ava shares a shoe with Ben,Sign In,ava
+Ava shares a shoe with Ben,Sign In,ben
+Ava shares a shoe with Ben,Pick A Shoe,ava
+Ava shares a shoe with Ben,Find The Same Shoe,ben
+```
+
+In a YAML test case, write the step and its device as a pair:
+
+`test_cases/test_cases.yaml`:
+
+```yaml
+Test Cases:
+  - Ava shares a shoe with Ben:
+      - Open Birch: ava
+      - Open Birch: ben
+      - Sign In: ava
+      - Sign In: ben
+      - Pick A Shoe: ava
+      - Find The Same Shoe: ben
+```
+
+The modules do not change. One module runs on any device, so `Sign In` signs Ava in on her phone and Ben in on his. Optics opens every device before the first step, and the devices take turns: a device waits while another runs its steps.
+
+Each step must name a device of the block. A step that names another device, or no device, stops the run before it starts:
+
+```text
+╭──────────────── Cannot start: E0503 ────────────────╮
+│ T: step 'Search My Topic' names device third, and   │
+│ config.yaml has first, second.                      │
+╰─────────────────────────────────────────────────────╯
+```
+
+A project with no `devices` block ignores the `device` column and logs one warning, so an older project with its own `device` column still runs.
+
+## Pass values between devices
+
+All devices share one store of values. A value that one device keeps with `store_as` is `${name}` on every device:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Open Birch,Launch App,https://optics-framework.org/birch/
+Sign In,Enter Text,${email_field},${email}
+Sign In,Enter Text,${password_field},birch-demo
+Sign In,Press Element,Sign in
+Sign In,Assert Presence,Picked for you
+Pick A Shoe,Press Element,Trail Runner 2
+Pick A Shoe,Get Text,${product_name},store_as=shoe
+Find The Same Shoe,Enter Text,${search_field},${shoe}
+Find The Same Shoe,Press Element,${shoe}
+Find The Same Shoe,Press Element,Add to cart
+Find The Same Shoe,Assert Presence,Added to cart
+```
+
+`test_data/elements.csv`:
+
+```csv
+Element_Name,Element_ID
+email_field,//input[@id='email']
+password_field,//input[@id='password']
+search_field,css=#search
+product_name,css=.pinfo h1
+```
+
+- `${email}` is a value of each device, so `Sign In` types `ava@birch.shop` on Ava's phone and `ben@birch.shop` on Ben's.
+- `Pick A Shoe` runs on Ava's phone and keeps the product name as `shoe`. `Find The Same Shoe` runs on Ben's phone and types `${shoe}`, which is `Trail Runner 2`.
+- A device reads its own values first. A step cannot store a name that a device value has: it fails with E0403.
+
+Use this for one-time codes, order numbers, chat messages and anything else that one side makes and the other side must see.
+
+Run the project. Each module line names its device:
+
+```shell
+$ optics execute birch-devices --output plain
+RUNNING  test case "Ava shares a shoe with Ben"
+PASS       module "Open Birch" on ava (2.1s)
+PASS       module "Open Birch" on ben (0.8s)
+PASS       module "Sign In" on ava (3.2s)
+PASS       module "Sign In" on ben (0.3s)
+PASS       module "Pick A Shoe" on ava (0.2s)
+PASS       module "Find The Same Shoe" on ben (0.3s)
+PASS     test case "Ava shares a shoe with Ben" (6.9s)
+```
+
+Here, and in the other examples on this page, the time at the start of each line and the keyword lines are left out.
+
+## Use the block from code and tools
+
+The `devices` block works in every way that you run Optics:
+
+**Python**
+
+`optics.device("ava")` gives the keywords of one device. The devices share one store.
+
+`test_share.py`:
+
+```python
+from optics_framework import Optics
+
+optics = Optics()
+optics.setup_from_file("config.yaml")
+ava, ben = optics.device("ava"), optics.device("ben")
+for phone in (ava, ben):
+    phone.launch_app("https://optics-framework.org/birch/")
+    phone.enter_text("//input[@id='email']", "${email}")
+    phone.enter_text("//input[@id='password']", "birch-demo")
+    phone.press_element("Sign in")
+ava.press_element("Trail Runner 2")
+optics.store_element("shoe", ava.get_text("css=.pinfo h1"))
+ben.enter_text("css=#search", "${shoe}")
+ben.assert_presence("${shoe}")
+optics.quit()
+```
+
+`optics.use_device("ben")` sets the device of the calls that follow it on `optics` itself. With two devices and none chosen, a call on `optics` fails with E0501.
+
+**Robot Framework**
+
+`Use Device` sets the device of the keywords that follow it:
+
+`share.robot`:
+
+```robot
+*** Test Cases ***
+Ava shares a shoe with Ben
+    Use Device    ava
+    Press Element    Trail Runner 2
+    ${shoe}=    Get Text    css=.pinfo h1
+    Store Element    shoe    ${shoe}
+    Use Device    ben
+    Enter Text    css=#search    ${shoe}
+```
+
+**optics live**
+
+`optics live` opens every device of the block. The keywords act on the first one. `/device ben` moves them to Ben's phone. A recording belongs to one device, so save it before you change the device.
+
+`/save` writes the device of each step into the `device` column.
+
+**optics generate**
+
+`optics generate` writes code that runs the devices in turn. The Robot file has a `Use Device` line before each step:
+
+```robot
+Ava shares a shoe with Ben
+    [Setup]    Setup Optics
+    Use Device    ava
+    Open Birch
+    Use Device    ben
+    Open Birch
+```
+
+For a suite with no `device` column, `optics generate --on ava` writes the code for one device.
+
+**HTTP**
+
+One start call of `optics serve` starts a session for each device. The reply gives each device its own `session_id`:
+
+```shell
+$ curl -s -X POST http://127.0.0.1:8000/v1/sessions/start \
+>   -H 'Content-Type: application/json' \
+>   -d '{"elements_sources": ["playwright_find_element", "playwright_page_source", "playwright_screenshot"],
+>        "devices": {
+>          "first":  {"driver_sources": [{"playwright": {"enabled": true}}], "values": {"topic": "Appium"}},
+>          "second": {"driver_sources": [{"playwright": {"enabled": true}}], "values": {"topic": "Selenium"}}}}'
+{"session_id":"1d4ec60b-…","driver_id":null,"status":"created",
+ "devices":{"first":{"session_id":"1d4ec60b-…-first","driver_id":"PLAYWRIGHT_SESSION"},
+            "second":{"session_id":"1d4ec60b-…-second","driver_id":"PLAYWRIGHT_SESSION"}}}
+```
+
+Send each step to the session of its device. A start call with no `devices` gets the same reply as before.
+
+**MCP**
+
+`start_session` takes `devices`: one entry for each device. An entry replaces `driver`, `app`, `url` and `elements_sources` of the call, adds to its `capabilities`, and gives the device its `values`:
+
+```json
+{"driver": "appium", "devices": {
+  "ava": {"capabilities": {"platformName": "Android", "udid": "emulator-5554"}, "values": {"email": "ava@birch.shop"}},
+  "ben": {"capabilities": {"platformName": "iOS", "udid": "5E0A1C2D-…"}, "values": {"email": "ben@birch.shop"}}}}
+```
+
+The agent passes the `session_id` of the device on each call. The steps resource of each session gives one device's steps, and `optics://project-format` shows how to write one suite from them.
+
+## Read the results
+
+- Each line of the run names its device: `module "Pick A Shoe" on ava`.
+- The JUnit report writes the device as `device` on each `<kw>`, on `<failure>` and on `<error>`. A failure message ends with a `Device:` line.
+- A failed test case saves the screenshot and page source of every device: `failure_<test case>_<device>`. You see what Ben's phone showed when Ava's step failed.
+- The end-of-run capture reads each device, and [error detection](https://optics-framework.org/docs/run/error-detection) checks every screen and names the device of each match.
+
+## Check the setup
+
+`optics doctor` checks each device and names it in each row:
+
+```text
+  ✅ first: driver                     playwright enabled
+  ✅ first: playwright settings        required settings present
+  ✅ second: driver                    playwright enabled
+  ✅ second: playwright settings       required settings present
+```
+
+`optics dry_run` checks the steps and the device of each step. On `main` it opens no device, so it needs no phone, server or browser.
+
+## Keep waiting devices awake
+
+While one device runs its steps, the others wait. A device server or farm can end a session that gets no command, often after about 10 minutes. Optics sends a small command to a device that has waited for 240 seconds. Set `OPTICS_DEVICE_IDLE_S` to change the time, or to `0` to send none.
+
+## Take devices from the environment
+
+A CI job or a device farm often chooses the phones at run time. `$from` reads the devices from an environment variable that holds a JSON object of device entries:
+
+`config.yaml`:
+
+```yaml
+devices:
+  $from: $RUN_DEVICES
+```
+
+```shell
+$ export RUN_DEVICES='{"ava": {"driver_sources": [{"appium": {"enabled": true, "url": "http://hub:4723", "capabilities": {"platformName": "Android", "udid": "R58N12ABCDE"}}}]}}'
+$ optics execute birch-tests
+```
+
+An entry in the file replaces the entry of the same name in the variable. Write full paths in the JSON, not `./` paths. `optics execute`, `optics dry_run`, `optics live` and `optics doctor` read `$from`. The Python SDK, `optics generate`, `optics serve` and MCP need the devices written out.
+
+## Give a device its own popup rules
+
+A device can hold its own `popup_rules`. They come before the shared rules, and a device rule replaces a shared rule of the same name. Use this when one phone shows a dialog that the other does not, such as an iOS permission alert:
+
+`config.yaml`:
+
+```yaml
+devices:
+  ben:
+    driver_sources: [...]
+    popup_rules:
+      - name: Allow notifications
+        detect:
+          text_contains: ["Would Like to Send You Notifications"]
+        action:
+          type: alert
+          target: Allow
+```
+
+[Popups](https://optics-framework.org/docs/advanced/popups) explains each field.
+
+## Run one suite on many devices
+
+The `device` column is for a test case that needs several devices at the same time. To run the same suite on each of several devices, to finish sooner or to find device-only bugs, leave the column out and use `optics execute --on`. [Run a suite on many devices](https://optics-framework.org/docs/run/devices) explains it.
+
+## Troubleshooting
+
+| What you see | What it means and what to do |
+|---|---|
+| `E0503` step names device `x`, and config.yaml has … | Correct the `device` cell, or add the device to the block. |
+| `E0503` step names no device | Every step of a project with a `devices` block needs a device. |
+| `driver_sources: … is enabled beside a devices block` | Move the driver into the entry of each device, and disable the one at the top level. |
+| `devices: ava and ben both name udid …` | Two devices point at the same phone. Give each its own `udid`, `serial` or `camera_index`. |
+| `E0403` when a step stores a value | The name is a value of a device. Use another name. |
+| `E0501` Wait For Devices runs only in `optics execute --on` | The meeting keywords are for [pool runs](https://optics-framework.org/docs/run/devices#meet-at-a-point). In a run with a `device` column, the devices already take turns. |
+| A device fails at the start | The run names that device. Run `optics doctor` and fix its rows first. |
+
+## See also
+
+- [Run a suite on many devices](https://optics-framework.org/docs/run/devices): Run the same suite on each device at once, or share the test cases out.
+- [Organise a suite](https://optics-framework.org/docs/create/organise): Setup, teardown and shared modules.
+- [Variables](https://optics-framework.org/docs/advanced/variables): `${name}`, `store_as` and the values that steps keep.
+- [config.yaml reference](https://optics-framework.org/docs/reference/config#devices): Every key of the `devices` block.
+
+---
+
 Source: https://optics-framework.org/docs/elements/
 
 # How Optics finds elements
@@ -3440,6 +4039,8 @@ Elements can hold any value a step needs, not only locators: an email address, a
 To keep a password out of log files, start its value with `@:`, for example `password,@:correct-horse`. Optics masks it as `****` in logs and types it without the prefix. `@:${password}` also works.
 
 Optics also masks a value that `store_as` keeps under a secret name. A secret name contains a word such as `password`, `pin`, `otp`, `secret`, `token` or `key`, for example `api_token` or `myPassword`. The value must have 4 or more characters.
+
+Unreleased: on `main`, a password typed into a web page with Playwright, Selenium or mobile web is not in the page source or the screen elements that Optics gives back.
 
 To put a line break or tab inside a value, write `\n` or `\t`. Write `\\` for a literal backslash.
 
@@ -4003,6 +4604,8 @@ $ optics execute birch-tests --include "shopper can*" --exclude "Shopper can che
 | `--output plain` | Print one line per step instead of the live tree. This is the default when the output is not a terminal, as in CI. `--output jsonl` prints one JSON event per line, and `--output none` prints no progress. |
 | `--include NAME ...` | Run only these test cases. |
 | `--exclude NAME ...` | Skip these test cases. |
+| `--on DEVICE ...` | Unreleased: on `main`. Run the suite on several devices at once. See [Run a suite on many devices](https://optics-framework.org/docs/run/devices). |
+| `--repeat N` | Unreleased: on `main`. Run each test case `N` times and name the likely cause of a flaky one. See [Find flaky tests](https://optics-framework.org/docs/run/flaky). |
 | `--runner pytest` | Run the suite through pytest instead of Optics' own runner. Most projects don't need this. |
 
 To skip the reachability check, for example when the server is behind a proxy the check can't see, set `OPTICS_SKIP_PREFLIGHT=1`.
@@ -4064,6 +4667,7 @@ birch-tests/execution_output/
 | `failed_steps_elements.json` | When a step fails, with `save_captures: true` | See each element on the screen of the failed step, with its label and bounds. |
 | `internal_logs.log`, `execution_logs.log` | With `file_log: true` | Read every attempt Optics made, including which ways of finding an element failed. |
 | `logs.json` | With `json_log: true` | Feed results into your own dashboards. |
+| `<device>/`, `report.html` | Unreleased: on `main`. In a [pool run](https://optics-framework.org/docs/run/devices#read-the-report), each device writes its files to its own folder, and `report.html` shows the test cases by device. In a run of [several devices](https://optics-framework.org/docs/create/devices#read-the-results), the failure and end-of-run files end with `_<device>`. | See which device failed, and what each device showed. |
 | `detected_errors_<id>.json` | When an [error screen](https://optics-framework.org/docs/run/error-detection) was found | See which error definition matched. |
 
 ## Investigate a failure
@@ -4946,6 +5550,316 @@ A suite that passes on your laptop can still be flaky, slow or hard to debug in 
 
 ---
 
+Source: https://optics-framework.org/docs/run/devices
+
+# Run a suite on many devices
+
+> Run the same suite on several devices at once to find the bugs that only some devices have, or share the test cases out to finish sooner.
+
+`optics execute --on` runs one suite on several devices of your `devices` block at the same time. Each device runs every test case, so a bug that only one phone has shows up as a row that passes on one device and fails on another. Add `--split` and the devices share the test cases out instead, so a long suite ends sooner.
+
+Device pools are on the `main` branch of Optics. No release has them yet, so [install from main](https://optics-framework.org/docs/create/devices#install-from-main) first.
+
+## Run on every device at once
+
+The suite needs a [`devices` block](https://optics-framework.org/docs/create/devices#name-your-devices) in `config.yaml`, and its steps name no device: each device runs the whole suite on its own.
+
+The examples on this page run [`birch-shoppers`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-shoppers), a Birch suite for two browsers that look like phones. The [devices playground](https://optics-framework.org/playground/devices) replays a real run of it. Each device opens a different release of Birch:
+
+`config.yaml`:
+
+```yaml
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "Pixel 7"}
+    values:
+      email: ava@birch.shop
+      release: "2.1"
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "iPhone 15"}
+    values:
+      email: ben@birch.shop
+      release: "2.2"
+```
+
+`test_cases/test_cases.csv`:
+
+```csv
+test_case,test_step
+Setup,Open Birch
+Setup,Sign In
+Shopper can add trail runners,Find A Shoe
+Shopper can add trail runners,Add To Cart
+Shoppers see one price,Find A Shoe
+Shoppers see one price,Read The Price
+Shoppers see one price,Agree On The Price
+Shopper can check out,Find A Shoe
+Shopper can check out,Add To Cart
+Shopper can check out,Check Out
+```
+
+`Open Birch` opens `https://optics-framework.org/birch/?release=${release}`, so each device reads its own `release`. Name the devices with `--on`:
+
+```shell
+$ optics execute birch-shoppers --on ava ben
+```
+
+In a terminal, Optics shows one row for each test case and one column for each device:
+
+```terminal
+Test case                       ava         ben
+─────────────────────────────────────────────────────
+Shopper can add trail runners   PASS 0.5s   PASS 0.5s
+Shoppers see one price          PASS 0.2s   PASS 0.3s
+Shopper can check out           PASS 0.8s   FAIL 6.4s
+6 test case runs on 2 devices in 12.0s
+
+Differs by device:
+  "Shopper can check out": PASS on ava; FAIL on ben: 'Order placed' is not on the screen. [E0201]
+
+Report: birch-shoppers/execution_output/report.html
+```
+
+Release 2.2 of Birch signs the shopper out at checkout, so only Ben's checkout fails. **Differs by device** lists each test case that passed on some devices and failed on others: a bug that only some devices have.
+
+- `--on` matches device names as `--include` matches test cases: it ignores case, and `*` and `?` are wildcards. `--on "*"` runs on every device of the block.
+- Each device runs in its own process, with its own Suite Setup and Suite Teardown. Its files go to `execution_output/<device>/`.
+- A device that cannot start, or is lost during the run, is named. Its test cases are errors, and the other devices go on.
+- `--include` and `--exclude` choose the test cases, as in a single run.
+- With `--output plain`, each line names its device: `PASS test case "Shopper can check out" on ava (0.8s)`.
+
+## Share the test cases out
+
+`--split` gives each test case to one device only. Each device takes the next test case when it is free:
+
+```shell
+$ optics execute birch-shoppers --on ava ben --split --output plain
+PASS     test case "Shoppers see one price" on ben (0.2s)
+PASS     test case "Shopper can add trail runners" on ava (0.5s)
+FAIL     test case "Shopper can check out" on ben (6.4s) [E0201]
+3 test case runs on 2 devices in 11.7s (7.1s of test case time)
+```
+
+Only the test case lines are shown here, without the time at the start of each line.
+
+- The longest test cases go first, so no device is left with a long one at the end. Optics takes the times from the last `junit_output.xml`. A test case with no time gets the mean.
+- When a device is lost during a test case, the test case goes back to the queue once, and another device runs it. The report notes that it moved.
+- When the Suite Setup of a device fails, that device takes no more test cases, and the others go on.
+- The run passes when every test case passed, whichever device ran it.
+
+## Read the report
+
+A pool run writes one `junit_output.xml`, with one `<testsuite>` for each device (`birch-shoppers on ava`), and `report.html`:
+
+![The report.html of a pool run on two phones: 11 passed and 1 failed. Differs by device lists Shopper can check out, which passed on ava and failed on ben. A table shows each test case with its result on each device.](https://optics-framework.org/media/docs/devices-pool-report.webp)
+
+`report.html` is one file with nothing to fetch, so it opens from a CI artifact. A failed cell opens the screenshot that its device saved, with a link to the page source. A timeline at the end shows when each device ran each test case.
+
+## Meet at a point
+
+Each device runs at its own speed. Two keywords make devices meet, so that a test can compare them or start them together.
+
+### Wait For Devices
+
+Waits until every device reaches the same point, then all of them go on at the same moment. Use it to start a flow together, such as two shoppers who try to buy the last pair:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Buy The Last Pair,Wait For Devices,ready
+Buy The Last Pair,Press Element,Add to cart
+```
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `point` | | The name of the meeting point. Every device waits at the same name. |
+| `timeout` | `60` | Seconds to wait for the other devices. |
+
+### Check Across Devices
+
+Each device gives a value. Once every device has given it, each device checks all the values against one rule:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Read The Price,Get Text,${price},store_as=price
+Agree On The Price,Check Across Devices,${price},same
+```
+
+| Rule | Passes when |
+|---|---|
+| `same` | Every device has the same value. |
+| `<value>: exactly <n>` | Exactly `n` devices have this value. `Booked: exactly 1` checks that only one device got the last seat. |
+| `<value>: at most <n>` | No more than `n` devices have it. |
+| `<value>: at least <n>` | At least `n` devices have it. |
+
+A `${name}` in the rule takes the value of each device. `${ticket}: exactly 1` checks that every device got a different ticket. A rule that does not hold fails with E0401 and lists each value with its devices: `'same' does not hold: 2.1 on ava; 2.2 on ben.` A rule that is not one of these fails with E0403.
+
+- A device that ended the test case without reaching the point, or was lost, is not waited for.
+- With `--split`, only one device runs each test case, so a meeting goes on at once.
+- Outside a pool run with one device, `Wait For Devices` goes on at once and `Check Across Devices` checks the one value. A run with a `device` column refuses both with E0501, because its devices already take turns.
+
+## Check a pool suite without devices
+
+`optics dry_run --on` checks the suite once for each device that you name, with the values of that device. It opens no device and leases nothing:
+
+```shell
+$ optics dry_run birch-shoppers --on ava ben
+```
+
+## Lease devices from BrowserStack
+
+A device entry can lease phones from BrowserStack App Automate for the run, in place of one phone that you name. The entry needs one enabled Appium driver with the BrowserStack hub URL, and `bstack:options` with the device selector and your credentials:
+
+`config.yaml`:
+
+```yaml
+devices:
+  cloud:
+    lease:
+      provider: browserstack
+      count: 3
+      wait_s: 300
+    driver_sources:
+      - appium:
+          enabled: true
+          url: "https://hub-cloud.browserstack.com/wd/hub"
+          capabilities:
+            platformName: Android
+            appium:app: "bs://<app-id>"
+            bstack:options:
+              deviceName: "Samsung Galaxy S2[0-9].*"
+              osVersion: "1[3-4].0"
+              userName: ${BROWSERSTACK_USERNAME}
+              accessKey: ${BROWSERSTACK_ACCESS_KEY}
+```
+
+```shell
+$ optics execute birch-tests --on cloud --split
+```
+
+- `count` is how many devices the run leases. With more than one, the devices are named `cloud-1`, `cloud-2` and so on. Select the entry by its own name with `--on`.
+- `deviceName` and `osVersion` are BrowserStack's own selectors: the first free device that matches.
+- Optics reads your plan first and asks only for free devices, so your run does not wait in BrowserStack's queue. Other runs on the same account count against the plan.
+- `wait_s` (default `600`) is how long a device may wait for a free slot. Past it, the device fails with E0107.
+- A selector that matches no device that BrowserStack lists fails with E0108 before any session starts.
+- Leases work only with `--on`.
+
+## Stop a run
+
+Press Ctrl+C to stop the run. Each device stops as a single run stops: its running test case is an error, and it ends its session. The pool then writes `junit_output.xml` and `report.html`. A second Ctrl+C also stops the devices that still connect, and a third ends every device at once. The exit code is `130`.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `--on DEVICE ...` | Run the suite on these devices of the `devices` block, at once. |
+| `--split` | With `--on`, share the test cases out across the devices. |
+| `--repeat N` | Run each test case `N` times, shared across the devices. See [Find flaky tests](https://optics-framework.org/docs/run/flaky). |
+| `--include`, `--exclude` | Choose the test cases, as in a single run. |
+| `--output plain` | One line for each step, with its device. `jsonl` prints one JSON event per line. |
+
+`--runner pytest` does not work with `--on`.
+
+## Troubleshooting
+
+| What you see | What it means and what to do |
+|---|---|
+| `E0503` the project has no devices block | `--on` needs a [`devices` block](https://optics-framework.org/docs/create/devices#name-your-devices). |
+| `E0503` the steps name devices | A suite with a `device` column runs its devices in turn, with plain `optics execute`. For `--on`, remove the column. |
+| A test case is an error on one device only | That device was lost or did not start. The report says why. Run `optics doctor` for that device. |
+| `E0107` | No BrowserStack device was free in time. Raise `lease.wait_s`, or run when other runs end. |
+| `E0108` | BrowserStack lists no device that matches `deviceName` and `osVersion`. Widen the selector. |
+| `E0401` in Check Across Devices | The devices gave values that break the rule. The message lists each value with its devices. |
+
+## See also
+
+- [Use several devices in one test](https://optics-framework.org/docs/create/devices): A test case whose steps run on different devices.
+- [Find flaky tests](https://optics-framework.org/docs/run/flaky): Repeat test cases and name the likely cause of a failure.
+- [Run tests in CI](https://optics-framework.org/docs/run/ci): Run a suite on every change.
+- [Read the results](https://optics-framework.org/docs/run/results): The JUnit report and the files of a run.
+
+---
+
+Source: https://optics-framework.org/docs/run/flaky
+
+# Find flaky tests
+
+> Run each test case many times. Optics finds the first step where the runs that pass and the runs that fail part, and names what differed there.
+
+A flaky test passes on one run and fails on the next, with no change to the app or the test. `--repeat` runs each test case many times and compares the runs that passed with the runs that failed. It names what differed: the device, the time a step took, the screen it started from, or a network request that was still open.
+
+Repeat runs are on the `main` branch of Optics. No release has them yet, so [install from main](https://optics-framework.org/docs/create/devices#install-from-main) first.
+
+## Repeat a test case
+
+```shell
+$ optics execute birch-tests --repeat 10 --include "Shopper can check out"
+```
+
+Each test case runs 10 times, as `Shopper can check out [run 1]` to `[run 10]`. Setup and teardown run around each one, as usual. Use `--include` to repeat only the test case that you suspect.
+
+A flaky test case gets one line at the end of the run. It names the step where the passing and failing runs part, and the likely cause. [Repeat across devices](#repeat-across-devices) shows one.
+
+## Repeat across devices
+
+With [`--on`](https://optics-framework.org/docs/run/devices), the repeats are shared across the devices. This finds a test case that fails on one device only:
+
+```shell
+$ optics execute birch-shoppers --on ava ben --repeat 16 --include "Shopper can check out"
+```
+
+The run ends with this line:
+
+```text
+Flaky Shopper can check out · 8/16 failed · step 1 Find A Shoe › Enter Text · likely device, screen state (8/8 failed on ben, 0/8 elsewhere)
+```
+
+![The report.html of a repeat run: Shopper can check out failed 8 of 16 times. Likely causes: device, 8 of 8 failed on ben and 0 of 8 elsewhere; and screen state at Find A Shoe, Enter Text.](https://optics-framework.org/media/docs/devices-flaky-report.webp)
+
+A suite that reaches `Wait For Devices` or `Check Across Devices` cannot repeat under `--on`.
+
+## What Optics compares
+
+During each run, Optics records each step: its time, its result, a fingerprint of the screen before it, and the network requests that were still open (Playwright). It finds the first step where the passing runs and the failing runs part, and compares them there:
+
+| Cause | What differed |
+|---|---|
+| `device` | The failures came from one device more than from the others. |
+| `timing` | The step before the split took longer, or shorter, in the failing runs. |
+| `screen_state` | The failing runs started the step from a different screen. |
+| `network` | A request was still open when the step started in the failing runs. |
+
+A cause is named only when the difference is too large to be chance. Optics tests each cause and corrects for the number of tests (Holm), so with few runs it can say `cause unresolved`. Run more repeats, such as 20, to name a cause.
+
+## Files
+
+A repeat run writes these files to `execution_output/`, beside the [usual ones](https://optics-framework.org/docs/run/results):
+
+| File | What it holds |
+|---|---|
+| `flaky.json` | Each flaky test case: how many runs passed and failed, the step where they part, the named causes and each comparison with its p-value. |
+| `runs.jsonl` | One line for each step of each run: its time, result, screen fingerprint and open requests. |
+| `report.html` | With `--on`: the flaky test cases and their likely causes, then each run of each test case on each device. |
+
+`flaky.json` has `"flaky": []` when every test case passed or failed every time.
+
+## See also
+
+- [Run a suite on many devices](https://optics-framework.org/docs/run/devices): Run the suite on several devices at once.
+- [Read the results](https://optics-framework.org/docs/run/results): The JUnit report and the files of a run.
+- [Troubleshooting](https://optics-framework.org/docs/help/troubleshooting): Common failures and their fixes.
+
+---
+
 Source: https://optics-framework.org/docs/platforms/
 
 # Supported platforms
@@ -4972,6 +5886,8 @@ Optics runs the same tests on phones, TVs, browsers, desktop apps and locked pro
 | Production devices (BLE + camera) | `ble` | `camera_screenshot`, plus OCR or image matching | Taps, types and opens apps through an airhand dongle that the device sees as a Bluetooth keyboard and pointer, and sees the screen through a camera. iOS, Android, macOS, Windows and Linux. Without a camera, position and key keywords still work. |
 
 Enable one driver and the element sources whose names start with that driver's name. The [config.yaml reference](https://optics-framework.org/docs/reference/config) lists every key, and the [engines reference](https://optics-framework.org/docs/reference/engines) lists what each engine installs.
+
+Unreleased: on `main`, one test case can also drive several devices of any of these platforms, such as a phone and a browser. See [Use several devices in one test](https://optics-framework.org/docs/create/devices).
 
 ## Choose a driver for web
 
@@ -9238,11 +10154,15 @@ $ pytest test_generated.py
 
 - **Only the first value of each element** is used. Fallbacks are dropped. Pass a list to keep them: `optics.press_element([ELEMENTS['login_button'], 'Login'])`.
 - **Flow-control keywords** (Run Loop, Condition, Read Data, Evaluate, Invoke API and others) and a few more, such as Select Dropdown Option, aren't converted. Steps that use them are left out of the generated code silently. Check the output against your modules.
-- **`store_as` cells** are passed to the method as plain text, such as `get_text(..., 'store_as=price')`, which breaks the call. Use the return value instead. See [Use Optics from Python](https://optics-framework.org/docs/create/python).
+- **`store_as` cells** are passed to the method as plain text, such as `get_text(..., 'store_as=price')`, which breaks the call. Use the return value instead. See [Use Optics from Python](https://optics-framework.org/docs/create/python). Unreleased: on `main`, a `store_as` cell becomes `optics.store_element('price', lambda: optics.get_text(...))`.
 - **`${name}` inside other text** is written as typed: `'Hi ${first}!'`.
-- **Every `${name}` comes from the elements file.** A suite that sets values during the run, with Evaluate, Date Evaluate or `store_as`, runs as it is with `optics execute`.
+- **Every `${name}` comes from the elements file.** A suite that sets values during the run, with Evaluate, Date Evaluate or `store_as`, runs as it is with `optics execute`. Unreleased: on `main`, the code keeps `${name}` as written, and Optics reads the value when the step runs, also a value that an earlier step stored.
 - **Suite Setup and Suite Teardown** become ordinary tests.
 - **Image templates** are copied only if they're in an `input_templates/` folder at the project's top level.
+
+## Several devices
+
+Unreleased: on `main`. For a project with a [`devices` block](https://optics-framework.org/docs/create/devices), the code runs each step on its device: `pick_a_shoe(optics.device('ava'))` in pytest, and a `Use Device    ava` line before the step in Robot. A value that a step stores on one device is `${name}` on every device. For a suite with no `device` column, `--on ava` writes the code for that one device.
 
 ## See also
 
@@ -11881,7 +12801,7 @@ Good to know:
 - A query that matches nothing fails with "No data found". A missing column fails with error E0403: "Column '<name>' is not in the data." A filter that compares no column also fails with E0403. A missing file or environment variable fails with error E0501.
 - `optics serve` and `optics mcp` refuse a file and `ENV:` with E0501. Send the data in the request instead.
 - **JSON files** can be a list of objects, one per row. If the top level is an object, Optics uses its first list. Nested keys become dotted column names, such as `address.city`.
-- **Environment variables** are stored as they are, such as `ENV:BIRCH_API_TOKEN` giving `abc123`. A value that starts with `{`, `[` or `"` is read as JSON, and one with several lines is read as CSV. A JSON string such as `"abc"` gives `abc`.
+- **Environment variables** are stored as they are, such as `ENV:BIRCH_API_TOKEN` giving `abc123`. A value that starts with `{`, `[` or `"` is read as JSON, and one with several lines is read as CSV. A JSON string such as `"abc"` gives `abc`. Unreleased: on `main`, the query `raw` keeps the value exactly as written: `Read Data,${password},ENV:BIRCH_PASSWORD,raw`. The [builder](https://optics-framework.org/docs/create/builder#secret-values) saves secret values this way.
 - In CSV, wrap a query that contains commas in double quotes: `"tier == 'gold';select=email,password"`.
 - In YAML, quote a filter that contains spaces: `"role == 'admin';select=email"`.
 
@@ -12047,6 +12967,45 @@ Good to know:
 - The top-level key must be `api:`. A file that starts with `apis:` is ignored.
 
 See [Call APIs from a test](https://optics-framework.org/docs/advanced/api-calls) for a full walkthrough.
+
+## Meet across devices
+
+Unreleased: on `main`, not in a release yet. These keywords are for a suite that runs on several devices at once with [`optics execute --on`](https://optics-framework.org/docs/run/devices#meet-at-a-point). A run whose steps name their devices refuses them with E0501, because its devices already take turns.
+
+### Wait For Devices
+
+Waits until every device of the run reaches the same point. Then all of them go on at the same moment.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `point` | Required | The name of the meeting point. Every device waits at the same name. |
+| `timeout` | `60` | Seconds to wait for the other devices. |
+
+```csv
+Buy The Last Pair,Wait For Devices,ready
+```
+
+### Check Across Devices
+
+Checks the value of every device against one rule, once every device has given its value. Add `store_as=name` to keep each value with the devices that had it.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `value` | Required | The value of this device, such as text that a step read. |
+| `rule` | Required | `same`, or `<value>: exactly <n>`, `<value>: at most <n>` or `<value>: at least <n>`. |
+| `timeout` | `60` | Seconds to wait for the other devices. |
+
+```csv
+Agree On The Price,Check Across Devices,${price},same
+Book The Last Seat,Check Across Devices,${status},Booked: exactly 1
+```
+
+Good to know:
+
+- A `${name}` in `rule` takes the value of each device, so `${ticket}: exactly 1` checks that every device got a different ticket.
+- A rule that does not hold fails with E0401 and lists each value: `'same' does not hold: 2.1 on ava; 2.2 on ben.` A rule that is not one of these fails with E0403.
+- A device that ended the test case without reaching the point, or was lost, is not waited for.
+- With one device, or with `--split`, the meeting goes on at once, and Check Across Devices checks the one value.
 
 ## Worked example: sign in as each user
 
@@ -12403,6 +13362,7 @@ optics dry_run <folder> [--runner NAME] [--output auto|tree|plain|jsonl|none]
 | `--runner` | `test_runner` | The runner. Leave the default. |
 | `--output` | `auto` | How the dry run shows progress. See [Choose the output](#choose-the-output). |
 | `--include`, `--exclude` | All test cases | Checks only some test cases. See [Pick test cases](#pick-test-cases). |
+| `--on DEVICE ...` | None | Unreleased: on `main`. Checks the suite once for each of these devices of the [`devices` block](https://optics-framework.org/docs/reference/config#devices), with its values. It opens and leases no device. |
 
 A dry run checks that:
 
@@ -12459,6 +13419,9 @@ optics execute <folder> [--runner NAME] [--output auto|tree|plain|jsonl|none]
 | `--output` | `auto` | How the run shows progress: `auto`, `tree`, `plain`, `jsonl` or `none`. See [Choose the output](#choose-the-output). |
 | `--include` | All test cases | Runs only the test cases with these names. |
 | `--exclude` | None | Skips the test cases with these names. |
+| `--on DEVICE ...` | None | Unreleased: on `main`. Runs the suite on these devices of the [`devices` block](https://optics-framework.org/docs/reference/config#devices), at once. Matching ignores case and accepts `*` and `?`. See [Run a suite on many devices](https://optics-framework.org/docs/run/devices). |
+| `--split` | Off | Unreleased: on `main`. With `--on`, shares the test cases out across the devices. |
+| `--repeat N` | `1` | Unreleased: on `main`. Runs each test case `N` times, shared across the `--on` devices. See [Find flaky tests](https://optics-framework.org/docs/run/flaky). |
 
 ### Choose the output
 
@@ -12614,7 +13577,7 @@ Type a keyword with its parameters, for example `press_element ${sign_in}` or `e
 | Command | What it does |
 |---|---|
 | `/save <test_case> <module>` | Saves the steps you've run since the last save as a module and a test case in CSV. Names can't contain spaces. |
-| `/device [id]` | Lists connected Android and iOS devices, or switches to one. Appium only. |
+| `/device [id]` | Lists connected Android and iOS devices, or switches to one. Appium only. Unreleased: on `main`, with a [`devices` block](https://optics-framework.org/docs/create/devices#use-the-block-from-code-and-tools) it switches to a device of the block, on any driver. |
 | `/elements` | Shows the named elements in the project. |
 | `/screenshot` | Saves a screenshot to `screenshots/` in the project. |
 | `/help` | Shows help. |
@@ -12696,6 +13659,7 @@ optics generate <folder> [--framework pytest|robot] [--output FILE]
 | `folder` | Required | The project folder. |
 | `--framework` | `pytest` | `pytest` or `robot`. |
 | `--output` | `test_generated.py` or `test_generated.robot` | A file name, not a path. The file always goes in `<folder>/generated/Tests/`. |
+| `--on DEVICE` | None | Unreleased: on `main`. Writes the code that runs a suite with no `device` column on this device of the `devices` block. |
 
 It writes:
 
@@ -12812,6 +13776,10 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | `OPTICS_MCP_CALL_TIMEOUT_S` | `mcp` | Seconds that one tool call can take. Default `100`. |
 | `OPTICS_CORS_ORIGINS` | `serve` | Web origins that can call the server, separated by commas. Empty by default, so no web page can call it. `*` stops the server with E0501. |
 | `OPTICS_ALLOWED_HOSTS` | `serve`, `mcp` over HTTP | Host names that the server answers in addition to loopback names, separated by commas. When set, the check applies on any address. Other hosts get `421`. |
+| `OPTICS_DEVICE_IDLE_S` | `execute`, `live`, `serve` | Unreleased: on `main`. Seconds before Optics sends a small command to a device that waits for its turn, so its server keeps the session. Default `240`. `0` sends none. |
+| `OPTICS_SERVE_CLIENT_IDLE_S` | `serve` | Unreleased: on `main`. Seconds with no request after which `optics serve` stops keeping a client's devices awake. Default `900`. `0` keeps them awake. |
+| `OPTICS_API_TOKEN` | `serve` | A token that every request but `/` and `/health` must send as `Authorization: Bearer <token>`. None by default. |
+| `OPTICS_API_TOKENS` | `serve` | Unreleased: on `main`. One `name:token` pair for each caller, separated by commas, in place of `OPTICS_API_TOKEN`. A caller then sees only the sessions it started. |
 | `OPTICS_EVENT_DRAIN_TIMEOUT_S` | `execute`, `serve` | Seconds to wait for events to flush at the end of a run. Default `2.0`. Raise it if `junit_output.xml` is cut short on long runs. |
 | `PLAYWRIGHT_BROWSERS_PATH` | `doctor`, Playwright | Where Playwright browsers are installed. |
 | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Gemini | API key for the Gemini Developer API. `capabilities.api_key` in config.yaml wins over it. |
@@ -12943,6 +13911,7 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `save_captures` | `true` | Whether Optics writes screenshots of steps and captures. See [save_captures](#save-captures). |
 | `halt_duration` | `0.1` | Seconds to wait after a keyword fails every fallback. It isn't a pause between steps. |
 | `event_attributes_json` | None | Path to a JSON file of event attributes, for example `./creds/event_attributes.json`. When it includes an `eventUrl`, events you label with `event_name` are sent there at the end of the session. See [Event attributes file](https://optics-framework.org/docs/contribute/events#event-attributes-file) for the format. |
+| `devices` | None | Unreleased: on `main`, not in a release yet. Named devices, each with its own driver and values. See [devices](#devices). |
 | `project_path` | The project folder | The CLI always sets this to the folder you pass, so leave it out. It only matters for the Python SDK. |
 
 **Note:**
@@ -13533,6 +14502,45 @@ A frame must arrive within 15 seconds. An HTTP reply or a TCP frame larger than 
 `usb_screenshot` reads the screen of a phone on USB and does no taps. See [Screen over USB](https://optics-framework.org/docs/platforms/production#screen-over-usb).
 
 There is no UI tree over Bluetooth, so XPath and UI-tree text do not work. Use text that OCR can read, or image templates. A project with `elements_sources: []` uses positions and keys only.
+
+## devices
+
+Unreleased: on `main`, not in a release yet. Names the devices of a test that uses several devices, or of a [pool run](https://optics-framework.org/docs/run/devices). See [Use several devices in one test](https://optics-framework.org/docs/create/devices).
+
+```yaml
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, device: "Pixel 7"}
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, device: "iPhone 15"}
+    values:
+      email: ben@birch.shop
+```
+
+Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot differ only by case or by a `-`. Each entry takes these keys, and no other:
+
+| Key | Default | What it does |
+|---|---|---|
+| `driver_sources` | Required | The driver of this device. One must be enabled. |
+| `elements_sources` | The top-level list | Element sources for this device. |
+| `text_detection`, `image_detection`, `llm_models`, `permissions` | The top-level value | The same keys as at the top level, for this device only. |
+| `popup_rules` | None | Rules for this device. They come before the top-level rules, and replace a top-level rule of the same name. |
+| `values` | None | Text values that this device reads as `${name}`. Write numbers in quotes. |
+| `lease` | None | Lease the devices of this entry from a provider. See [Lease devices from BrowserStack](https://optics-framework.org/docs/run/devices#lease-devices-from-browserstack). |
+
+`lease` takes `provider` (`browserstack`), `count` (default `1`, at most `100`), `wait_s` (default `600`) and `api`, the provider's API when it is not the default.
+
+- With a `devices` block, no driver can be enabled at the top level.
+- Two devices cannot use the same phone, dongle or camera: the same `udid`, `serial`, `port`, `camera_index` or camera `url`.
+- `devices: {$from: $NAME}` reads the entries from an environment variable that holds JSON. Entries in the file replace entries of the same name. See [Take devices from the environment](https://optics-framework.org/docs/create/devices#take-devices-from-the-environment).
 
 ## include and exclude
 
@@ -14568,6 +15576,7 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 | `llm_provider` | `OPTICS_LLM_PROVIDER`, else `gemini` | The LLM engine for self-heal: `gemini`, `openai` or `anthropic`. |
 | `llm_model` | `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini | The model for self-heal. `openai` and `anthropic` need one. |
 | `strict_element_match` | false | Accepts only exact text matches. |
+| `devices` | `{}` | Unreleased: on `main`. One session for each entry, such as `{"ava": {...}, "ben": {...}}`. An entry can set `driver`, `app`, `url`, `elements_sources` and `values`, which replace those of the call, and `capabilities`, which add to the call's. The reply gives the `session_id` of each device. Pass it on every call. A value that `store_as` keeps on one device is `${name}` on each of them. See [Use the block from code and tools](https://optics-framework.org/docs/create/devices#use-the-block-from-code-and-tools). |
 
 The reply starts with the session id and the driver. Over `http`, the first line also gives the idle lease, such as `· idle lease 900 s`. When a newer Optics release is out, the first `start_session` reply of the server adds the line ``Tell the user once: Optics <newest> is out (you have 1.11.5). Run `optics upgrade`.`` When the driver does not support some keywords, the next line names them. With `app`, the reply then opens the app and shows the first screen. This is the reply to `{"driver": "playwright", "app": "https://example.com", "capabilities": {"headless": true}}`:
 
@@ -15122,6 +16131,9 @@ The server does not read config.yaml or the test files of your project. Each ses
 | `GET` | `/v1/sessions/{id}/screen_elements` | A screenshot and its elements from the same frame. `data` is `{"screenshot", "elements"}` directly, not under `result`. |
 | `GET` | `/v1/sessions/{id}/events` | A stream of keyword events. See [Streams](#streams). |
 | `GET` | `/v1/sessions/{id}/workspace/stream` | A stream of screenshots and elements whenever the screen changes. See [Streams](#streams). |
+| `POST` | `/v1/sessions/{id}/locators` | Unreleased: on `main`. Measures every locator of one element on several looks at the screen. See [Check locators](#check-locators). |
+| `POST` | `/v1/project/edits` | Unreleased: on `main`. Takes the text of project files and the steps, elements and test case steps to add. Returns only the files that change, or `400` with E0501 when a change would alter what the files hold. At most 5 MB. |
+| `GET` | `/builder` | Unreleased: on `main`. The [test builder](https://optics-framework.org/docs/create/builder) page. |
 | `GET` | `/v1/keywords` | Every keyword, including flow control. See [Keyword list](#keyword-list). |
 | `DELETE` | `/v1/sessions/{id}/stop` | Closes the app and ends the session. Returns `{"status": "terminated"}`. |
 
@@ -15286,6 +16298,7 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
 | `elements_csv` | string | Elements as CSV text, with the `Element_Name` and `Element_ID` columns, that the modules use. |
 | `permissions` | object | Android permissions to set as the session starts, such as `{"camera": "allow"}`. See [permissions](https://optics-framework.org/docs/reference/config#permissions). |
+| `devices` | object | Unreleased: on `main`. One session for each device, as in a [`devices` block](https://optics-framework.org/docs/reference/config#devices): `{"ava": {"driver_sources": [...], "values": {...}}}`. The reply adds `devices: {"ava": {"session_id": "<id>-ava", "driver_id"}}`. Send each step to the session of its device. |
 | `appium_url`, `appium_config` | | Deprecated. Use `driver_sources`. |
 
 Engine names are the same as in [config.yaml](https://optics-framework.org/docs/reference/config#engine-lists). LLM credentials never go in the request, and neither does the server the `openai` engine calls. Set them in the server's environment (`OPENAI_BASE_URL` for the server). A session cannot set `api_key_env` or the `anthropic` `platform`, so each engine reads its default variables, such as `GEMINI_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, and Claude runs on the Claude API. See [Environment variables](https://optics-framework.org/docs/reference/cli#environment-variables).
@@ -15461,10 +16474,24 @@ $ curl -s -X DELETE http://127.0.0.1:8000/v1/sessions/$SID/stop
 
 Optics writes `junit_output.xml` for the session to the temporary folder of the session. The server deletes the folder when the session stops.
 
+## Check locators
+
+Unreleased: on `main`, not in a release yet. `POST /v1/sessions/{id}/locators` picks one element and measures every locator that can find it: its attributes, text, class, the source's XPath, and OCR text and an image where those engines are set up. The [builder](https://optics-framework.org/docs/create/builder#check-locators-over-http) shows a reply.
+
+| Field | Default | What it does |
+|---|---|---|
+| `at`, `locator` or `element` | Required, exactly one | The element: a point `[x, y]` in window coordinates, a locator, or an element name of the session. |
+| `looks` | `["reread", "scroll"]` | How to look at the screen again: `reread`, `scroll`, `viewport` (`{"name": "viewport", "size": [390, 844]}`), `color_scheme` or `reload`. At most 16. |
+| `timeout_s` | `30` | Seconds for all the looks. A look that starts after it is `not_checked`. |
+| `secret` | `false` | Treats the element as a secret field: no label, and no text, OCR or image locator. |
+
+Each candidate in the reply has `survived` (looks on which it found the same element), `checked` and `broke_on`. `order` lists the candidates from best to worst.
+
 ## Limits
 
 - Sessions live in memory. `optics live` and `optics mcp` cannot see them. When the server stops, it ends every session and closes its drivers.
-- There's no record or save endpoint. Write the steps you ran into [project files](https://optics-framework.org/docs/reference/files) to replay them with `optics execute`.
+- There's no record or save endpoint. Write the steps you ran into [project files](https://optics-framework.org/docs/reference/files) to replay them with `optics execute`. Unreleased: on `main`, `POST /v1/project/edits` adds steps to file text that you send.
+- Unreleased: on `main`, the requests of one session run one at a time, in the order they come.
 - Error detection doesn't run over HTTP.
 - A `ble` session names the dongle by its `serial`, never by `port`. The `serial` must be a plugged-in airhand dongle, or the session fails with E0501: `ble: no plugged-in airhand dongle has the serial <serial>`.
 - A `camera_screenshot` source reads only the camera that the server sets in `WEBCAM_SCREENSHOT_URL`. A `url` or a `camera_index` in the request is refused with E0501. See [Test production devices](https://optics-framework.org/docs/platforms/production).
@@ -15521,6 +16548,8 @@ Not every failure has a code. See [Messages without a code](#messages-without-a-
 | `E0104` | **The driver configuration is incomplete.** A required driver setting is missing or wrong: empty Appium `capabilities`, no `platformName`, an unsupported `platformName`, or no server `url`. Also raised when `Press Keycode` gets a remote key name that a Samsung or LG TV does not know (`Unknown remote key '<name>' for <TV>. Known keys: ...`). The message lists the names that work. Also raised when `Get App Version` gets a name that is not an Android package name, such as `com.example.app`. Also raised when a desktop session has neither `app` nor `appName` (`A Mac session needs its app when it starts`). | Fill in the driver settings in [config.yaml](https://optics-framework.org/docs/reference/config#examples-by-platform). `platformName` must be `Android`, `iOS`, `TizenTV`, `LGTV`, `Mac`, `Linux` or `Windows`. On a desktop, set `app` or `appName`: see [Desktop](https://optics-framework.org/docs/platforms/desktop#write-config-yaml). For a TV key, use a name from [Move around with remote keys](https://optics-framework.org/docs/platforms/tv#move-around-with-remote-keys). |
 | `E0105` | **This keyword does not work on this platform.** You used a keyword on a Samsung or LG TV that needs a touch screen: a coordinate tap, a swipe, a scroll, `Select Dropdown Option`, the `checked` state of `Is Element`, typing without an element, or `Go Back`. Also raised by `Enter Text` with a special key that an app keyboard does not have, such as `<tab>`. Also raised by `Go Back` on a driver without it (`'go_back' is not supported by the <Driver> driver.`) and by a special key that Playwright cannot map. On a desktop, raised by `Go Back`, `Get App Version` and phone keys such as `<back>` (`'go_back' is not supported on Mac. Supported here: android, ios.`). On the BLE driver, raised by `Get App Version`, `Execute Script`, `Go Back` on iOS and the `power` and `camera` keys (`'<keyword>' is not supported by the BLEDriver driver.`). | On a desktop, press the app's key combination with `Press Keycode`: see [Keywords that differ on a desktop](https://optics-framework.org/docs/platforms/desktop#keywords-that-differ-on-a-desktop). On a TV, move the focus with `Press Element`, or press a remote key with `Press Keycode`, such as `UP`, `DOWN`, `ENTER` or `BACK`. See [Test TV apps](https://optics-framework.org/docs/platforms/tv#keywords-that-fail-on-tizen-and-webos). On the BLE driver, see [What works and what does not](https://optics-framework.org/docs/platforms/production#what-works-and-what-does-not). |
 | `E0106` | **The driver session ended.** The Appium or Selenium server dropped the session, for example after a timeout, a device disconnect or a server restart. A refused connection to the server in the middle of a run also counts. Optics doesn't reconnect. Also raised when Appium cannot go back to the app after it read a web page. In `optics execute`, a keyword with this error ends as `ERROR`, not `FAIL`, and its test case does the same. | Run the tests again. Over HTTP or MCP, end the session and start a new one. If it keeps happening, raise `newCommandTimeout` in the capabilities. |
+| `E0107` | **No device of the provider was free in time.** Unreleased: on `main`. A [BrowserStack lease](https://optics-framework.org/docs/run/devices#lease-devices-from-browserstack) waited longer than `lease.wait_s` for a free device. Other runs on the account use the plan's parallel sessions. | Raise `lease.wait_s` in config.yaml, or run when the other runs end. |
+| `E0108` | **The provider has no device that the entry asks for.** Unreleased: on `main`. BrowserStack lists no device that matches `deviceName` and `osVersion` of the entry. Optics checks this before it starts a session. | Widen the device selector of the entry in config.yaml to devices that BrowserStack lists. |
 
 ## E02: Elements
 
@@ -16359,6 +17388,14 @@ A driver is the engine that controls the target: Appium for phones, TVs and desk
 ### Dry run
 
 A dry run, started with `optics dry_run`, checks a project for unknown keywords, missing modules, wrong keyword parameters and undefined variables without tapping or typing anything. It does not check locators, the app or the device. Run one before every commit. See [`optics dry_run`](https://optics-framework.org/docs/reference/cli#optics-dry-run).
+
+### Devices block
+
+Unreleased: on `main`. A `devices` block in `config.yaml` names several devices, each with its own driver and values. A test case names the device of each step in a `device` column, and the devices share one store of values. See [Use several devices in one test](https://optics-framework.org/docs/create/devices).
+
+### Device pool
+
+Unreleased: on `main`. A run with `optics execute --on` that runs one suite on several devices of the `devices` block at once, or shares the test cases out with `--split`. See [Run a suite on many devices](https://optics-framework.org/docs/run/devices).
 
 ## E
 

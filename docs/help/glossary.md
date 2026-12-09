@@ -60,6 +60,14 @@ A driver is the engine that controls the target: Appium for phones, TVs and desk
 
 A dry run, started with `optics dry_run`, checks a project for unknown keywords, missing modules, wrong keyword parameters and undefined variables without tapping or typing anything. It does not check locators, the app or the device. Run one before every commit. See [`optics dry_run`](https://optics-framework.org/docs/reference/cli#optics-dry-run).
 
+### Devices block
+
+Unreleased: on `main`. A `devices` block in `config.yaml` names several devices, each with its own driver and values. A test case names the device of each step in a `device` column, and the devices share one store of values. See [Use several devices in one test](https://optics-framework.org/docs/create/devices).
+
+### Device pool
+
+Unreleased: on `main`. A run with `optics execute --on` that runs one suite on several devices of the `devices` block at once, or shares the test cases out with `--split`. See [Run a suite on many devices](https://optics-framework.org/docs/run/devices).
+
 ## E
 
 ### Element

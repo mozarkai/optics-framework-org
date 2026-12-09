@@ -224,6 +224,23 @@ Good to know:
 - `Condition` and `Run Loop` run modules that you define with `Add Module`. `Add Module` takes a list of `(keyword, [values])` pairs. Here, `BuiltIn.Evaluate` builds that list. A plain `Evaluate` or `Sleep` runs the Optics keyword.
 - `Read Data`, `Evaluate` and `Date Evaluate` return their value. Add `store_as=name` to keep it as `${name}` for later Optics steps. `Invoke API` takes `collection.api`.
 
+## Use several devices
+
+Unreleased: on `main`. With a `devices` block in the config, `Use Device` sets the device of the keywords that follow it:
+
+```robot
+*** Test Cases ***
+Ava shares a shoe with Ben
+    Use Device    ava
+    Press Element    Trail Runner 2
+    ${shoe}=    Get Text    css=.pinfo h1
+    Store Element    shoe    ${shoe}
+    Use Device    ben
+    Enter Text    css=#search    ${shoe}
+```
+
+See [Use several devices in one test](https://optics-framework.org/docs/create/devices).
+
 ## Organize suites
 
 Put shared steps in a resource file and import it in each suite:

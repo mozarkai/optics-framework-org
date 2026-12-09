@@ -399,6 +399,7 @@ kbd { font-size: .8em; padding: .1em .45em; border: 1px solid var(--line-2); bor
 .play-tabs a { padding: 12px 0; border-bottom: 2px solid transparent; color: var(--ink-2); text-decoration: none; }
 .play-tabs a:hover { color: var(--ink); }
 .play-tabs a[aria-current="page"] { border-bottom-color: var(--ink); color: var(--ink); }
+.play-tab-status { margin-left: 8px; padding: 2px 5px; border: 1px solid var(--line-2); font-size: .625rem; color: var(--ink-3); vertical-align: 1px; }
 .page .wild { margin-top: clamp(40px, 5vw, 64px); }
 .band-more { margin-top: 24px; }
 .run-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gutter); margin-top: clamp(40px, 5vw, 64px); }

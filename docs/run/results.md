@@ -33,6 +33,7 @@ birch-tests/execution_output/
 | `failed_steps_elements.json` | When a step fails, with `save_captures: true` | See each element on the screen of the failed step, with its label and bounds. |
 | `internal_logs.log`, `execution_logs.log` | With `file_log: true` | Read every attempt Optics made, including which ways of finding an element failed. |
 | `logs.json` | With `json_log: true` | Feed results into your own dashboards. |
+| `<device>/`, `report.html` | Unreleased: on `main`. In a [pool run](https://optics-framework.org/docs/run/devices#read-the-report), each device writes its files to its own folder, and `report.html` shows the test cases by device. In a run of [several devices](https://optics-framework.org/docs/create/devices#read-the-results), the failure and end-of-run files end with `_<device>`. | See which device failed, and what each device showed. |
 | `detected_errors_<id>.json` | When an [error screen](https://optics-framework.org/docs/run/error-detection) was found | See which error definition matched. |
 
 ## Investigate a failure

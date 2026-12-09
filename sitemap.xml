@@ -57,6 +57,10 @@
     <lastmod>2026-11-20</lastmod>
   </url>
   <url>
+    <loc>https://optics-framework.org/playground/devices</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://optics-framework.org/playground/explain</loc>
     <lastmod>2026-11-18</lastmod>
   </url>
@@ -86,7 +90,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/get-started/examples</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/get-started/first-test</loc>
@@ -102,7 +106,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/write</loc>
@@ -110,7 +114,11 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/record</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://optics-framework.org/docs/create/builder</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/describe</loc>
@@ -122,11 +130,11 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/python</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/robot</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/organise</loc>
@@ -137,12 +145,16 @@
     <lastmod>2026-11-06</lastmod>
   </url>
   <url>
+    <loc>https://optics-framework.org/docs/create/devices</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://optics-framework.org/docs/elements/</loc>
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/elements/define</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/elements/text-and-images</loc>
@@ -158,11 +170,11 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/run/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/run/results</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/run/error-detection</loc>
@@ -177,8 +189,16 @@
     <lastmod>2026-11-20</lastmod>
   </url>
   <url>
+    <loc>https://optics-framework.org/docs/run/devices</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://optics-framework.org/docs/run/flaky</loc>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
     <loc>https://optics-framework.org/docs/platforms/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/platforms/android</loc>
@@ -246,7 +266,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/advanced/generate</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/guides/</loc>
@@ -306,15 +326,15 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/keywords/flow</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/cli</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/config</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/files</loc>
@@ -326,15 +346,15 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/mcp</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/http-api</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/errors</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/contribute/</loc>
@@ -414,6 +434,6 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/help/glossary</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>

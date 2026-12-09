@@ -86,6 +86,8 @@ $ optics execute birch-tests --include "shopper can*" --exclude "Shopper can che
 | `--output plain` | Print one line per step instead of the live tree. This is the default when the output is not a terminal, as in CI. `--output jsonl` prints one JSON event per line, and `--output none` prints no progress. |
 | `--include NAME ...` | Run only these test cases. |
 | `--exclude NAME ...` | Skip these test cases. |
+| `--on DEVICE ...` | Unreleased: on `main`. Run the suite on several devices at once. See [Run a suite on many devices](https://optics-framework.org/docs/run/devices). |
+| `--repeat N` | Unreleased: on `main`. Run each test case `N` times and name the likely cause of a flaky one. See [Find flaky tests](https://optics-framework.org/docs/run/flaky). |
 | `--runner pytest` | Run the suite through pytest instead of Optics' own runner. Most projects don't need this. |
 
 To skip the reachability check, for example when the server is behind a proxy the check can't see, set `OPTICS_SKIP_PREFLIGHT=1`.
