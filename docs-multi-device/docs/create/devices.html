@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use several devices in one test · Optics Framework docs</title>
+  <meta name="description" content="Test apps with two sides, such as a rider and a driver, a buyer and a seller, or a phone and a TV, in one Optics test case. Name the devices in config.yaml, say which device runs each step, and pass values from one device to another.">
+  <meta name="ai-summary" content="Test apps with two sides, such as a rider and a driver, a buyer and a seller, or a phone and a TV, in one Optics test case. Name the devices in config.yaml, say which device runs each step, and pass values from one device to another.">
+  <link rel="canonical" href="https://optics-framework.org/docs/create/devices">
+  <link rel="alternate" type="text/markdown" href="devices.md" title="This page as Markdown">
+  <meta property="og:title" content="Use several devices in one test · Optics Framework docs">
+  <meta property="og:description" content="Test apps with two sides, such as a rider and a driver, a buyer and a seller, or a phone and a TV, in one Optics test case. Name the devices in config.yaml, say which device runs each step, and pass values from one device to another.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=c548e0b52e">
+  <link rel="stylesheet" href="../../docs.css?v=0239e8697c">
+  <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
+</head>
+<body class="docs " data-docs-root="../../docs/"><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav docs-nav">
+    <div class="docs-bar">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="../../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <a class="docs-label" href="../../docs/">Docs</a>
+      <button class="search-open" type="button" aria-haspopup="dialog" aria-label="Search the docs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span class="search-ph">Search the docs</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+      <div class="nav-actions">
+        <a class="nav-text" href="https://github.com/mozarkai/optics-framework">GitHub</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="dtabs" aria-label="Documentation sections"><a class="dtab" href="../../docs/get-started/">Get started</a><a class="dtab on" href="../../docs/create/" aria-current="true">Create tests</a><a class="dtab" href="../../docs/elements/">Find elements</a><a class="dtab" href="../../docs/run/">Run and report</a><a class="dtab" href="../../docs/platforms/">Platforms</a><a class="dtab" href="../../docs/advanced/">Advanced</a><a class="dtab" href="../../docs/guides/">Guides</a><a class="dtab" href="../../docs/reference/">Reference</a><a class="dtab" href="../../docs/contribute/">Contribute</a><a class="dtab" href="../../docs/help/">Help</a></nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <div class="sidebar-inner"><div class="side-section" data-section="get-started"><p class="side-title">Get started</p><ul><li><a href="../../docs/get-started/">Overview</a></li><li><a href="../../docs/get-started/quickstart">Quickstart</a></li><li><a href="../../docs/get-started/install">Install</a></li><li><a href="../../docs/get-started/examples">Examples</a></li></ul><p class="side-group">Learn the basics</p><ul><li><a href="../../docs/get-started/first-test">Write your first test</a></li><li><a href="../../docs/get-started/concepts">Core concepts</a></li><li><a href="../../docs/get-started/next-steps">Next steps</a></li></ul></div><div class="side-section open" data-section="create"><p class="side-title">Create tests</p><ul><li><a href="../../docs/create/">Overview</a></li></ul><p class="side-group">No code</p><ul><li><a href="../../docs/create/write">Write it</a></li><li><a href="../../docs/create/record">Record it</a></li><li><a href="../../docs/create/builder">Builder<span class="side-status">Unreleased</span></a></li><li><a href="../../docs/create/describe">Describe it</a></li></ul><p class="side-group">With an AI agent</p><ul><li><a href="../../docs/create/agent">Delegate it</a></li></ul><p class="side-group">In code</p><ul><li><a href="../../docs/create/python">Python</a></li><li><a href="../../docs/create/robot">Robot Framework</a></li></ul><p class="side-group">Organise a suite</p><ul><li><a href="../../docs/create/organise">Organise a suite</a></li><li><a href="../../docs/create/yaml">YAML format</a></li><li><a href="../../docs/create/devices" aria-current="page">Several devices<span class="side-status">Unreleased</span></a></li></ul></div><div class="side-section" data-section="elements"><p class="side-title">Find elements</p><ul><li><a href="../../docs/elements/">Overview</a></li><li><a href="../../docs/elements/define">Define elements</a></li></ul><p class="side-group">When the UI tree is not enough</p><ul><li><a href="../../docs/elements/text-and-images">Text and images</a></li><li><a href="../../docs/elements/area-of-interest">Area of interest</a></li><li><a href="../../docs/elements/self-heal">AI self-heal</a></li></ul></div><div class="side-section" data-section="run"><p class="side-title">Run and report</p><ul><li><a href="../../docs/run/">Overview</a></li><li><a href="../../docs/run/results">Results</a></li><li><a href="../../docs/run/error-detection">Error detection</a></li></ul><p class="side-group">Run every day</p><ul><li><a href="../../docs/run/ci">Run tests in CI</a></li><li><a href="../../docs/run/checklist">Readiness checklist</a></li></ul><p class="side-group">Many devices</p><ul><li><a href="../../docs/run/devices">Many devices<span class="side-status">Unreleased</span></a></li><li><a href="../../docs/run/flaky">Flaky tests<span class="side-status">Unreleased</span></a></li></ul></div><div class="side-section" data-section="platforms"><p class="side-title">Platforms</p><ul><li><a href="../../docs/platforms/">Overview</a></li></ul><p class="side-group">Targets</p><ul><li><a href="../../docs/platforms/android">Android</a></li><li><a href="../../docs/platforms/ios">iOS</a></li><li><a href="../../docs/platforms/web">Web</a></li><li><a href="../../docs/platforms/mobile-web">Mobile web</a></li><li><a href="../../docs/platforms/tv">TV</a></li><li><a href="../../docs/platforms/desktop">Desktop</a></li><li><a href="../../docs/platforms/electron">Electron</a></li><li><a href="../../docs/platforms/mainframe">Mainframe<span class="side-status">Unreleased</span></a></li><li><a href="../../docs/platforms/production">Production devices</a></li></ul></div><div class="side-section" data-section="advanced"><p class="side-title">Advanced</p><ul><li><a href="../../docs/advanced/">Overview</a></li></ul><p class="side-group">Logic and data</p><ul><li><a href="../../docs/advanced/variables">Variables</a></li><li><a href="../../docs/advanced/data-driven">Data-driven tests</a></li><li><a href="../../docs/advanced/conditions">Conditions and loops</a></li><li><a href="../../docs/advanced/popups">Popups</a></li><li><a href="../../docs/advanced/api-calls">Call APIs</a></li></ul><p class="side-group">Integrate</p><ul><li><a href="../../docs/advanced/http-api">HTTP API</a></li><li><a href="../../docs/advanced/generate">Generate code</a></li></ul></div><div class="side-section" data-section="guides"><p class="side-title">Guides</p><ul><li><a href="../../docs/guides/">Overview</a></li></ul><p class="side-group">Task guides</p><ul><li><a href="../../docs/guides/smart-tv-apps">Smart TV apps</a></li><li><a href="../../docs/guides/desktop-apps">Desktop apps</a></li><li><a href="../../docs/guides/protected-apps">Apps that block screenshots</a></li><li><a href="../../docs/guides/ai-agent-phone">AI agent on a phone</a></li></ul><p class="side-group">Compare</p><ul><li><a href="../../docs/guides/appium-alternatives">Appium alternatives</a></li><li><a href="../../docs/guides/best-open-source-mobile-test-frameworks">Best open-source frameworks</a></li><li><a href="../../docs/guides/optics-vs-maestro">Optics vs Maestro</a></li><li><a href="../../docs/guides/optics-and-appium">Optics and Appium</a></li></ul></div><div class="side-section" data-section="reference"><p class="side-title">Reference</p><ul><li><a href="../../docs/reference/">Reference</a></li></ul><p class="side-group">Keywords</p><ul><li><a href="../../docs/reference/keywords/">Keywords</a></li><li><a href="../../docs/reference/keywords/app">App management</a></li><li><a href="../../docs/reference/keywords/actions">Actions</a></li><li><a href="../../docs/reference/keywords/verification">Verification</a></li><li><a href="../../docs/reference/keywords/flow">Flow control</a></li></ul><p class="side-group">Tools and files</p><ul><li><a href="../../docs/reference/cli">CLI</a></li><li><a href="../../docs/reference/config">config.yaml</a></li><li><a href="../../docs/reference/files">Project files</a></li><li><a href="../../docs/reference/engines">Engines and extras</a></li><li><a href="../../docs/reference/mcp">MCP server reference</a></li><li><a href="../../docs/reference/http-api">HTTP API reference</a></li><li><a href="../../docs/reference/errors">Error codes</a></li></ul></div><div class="side-section" data-section="contribute"><p class="side-title">Contribute</p><ul><li><a href="../../docs/contribute/">Overview</a></li><li><a href="../../docs/contribute/setup">Development setup</a></li></ul><p class="side-group">How Optics is built</p><ul><li><a href="../../docs/contribute/architecture">Architecture</a></li><li><a href="../../docs/contribute/components">Components</a></li><li><a href="../../docs/contribute/engines">Engines</a></li><li><a href="../../docs/contribute/strategies">Strategies</a></li><li><a href="../../docs/contribute/execution">Execution</a></li><li><a href="../../docs/contribute/events">Event system</a></li><li><a href="../../docs/contribute/errors">Error handling</a></li><li><a href="../../docs/contribute/logging">Logging</a></li></ul><p class="side-group">Entry points</p><ul><li><a href="../../docs/contribute/cli-layer">CLI layer</a></li><li><a href="../../docs/contribute/api-layer">REST API layer</a></li><li><a href="../../docs/contribute/library-layer">Python library layer</a></li></ul><p class="side-group">Change Optics</p><ul><li><a href="../../docs/contribute/extending">Extend Optics</a></li><li><a href="../../docs/contribute/decisions">Decisions</a></li><li><a href="../../docs/contribute/roadmap">Help wanted</a></li></ul></div><div class="side-section" data-section="help"><p class="side-title">Help</p><ul><li><a href="../../docs/help/">Overview</a></li><li><a href="../../docs/help/troubleshooting">Troubleshooting</a></li><li><a href="../../docs/help/faq">FAQ</a></li><li><a href="../../docs/help/glossary">Glossary</a></li></ul></div></div>
+    </aside>
+    <div class="scrim" hidden></div>
+
+    <main id="main" class="doc">
+      <article class="doc-article">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/">Docs</a><span class="sep" aria-hidden="true">/</span><a href="../../docs/create/">Create tests</a><span class="sep" aria-hidden="true">/</span><span>Organise a suite</span></nav>
+        <header class="doc-head">
+          <h1>Use several devices in one test</h1>
+          <p class="doc-summary">One test case drives several phones, browsers or TVs in turn. Each step names its device, and the devices share the values they read.</p>
+          <div class="doc-meta">
+            <span class="doc-status">Unreleased</span><p class="doc-level">Intermediate, about 15 min</p>
+            <div class="page-actions">
+              <button class="page-copy" type="button" data-md="devices.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                <span>Copy page</span>
+              </button>
+              <a class="page-md" href="devices.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15V9l2.5 3L12 9v6M15.5 9v6m0 0L13.5 13m2 2 2-2"/></svg>
+                <span>View as Markdown</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <div class="prose">
+<p>Some flows need more than one device. A rider books a ride on one phone and a driver accepts it on another. A buyer pays in a browser and the seller sees the order on a tablet. A phone casts to a TV. With Optics, one test case drives all of them, in one run and one report.</p>
+<p>Multi-device runs are on the <code class="ic">main</code> branch of Optics. No release has them yet, so <a href="#install-from-main">install from main</a> first.</p>
+<figure class="scene-fig"><div class="scene" data-scene="devices" role="img" aria-label="One test case, two phones. Each row of test_cases.csv names the device that runs it. Ava reads the name of a shoe, and Ben's phone types it, because the devices share one store of values."></div><figcaption>One test case, two phones. Each row of test_cases.csv names the device that runs it. Ava reads the name of a shoe, and Ben's phone types it, because the devices share one store of values.</figcaption></figure>
+<h2 id="set-up-with-one-prompt">Set up with one prompt<a class="anchor" href="#set-up-with-one-prompt" aria-label="Link to this section">#</a></h2>
+<p>Paste this prompt into Claude Code, Codex, Cursor or any agent that runs commands. The agent reads this page as Markdown, installs Optics from <code class="ic">main</code> in a new folder, runs a demo with two browsers, and then writes a <code class="ic">devices</code> block for your own devices.</p>
+<figure class="code doc-code has-title" data-lang="prompt"><figcaption><span>Setup prompt for your agent</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="Read https://optics-framework.org/docs/create/devices.md and follow its &quot;Steps for an agent&quot; section to set up Optics for tests that use several devices on this computer.">Copy</button><pre><code>Read https://optics-framework.org/docs/create/devices.md and follow its "Steps for an agent" section to set up Optics for tests that use several devices on this computer.</code></pre></figure>
+<details class="doc-details"><summary>Steps for an agent</summary><div class="details-body"><p>Do the steps in order. Before each step, check if it is done. If it is, skip it.</p>
+<p>Rules:</p>
+<ul><li><p>Do the work yourself. Ask the person only for what you cannot do: which devices to use, the app, credentials, and a command that needs <code class="ic">sudo</code>.</p></li><li><p>Never write a password or a key in a file, a command line or a commit. Read secrets from environment variables.</p></li><li><p>Work in a folder named <code class="ic">optics-devices</code>. Do not change other Optics installs or any MCP configuration.</p></li></ul>
+<ol><li>Run <code class="ic">python3 --version</code> and <code class="ic">git --version</code>. Optics needs Python 3.12 or newer, and pip needs git. Call the Python that you use PYTHON. If one is missing, tell the person how to install it, and stop.</li><li>In <code class="ic">optics-devices</code>, run <code class="ic">PYTHON -m venv .venv</code>. Follow <a href="#install-from-main">Install from main</a> with the pip of <code class="ic">.venv</code>, including the force-reinstall command. Call the <code class="ic">optics</code> command of <code class="ic">.venv</code> OPTICS. Use absolute paths from now on.</li><li>Run <code class="ic">OPTICS execute --help</code>. The output must show <code class="ic">--on</code>. The release does not have it, so this proves that the code is from <code class="ic">main</code>. If <code class="ic">--on</code> is missing, stop and tell the person.</li><li>In <code class="ic">optics-devices</code>, follow <a href="#try-it-with-two-browsers">Try it with two browsers</a>. In <code class="ic">demo/config.yaml</code>, set <code class="ic">headless: true</code> for both devices if the computer has no display. The test case must pass.</li><li>Ask the person which devices the test needs (phones, browsers, TVs), a short name for each, and the app. If the person has no devices yet, go to step 8.</li><li>Run <code class="ic">OPTICS init my-devices</code> in <code class="ic">optics-devices</code>. Write a <code class="ic">devices</code> block in <code class="ic">my-devices/config.yaml</code>, as <a href="#name-your-devices">Name your devices</a> shows: one entry for each device, each with its own driver. For phones, take the <code class="ic">udid</code> of each from <code class="ic">adb devices</code> or <code class="ic">xcrun simctl list devices booted</code>. Run <code class="ic">OPTICS doctor my-devices</code>: each device must have its own rows with no failure.</li><li>Write one module that opens the app, and one test case that runs it on each device, as <a href="#say-where-each-step-runs">Say where each step runs</a> shows. Run <code class="ic">OPTICS dry_run my-devices</code>, then <code class="ic">OPTICS execute my-devices</code>. The test case must pass. If it fails, read <a href="#troubleshooting">Troubleshooting</a>.</li><li>Tell the person the path of OPTICS, the files you wrote and the commands that run the tests.</li></ol></div></details>
+<p>To type the commands yourself, follow the next sections.</p>
+<h2 id="install-from-main">Install from main<a class="anchor" href="#install-from-main" aria-label="Link to this section">#</a></h2>
+<p>You need Python 3.12 or newer and git.</p>
+<div class="doc-tabs" data-group="os"><div class="os" role="tablist"><button class="os-tab" role="tab" id="tabs-os-t0" aria-controls="tabs-os-p0" aria-selected="true"  data-tab="macOS and Linux">macOS and Linux</button><button class="os-tab" role="tab" id="tabs-os-t1" aria-controls="tabs-os-p1" aria-selected="false" tabindex="-1" data-tab="Windows">Windows</button></div><div class="tab-pane" role="tabpanel" id="tabs-os-p0" aria-labelledby="tabs-os-t0"><figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="mkdir optics-devices &amp;&amp; cd optics-devices
+python3.12 -m venv .venv
+.venv/bin/pip install &quot;optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main&quot;
+.venv/bin/python -m playwright install chromium
+. .venv/bin/activate
+optics execute --help | grep -- --on">Copy</button><pre><code><span class="prompt">$</span> <b>mkdir</b> optics-devices &amp;&amp; cd optics-devices
+<span class="prompt">$</span> <b>python3.12</b> <span class="c-info">-m</span> venv .venv
+<span class="prompt">$</span> <b>.venv/bin/pip</b> install "optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main"
+<span class="prompt">$</span> <b>.venv/bin/python</b> <span class="c-info">-m</span> playwright install chromium
+<span class="prompt">$</span> <b>.</b> .venv/bin/activate
+<span class="prompt">$</span> <b>optics</b> execute <span class="c-info">--help</span> | grep <span class="c-info">--</span> <span class="c-info">--on</span></code></pre></figure></div><div class="tab-pane" role="tabpanel" id="tabs-os-p1" aria-labelledby="tabs-os-t1" hidden><figure class="code doc-code" data-lang="powershell"><button class="copy" type="button" aria-label="Copy code" data-copy="mkdir optics-devices; cd optics-devices
+py -3.12 -m venv .venv
+.venv\Scripts\pip install &quot;optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main&quot;
+.venv\Scripts\python -m playwright install chromium
+.venv\Scripts\Activate.ps1
+optics execute --help | Select-String -Pattern '--on'">Copy</button><pre><code><span class="prompt">PS&gt;</span> <b>mkdir</b> optics-devices; cd optics-devices
+<span class="prompt">PS&gt;</span> <b>py</b> <span class="c-info">-3</span>.12 <span class="c-info">-m</span> venv .venv
+<span class="prompt">PS&gt;</span> <b>.venv\Scripts\pip</b> install "optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main"
+<span class="prompt">PS&gt;</span> <b>.venv\Scripts\python</b> <span class="c-info">-m</span> playwright install chromium
+<span class="prompt">PS&gt;</span> <b>.venv\Scripts\Activate.ps1</b>
+<span class="prompt">PS&gt;</span> <b>optics</b> execute <span class="c-info">--help</span> | Select-String <span class="c-info">-Pattern</span> '--on'</code></pre></figure></div></div>
+<p>The help must show <code class="ic">--on</code>. The version cannot tell you the build: <code class="ic">main</code> and the release both say <code class="ic">1.11.7</code>. Add the extras of your other devices, such as <code class="ic">[playwright,appium]</code>.</p>
+<aside class="callout callout-warning"><p class="callout-title">An environment that has Optics already</p><p><code class="ic">pip install</code> keeps the release when the environment has 1.11.7, because both builds have the same version. Run this command to force the code of <code class="ic">main</code>. Run it again to update:</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="pip install --force-reinstall --no-deps &quot;optics-framework @ git+https://github.com/mozarkai/optics-framework.git@main&quot;">Copy</button><pre><code><span class="prompt">$</span> <b>pip</b> install <span class="c-info">--force-reinstall</span> <span class="c-info">--no-deps</span> "optics-framework @ git+https://github.com/mozarkai/optics-framework.git@main"</code></pre></figure></aside>
+<h2 id="try-it-with-two-browsers">Try it with two browsers<a class="anchor" href="#try-it-with-two-browsers" aria-label="Link to this section">#</a></h2>
+<p>The <code class="ic">two_browsers</code> sample needs no phone. Two Chromium windows search Wikipedia. The first reads the title of its article, and the second searches for that title.</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="optics init demo --template two_browsers
+optics execute demo --output plain">Copy</button><pre><code><span class="prompt">$</span> <b>optics</b> init demo <span class="c-info">--template</span> two_browsers
+<span class="prompt">$</span> <b>optics</b> execute demo <span class="c-info">--output</span> plain</code></pre></figure>
+<p>Each line names the device that ran it:</p>
+<figure class="code doc-code" data-lang="text"><button class="copy" type="button" aria-label="Copy code" data-copy="RUNNING  test case &quot;Two Readers Share An Article&quot;
+RUNNING    module &quot;Search My Topic&quot; on first
+PASS       module &quot;Search My Topic&quot; on first (1.8s)
+RUNNING    module &quot;Search My Topic&quot; on second
+PASS       module &quot;Search My Topic&quot; on second (1.9s)
+RUNNING    module &quot;Remember The Article&quot; on first
+PASS       module &quot;Remember The Article&quot; on first (0.1s)
+RUNNING    module &quot;Search The Remembered Article&quot; on second
+PASS       module &quot;Search The Remembered Article&quot; on second (1.5s)
+PASS     test case &quot;Two Readers Share An Article&quot; (5.2s)">Copy</button><pre><code>RUNNING  test case "Two Readers Share An Article"
+RUNNING    module "Search My Topic" on first
+<span class="c-pass">PASS</span>       module "Search My Topic" on first (1.8s)
+RUNNING    module "Search My Topic" on second
+<span class="c-pass">PASS</span>       module "Search My Topic" on second (1.9s)
+RUNNING    module "Remember The Article" on first
+<span class="c-pass">PASS</span>       module "Remember The Article" on first (0.1s)
+RUNNING    module "Search The Remembered Article" on second
+<span class="c-pass">PASS</span>       module "Search The Remembered Article" on second (1.5s)
+<span class="c-pass">PASS</span>     test case "Two Readers Share An Article" (5.2s)</code></pre></figure>
+<p>The plain lines also show each keyword. They are left out here.</p>
+<h2 id="name-your-devices">Name your devices<a class="anchor" href="#name-your-devices" aria-label="Link to this section">#</a></h2>
+<p>Add a <code class="ic">devices</code> block to <code class="ic">config.yaml</code>. Each key is a name that you choose, such as <code class="ic">ava</code> and <code class="ic">ben</code>, or <code class="ic">rider</code> and <code class="ic">driver</code>. Each entry has its own driver and, if you need them, its own values.</p>
+<p>The examples on this page use <a href="../../birch/">Birch</a>, a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is <a href="https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices" rel="noopener"><code class="ic">birch-devices</code></a>.</p>
+<div class="doc-tabs" data-group="devices"><div class="os" role="tablist"><button class="os-tab" role="tab" id="tabs-devices-t0" aria-controls="tabs-devices-p0" aria-selected="true"  data-tab="Two browsers">Two browsers</button><button class="os-tab" role="tab" id="tabs-devices-t1" aria-controls="tabs-devices-p1" aria-selected="false" tabindex="-1" data-tab="Two phones">Two phones</button></div><div class="tab-pane" role="tabpanel" id="tabs-devices-p0" aria-labelledby="tabs-devices-t0"><figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source: {enabled: true}
+  - playwright_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;Pixel 7&quot;}
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;iPhone 15&quot;}
+    values:
+      email: ben@birch.shop">Copy</button><pre><code><span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">playwright_find_element</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">playwright_page_source</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">playwright_screenshot</span><span class="c-dim">:</span> {enabled: true}
+<span class="c-mod">devices</span><span class="c-dim">:</span>
+  <span class="c-mod">ava</span><span class="c-dim">:</span>
+    <span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+      - <span class="c-mod">playwright</span><span class="c-dim">:</span>
+          <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+          <span class="c-mod">capabilities</span><span class="c-dim">:</span> {browser: chromium, headless: true, device: <span class="c-lit">"Pixel 7"</span>}
+    <span class="c-mod">values</span><span class="c-dim">:</span>
+      <span class="c-mod">email</span><span class="c-dim">:</span> ava@birch.shop
+  <span class="c-mod">ben</span><span class="c-dim">:</span>
+    <span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+      - <span class="c-mod">playwright</span><span class="c-dim">:</span>
+          <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+          <span class="c-mod">capabilities</span><span class="c-dim">:</span> {browser: chromium, headless: true, device: <span class="c-lit">"iPhone 15"</span>}
+    <span class="c-mod">values</span><span class="c-dim">:</span>
+      <span class="c-mod">email</span><span class="c-dim">:</span> ben@birch.shop</code></pre></figure></div><div class="tab-pane" role="tabpanel" id="tabs-devices-p1" aria-labelledby="tabs-devices-t1" hidden><p>The same block for your own app on an Android emulator and an iPhone simulator:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="elements_sources:
+  - appium_find_element: {enabled: true}
+  - appium_page_source: {enabled: true}
+  - appium_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - appium:
+          enabled: true
+          url: &quot;http://127.0.0.1:4723&quot;
+          capabilities:
+            platformName: Android
+            automationName: UiAutomator2
+            udid: emulator-5554
+            appPackage: com.birch.shop
+            appActivity: .MainActivity
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - appium:
+          enabled: true
+          url: &quot;http://127.0.0.1:4723&quot;
+          capabilities:
+            platformName: iOS
+            automationName: XCUITest
+            udid: &quot;&lt;udid of the simulator&gt;&quot;
+            bundleId: com.birch.shop
+    values:
+      email: ben@birch.shop">Copy</button><pre><code><span class="c-mod">elements_sources</span><span class="c-dim">:</span>
+  - <span class="c-mod">appium_find_element</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">appium_page_source</span><span class="c-dim">:</span> {enabled: true}
+  - <span class="c-mod">appium_screenshot</span><span class="c-dim">:</span> {enabled: true}
+<span class="c-mod">devices</span><span class="c-dim">:</span>
+  <span class="c-mod">ava</span><span class="c-dim">:</span>
+    <span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+      - <span class="c-mod">appium</span><span class="c-dim">:</span>
+          <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+          <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://127.0.0.1:4723"</span>
+          <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+            <span class="c-mod">platformName</span><span class="c-dim">:</span> Android
+            <span class="c-mod">automationName</span><span class="c-dim">:</span> UiAutomator2
+            <span class="c-mod">udid</span><span class="c-dim">:</span> emulator-5554
+            <span class="c-mod">appPackage</span><span class="c-dim">:</span> com.birch.shop
+            <span class="c-mod">appActivity</span><span class="c-dim">:</span> .MainActivity
+    <span class="c-mod">values</span><span class="c-dim">:</span>
+      <span class="c-mod">email</span><span class="c-dim">:</span> ava@birch.shop
+  <span class="c-mod">ben</span><span class="c-dim">:</span>
+    <span class="c-mod">driver_sources</span><span class="c-dim">:</span>
+      - <span class="c-mod">appium</span><span class="c-dim">:</span>
+          <span class="c-mod">enabled</span><span class="c-dim">:</span> <span class="c-info">true</span>
+          <span class="c-mod">url</span><span class="c-dim">:</span> <span class="c-lit">"http://127.0.0.1:4723"</span>
+          <span class="c-mod">capabilities</span><span class="c-dim">:</span>
+            <span class="c-mod">platformName</span><span class="c-dim">:</span> iOS
+            <span class="c-mod">automationName</span><span class="c-dim">:</span> XCUITest
+            <span class="c-mod">udid</span><span class="c-dim">:</span> <span class="c-lit">"&lt;udid of the simulator&gt;"</span>
+            <span class="c-mod">bundleId</span><span class="c-dim">:</span> com.birch.shop
+    <span class="c-mod">values</span><span class="c-dim">:</span>
+      <span class="c-mod">email</span><span class="c-dim">:</span> ben@birch.shop</code></pre></figure>
+<p>Take each <code class="ic">udid</code> from <code class="ic">adb devices</code> or <code class="ic">xcrun simctl list devices booted</code>.</p></div></div>
+<ul><li><strong>Names</strong> start with a letter or a digit and hold letters, digits, <code class="ic">-</code> and <code class="ic">_</code>. Two names cannot differ only by case or by a <code class="ic">-</code>, because the names go into file names.</li><li><strong>Drivers</strong>: each device needs its own enabled driver. Do not enable a driver at the top level of a file that has a <code class="ic">devices</code> block.</li><li><strong>Shared settings</strong>: <code class="ic">elements_sources</code>, <code class="ic">text_detection</code>, <code class="ic">image_detection</code>, <code class="ic">llm_models</code> and <code class="ic">permissions</code> at the top level are for every device. A device can set its own. A device does not get the element sources of a driver that it does not use, so one list can serve a phone and a browser.</li><li><strong>Values</strong> are text that only this device reads as <code class="ic">${name}</code>. Write a number in quotes, such as <code class="ic">"0123"</code>, because YAML reads <code class="ic">0123</code> as the number 83.</li><li><strong>Own hardware</strong>: two devices cannot use the same phone, dongle or camera. Give each its own <code class="ic">udid</code> (Appium), <code class="ic">serial</code> or <code class="ic">port</code> (BLE), <code class="ic">serial</code> (<code class="ic">usb_screenshot</code>), or <code class="ic">camera_index</code> or <code class="ic">url</code> (<code class="ic">camera_screenshot</code>). An Appium device can leave out its <code class="ic">udid</code>: then its server or device farm picks the phone.</li></ul>
+<p>Devices can mix platforms: a phone and a browser, a phone and a TV, or a browser and a <a href="../../docs/platforms/mainframe">mainframe</a> terminal.</p>
+<h2 id="say-where-each-step-runs">Say where each step runs<a class="anchor" href="#say-where-each-step-runs" aria-label="Link to this section">#</a></h2>
+<p>Add a <code class="ic">device</code> column to <code class="ic">test_cases.csv</code>. Each row names the device that runs that module:</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>test_cases/test_cases.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="test_case,test_step,device
+Ava shares a shoe with Ben,Open Birch,ava
+Ava shares a shoe with Ben,Open Birch,ben
+Ava shares a shoe with Ben,Sign In,ava
+Ava shares a shoe with Ben,Sign In,ben
+Ava shares a shoe with Ben,Pick A Shoe,ava
+Ava shares a shoe with Ben,Find The Same Shoe,ben">Copy</button><pre><code><span class="c-dim">test_case,test_step,device</span>
+<span class="c-mod">Ava shares a shoe with Ben</span><span class="c-dim">,</span><b>Open Birch</b><span class="c-dim">,</span>ava
+<span class="c-mod">Ava shares a shoe with Ben</span><span class="c-dim">,</span><b>Open Birch</b><span class="c-dim">,</span>ben
+<span class="c-mod">Ava shares a shoe with Ben</span><span class="c-dim">,</span><b>Sign In</b><span class="c-dim">,</span>ava
+<span class="c-mod">Ava shares a shoe with Ben</span><span class="c-dim">,</span><b>Sign In</b><span class="c-dim">,</span>ben
+<span class="c-mod">Ava shares a shoe with Ben</span><span class="c-dim">,</span><b>Pick A Shoe</b><span class="c-dim">,</span>ava
+<span class="c-mod">Ava shares a shoe with Ben</span><span class="c-dim">,</span><b>Find The Same Shoe</b><span class="c-dim">,</span>ben</code></pre></figure>
+<p>In a YAML test case, write the step and its device as a pair:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>test_cases/test_cases.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="Test Cases:
+  - Ava shares a shoe with Ben:
+      - Open Birch: ava
+      - Open Birch: ben
+      - Sign In: ava
+      - Sign In: ben
+      - Pick A Shoe: ava
+      - Find The Same Shoe: ben">Copy</button><pre><code><span class="c-mod">Test Cases</span><span class="c-dim">:</span>
+  - <span class="c-mod">Ava shares a shoe with Ben</span><span class="c-dim">:</span>
+      - <span class="c-mod">Open Birch</span><span class="c-dim">:</span> ava
+      - <span class="c-mod">Open Birch</span><span class="c-dim">:</span> ben
+      - <span class="c-mod">Sign In</span><span class="c-dim">:</span> ava
+      - <span class="c-mod">Sign In</span><span class="c-dim">:</span> ben
+      - <span class="c-mod">Pick A Shoe</span><span class="c-dim">:</span> ava
+      - <span class="c-mod">Find The Same Shoe</span><span class="c-dim">:</span> ben</code></pre></figure>
+<p>The modules do not change. One module runs on any device, so <code class="ic">Sign In</code> signs Ava in on her phone and Ben in on his. Optics opens every device before the first step, and the devices take turns: a device waits while another runs its steps.</p>
+<p>Each step must name a device of the block. A step that names another device, or no device, stops the run before it starts:</p>
+<figure class="code doc-code" data-lang="text"><button class="copy" type="button" aria-label="Copy code" data-copy="╭──────────────── Cannot start: E0503 ────────────────╮
+│ T: step 'Search My Topic' names device third, and   │
+│ config.yaml has first, second.                      │
+╰─────────────────────────────────────────────────────╯">Copy</button><pre><code>╭──────────────── Cannot start: E0503 ────────────────╮
+│ T: step 'Search My Topic' names device third, and   │
+│ config.yaml has first, second.                      │
+╰─────────────────────────────────────────────────────╯</code></pre></figure>
+<p>A project with no <code class="ic">devices</code> block ignores the <code class="ic">device</code> column and logs one warning, so an older project with its own <code class="ic">device</code> column still runs.</p>
+<h2 id="pass-values-between-devices">Pass values between devices<a class="anchor" href="#pass-values-between-devices" aria-label="Link to this section">#</a></h2>
+<p>All devices share one store of values. A value that one device keeps with <code class="ic">store_as</code> is <code class="ic">${name}</code> on every device:</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>modules/modules.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="module_name,module_step,param_1,param_2
+Open Birch,Launch App,https://optics-framework.org/birch/
+Sign In,Enter Text,${email_field},${email}
+Sign In,Enter Text,${password_field},birch-demo
+Sign In,Press Element,Sign in
+Sign In,Assert Presence,Picked for you
+Pick A Shoe,Press Element,Trail Runner 2
+Pick A Shoe,Get Text,${product_name},store_as=shoe
+Find The Same Shoe,Enter Text,${search_field},${shoe}
+Find The Same Shoe,Press Element,${shoe}
+Find The Same Shoe,Press Element,Add to cart
+Find The Same Shoe,Assert Presence,Added to cart">Copy</button><pre><code><span class="c-dim">module_name,module_step,param_1,param_2</span>
+<span class="c-mod">Open Birch</span><span class="c-dim">,</span><b>Launch App</b><span class="c-dim">,</span>https://optics-framework.org/birch/
+<span class="c-mod">Sign In</span><span class="c-dim">,</span><b>Enter Text</b><span class="c-dim">,</span><span class="c-var">${email_field}</span><span class="c-dim">,</span><span class="c-var">${email}</span>
+<span class="c-mod">Sign In</span><span class="c-dim">,</span><b>Enter Text</b><span class="c-dim">,</span><span class="c-var">${password_field}</span><span class="c-dim">,</span>birch-demo
+<span class="c-mod">Sign In</span><span class="c-dim">,</span><b>Press Element</b><span class="c-dim">,</span>Sign in
+<span class="c-mod">Sign In</span><span class="c-dim">,</span><b>Assert Presence</b><span class="c-dim">,</span>Picked for you
+<span class="c-mod">Pick A Shoe</span><span class="c-dim">,</span><b>Press Element</b><span class="c-dim">,</span>Trail Runner 2
+<span class="c-mod">Pick A Shoe</span><span class="c-dim">,</span><b>Get Text</b><span class="c-dim">,</span><span class="c-var">${product_name}</span><span class="c-dim">,</span>store_as=shoe
+<span class="c-mod">Find The Same Shoe</span><span class="c-dim">,</span><b>Enter Text</b><span class="c-dim">,</span><span class="c-var">${search_field}</span><span class="c-dim">,</span><span class="c-var">${shoe}</span>
+<span class="c-mod">Find The Same Shoe</span><span class="c-dim">,</span><b>Press Element</b><span class="c-dim">,</span><span class="c-var">${shoe}</span>
+<span class="c-mod">Find The Same Shoe</span><span class="c-dim">,</span><b>Press Element</b><span class="c-dim">,</span>Add to cart
+<span class="c-mod">Find The Same Shoe</span><span class="c-dim">,</span><b>Assert Presence</b><span class="c-dim">,</span>Added to cart</code></pre></figure>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>test_data/elements.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="Element_Name,Element_ID
+email_field,//input[@id='email']
+password_field,//input[@id='password']
+search_field,css=#search
+product_name,css=.pinfo h1">Copy</button><pre><code><span class="c-dim">Element_Name,Element_ID</span>
+<span class="c-mod">email_field</span><span class="c-dim">,</span><b>//input[@id='email']</b>
+<span class="c-mod">password_field</span><span class="c-dim">,</span><b>//input[@id='password']</b>
+<span class="c-mod">search_field</span><span class="c-dim">,</span><b>css=#search</b>
+<span class="c-mod">product_name</span><span class="c-dim">,</span><b>css=.pinfo h1</b></code></pre></figure>
+<ul><li><code class="ic">${email}</code> is a value of each device, so <code class="ic">Sign In</code> types <code class="ic">ava@birch.shop</code> on Ava's phone and <code class="ic">ben@birch.shop</code> on Ben's.</li><li><code class="ic">Pick A Shoe</code> runs on Ava's phone and keeps the product name as <code class="ic">shoe</code>. <code class="ic">Find The Same Shoe</code> runs on Ben's phone and types <code class="ic">${shoe}</code>, which is <code class="ic">Trail Runner 2</code>.</li><li>A device reads its own values first. A step cannot store a name that a device value has: it fails with E0403.</li></ul>
+<p>Use this for one-time codes, order numbers, chat messages and anything else that one side makes and the other side must see.</p>
+<p>Run the project. Each module line names its device:</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="optics execute birch-devices --output plain">Copy</button><pre><code><span class="prompt">$</span> <b>optics</b> execute birch-devices <span class="c-info">--output</span> plain
+RUNNING  test case "Ava shares a shoe with Ben"
+<span class="c-pass">PASS</span>       module "Open Birch" on ava (0.0s)
+<span class="c-pass">PASS</span>       module "Open Birch" on ben (0.0s)
+<span class="c-pass">PASS</span>       module "Sign In" on ava (0.6s)
+<span class="c-pass">PASS</span>       module "Sign In" on ben (0.3s)
+<span class="c-pass">PASS</span>       module "Pick A Shoe" on ava (0.2s)
+<span class="c-pass">PASS</span>       module "Find The Same Shoe" on ben (0.3s)
+<span class="c-pass">PASS</span>     test case "Ava shares a shoe with Ben" (1.4s)</code></pre></figure>
+<h2 id="use-the-block-from-code-and-tools">Use the block from code and tools<a class="anchor" href="#use-the-block-from-code-and-tools" aria-label="Link to this section">#</a></h2>
+<p>The <code class="ic">devices</code> block works in every way that you run Optics:</p>
+<div class="doc-tabs" data-group="surface"><div class="os" role="tablist"><button class="os-tab" role="tab" id="tabs-surface-t0" aria-controls="tabs-surface-p0" aria-selected="true"  data-tab="Python">Python</button><button class="os-tab" role="tab" id="tabs-surface-t1" aria-controls="tabs-surface-p1" aria-selected="false" tabindex="-1" data-tab="Robot Framework">Robot Framework</button><button class="os-tab" role="tab" id="tabs-surface-t2" aria-controls="tabs-surface-p2" aria-selected="false" tabindex="-1" data-tab="optics live">optics live</button><button class="os-tab" role="tab" id="tabs-surface-t3" aria-controls="tabs-surface-p3" aria-selected="false" tabindex="-1" data-tab="optics generate">optics generate</button><button class="os-tab" role="tab" id="tabs-surface-t4" aria-controls="tabs-surface-p4" aria-selected="false" tabindex="-1" data-tab="HTTP">HTTP</button><button class="os-tab" role="tab" id="tabs-surface-t5" aria-controls="tabs-surface-p5" aria-selected="false" tabindex="-1" data-tab="MCP">MCP</button></div><div class="tab-pane" role="tabpanel" id="tabs-surface-p0" aria-labelledby="tabs-surface-t0"><p><code class="ic">optics.device("ava")</code> gives the keywords of one device. The devices share one store.</p>
+<figure class="code doc-code has-title" data-lang="python"><figcaption><span>test_share.py</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="from optics_framework import Optics
+
+optics = Optics()
+optics.setup_from_file(&quot;config.yaml&quot;)
+ava, ben = optics.device(&quot;ava&quot;), optics.device(&quot;ben&quot;)
+for phone in (ava, ben):
+    phone.launch_app(&quot;https://optics-framework.org/birch/&quot;)
+    phone.enter_text(&quot;//input[@id='email']&quot;, &quot;${email}&quot;)
+    phone.enter_text(&quot;//input[@id='password']&quot;, &quot;birch-demo&quot;)
+    phone.press_element(&quot;Sign in&quot;)
+ava.press_element(&quot;Trail Runner 2&quot;)
+optics.store_element(&quot;shoe&quot;, ava.get_text(&quot;css=.pinfo h1&quot;))
+ben.enter_text(&quot;css=#search&quot;, &quot;${shoe}&quot;)
+ben.assert_presence(&quot;${shoe}&quot;)
+optics.quit()">Copy</button><pre><code><span class="c-info">from</span> optics_framework <span class="c-info">import</span> Optics
+
+optics = Optics()
+optics.setup_from_file(<span class="c-lit">"config.yaml"</span>)
+ava, ben = optics.device(<span class="c-lit">"ava"</span>), optics.device(<span class="c-lit">"ben"</span>)
+<span class="c-info">for</span> phone <span class="c-info">in</span> (ava, ben):
+    phone.launch_app(<span class="c-lit">"https://optics-framework.org/birch/"</span>)
+    phone.enter_text(<span class="c-lit">"//input[@id='email']"</span>, <span class="c-lit">"${email}"</span>)
+    phone.enter_text(<span class="c-lit">"//input[@id='password']"</span>, <span class="c-lit">"birch-demo"</span>)
+    phone.press_element(<span class="c-lit">"Sign in"</span>)
+ava.press_element(<span class="c-lit">"Trail Runner 2"</span>)
+optics.store_element(<span class="c-lit">"shoe"</span>, ava.get_text(<span class="c-lit">"css=.pinfo h1"</span>))
+ben.enter_text(<span class="c-lit">"css=#search"</span>, <span class="c-lit">"${shoe}"</span>)
+ben.assert_presence(<span class="c-lit">"${shoe}"</span>)
+optics.quit()</code></pre></figure>
+<p><code class="ic">optics.use_device("ben")</code> sets the device of the calls that follow it on <code class="ic">optics</code> itself. With two devices and none chosen, a call on <code class="ic">optics</code> fails with E0501.</p></div><div class="tab-pane" role="tabpanel" id="tabs-surface-p1" aria-labelledby="tabs-surface-t1" hidden><p><code class="ic">Use Device</code> sets the device of the keywords that follow it:</p>
+<figure class="code doc-code has-title" data-lang="robot"><figcaption><span>share.robot</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="*** Test Cases ***
+Ava shares a shoe with Ben
+    Use Device    ava
+    Press Element    Trail Runner 2
+    ${shoe}=    Get Text    css=.pinfo h1
+    Store Element    shoe    ${shoe}
+    Use Device    ben
+    Enter Text    css=#search    ${shoe}">Copy</button><pre><code><span class="c-mod">*** Test Cases ***</span>
+<b>Ava shares a shoe with Ben</b>
+    <span class="c-info">Use Device</span>    ava
+    <span class="c-info">Press Element</span>    Trail Runner 2
+    <span class="c-info"><span class="c-var">${shoe}</span>=</span>    Get Text    css=.pinfo h1
+    <span class="c-info">Store Element</span>    shoe    <span class="c-var">${shoe}</span>
+    <span class="c-info">Use Device</span>    ben
+    <span class="c-info">Enter Text</span>    css=#search    <span class="c-var">${shoe}</span></code></pre></figure></div><div class="tab-pane" role="tabpanel" id="tabs-surface-p2" aria-labelledby="tabs-surface-t2" hidden><p><code class="ic">optics live</code> opens every device of the block. The keywords act on the first one. <code class="ic">/device ben</code> moves them to Ben's phone. A recording belongs to one device, so save it before you change the device.</p>
+<p><code class="ic">/save</code> writes the device of each step into the <code class="ic">device</code> column.</p></div><div class="tab-pane" role="tabpanel" id="tabs-surface-p3" aria-labelledby="tabs-surface-t3" hidden><p><code class="ic">optics generate</code> writes code that runs the devices in turn. The Robot file has a <code class="ic">Use Device</code> line before each step:</p>
+<figure class="code doc-code" data-lang="robot"><button class="copy" type="button" aria-label="Copy code" data-copy="Ava shares a shoe with Ben
+    [Setup]    Setup Optics
+    Use Device    ava
+    Open Birch
+    Use Device    ben
+    Open Birch">Copy</button><pre><code><b>Ava shares a shoe with Ben</b>
+    <span class="c-info">[Setup]</span>    Setup Optics
+    <span class="c-info">Use Device</span>    ava
+    <span class="c-info">Open Birch</span>
+    <span class="c-info">Use Device</span>    ben
+    <span class="c-info">Open Birch</span></code></pre></figure>
+<p>For a suite with no <code class="ic">device</code> column, <code class="ic">optics generate --on ava</code> writes the code for one device.</p></div><div class="tab-pane" role="tabpanel" id="tabs-surface-p4" aria-labelledby="tabs-surface-t4" hidden><p>One start call of <code class="ic">optics serve</code> starts a session for each device. The reply gives each device its own <code class="ic">session_id</code>:</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="curl -s -X POST http://127.0.0.1:8000/v1/sessions/start \
+  -H 'Content-Type: application/json' \
+  -d '{&quot;elements_sources&quot;: [&quot;playwright_find_element&quot;, &quot;playwright_page_source&quot;, &quot;playwright_screenshot&quot;],
+       &quot;devices&quot;: {
+         &quot;first&quot;:  {&quot;driver_sources&quot;: [{&quot;playwright&quot;: {&quot;enabled&quot;: true}}], &quot;values&quot;: {&quot;topic&quot;: &quot;Appium&quot;}},
+         &quot;second&quot;: {&quot;driver_sources&quot;: [{&quot;playwright&quot;: {&quot;enabled&quot;: true}}], &quot;values&quot;: {&quot;topic&quot;: &quot;Selenium&quot;}}}}'">Copy</button><pre><code><span class="prompt">$</span> <b>curl</b> <span class="c-info">-s</span> <span class="c-info">-X</span> POST http://127.0.0.1:8000/v1/sessions/start \
+<span class="prompt">&gt;</span>   <span class="c-info">-H</span> 'Content-Type: application/json' \
+<span class="prompt">&gt;</span>   <span class="c-info">-d</span> '{"elements_sources": ["playwright_find_element", "playwright_page_source", "playwright_screenshot"],
+<span class="prompt">&gt;</span>        "devices": {
+<span class="prompt">&gt;</span>          "first":  {"driver_sources": [{"playwright": {"enabled": true}}], "values": {"topic": "Appium"}},
+<span class="prompt">&gt;</span>          "second": {"driver_sources": [{"playwright": {"enabled": true}}], "values": {"topic": "Selenium"}}}}'
+{"session_id":"1d4ec60b-…","driver_id":null,"status":"created",
+ "devices":{"first":{"session_id":"1d4ec60b-…-first","driver_id":"PLAYWRIGHT_SESSION"},
+            "second":{"session_id":"1d4ec60b-…-second","driver_id":"PLAYWRIGHT_SESSION"}}}</code></pre></figure>
+<p>Send each step to the session of its device. A start call with no <code class="ic">devices</code> gets the same reply as before.</p></div><div class="tab-pane" role="tabpanel" id="tabs-surface-p5" aria-labelledby="tabs-surface-t5" hidden><p><code class="ic">start_session</code> takes <code class="ic">devices</code>: one entry for each device. An entry replaces <code class="ic">driver</code>, <code class="ic">app</code>, <code class="ic">url</code> and <code class="ic">elements_sources</code> of the call, adds to its <code class="ic">capabilities</code>, and gives the device its <code class="ic">values</code>:</p>
+<figure class="code doc-code" data-lang="json"><button class="copy" type="button" aria-label="Copy code" data-copy="{&quot;driver&quot;: &quot;appium&quot;, &quot;devices&quot;: {
+  &quot;ava&quot;: {&quot;capabilities&quot;: {&quot;platformName&quot;: &quot;Android&quot;, &quot;udid&quot;: &quot;emulator-5554&quot;}, &quot;values&quot;: {&quot;email&quot;: &quot;ava@birch.shop&quot;}},
+  &quot;ben&quot;: {&quot;capabilities&quot;: {&quot;platformName&quot;: &quot;iOS&quot;, &quot;udid&quot;: &quot;5E0A1C2D-…&quot;}, &quot;values&quot;: {&quot;email&quot;: &quot;ben@birch.shop&quot;}}}}">Copy</button><pre><code>{<span class="c-mod">"driver"</span>: <span class="c-lit">"appium"</span>, <span class="c-mod">"devices"</span>: {
+  <span class="c-mod">"ava"</span>: {<span class="c-mod">"capabilities"</span>: {<span class="c-mod">"platformName"</span>: <span class="c-lit">"Android"</span>, <span class="c-mod">"udid"</span>: <span class="c-lit">"emulator-5554"</span>}, <span class="c-mod">"values"</span>: {<span class="c-mod">"email"</span>: <span class="c-lit">"ava@birch.shop"</span>}},
+  <span class="c-mod">"ben"</span>: {<span class="c-mod">"capabilities"</span>: {<span class="c-mod">"platformName"</span>: <span class="c-lit">"iOS"</span>, <span class="c-mod">"udid"</span>: <span class="c-lit">"5E0A1C2D-…"</span>}, <span class="c-mod">"values"</span>: {<span class="c-mod">"email"</span>: <span class="c-lit">"ben@birch.shop"</span>}}}}</code></pre></figure>
+<p>The agent passes the <code class="ic">session_id</code> of the device on each call. The steps resource of each session gives one device's steps, and <code class="ic">optics://project-format</code> shows how to write one suite from them.</p></div></div>
+<h2 id="read-the-results">Read the results<a class="anchor" href="#read-the-results" aria-label="Link to this section">#</a></h2>
+<ul><li>Each line of the run names its device: <code class="ic">module "Pick A Shoe" on ava</code>.</li><li>The JUnit report writes the device as <code class="ic">device</code> on each <code class="ic">&lt;kw&gt;</code>, on <code class="ic">&lt;failure&gt;</code> and on <code class="ic">&lt;error&gt;</code>. A failure message ends with a <code class="ic">Device:</code> line.</li><li>A failed test case saves the screenshot and page source of every device: <code class="ic">failure_&lt;test case&gt;_&lt;device&gt;</code>. You see what Ben's phone showed when Ava's step failed.</li><li>The end-of-run capture reads each device, and <a href="../../docs/run/error-detection">error detection</a> checks every screen and names the device of each match.</li></ul>
+<h2 id="check-the-setup">Check the setup<a class="anchor" href="#check-the-setup" aria-label="Link to this section">#</a></h2>
+<p><code class="ic">optics doctor</code> checks each device and names it in each row:</p>
+<figure class="code doc-code" data-lang="text"><button class="copy" type="button" aria-label="Copy code" data-copy="  ✅ first: driver                     playwright enabled
+  ✅ first: playwright settings        required settings present
+  ✅ second: driver                    playwright enabled
+  ✅ second: playwright settings       required settings present">Copy</button><pre><code>  ✅ first: driver                     playwright enabled
+  ✅ first: playwright settings        required settings present
+  ✅ second: driver                    playwright enabled
+  ✅ second: playwright settings       required settings present</code></pre></figure>
+<p><code class="ic">optics dry_run</code> checks the steps and the device of each step. On <code class="ic">main</code> it opens no device, so it needs no phone, server or browser.</p>
+<h2 id="keep-waiting-devices-awake">Keep waiting devices awake<a class="anchor" href="#keep-waiting-devices-awake" aria-label="Link to this section">#</a></h2>
+<p>While one device runs its steps, the others wait. A device server or farm can end a session that gets no command, often after about 10 minutes. Optics sends a small command to a device that has waited for 240 seconds. Set <code class="ic">OPTICS_DEVICE_IDLE_S</code> to change the time, or to <code class="ic">0</code> to send none.</p>
+<h2 id="take-devices-from-the-environment">Take devices from the environment<a class="anchor" href="#take-devices-from-the-environment" aria-label="Link to this section">#</a></h2>
+<p>A CI job or a device farm often chooses the phones at run time. <code class="ic">$from</code> reads the devices from an environment variable that holds a JSON object of device entries:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="devices:
+  $from: $RUN_DEVICES">Copy</button><pre><code><span class="c-mod">devices</span><span class="c-dim">:</span>
+  <span class="c-mod">$from</span><span class="c-dim">:</span> $RUN_DEVICES</code></pre></figure>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="export RUN_DEVICES='{&quot;ava&quot;: {&quot;driver_sources&quot;: [{&quot;appium&quot;: {&quot;enabled&quot;: true, &quot;url&quot;: &quot;http://hub:4723&quot;, &quot;capabilities&quot;: {&quot;platformName&quot;: &quot;Android&quot;, &quot;udid&quot;: &quot;R58N12ABCDE&quot;}}}]}}'
+optics execute birch-tests">Copy</button><pre><code><span class="prompt">$</span> <b>export</b> RUN_DEVICES='{"ava": {"driver_sources": [{"appium": {"enabled": true, "url": "http://hub:4723", "capabilities": {"platformName": "Android", "udid": "R58N12ABCDE"}}}]}}'
+<span class="prompt">$</span> <b>optics</b> execute birch-tests</code></pre></figure>
+<p>An entry in the file replaces the entry of the same name in the variable. Write full paths in the JSON, not <code class="ic">./</code> paths. <code class="ic">optics execute</code>, <code class="ic">optics dry_run</code>, <code class="ic">optics live</code> and <code class="ic">optics doctor</code> read <code class="ic">$from</code>. The Python SDK, <code class="ic">optics generate</code>, <code class="ic">optics serve</code> and MCP need the devices written out.</p>
+<h2 id="give-a-device-its-own-popup-rules">Give a device its own popup rules<a class="anchor" href="#give-a-device-its-own-popup-rules" aria-label="Link to this section">#</a></h2>
+<p>A device can hold its own <code class="ic">popup_rules</code>. They come before the shared rules, and a device rule replaces a shared rule of the same name. Use this when one phone shows a dialog that the other does not, such as an iOS permission alert:</p>
+<figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="devices:
+  ben:
+    driver_sources: [...]
+    popup_rules:
+      - name: Allow notifications
+        detect:
+          text_contains: [&quot;Would Like to Send You Notifications&quot;]
+        action:
+          type: alert
+          target: Allow">Copy</button><pre><code><span class="c-mod">devices</span><span class="c-dim">:</span>
+  <span class="c-mod">ben</span><span class="c-dim">:</span>
+    <span class="c-mod">driver_sources</span><span class="c-dim">:</span> [...]
+    <span class="c-mod">popup_rules</span><span class="c-dim">:</span>
+      - <span class="c-mod">name</span><span class="c-dim">:</span> Allow notifications
+        <span class="c-mod">detect</span><span class="c-dim">:</span>
+          <span class="c-mod">text_contains</span><span class="c-dim">:</span> [<span class="c-lit">"Would Like to Send You Notifications"</span>]
+        <span class="c-mod">action</span><span class="c-dim">:</span>
+          <span class="c-mod">type</span><span class="c-dim">:</span> alert
+          <span class="c-mod">target</span><span class="c-dim">:</span> Allow</code></pre></figure>
+<p><a href="../../docs/advanced/popups">Popups</a> explains each field.</p>
+<h2 id="run-one-suite-on-many-devices">Run one suite on many devices<a class="anchor" href="#run-one-suite-on-many-devices" aria-label="Link to this section">#</a></h2>
+<p>The <code class="ic">device</code> column is for a test case that needs several devices at the same time. To run the same suite on each of several devices, to finish sooner or to find device-only bugs, leave the column out and use <code class="ic">optics execute --on</code>. <a href="../../docs/run/devices">Run a suite on many devices</a> explains it.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="anchor" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>What you see</th><th>What it means and what to do</th></tr></thead><tbody><tr><td><code class="ic">E0503</code> step names device <code class="ic">x</code>, and config.yaml has …</td><td>Correct the <code class="ic">device</code> cell, or add the device to the block.</td></tr><tr><td><code class="ic">E0503</code> step names no device</td><td>Every step of a project with a <code class="ic">devices</code> block needs a device.</td></tr><tr><td><code class="ic">driver_sources: … is enabled beside a devices block</code></td><td>Move the driver into the entry of each device, and disable the one at the top level.</td></tr><tr><td><code class="ic">devices: ava and ben both name udid …</code></td><td>Two devices point at the same phone. Give each its own <code class="ic">udid</code>, <code class="ic">serial</code> or <code class="ic">camera_index</code>.</td></tr><tr><td><code class="ic">E0403</code> when a step stores a value</td><td>The name is a value of a device. Use another name.</td></tr><tr><td><code class="ic">E0501</code> Wait For Devices runs only in <code class="ic">optics execute --on</code></td><td>The meeting keywords are for <a href="../../docs/run/devices#meet-at-a-point">pool runs</a>. In a run with a <code class="ic">device</code> column, the devices already take turns.</td></tr><tr><td>A device fails at the start</td><td>The run names that device. Run <code class="ic">optics doctor</code> and fix its rows first.</td></tr></tbody></table></div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<div class="cards cols-2"><a class="card" href="../../docs/run/devices"><span class="card-title">Run a suite on many devices</span><span class="card-text">Run the same suite on each device at once, or share the test cases out.</span></a><a class="card" href="../../docs/create/organise"><span class="card-title">Organise a suite</span><span class="card-text">Setup, teardown and shared modules.</span></a><a class="card" href="../../docs/advanced/variables"><span class="card-title">Variables</span><span class="card-text"><code class="ic">${name}</code>, <code class="ic">store_as</code> and the values that steps keep.</span></a><a class="card" href="../../docs/reference/config#devices"><span class="card-title">config.yaml reference</span><span class="card-text">Every key of the <code class="ic">devices</code> block.</span></a></div>
+        </div>
+        <footer class="doc-foot">
+          <div class="helpful" data-issue="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Use%20several%20devices%20in%20one%20test&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fcreate%2Fdevices%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">
+            <p>Was this page helpful?</p>
+            <div class="helpful-btns">
+              <button type="button" data-vote="yes">Yes</button>
+              <button type="button" data-vote="no">No</button>
+            </div>
+            <p class="helpful-thanks" hidden>Thanks for telling us. <a href="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Use%20several%20devices%20in%20one%20test&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fcreate%2Fdevices%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">Tell us what was missing</a> and we will fix it.</p>
+          </div>
+          <nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="../../docs/create/yaml"><span>Previous</span>YAML format</a><a class="pager-next" href="../../docs/elements/"><span>Next</span>Overview</a></nav>
+          <p class="doc-edit"><a href="https://github.com/mozarkai/optics-framework-org/edit/main/docs/create/devices.md">Edit this page on GitHub</a><a href="https://github.com/mozarkai/optics-framework/issues">Ask a question</a></p>
+        </footer>
+      </article>
+      <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#set-up-with-one-prompt">Set up with one prompt</a></li><li class="toc-l2"><a href="#install-from-main">Install from main</a></li><li class="toc-l2"><a href="#try-it-with-two-browsers">Try it with two browsers</a></li><li class="toc-l2"><a href="#name-your-devices">Name your devices</a></li><li class="toc-l2"><a href="#say-where-each-step-runs">Say where each step runs</a></li><li class="toc-l2"><a href="#pass-values-between-devices">Pass values between devices</a></li><li class="toc-l2"><a href="#use-the-block-from-code-and-tools">Use the block from code and tools</a></li><li class="toc-l2"><a href="#read-the-results">Read the results</a></li><li class="toc-l2"><a href="#check-the-setup">Check the setup</a></li><li class="toc-l2"><a href="#keep-waiting-devices-awake">Keep waiting devices awake</a></li><li class="toc-l2"><a href="#take-devices-from-the-environment">Take devices from the environment</a></li><li class="toc-l2"><a href="#give-a-device-its-own-popup-rules">Give a device its own popup rules</a></li><li class="toc-l2"><a href="#run-one-suite-on-many-devices">Run one suite on many devices</a></li><li class="toc-l2"><a href="#troubleshooting">Troubleshooting</a></li><li class="toc-l2"><a href="#see-also">See also</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../../#install">Install</a></li><li><a href="../../playground">Playground</a></li><li><a href="../../releases">Releases</a></li><li><a href="../../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../../docs/get-started/">Get started</a></li><li><a href="../../docs/guides/">Guides</a></li><li><a href="../../docs/reference/keywords/">Keyword reference</a></li><li><a href="../../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../../blog">Blog</a></li><li><a href="../../leaderboard">Leaderboard</a></li><li><a href="../../feed.xml">RSS feed</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../../agents.md">Agent setup</a></li><li><a href="../../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../../about">About</a><a href="../../contact">Contact</a><a href="../../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" aria-label="Search the docs">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="search-input" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <button class="search-close" type="button" aria-label="Close search">Esc</button>
+    </div>
+    <ul class="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty" hidden>No pages match. Try a keyword name such as <code class="ic">Press Element</code> or a command such as <code class="ic">optics live</code>.</p>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../../app.js?v=aaa72e04a3" defer></script>
+  <script src="../../track.js?v=213b98788c" defer></script>
+  <script src="../../docs.js?v=096cddadbf" defer></script>
+  <script src="../../scenes.js?v=6b863b536f" defer></script>
+  <script src="../../scene-defs.js?v=df1ff9dbe5" defer></script>
+<!--/email_off--></body>
+</html>

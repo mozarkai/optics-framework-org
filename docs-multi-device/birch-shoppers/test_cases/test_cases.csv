@@ -1,0 +1,11 @@
+test_case,test_step
+Setup,Open Birch
+Setup,Sign In
+Shopper can add trail runners,Find A Shoe
+Shopper can add trail runners,Add To Cart
+Shoppers see one price,Find A Shoe
+Shoppers see one price,Read The Price
+Shoppers see one price,Agree On The Price
+Shopper can check out,Find A Shoe
+Shopper can check out,Add To Cart
+Shopper can check out,Check Out

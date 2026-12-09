@@ -1,0 +1,16 @@
+module_name,module_step,param_1,param_2
+Open Birch,Launch App,https://optics-framework.org/birch/?release=${release}
+Sign In,Enter Text,${email_field},${email}
+Sign In,Enter Text,${password_field},birch-demo
+Sign In,Press Element,Sign in
+Sign In,Assert Presence,Picked for you
+Find A Shoe,Enter Text,${search_field},trail
+Find A Shoe,Press Element,Trail Runner 2
+Add To Cart,Press Element,10
+Add To Cart,Press Element,Add to cart
+Add To Cart,Assert Presence,Added to cart
+Check Out,Press Element,Cart
+Check Out,Press Element,Check out
+Check Out,Assert Presence,Order placed,5
+Read The Price,Get Text,${price},store_as=price
+Agree On The Price,Check Across Devices,${price},same
