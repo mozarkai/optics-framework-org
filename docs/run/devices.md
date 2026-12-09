@@ -18,7 +18,7 @@ Device pools are on the `main` branch of Optics. No release has them yet, so [in
 
 The suite needs a [`devices` block](/docs/create/devices#name-your-devices) in `config.yaml`, and its steps name no device: each device runs the whole suite on its own.
 
-The examples on this page run [`birch-shoppers`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-shoppers), a Birch suite for two browsers that look like phones. Each device opens a different release of Birch:
+The examples on this page run [`birch-shoppers`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-shoppers), a Birch suite for two browsers that look like phones. The [devices playground](/playground/devices) replays a real run of it. Each device opens a different release of Birch:
 
 ```yaml title="config.yaml"
 devices:
