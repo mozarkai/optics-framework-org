@@ -23,7 +23,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="../../styles.css?v=c548e0b52e">
+  <link rel="stylesheet" href="../../styles.css?v=b079e71ae1">
   <link rel="stylesheet" href="../../docs.css?v=0239e8697c">
   <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
 </head>
@@ -148,7 +148,7 @@ RUNNING    module "Search The Remembered Article" on second
 <p>The plain lines also show each keyword. They are left out here.</p>
 <h2 id="name-your-devices">Name your devices<a class="anchor" href="#name-your-devices" aria-label="Link to this section">#</a></h2>
 <p>Add a <code class="ic">devices</code> block to <code class="ic">config.yaml</code>. Each key is a name that you choose, such as <code class="ic">ava</code> and <code class="ic">ben</code>, or <code class="ic">rider</code> and <code class="ic">driver</code>. Each entry has its own driver and, if you need them, its own values.</p>
-<p>The examples on this page use <a href="../../birch/">Birch</a>, a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is <a href="https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices" rel="noopener"><code class="ic">birch-devices</code></a>.</p>
+<p>The examples on this page use <a href="../../birch/">Birch</a>, a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is <a href="https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices" rel="noopener"><code class="ic">birch-devices</code></a>. The <a href="../../playground/devices">devices playground</a> replays a real run of it, step by step, with the screen of each device.</p>
 <div class="doc-tabs" data-group="devices"><div class="os" role="tablist"><button class="os-tab" role="tab" id="tabs-devices-t0" aria-controls="tabs-devices-p0" aria-selected="true"  data-tab="Two browsers">Two browsers</button><button class="os-tab" role="tab" id="tabs-devices-t1" aria-controls="tabs-devices-p1" aria-selected="false" tabindex="-1" data-tab="Two phones">Two phones</button></div><div class="tab-pane" role="tabpanel" id="tabs-devices-p0" aria-labelledby="tabs-devices-t0"><figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="elements_sources:
   - playwright_find_element: {enabled: true}
   - playwright_page_source: {enabled: true}

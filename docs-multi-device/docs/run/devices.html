@@ -23,7 +23,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="../../styles.css?v=c548e0b52e">
+  <link rel="stylesheet" href="../../styles.css?v=b079e71ae1">
   <link rel="stylesheet" href="../../docs.css?v=0239e8697c">
   <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
 </head>
@@ -88,7 +88,7 @@
 <figure class="scene-fig"><div class="scene" data-scene="pool" role="img" aria-label="--on runs every test case on every device at once. --split gives each test case to the next free device, longest first, so the suite ends sooner."></div><figcaption>--on runs every test case on every device at once. --split gives each test case to the next free device, longest first, so the suite ends sooner.</figcaption></figure>
 <h2 id="run-on-every-device-at-once">Run on every device at once<a class="anchor" href="#run-on-every-device-at-once" aria-label="Link to this section">#</a></h2>
 <p>The suite needs a <a href="../../docs/create/devices#name-your-devices"><code class="ic">devices</code> block</a> in <code class="ic">config.yaml</code>, and its steps name no device: each device runs the whole suite on its own.</p>
-<p>The examples on this page run <a href="https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-shoppers" rel="noopener"><code class="ic">birch-shoppers</code></a>, a Birch suite for two browsers that look like phones. Each device opens a different release of Birch:</p>
+<p>The examples on this page run <a href="https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-shoppers" rel="noopener"><code class="ic">birch-shoppers</code></a>, a Birch suite for two browsers that look like phones. The <a href="../../playground/devices">devices playground</a> replays a real run of it. Each device opens a different release of Birch:</p>
 <figure class="code doc-code has-title" data-lang="yaml"><figcaption><span>config.yaml</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="devices:
   ava:
     driver_sources:

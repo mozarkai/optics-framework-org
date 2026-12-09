@@ -3487,7 +3487,7 @@ The plain lines also show each keyword. They are left out here.
 
 Add a `devices` block to `config.yaml`. Each key is a name that you choose, such as `ava` and `ben`, or `rider` and `driver`. Each entry has its own driver and, if you need them, its own values.
 
-The examples on this page use [Birch](https://optics-framework.org/birch/), a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is [`birch-devices`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices).
+The examples on this page use [Birch](https://optics-framework.org/birch/), a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is [`birch-devices`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices). The [devices playground](https://optics-framework.org/playground/devices) replays a real run of it, step by step, with the screen of each device.
 
 **Two browsers**
 
@@ -4037,6 +4037,8 @@ Elements can hold any value a step needs, not only locators: an email address, a
 To keep a password out of log files, start its value with `@:`, for example `password,@:correct-horse`. Optics masks it as `****` in logs and types it without the prefix. `@:${password}` also works.
 
 Optics also masks a value that `store_as` keeps under a secret name. A secret name contains a word such as `password`, `pin`, `otp`, `secret`, `token` or `key`, for example `api_token` or `myPassword`. The value must have 4 or more characters.
+
+Unreleased: on `main`, a password typed into a web page with Playwright, Selenium or mobile web is not in the page source or the screen elements that Optics gives back.
 
 To put a line break or tab inside a value, write `\n` or `\t`. Write `\\` for a literal backslash.
 
@@ -5560,7 +5562,7 @@ Device pools are on the `main` branch of Optics. No release has them yet, so [in
 
 The suite needs a [`devices` block](https://optics-framework.org/docs/create/devices#name-your-devices) in `config.yaml`, and its steps name no device: each device runs the whole suite on its own.
 
-The examples on this page run [`birch-shoppers`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-shoppers), a Birch suite for two browsers that look like phones. Each device opens a different release of Birch:
+The examples on this page run [`birch-shoppers`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-shoppers), a Birch suite for two browsers that look like phones. The [devices playground](https://optics-framework.org/playground/devices) replays a real run of it. Each device opens a different release of Birch:
 
 `config.yaml`:
 
@@ -5882,6 +5884,8 @@ Optics runs the same tests on phones, TVs, browsers, desktop apps and locked pro
 | Production devices (BLE + camera) | `ble` | `camera_screenshot`, plus OCR or image matching | Taps, types and opens apps through an airhand dongle that the device sees as a Bluetooth keyboard and pointer, and sees the screen through a camera. iOS, Android, macOS, Windows and Linux. Without a camera, position and key keywords still work. |
 
 Enable one driver and the element sources whose names start with that driver's name. The [config.yaml reference](https://optics-framework.org/docs/reference/config) lists every key, and the [engines reference](https://optics-framework.org/docs/reference/engines) lists what each engine installs.
+
+Unreleased: on `main`, one test case can also drive several devices of any of these platforms, such as a phone and a browser. See [Use several devices in one test](https://optics-framework.org/docs/create/devices).
 
 ## Choose a driver for web
 
@@ -10148,15 +10152,15 @@ $ pytest test_generated.py
 
 - **Only the first value of each element** is used. Fallbacks are dropped. Pass a list to keep them: `optics.press_element([ELEMENTS['login_button'], 'Login'])`.
 - **Flow-control keywords** (Run Loop, Condition, Read Data, Evaluate, Invoke API and others) and a few more, such as Select Dropdown Option, aren't converted. Steps that use them are left out of the generated code silently. Check the output against your modules.
-- **`store_as` cells** are passed to the method as plain text, such as `get_text(..., 'store_as=price')`, which breaks the call. Use the return value instead. See [Use Optics from Python](https://optics-framework.org/docs/create/python).
+- **`store_as` cells** are passed to the method as plain text, such as `get_text(..., 'store_as=price')`, which breaks the call. Use the return value instead. See [Use Optics from Python](https://optics-framework.org/docs/create/python). Unreleased: on `main`, a `store_as` cell becomes `optics.store_element('price', lambda: optics.get_text(...))`.
 - **`${name}` inside other text** is written as typed: `'Hi ${first}!'`.
-- **Every `${name}` comes from the elements file.** A suite that sets values during the run, with Evaluate, Date Evaluate or `store_as`, runs as it is with `optics execute`.
+- **Every `${name}` comes from the elements file.** A suite that sets values during the run, with Evaluate, Date Evaluate or `store_as`, runs as it is with `optics execute`. Unreleased: on `main`, the code keeps `${name}` as written, and Optics reads the value when the step runs, also a value that an earlier step stored.
 - **Suite Setup and Suite Teardown** become ordinary tests.
 - **Image templates** are copied only if they're in an `input_templates/` folder at the project's top level.
 
 ## Several devices
 
-Unreleased: on `main`. For a project with a [`devices` block](https://optics-framework.org/docs/create/devices), the code runs each step on its device: `pick_a_shoe(optics.device('ava'))` in pytest, and a `Use Device    ava` line before the step in Robot. A `store_as` cell becomes `optics.store_element(...)`, so later steps on any device read the value. For a suite with no `device` column, `--on ava` writes the code for that one device.
+Unreleased: on `main`. For a project with a [`devices` block](https://optics-framework.org/docs/create/devices), the code runs each step on its device: `pick_a_shoe(optics.device('ava'))` in pytest, and a `Use Device    ava` line before the step in Robot. A value that a step stores on one device is `${name}` on every device. For a suite with no `device` column, `--on ava` writes the code for that one device.
 
 ## See also
 
@@ -12795,7 +12799,7 @@ Good to know:
 - A query that matches nothing fails with "No data found". A missing column fails with error E0403: "Column '<name>' is not in the data." A filter that compares no column also fails with E0403. A missing file or environment variable fails with error E0501.
 - `optics serve` and `optics mcp` refuse a file and `ENV:` with E0501. Send the data in the request instead.
 - **JSON files** can be a list of objects, one per row. If the top level is an object, Optics uses its first list. Nested keys become dotted column names, such as `address.city`.
-- **Environment variables** are stored as they are, such as `ENV:BIRCH_API_TOKEN` giving `abc123`. A value that starts with `{`, `[` or `"` is read as JSON, and one with several lines is read as CSV. A JSON string such as `"abc"` gives `abc`.
+- **Environment variables** are stored as they are, such as `ENV:BIRCH_API_TOKEN` giving `abc123`. A value that starts with `{`, `[` or `"` is read as JSON, and one with several lines is read as CSV. A JSON string such as `"abc"` gives `abc`. Unreleased: on `main`, the query `raw` keeps the value exactly as written: `Read Data,${password},ENV:BIRCH_PASSWORD,raw`. The [builder](https://optics-framework.org/docs/create/builder#secret-values) saves secret values this way.
 - In CSV, wrap a query that contains commas in double quotes: `"tier == 'gold';select=email,password"`.
 - In YAML, quote a filter that contains spaces: `"role == 'admin';select=email"`.
 

@@ -197,7 +197,7 @@ Good to know:
 - A query that matches nothing fails with "No data found". A missing column fails with error E0403: "Column '<name>' is not in the data." A filter that compares no column also fails with E0403. A missing file or environment variable fails with error E0501.
 - `optics serve` and `optics mcp` refuse a file and `ENV:` with E0501. Send the data in the request instead.
 - **JSON files** can be a list of objects, one per row. If the top level is an object, Optics uses its first list. Nested keys become dotted column names, such as `address.city`.
-- **Environment variables** are stored as they are, such as `ENV:BIRCH_API_TOKEN` giving `abc123`. A value that starts with `{`, `[` or `"` is read as JSON, and one with several lines is read as CSV. A JSON string such as `"abc"` gives `abc`.
+- **Environment variables** are stored as they are, such as `ENV:BIRCH_API_TOKEN` giving `abc123`. A value that starts with `{`, `[` or `"` is read as JSON, and one with several lines is read as CSV. A JSON string such as `"abc"` gives `abc`. Unreleased: on `main`, the query `raw` keeps the value exactly as written: `Read Data,${password},ENV:BIRCH_PASSWORD,raw`. The [builder](https://optics-framework.org/docs/create/builder#secret-values) saves secret values this way.
 - In CSV, wrap a query that contains commas in double quotes: `"tier == 'gold';select=email,password"`.
 - In YAML, quote a filter that contains spaces: `"role == 'admin';select=email"`.
 

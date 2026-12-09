@@ -101,7 +101,7 @@ The plain lines also show each keyword. They are left out here.
 
 Add a `devices` block to `config.yaml`. Each key is a name that you choose, such as `ava` and `ben`, or `rider` and `driver`. Each entry has its own driver and, if you need them, its own values.
 
-The examples on this page use [Birch](https://optics-framework.org/birch/), a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is [`birch-devices`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices).
+The examples on this page use [Birch](https://optics-framework.org/birch/), a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is [`birch-devices`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices). The [devices playground](https://optics-framework.org/playground/devices) replays a real run of it, step by step, with the screen of each device.
 
 **Two browsers**
 

@@ -23,7 +23,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="../../styles.css?v=c548e0b52e">
+  <link rel="stylesheet" href="../../styles.css?v=b079e71ae1">
   <link rel="stylesheet" href="../../docs.css?v=0239e8697c">
   <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
 </head>
@@ -134,6 +134,7 @@ Add Second Product,Press Element,Add to cart,index=1">Copy</button><pre><code><s
 <p>Elements can hold any value a step needs, not only locators: an email address, a search term, a URL. Keeping them together means one file holds everything that changes between environments.</p>
 <p>To keep a password out of log files, start its value with <code class="ic">@:</code>, for example <code class="ic">password,@:correct-horse</code>. Optics masks it as <code class="ic">****</code> in logs and types it without the prefix. <code class="ic">@:${password}</code> also works.</p>
 <p>Optics also masks a value that <code class="ic">store_as</code> keeps under a secret name. A secret name contains a word such as <code class="ic">password</code>, <code class="ic">pin</code>, <code class="ic">otp</code>, <code class="ic">secret</code>, <code class="ic">token</code> or <code class="ic">key</code>, for example <code class="ic">api_token</code> or <code class="ic">myPassword</code>. The value must have 4 or more characters.</p>
+<p>Unreleased: on <code class="ic">main</code>, a password typed into a web page with Playwright, Selenium or mobile web is not in the page source or the screen elements that Optics gives back.</p>
 <p>To put a line break or tab inside a value, write <code class="ic">\n</code> or <code class="ic">\t</code>. Write <code class="ic">\\</code> for a literal backslash.</p>
 <h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
 <ul><li><a href="../../docs/elements/">How Optics finds elements</a></li><li><a href="../../docs/advanced/variables">Variables</a></li><li><a href="../../docs/reference/files">Project files reference</a></li></ul>

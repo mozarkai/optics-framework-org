@@ -1,0 +1,83 @@
+/* Two devices of one run: a phone for each, the step and what the devices share between them,
+   one time lane per device and the terminal. Builds on replay.css. */
+
+.dv [data-dev="ava"] { --dev: var(--write); --dev-t: var(--write-t); }
+.dv [data-dev="ben"] { --dev: var(--record); --dev-t: var(--record-t); }
+.play-status { margin-left: 12px; padding: 4px 7px; border: 1px solid var(--line-2); color: var(--ink-3); vertical-align: middle; }
+
+.dv-main { display: grid; grid-template-columns: minmax(200px, 290px) minmax(0, 1fr) minmax(200px, 290px); border-bottom: var(--rp-line); }
+.dv-dev { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; padding: 20px 18px 18px; transition: opacity .3s ease, filter .3s ease; }
+.dv-dev:first-child { border-right: var(--rp-line); }
+.dv-dev:last-child { border-left: var(--rp-line); }
+.dv-dev.active { background: radial-gradient(closest-side, color-mix(in srgb, var(--sun) 16%, transparent), transparent); }
+.dv-dev.idle { opacity: .55; filter: saturate(.4); }
+.dv-name { display: flex; align-items: baseline; gap: 10px; color: var(--ink-3); }
+.dv-name b, .dv-chip, .dv-turns b, .dv-grid b, .dv-note b, .rp-note b { padding: 3px 7px; background: var(--dev); color: #17150F; font: 500 .6875rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.dv-phone { max-width: 240px; }
+.dv-dev.active .dv-phone { box-shadow: 0 40px 70px -35px rgba(5, 7, 30, .75), 0 0 0 3px var(--sun); }
+.dv-phone.bad .rp-scr { box-shadow: inset 0 0 0 3px var(--delegate-t); }
+.dv-phone .rp-scr { aspect-ratio: 412 / 840; }
+.dv-vals { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; width: 100%; max-width: 240px; margin: 0; font: 400 .75rem/1.35 var(--mono); }
+.dv-vals div { display: flex; justify-content: space-between; gap: 10px; padding: 5px 8px; border: 1px solid var(--line); transition: background-color .3s ease, border-color .3s ease; }
+.dv-vals dt { flex: none; color: var(--say-t); }
+.dv-vals dd { min-width: 0; margin: 0; overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.dv-vals .kept { border-color: var(--ink); }
+.dv-vals .new { border-color: var(--ink); background: color-mix(in srgb, var(--sun) 45%, transparent); }
+
+.dv-mid { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.dv-step { display: flex; flex-direction: column; gap: 14px; min-height: 250px; padding: 22px clamp(18px, 2vw, 28px); border-bottom: 1px solid var(--line-2); }
+.dv-step .rp-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; white-space: normal; }
+.dv-mod { margin-top: -6px; color: var(--ink-3); }
+.dv-fail { padding: 10px 12px; border-left: 3px solid var(--delegate-t); background: color-mix(in srgb, var(--delegate) 14%, transparent); color: var(--ink); font: 400 .8125rem/1.5 var(--mono); }
+.dv-note { color: var(--ink-2); font-size: 1rem; line-height: 1.7; }
+.dv-note code { font-size: .85em; }
+.dv-board { padding: 18px clamp(18px, 2vw, 28px) 22px; }
+.dv-board > .label { margin-bottom: 10px; color: var(--ink-3); }
+.dv-turns { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: turn; }
+.dv-turns li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 10px; border: 1px solid var(--line); color: var(--ink-3); font: 400 .8125rem/1.3 var(--mono); counter-increment: turn; transition: background-color .25s ease, color .25s ease; }
+.dv-turns li::before { content: counter(turn); min-width: 1.5em; color: var(--ink-3); }
+.dv-turns li span { flex: 1; }
+.dv-turns li.done { color: var(--ink); }
+.dv-turns li.on { border-color: var(--ink); background: color-mix(in srgb, var(--sun) 30%, transparent); color: var(--ink); }
+.dv-grid { width: 100%; border-collapse: collapse; font: 400 .8125rem/1.3 var(--mono); }
+.dv-grid th, .dv-grid td { padding: 9px 10px; border: 1px solid var(--line); text-align: left; }
+.dv-grid thead th { border-top: 0; font-weight: 400; }
+.dv-grid tbody th { font-weight: 400; color: var(--ink); }
+.dv-grid td { width: 22%; color: var(--ink-3); text-align: center; letter-spacing: .06em; text-transform: uppercase; transition: background-color .25s ease, color .25s ease; }
+.dv-grid td.run { background: color-mix(in srgb, var(--sun) 30%, transparent); color: var(--ink); }
+.dv-grid td.ok { color: var(--record-t); }
+.dv-grid td.bad { background: color-mix(in srgb, var(--delegate) 18%, transparent); color: var(--delegate-t); }
+
+.dv-time { position: relative; display: grid; gap: 6px; padding: 18px 20px 14px; border-bottom: var(--rp-line); }
+.dv-lane { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 10px; }
+.dv-lname { color: var(--dev-t); }
+.dv-track { position: relative; height: 26px; background: var(--line); }
+.dv-seg { position: absolute; top: 0; bottom: 0; padding: 0; border: 0; background: color-mix(in srgb, var(--dev) 40%, transparent); cursor: pointer; transition: background-color .25s ease; }
+.dv-seg.done { background: var(--dev); }
+.dv-seg.bad.done { background: var(--delegate-t); }
+.dv-seg.on { background: var(--sun); box-shadow: 0 0 0 1.5px var(--ink); z-index: 1; }
+.dv-seg:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; z-index: 2; }
+.dv-ticks { display: flex; justify-content: space-between; margin-left: 54px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.dv-over { position: absolute; top: 12px; bottom: 32px; left: 74px; right: 20px; pointer-events: none; }
+.dv-cursor { position: absolute; top: 0; bottom: 0; left: 0; margin-left: -1px; border-left: 1.5px solid var(--ink); transition: left .3s var(--ease); }
+.dv-term { border-bottom: var(--rp-line); }
+.dv-term .rp-tree { max-height: 300px; }
+
+@media (max-width: 1000px) {
+  .dv-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dv-dev:first-child { border-right: var(--rp-line); }
+  .dv-dev:last-child { border-left: 0; }
+  .dv-mid { grid-column: 1 / -1; grid-row: 2; border-top: var(--rp-line); }
+}
+@media (max-width: 700px) {
+  .dv-dev { padding: 14px 10px; }
+  .dv-phone { max-width: 170px; }
+  .dv-vals { font-size: .6875rem; }
+  .dv-step { min-height: 0; }
+  .dv-vals div { padding: 4px 6px; }
+  .dv-time { padding-inline: 14px; }
+  .dv-over { left: 68px; right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-dev, .dv-vals div, .dv-seg, .dv-cursor, .dv-turns li, .dv-grid td { transition: none; }
+}

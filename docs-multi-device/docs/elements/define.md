@@ -117,6 +117,8 @@ To keep a password out of log files, start its value with `@:`, for example `pas
 
 Optics also masks a value that `store_as` keeps under a secret name. A secret name contains a word such as `password`, `pin`, `otp`, `secret`, `token` or `key`, for example `api_token` or `myPassword`. The value must have 4 or more characters.
 
+Unreleased: on `main`, a password typed into a web page with Playwright, Selenium or mobile web is not in the page source or the screen elements that Optics gives back.
+
 To put a line break or tab inside a value, write `\n` or `\t`. Write `\\` for a literal backslash.
 
 ## See also

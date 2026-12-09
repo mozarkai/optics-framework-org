@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="birch-devices" id="84fd6155-5eff-4699-91a1-d2c20d4b2997" tests="1" failures="0" errors="0" skipped="0" time="11.80" timestamp="2026-12-09T23:19:35.191+05:30">
+    <testcase name="Ava shares a shoe with Ben" id="7070dc56-8214-4983-8b47-fa876eba8375" classname="birch-devices" kind="test" time="11.80" timestamp="2026-12-09T23:19:35.191+05:30" status="PASS">
+      <kw name="Open Birch" type="setup" device="ava" status="PASS" starttime="20261209 23:19:35.191" endtime="20261209 23:19:36.002" elapsed="0.81">
+        <kw name="Launch App" device="ava" status="PASS" starttime="20261209 23:19:35.191" endtime="20261209 23:19:36.001" elapsed="0.81" />
+      </kw>
+      <kw name="Open Birch" type="setup" device="ben" status="PASS" starttime="20261209 23:19:36.002" endtime="20261209 23:19:43.371" elapsed="7.37">
+        <kw name="Launch App" device="ben" status="PASS" starttime="20261209 23:19:36.003" endtime="20261209 23:19:43.371" elapsed="7.37" />
+      </kw>
+      <kw name="Sign In" type="setup" device="ava" status="PASS" starttime="20261209 23:19:43.372" endtime="20261209 23:19:43.669" elapsed="0.30">
+        <kw name="Enter Text" device="ava" status="PASS" starttime="20261209 23:19:43.372" endtime="20261209 23:19:43.439" elapsed="0.07">
+          <lookup strategy="XPath" time="0.012" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying XPathStrategy on '//input[@id='email']' ... SUCCESS</log>
+        </kw>
+        <kw name="Enter Text" device="ava" status="PASS" starttime="20261209 23:19:43.440" endtime="20261209 23:19:43.498" elapsed="0.06">
+          <lookup strategy="XPath" time="0.001" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying XPathStrategy on '//input[@id='password']' ... SUCCESS</log>
+        </kw>
+        <kw name="Press Element" device="ava" status="PASS" starttime="20261209 23:19:43.498" endtime="20261209 23:19:43.630" elapsed="0.13">
+          <lookup strategy="Text" time="0.002" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying TextElementStrategy on 'Sign in' ... SUCCESS</log>
+        </kw>
+        <kw name="Assert Presence" device="ava" status="PASS" starttime="20261209 23:19:43.630" endtime="20261209 23:19:43.669" elapsed="0.04">
+          <lookup strategy="Text" time="0.002" />
+          <log>Asserting (assert_elements) elements: ['Picked for you'] with rule: any and timeout: 29.999997291946784s</log>
+          <log>Trying TextElementStrategy on '['Picked for you']' ... SUCCESS</log>
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+        </kw>
+      </kw>
+      <kw name="Sign In" type="setup" device="ben" status="PASS" starttime="20261209 23:19:43.670" endtime="20261209 23:19:46.474" elapsed="2.80">
+        <kw name="Enter Text" device="ben" status="PASS" starttime="20261209 23:19:43.670" endtime="20261209 23:19:46.203" elapsed="2.53">
+          <lookup strategy="XPath" time="0.015" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying XPathStrategy on '//input[@id='email']' ... SUCCESS</log>
+        </kw>
+        <kw name="Enter Text" device="ben" status="PASS" starttime="20261209 23:19:46.204" endtime="20261209 23:19:46.275" elapsed="0.07">
+          <lookup strategy="XPath" time="0.001" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying XPathStrategy on '//input[@id='password']' ... SUCCESS</log>
+        </kw>
+        <kw name="Press Element" device="ben" status="PASS" starttime="20261209 23:19:46.275" endtime="20261209 23:19:46.435" elapsed="0.16">
+          <lookup strategy="Text" time="0.002" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying TextElementStrategy on 'Sign in' ... SUCCESS</log>
+        </kw>
+        <kw name="Assert Presence" device="ben" status="PASS" starttime="20261209 23:19:46.435" endtime="20261209 23:19:46.474" elapsed="0.04">
+          <lookup strategy="Text" time="0.001" />
+          <log>Asserting (assert_elements) elements: ['Picked for you'] with rule: any and timeout: 29.999997458071448s</log>
+          <log>Trying TextElementStrategy on '['Picked for you']' ... SUCCESS</log>
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+        </kw>
+      </kw>
+      <kw name="Pick A Shoe" type="setup" device="ava" status="PASS" starttime="20261209 23:19:46.474" endtime="20261209 23:19:46.650" elapsed="0.18">
+        <kw name="Press Element" device="ava" status="PASS" starttime="20261209 23:19:46.474" endtime="20261209 23:19:46.609" elapsed="0.14">
+          <lookup strategy="Text" time="0.002" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying TextElementStrategy on 'Trail Runner 2' ... SUCCESS</log>
+        </kw>
+        <kw name="Get Text" device="ava" status="PASS" starttime="20261209 23:19:46.610" endtime="20261209 23:19:46.650" elapsed="0.04">
+          <lookup strategy="Text" time="0.003" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying TextElementStrategy on 'css=.pinfo h1' ... SUCCESS</log>
+        </kw>
+      </kw>
+      <kw name="Find The Same Shoe" type="setup" device="ben" status="PASS" starttime="20261209 23:19:46.650" endtime="20261209 23:19:46.990" elapsed="0.34">
+        <kw name="Enter Text" device="ben" status="PASS" starttime="20261209 23:19:46.650" endtime="20261209 23:19:46.688" elapsed="0.04">
+          <lookup strategy="Text" time="0.003" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying TextElementStrategy on 'css=#search' ... SUCCESS</log>
+        </kw>
+        <kw name="Press Element" device="ben" status="PASS" starttime="20261209 23:19:46.688" endtime="20261209 23:19:46.814" elapsed="0.13">
+          <lookup strategy="Text" time="0.002" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying TextElementStrategy on 'Trail Runner 2' ... SUCCESS</log>
+        </kw>
+        <kw name="Press Element" device="ben" status="PASS" starttime="20261209 23:19:46.815" endtime="20261209 23:19:46.947" elapsed="0.13">
+          <lookup strategy="Text" time="0.004" />
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+          <log>Trying TextElementStrategy on 'Add to cart' ... SUCCESS</log>
+        </kw>
+        <kw name="Assert Presence" device="ben" status="PASS" starttime="20261209 23:19:46.947" endtime="20261209 23:19:46.989" elapsed="0.04">
+          <lookup strategy="Text" time="0.001" />
+          <log>Asserting (assert_elements) elements: ['Added to cart'] with rule: any and timeout: 29.99999666691292s</log>
+          <log>Trying TextElementStrategy on '['Added to cart']' ... SUCCESS</log>
+          <log>Trying ScreenshotStrategy on 'screenshot' ... SUCCESS</log>
+        </kw>
+      </kw>
+    </testcase>
+  </testsuite>
+</testsuites>
