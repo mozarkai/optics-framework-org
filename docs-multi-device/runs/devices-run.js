@@ -59,7 +59,7 @@ window.DEVICES_RUN = {
      "status": "PASS",
      "message": null,
      "at": 0.0,
-     "elapsed": 0.81,
+     "elapsed": 2.121,
      "stored": {}
     },
     {
@@ -73,8 +73,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 0.811,
-     "elapsed": 7.369,
+     "at": 2.122,
+     "elapsed": 0.762,
      "stored": {}
     },
     {
@@ -89,8 +89,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 8.181,
-     "elapsed": 0.067,
+     "at": 2.884,
+     "elapsed": 2.977,
      "stored": {},
      "pre": "runs/devices/turns/02-pre.webp?v=4e2132dd7f",
      "found": "runs/devices/turns/02-found.webp?v=9496dfa106",
@@ -113,8 +113,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 8.248,
-     "elapsed": 0.059,
+     "at": 5.862,
+     "elapsed": 0.074,
      "stored": {},
      "pre": "runs/devices/turns/03-pre.webp?v=5070e99b11",
      "found": "runs/devices/turns/03-found.webp?v=9dccf6852a",
@@ -136,8 +136,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 8.307,
-     "elapsed": 0.131,
+     "at": 5.937,
+     "elapsed": 0.13,
      "stored": {},
      "pre": "runs/devices/turns/04-pre.webp?v=34ec435c76",
      "found": "runs/devices/turns/04-found.webp?v=597328a199",
@@ -159,8 +159,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 8.439,
-     "elapsed": 0.039,
+     "at": 6.067,
+     "elapsed": 0.041,
      "stored": {},
      "found": "runs/devices/turns/05-found.webp?v=712a4133c3",
      "box": [
@@ -182,8 +182,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 8.479,
-     "elapsed": 2.534,
+     "at": 6.109,
+     "elapsed": 0.057,
      "stored": {},
      "pre": "runs/devices/turns/06-pre.webp?v=b0c2c70e5f",
      "found": "runs/devices/turns/06-found.webp?v=3bd9fe1af2",
@@ -206,8 +206,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.013,
-     "elapsed": 0.071,
+     "at": 6.166,
+     "elapsed": 0.049,
      "stored": {},
      "pre": "runs/devices/turns/07-pre.webp?v=009bcbe7b5",
      "found": "runs/devices/turns/07-found.webp?v=a2c72778df",
@@ -229,8 +229,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.084,
-     "elapsed": 0.159,
+     "at": 6.216,
+     "elapsed": 0.134,
      "stored": {},
      "pre": "runs/devices/turns/08-pre.webp?v=e9a7fb40aa",
      "found": "runs/devices/turns/08-found.webp?v=5c7717da5d",
@@ -252,7 +252,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.244,
+     "at": 6.35,
      "elapsed": 0.039,
      "stored": {},
      "found": "runs/devices/turns/09-found.webp?v=474b9e8de6",
@@ -274,8 +274,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.283,
-     "elapsed": 0.135,
+     "at": 6.389,
+     "elapsed": 0.139,
      "stored": {},
      "pre": "runs/devices/turns/10-pre.webp?v=766ece755d",
      "found": "runs/devices/turns/10-found.webp?v=a350aacd80",
@@ -298,8 +298,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.419,
-     "elapsed": 0.04,
+     "at": 6.529,
+     "elapsed": 0.037,
      "stored": {
       "shoe": "Trail Runner 2"
      },
@@ -324,8 +324,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.459,
-     "elapsed": 0.038,
+     "at": 6.567,
+     "elapsed": 0.035,
      "stored": {},
      "pre": "runs/devices/turns/12-pre.webp?v=1295f2daf5",
      "found": "runs/devices/turns/12-found.webp?v=6333a93276",
@@ -347,8 +347,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.497,
-     "elapsed": 0.126,
+     "at": 6.602,
+     "elapsed": 0.127,
      "stored": {},
      "pre": "runs/devices/turns/13-pre.webp?v=2e9cdab9bd",
      "found": "runs/devices/turns/13-found.webp?v=fcceb6aec8",
@@ -370,8 +370,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.624,
-     "elapsed": 0.132,
+     "at": 6.729,
+     "elapsed": 0.133,
      "stored": {},
      "pre": "runs/devices/turns/14-pre.webp?v=d49c8785a8",
      "found": "runs/devices/turns/14-found.webp?v=b5d4984911",
@@ -393,8 +393,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 11.756,
-     "elapsed": 0.042,
+     "at": 6.862,
+     "elapsed": 0.037,
      "stored": {},
      "found": "runs/devices/turns/15-found.webp?v=f6e3be6aca",
      "box": [
@@ -407,187 +407,187 @@ window.DEVICES_RUN = {
    ],
    "lines": [
     {
-     "text": "23:19:35 RUNNING  test case \"Ava shares a shoe with Ben\"",
+     "text": "23:24:34 RUNNING  test case \"Ava shares a shoe with Ben\"",
      "step": 0
     },
     {
-     "text": "23:19:35 RUNNING    module \"Open Birch\" on ava",
+     "text": "23:24:34 RUNNING    module \"Open Birch\" on ava",
      "step": 0
     },
     {
-     "text": "23:19:35 RUNNING      keyword \"Launch App\" on ava",
+     "text": "23:24:34 RUNNING      keyword \"Launch App\" on ava",
      "step": 0
     },
     {
-     "text": "23:19:36 PASS         keyword \"Launch App\" on ava (0.8s)",
+     "text": "23:24:36 PASS         keyword \"Launch App\" on ava (2.1s)",
      "step": 0
     },
     {
-     "text": "23:19:36 PASS       module \"Open Birch\" on ava (0.8s)",
+     "text": "23:24:36 PASS       module \"Open Birch\" on ava (2.1s)",
      "step": 1
     },
     {
-     "text": "23:19:36 RUNNING    module \"Open Birch\" on ben",
+     "text": "23:24:36 RUNNING    module \"Open Birch\" on ben",
      "step": 1
     },
     {
-     "text": "23:19:36 RUNNING      keyword \"Launch App\" on ben",
+     "text": "23:24:36 RUNNING      keyword \"Launch App\" on ben",
      "step": 1
     },
     {
-     "text": "23:19:43 PASS         keyword \"Launch App\" on ben (7.4s)",
+     "text": "23:24:36 PASS         keyword \"Launch App\" on ben (0.8s)",
      "step": 1
     },
     {
-     "text": "23:19:43 PASS       module \"Open Birch\" on ben (7.4s)",
+     "text": "23:24:36 PASS       module \"Open Birch\" on ben (0.8s)",
      "step": 2
     },
     {
-     "text": "23:19:43 RUNNING    module \"Sign In\" on ava",
+     "text": "23:24:36 RUNNING    module \"Sign In\" on ava",
      "step": 2
     },
     {
-     "text": "23:19:43 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:36 RUNNING      keyword \"Enter Text\" on ava",
      "step": 2
     },
     {
-     "text": "23:19:43 PASS         keyword \"Enter Text\" on ava (0.1s)",
+     "text": "23:24:39 PASS         keyword \"Enter Text\" on ava (3.0s)",
      "step": 2
     },
     {
-     "text": "23:19:43 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:39 RUNNING      keyword \"Enter Text\" on ava",
      "step": 3
     },
     {
-     "text": "23:19:43 PASS         keyword \"Enter Text\" on ava (0.1s)",
+     "text": "23:24:40 PASS         keyword \"Enter Text\" on ava (0.1s)",
      "step": 3
     },
     {
-     "text": "23:19:43 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:40 RUNNING      keyword \"Press Element\" on ava",
      "step": 4
     },
     {
-     "text": "23:19:43 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:40 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 4
     },
     {
-     "text": "23:19:43 RUNNING      keyword \"Assert Presence\" on ava",
+     "text": "23:24:40 RUNNING      keyword \"Assert Presence\" on ava",
      "step": 5
     },
     {
-     "text": "23:19:43 PASS         keyword \"Assert Presence\" on ava (0.0s)",
+     "text": "23:24:40 PASS         keyword \"Assert Presence\" on ava (0.0s)",
      "step": 5
     },
     {
-     "text": "23:19:43 PASS       module \"Sign In\" on ava (0.3s)",
+     "text": "23:24:40 PASS       module \"Sign In\" on ava (3.2s)",
      "step": 6
     },
     {
-     "text": "23:19:43 RUNNING    module \"Sign In\" on ben",
+     "text": "23:24:40 RUNNING    module \"Sign In\" on ben",
      "step": 6
     },
     {
-     "text": "23:19:43 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:40 RUNNING      keyword \"Enter Text\" on ben",
      "step": 6
     },
     {
-     "text": "23:19:46 PASS         keyword \"Enter Text\" on ben (2.5s)",
+     "text": "23:24:40 PASS         keyword \"Enter Text\" on ben (0.1s)",
      "step": 6
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:40 RUNNING      keyword \"Enter Text\" on ben",
      "step": 7
     },
     {
-     "text": "23:19:46 PASS         keyword \"Enter Text\" on ben (0.1s)",
+     "text": "23:24:40 PASS         keyword \"Enter Text\" on ben (0.0s)",
      "step": 7
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:40 RUNNING      keyword \"Press Element\" on ben",
      "step": 8
     },
     {
-     "text": "23:19:46 PASS         keyword \"Press Element\" on ben (0.2s)",
+     "text": "23:24:40 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 8
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Assert Presence\" on ben",
+     "text": "23:24:40 RUNNING      keyword \"Assert Presence\" on ben",
      "step": 9
     },
     {
-     "text": "23:19:46 PASS         keyword \"Assert Presence\" on ben (0.0s)",
+     "text": "23:24:40 PASS         keyword \"Assert Presence\" on ben (0.0s)",
      "step": 9
     },
     {
-     "text": "23:19:46 PASS       module \"Sign In\" on ben (2.8s)",
+     "text": "23:24:40 PASS       module \"Sign In\" on ben (0.3s)",
      "step": 10
     },
     {
-     "text": "23:19:46 RUNNING    module \"Pick A Shoe\" on ava",
+     "text": "23:24:40 RUNNING    module \"Pick A Shoe\" on ava",
      "step": 10
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:40 RUNNING      keyword \"Press Element\" on ava",
      "step": 10
     },
     {
-     "text": "23:19:46 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:40 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 10
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Get Text\" on ava",
+     "text": "23:24:40 RUNNING      keyword \"Get Text\" on ava",
      "step": 11
     },
     {
-     "text": "23:19:46 PASS         keyword \"Get Text\" on ava (0.0s)",
+     "text": "23:24:40 PASS         keyword \"Get Text\" on ava (0.0s)",
      "step": 11
     },
     {
-     "text": "23:19:46 PASS       module \"Pick A Shoe\" on ava (0.2s)",
+     "text": "23:24:40 PASS       module \"Pick A Shoe\" on ava (0.2s)",
      "step": 12
     },
     {
-     "text": "23:19:46 RUNNING    module \"Find The Same Shoe\" on ben",
+     "text": "23:24:40 RUNNING    module \"Find The Same Shoe\" on ben",
      "step": 12
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:40 RUNNING      keyword \"Enter Text\" on ben",
      "step": 12
     },
     {
-     "text": "23:19:46 PASS         keyword \"Enter Text\" on ben (0.0s)",
+     "text": "23:24:40 PASS         keyword \"Enter Text\" on ben (0.0s)",
      "step": 12
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:40 RUNNING      keyword \"Press Element\" on ben",
      "step": 13
     },
     {
-     "text": "23:19:46 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:40 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 13
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:40 RUNNING      keyword \"Press Element\" on ben",
      "step": 14
     },
     {
-     "text": "23:19:46 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:40 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 14
     },
     {
-     "text": "23:19:46 RUNNING      keyword \"Assert Presence\" on ben",
+     "text": "23:24:40 RUNNING      keyword \"Assert Presence\" on ben",
      "step": 15
     },
     {
-     "text": "23:19:46 PASS         keyword \"Assert Presence\" on ben (0.0s)",
+     "text": "23:24:40 PASS         keyword \"Assert Presence\" on ben (0.0s)",
      "step": 15
     },
     {
-     "text": "23:19:46 PASS       module \"Find The Same Shoe\" on ben (0.3s)",
+     "text": "23:24:40 PASS       module \"Find The Same Shoe\" on ben (0.3s)",
      "step": 16
     },
     {
-     "text": "23:19:46 PASS     test case \"Ava shares a shoe with Ben\" (11.8s)",
+     "text": "23:24:40 PASS     test case \"Ava shares a shoe with Ben\" (6.9s)",
      "step": 16
     }
    ],
@@ -598,7 +598,7 @@ window.DEVICES_RUN = {
    ],
    "end": {
     "ava": "runs/devices/turns/end-ava.webp?v=5850845824",
-    "ben": "runs/devices/turns/end-ben.webp?v=d876eb0c5f"
+    "ben": "runs/devices/turns/end-ben.webp?v=a17c5cee45"
    },
    "failure": {}
   },
@@ -644,8 +644,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 0.004,
-     "elapsed": 0.537,
+     "at": 0.0,
+     "elapsed": 0.572,
      "stored": {}
     },
     {
@@ -660,8 +660,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 0.542,
-     "elapsed": 0.264,
+     "at": 0.574,
+     "elapsed": 0.289,
      "stored": {},
      "pre": "runs/devices/pool/01-pre.webp?v=b0c2c70e5f",
      "found": "runs/devices/pool/01-found.webp?v=3bd9fe1af2",
@@ -684,8 +684,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 0.806,
-     "elapsed": 0.07,
+     "at": 0.863,
+     "elapsed": 0.064,
      "stored": {},
      "pre": "runs/devices/pool/02-pre.webp?v=009bcbe7b5",
      "found": "runs/devices/pool/02-found.webp?v=a2c72778df",
@@ -707,8 +707,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 0.876,
-     "elapsed": 0.111,
+     "at": 0.927,
+     "elapsed": 0.112,
      "stored": {},
      "pre": "runs/devices/pool/03-pre.webp?v=e9a7fb40aa",
      "found": "runs/devices/pool/03-found.webp?v=5c7717da5d",
@@ -730,8 +730,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 0.987,
-     "elapsed": 0.034,
+     "at": 1.039,
+     "elapsed": 0.038,
      "stored": {},
      "found": "runs/devices/pool/04-found.webp?v=474b9e8de6",
      "box": [
@@ -753,8 +753,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.023,
-     "elapsed": 0.031,
+     "at": 1.078,
+     "elapsed": 0.027,
      "stored": {},
      "pre": "runs/devices/pool/05-pre.webp?v=1295f2daf5",
      "found": "runs/devices/pool/05-found.webp?v=6333a93276",
@@ -776,8 +776,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.054,
-     "elapsed": 0.129,
+     "at": 1.105,
+     "elapsed": 0.13,
      "stored": {},
      "pre": "runs/devices/pool/06-pre.webp?v=1bd93c6279",
      "found": "runs/devices/pool/06-found.webp?v=1017ee33d5",
@@ -799,8 +799,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.183,
-     "elapsed": 0.132,
+     "at": 1.236,
+     "elapsed": 0.13,
      "stored": {},
      "pre": "runs/devices/pool/07-pre.webp?v=d49c8785a8",
      "found": "runs/devices/pool/07-found.webp?v=7ebe29811c",
@@ -822,8 +822,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.316,
-     "elapsed": 0.134,
+     "at": 1.366,
+     "elapsed": 0.136,
      "stored": {},
      "pre": "runs/devices/pool/08-pre.webp?v=94f01f023f",
      "found": "runs/devices/pool/08-found.webp?v=417bc1023c",
@@ -845,8 +845,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.451,
-     "elapsed": 0.045,
+     "at": 1.502,
+     "elapsed": 0.044,
      "stored": {},
      "found": "runs/devices/pool/09-found.webp?v=f19c9129e0",
      "box": [
@@ -867,7 +867,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.5,
+     "at": 1.55,
      "elapsed": 0.012,
      "stored": {}
     },
@@ -883,7 +883,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.513,
+     "at": 1.563,
      "elapsed": 0.053,
      "stored": {},
      "pre": "runs/devices/pool/11-pre.webp?v=b0c2c70e5f",
@@ -907,8 +907,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.566,
-     "elapsed": 0.048,
+     "at": 1.616,
+     "elapsed": 0.032,
      "stored": {},
      "pre": "runs/devices/pool/12-pre.webp?v=009bcbe7b5",
      "found": "runs/devices/pool/12-found.webp?v=a2c72778df",
@@ -930,8 +930,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.615,
-     "elapsed": 0.139,
+     "at": 1.649,
+     "elapsed": 0.12,
      "stored": {},
      "pre": "runs/devices/pool/13-pre.webp?v=e9a7fb40aa",
      "found": "runs/devices/pool/13-found.webp?v=5c7717da5d",
@@ -953,8 +953,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.754,
-     "elapsed": 0.035,
+     "at": 1.77,
+     "elapsed": 0.034,
      "stored": {},
      "found": "runs/devices/pool/14-found.webp?v=474b9e8de6",
      "box": [
@@ -976,8 +976,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.789,
-     "elapsed": 0.034,
+     "at": 1.805,
+     "elapsed": 0.035,
      "stored": {},
      "pre": "runs/devices/pool/15-pre.webp?v=1295f2daf5",
      "found": "runs/devices/pool/15-found.webp?v=6333a93276",
@@ -999,8 +999,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.824,
-     "elapsed": 0.127,
+     "at": 1.84,
+     "elapsed": 0.129,
      "stored": {},
      "pre": "runs/devices/pool/16-pre.webp?v=1bd93c6279",
      "found": "runs/devices/pool/16-found.webp?v=1017ee33d5",
@@ -1023,7 +1023,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.951,
+     "at": 1.969,
      "elapsed": 0.034,
      "stored": {
       "price": "$128 · Ships in 2 days"
@@ -1048,8 +1048,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 0.0,
-     "elapsed": 9.736,
+     "at": 0.001,
+     "elapsed": 3.692,
      "stored": {}
     },
     {
@@ -1064,8 +1064,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 9.737,
-     "elapsed": 2.478,
+     "at": 3.694,
+     "elapsed": 1.458,
      "stored": {},
      "pre": "runs/devices/pool/19-pre.webp?v=4e2132dd7f",
      "found": "runs/devices/pool/19-found.webp?v=9496dfa106",
@@ -1088,8 +1088,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.215,
-     "elapsed": 0.064,
+     "at": 5.152,
+     "elapsed": 0.063,
      "stored": {},
      "pre": "runs/devices/pool/20-pre.webp?v=5070e99b11",
      "found": "runs/devices/pool/20-found.webp?v=9dccf6852a",
@@ -1111,7 +1111,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.279,
+     "at": 5.215,
      "elapsed": 0.131,
      "stored": {},
      "pre": "runs/devices/pool/21-pre.webp?v=34ec435c76",
@@ -1134,7 +1134,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.411,
+     "at": 5.347,
      "elapsed": 0.04,
      "stored": {},
      "found": "runs/devices/pool/22-found.webp?v=712a4133c3",
@@ -1157,7 +1157,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.452,
+     "at": 5.388,
      "elapsed": 0.044,
      "stored": {},
      "pre": "runs/devices/pool/23-pre.webp?v=766ece755d",
@@ -1180,8 +1180,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.497,
-     "elapsed": 0.145,
+     "at": 5.432,
+     "elapsed": 0.124,
      "stored": {},
      "pre": "runs/devices/pool/24-pre.webp?v=93400db459",
      "found": "runs/devices/pool/24-found.webp?v=13994cdb54",
@@ -1203,8 +1203,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.643,
-     "elapsed": 0.128,
+     "at": 5.557,
+     "elapsed": 0.132,
      "stored": {},
      "pre": "runs/devices/pool/25-pre.webp?v=5850845824",
      "found": "runs/devices/pool/25-found.webp?v=f43aca160e",
@@ -1226,8 +1226,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.771,
-     "elapsed": 0.135,
+     "at": 5.689,
+     "elapsed": 0.134,
      "stored": {},
      "pre": "runs/devices/pool/26-pre.webp?v=7336bc74e5",
      "found": "runs/devices/pool/26-found.webp?v=3c27b3fd9b",
@@ -1249,15 +1249,15 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.907,
-     "elapsed": 0.047,
+     "at": 5.824,
+     "elapsed": 0.042,
      "stored": {},
-     "found": "runs/devices/pool/27-found.webp?v=fbd1dcdaf6",
+     "found": "runs/devices/pool/27-found.webp?v=6c26979d21",
      "box": [
       70,
-      711,
+      713,
       174,
-      737
+      739
      ]
     },
     {
@@ -1271,7 +1271,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.957,
+     "at": 5.869,
      "elapsed": 0.012,
      "stored": {}
     },
@@ -1287,8 +1287,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 12.969,
-     "elapsed": 0.051,
+     "at": 5.881,
+     "elapsed": 0.041,
      "stored": {},
      "pre": "runs/devices/pool/29-pre.webp?v=4e2132dd7f",
      "found": "runs/devices/pool/29-found.webp?v=9496dfa106",
@@ -1311,8 +1311,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.02,
-     "elapsed": 0.033,
+     "at": 5.922,
+     "elapsed": 0.034,
      "stored": {},
      "pre": "runs/devices/pool/30-pre.webp?v=5070e99b11",
      "found": "runs/devices/pool/30-found.webp?v=9dccf6852a",
@@ -1334,7 +1334,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.054,
+     "at": 5.956,
      "elapsed": 0.137,
      "stored": {},
      "pre": "runs/devices/pool/31-pre.webp?v=34ec435c76",
@@ -1357,8 +1357,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.191,
-     "elapsed": 0.039,
+     "at": 6.093,
+     "elapsed": 0.038,
      "stored": {},
      "found": "runs/devices/pool/32-found.webp?v=712a4133c3",
      "box": [
@@ -1380,8 +1380,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.231,
-     "elapsed": 0.029,
+     "at": 6.132,
+     "elapsed": 0.033,
      "stored": {},
      "pre": "runs/devices/pool/33-pre.webp?v=766ece755d",
      "found": "runs/devices/pool/33-found.webp?v=517fc6f762",
@@ -1403,8 +1403,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.261,
-     "elapsed": 0.129,
+     "at": 6.165,
+     "elapsed": 0.125,
      "stored": {},
      "pre": "runs/devices/pool/34-pre.webp?v=93400db459",
      "found": "runs/devices/pool/34-found.webp?v=13994cdb54",
@@ -1427,7 +1427,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.39,
+     "at": 6.291,
      "elapsed": 0.035,
      "stored": {
       "price": "$128 · Ships in 2 days"
@@ -1453,7 +1453,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.426,
+     "at": 6.327,
      "elapsed": 0.0,
      "stored": {}
     },
@@ -1469,8 +1469,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 1.985,
-     "elapsed": 11.441,
+     "at": 2.004,
+     "elapsed": 4.324,
      "stored": {}
     },
     {
@@ -1484,8 +1484,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.429,
-     "elapsed": 0.019,
+     "at": 6.33,
+     "elapsed": 0.018,
      "stored": {}
     },
     {
@@ -1499,8 +1499,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.431,
-     "elapsed": 0.019,
+     "at": 6.333,
+     "elapsed": 0.02,
      "stored": {}
     },
     {
@@ -1515,8 +1515,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.451,
-     "elapsed": 0.048,
+     "at": 6.353,
+     "elapsed": 0.045,
      "stored": {},
      "pre": "runs/devices/pool/40-pre.webp?v=b0c2c70e5f",
      "found": "runs/devices/pool/40-found.webp?v=3bd9fe1af2",
@@ -1539,8 +1539,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.448,
-     "elapsed": 0.054,
+     "at": 6.35,
+     "elapsed": 0.055,
      "stored": {},
      "pre": "runs/devices/pool/41-pre.webp?v=4e2132dd7f",
      "found": "runs/devices/pool/41-found.webp?v=9496dfa106",
@@ -1553,30 +1553,6 @@ window.DEVICES_RUN = {
     },
     {
      "n": 42,
-     "device": "ben",
-     "case": "Setup (Shopper can check out)",
-     "module": "Sign In",
-     "keyword": "Enter Text",
-     "args": [
-      "${password_field}",
-      "birch-demo"
-     ],
-     "status": "PASS",
-     "message": null,
-     "at": 13.498,
-     "elapsed": 0.034,
-     "stored": {},
-     "pre": "runs/devices/pool/42-pre.webp?v=009bcbe7b5",
-     "found": "runs/devices/pool/42-found.webp?v=a2c72778df",
-     "box": [
-      40,
-      403,
-      463,
-      440
-     ]
-    },
-    {
-     "n": 43,
      "device": "ava",
      "case": "Setup (Shopper can check out)",
      "module": "Sign In",
@@ -1587,16 +1563,40 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.502,
-     "elapsed": 0.035,
+     "at": 6.405,
+     "elapsed": 0.033,
      "stored": {},
-     "pre": "runs/devices/pool/43-pre.webp?v=5070e99b11",
-     "found": "runs/devices/pool/43-found.webp?v=9dccf6852a",
+     "pre": "runs/devices/pool/42-pre.webp?v=5070e99b11",
+     "found": "runs/devices/pool/42-found.webp?v=9dccf6852a",
      "box": [
       31,
       316,
       382,
       345
+     ]
+    },
+    {
+     "n": 43,
+     "device": "ben",
+     "case": "Setup (Shopper can check out)",
+     "module": "Sign In",
+     "keyword": "Enter Text",
+     "args": [
+      "${password_field}",
+      "birch-demo"
+     ],
+     "status": "PASS",
+     "message": null,
+     "at": 6.399,
+     "elapsed": 0.049,
+     "stored": {},
+     "pre": "runs/devices/pool/43-pre.webp?v=009bcbe7b5",
+     "found": "runs/devices/pool/43-found.webp?v=a2c72778df",
+     "box": [
+      40,
+      403,
+      463,
+      440
      ]
     },
     {
@@ -1610,8 +1610,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.533,
-     "elapsed": 0.137,
+     "at": 6.447,
+     "elapsed": 0.123,
      "stored": {},
      "pre": "runs/devices/pool/44-pre.webp?v=e9a7fb40aa",
      "found": "runs/devices/pool/44-found.webp?v=5c7717da5d",
@@ -1633,7 +1633,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.537,
+     "at": 6.438,
      "elapsed": 0.136,
      "stored": {},
      "pre": "runs/devices/pool/45-pre.webp?v=34ec435c76",
@@ -1656,8 +1656,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.67,
-     "elapsed": 0.031,
+     "at": 6.571,
+     "elapsed": 0.032,
      "stored": {},
      "found": "runs/devices/pool/46-found.webp?v=474b9e8de6",
      "box": [
@@ -1678,7 +1678,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.673,
+     "at": 6.575,
      "elapsed": 0.036,
      "stored": {},
      "found": "runs/devices/pool/47-found.webp?v=712a4133c3",
@@ -1701,8 +1701,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.702,
-     "elapsed": 0.034,
+     "at": 6.604,
+     "elapsed": 0.035,
      "stored": {},
      "pre": "runs/devices/pool/48-pre.webp?v=1295f2daf5",
      "found": "runs/devices/pool/48-found.webp?v=6333a93276",
@@ -1725,7 +1725,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.71,
+     "at": 6.611,
      "elapsed": 0.034,
      "stored": {},
      "pre": "runs/devices/pool/49-pre.webp?v=766ece755d",
@@ -1748,8 +1748,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.737,
-     "elapsed": 0.131,
+     "at": 6.639,
+     "elapsed": 0.129,
      "stored": {},
      "pre": "runs/devices/pool/50-pre.webp?v=1bd93c6279",
      "found": "runs/devices/pool/50-found.webp?v=1017ee33d5",
@@ -1771,8 +1771,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.744,
-     "elapsed": 0.127,
+     "at": 6.646,
+     "elapsed": 0.129,
      "stored": {},
      "pre": "runs/devices/pool/51-pre.webp?v=93400db459",
      "found": "runs/devices/pool/51-found.webp?v=13994cdb54",
@@ -1794,8 +1794,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.868,
-     "elapsed": 0.129,
+     "at": 6.769,
+     "elapsed": 0.13,
      "stored": {},
      "pre": "runs/devices/pool/52-pre.webp?v=d49c8785a8",
      "found": "runs/devices/pool/52-found.webp?v=7ebe29811c",
@@ -1817,8 +1817,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.872,
-     "elapsed": 0.131,
+     "at": 6.775,
+     "elapsed": 0.13,
      "stored": {},
      "pre": "runs/devices/pool/53-pre.webp?v=5850845824",
      "found": "runs/devices/pool/53-found.webp?v=f43aca160e",
@@ -1840,8 +1840,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 13.998,
-     "elapsed": 0.134,
+     "at": 6.899,
+     "elapsed": 0.135,
      "stored": {},
      "pre": "runs/devices/pool/54-pre.webp?v=94f01f023f",
      "found": "runs/devices/pool/54-found.webp?v=417bc1023c",
@@ -1863,7 +1863,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 14.004,
+     "at": 6.905,
      "elapsed": 0.134,
      "stored": {},
      "pre": "runs/devices/pool/55-pre.webp?v=7336bc74e5",
@@ -1886,8 +1886,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 14.133,
-     "elapsed": 0.034,
+     "at": 7.035,
+     "elapsed": 0.033,
      "stored": {},
      "found": "runs/devices/pool/56-found.webp?v=f19c9129e0",
      "box": [
@@ -1908,7 +1908,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 14.138,
+     "at": 7.04,
      "elapsed": 0.034,
      "stored": {},
      "found": "runs/devices/pool/57-found.webp?v=6c26979d21",
@@ -1930,7 +1930,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 14.168,
+     "at": 7.068,
      "elapsed": 0.134,
      "stored": {},
      "pre": "runs/devices/pool/58-pre.webp?v=8ee96fc725",
@@ -1953,7 +1953,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 14.173,
+     "at": 7.075,
      "elapsed": 0.133,
      "stored": {},
      "pre": "runs/devices/pool/59-pre.webp?v=b86709fecd",
@@ -1976,7 +1976,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 14.302,
+     "at": 7.203,
      "elapsed": 0.13,
      "stored": {},
      "pre": "runs/devices/pool/60-pre.webp?v=9682bf3fd1",
@@ -1999,7 +1999,7 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 14.306,
+     "at": 7.207,
      "elapsed": 0.133,
      "stored": {},
      "pre": "runs/devices/pool/61-pre.webp?v=c3c6403da5",
@@ -2023,8 +2023,8 @@ window.DEVICES_RUN = {
      ],
      "status": "PASS",
      "message": null,
-     "at": 14.44,
-     "elapsed": 0.027,
+     "at": 7.341,
+     "elapsed": 0.029,
      "stored": {},
      "found": "runs/devices/pool/62-found.webp?v=e2153fddcf",
      "box": [
@@ -2046,846 +2046,846 @@ window.DEVICES_RUN = {
      ],
      "status": "FAIL",
      "message": "'Order placed' is not on the screen.",
-     "at": 14.432,
-     "elapsed": 5.028,
+     "at": 7.333,
+     "elapsed": 5.023,
      "stored": {}
     }
    ],
    "lines": [
     {
-     "text": "23:19:53 RUNNING  test case \"Setup (Shopper can add trail runners)\" on ava",
+     "text": "23:24:47 RUNNING  test case \"Setup (Shopper can add trail runners)\" on ben",
      "step": 0
     },
     {
-     "text": "23:19:53 RUNNING    module \"Open Birch\" on ava",
+     "text": "23:24:47 RUNNING    module \"Open Birch\" on ben",
      "step": 0
     },
     {
-     "text": "23:19:53 RUNNING      keyword \"Launch App\" on ava",
+     "text": "23:24:47 RUNNING      keyword \"Launch App\" on ben",
      "step": 0
     },
     {
-     "text": "23:19:53 RUNNING  test case \"Setup (Shopper can add trail runners)\" on ben",
+     "text": "23:24:47 RUNNING  test case \"Setup (Shopper can add trail runners)\" on ava",
      "step": 0
     },
     {
-     "text": "23:19:53 RUNNING    module \"Open Birch\" on ben",
+     "text": "23:24:47 RUNNING    module \"Open Birch\" on ava",
      "step": 0
     },
     {
-     "text": "23:19:53 RUNNING      keyword \"Launch App\" on ben",
+     "text": "23:24:47 RUNNING      keyword \"Launch App\" on ava",
      "step": 0
     },
     {
-     "text": "23:19:54 PASS         keyword \"Launch App\" on ben (0.5s)",
+     "text": "23:24:48 PASS         keyword \"Launch App\" on ben (0.6s)",
      "step": 0
     },
     {
-     "text": "23:19:54 PASS       module \"Open Birch\" on ben (0.5s)",
+     "text": "23:24:48 PASS       module \"Open Birch\" on ben (0.6s)",
      "step": 1
     },
     {
-     "text": "23:19:54 RUNNING    module \"Sign In\" on ben",
+     "text": "23:24:48 RUNNING    module \"Sign In\" on ben",
      "step": 1
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:48 RUNNING      keyword \"Enter Text\" on ben",
      "step": 1
     },
     {
-     "text": "23:19:54 PASS         keyword \"Enter Text\" on ben (0.3s)",
+     "text": "23:24:48 PASS         keyword \"Enter Text\" on ben (0.3s)",
      "step": 1
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:48 RUNNING      keyword \"Enter Text\" on ben",
      "step": 2
     },
     {
-     "text": "23:19:54 PASS         keyword \"Enter Text\" on ben (0.1s)",
+     "text": "23:24:48 PASS         keyword \"Enter Text\" on ben (0.1s)",
      "step": 2
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:48 RUNNING      keyword \"Press Element\" on ben",
      "step": 3
     },
     {
-     "text": "23:19:54 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:48 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 3
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Assert Presence\" on ben",
+     "text": "23:24:48 RUNNING      keyword \"Assert Presence\" on ben",
      "step": 4
     },
     {
-     "text": "23:19:54 PASS         keyword \"Assert Presence\" on ben (0.0s)",
+     "text": "23:24:48 PASS         keyword \"Assert Presence\" on ben (0.0s)",
      "step": 4
     },
     {
-     "text": "23:19:54 PASS       module \"Sign In\" on ben (0.5s)",
+     "text": "23:24:48 PASS       module \"Sign In\" on ben (0.5s)",
      "step": 5
     },
     {
-     "text": "23:19:54 PASS     test case \"Setup (Shopper can add trail runners)\" on ben (1.0s)",
+     "text": "23:24:48 PASS     test case \"Setup (Shopper can add trail runners)\" on ben (1.1s)",
      "step": 5
     },
     {
-     "text": "23:19:54 RUNNING  test case \"Shopper can add trail runners\" on ben",
+     "text": "23:24:48 RUNNING  test case \"Shopper can add trail runners\" on ben",
      "step": 5
     },
     {
-     "text": "23:19:54 RUNNING    module \"Find A Shoe\" on ben",
+     "text": "23:24:48 RUNNING    module \"Find A Shoe\" on ben",
      "step": 5
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:48 RUNNING      keyword \"Enter Text\" on ben",
      "step": 5
     },
     {
-     "text": "23:19:54 PASS         keyword \"Enter Text\" on ben (0.0s)",
+     "text": "23:24:48 PASS         keyword \"Enter Text\" on ben (0.0s)",
      "step": 5
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:48 RUNNING      keyword \"Press Element\" on ben",
      "step": 6
     },
     {
-     "text": "23:19:54 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:48 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 6
     },
     {
-     "text": "23:19:54 PASS       module \"Find A Shoe\" on ben (0.2s)",
+     "text": "23:24:48 PASS       module \"Find A Shoe\" on ben (0.2s)",
      "step": 7
     },
     {
-     "text": "23:19:54 RUNNING    module \"Add To Cart\" on ben",
+     "text": "23:24:48 RUNNING    module \"Add To Cart\" on ben",
      "step": 7
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:48 RUNNING      keyword \"Press Element\" on ben",
      "step": 7
     },
     {
-     "text": "23:19:54 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:48 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 7
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:48 RUNNING      keyword \"Press Element\" on ben",
      "step": 8
     },
     {
-     "text": "23:19:54 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:49 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 8
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Assert Presence\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Assert Presence\" on ben",
      "step": 9
     },
     {
-     "text": "23:19:54 PASS         keyword \"Assert Presence\" on ben (0.0s)",
+     "text": "23:24:49 PASS         keyword \"Assert Presence\" on ben (0.0s)",
      "step": 9
     },
     {
-     "text": "23:19:54 PASS       module \"Add To Cart\" on ben (0.3s)",
+     "text": "23:24:49 PASS       module \"Add To Cart\" on ben (0.3s)",
      "step": 10
     },
     {
-     "text": "23:19:54 PASS     test case \"Shopper can add trail runners\" on ben (0.5s)",
+     "text": "23:24:49 PASS     test case \"Shopper can add trail runners\" on ben (0.5s)",
      "step": 10
     },
     {
-     "text": "23:19:54 RUNNING  test case \"Setup (Shoppers see one price)\" on ben",
+     "text": "23:24:49 RUNNING  test case \"Setup (Shoppers see one price)\" on ben",
      "step": 10
     },
     {
-     "text": "23:19:54 RUNNING    module \"Open Birch\" on ben",
+     "text": "23:24:49 RUNNING    module \"Open Birch\" on ben",
      "step": 10
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Launch App\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Launch App\" on ben",
      "step": 10
     },
     {
-     "text": "23:19:54 PASS         keyword \"Launch App\" on ben (0.0s)",
+     "text": "23:24:49 PASS         keyword \"Launch App\" on ben (0.0s)",
      "step": 10
     },
     {
-     "text": "23:19:54 PASS       module \"Open Birch\" on ben (0.0s)",
+     "text": "23:24:49 PASS       module \"Open Birch\" on ben (0.0s)",
      "step": 11
     },
     {
-     "text": "23:19:54 RUNNING    module \"Sign In\" on ben",
+     "text": "23:24:49 RUNNING    module \"Sign In\" on ben",
      "step": 11
     },
     {
-     "text": "23:19:54 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Enter Text\" on ben",
      "step": 11
     },
     {
-     "text": "23:19:55 PASS         keyword \"Enter Text\" on ben (0.1s)",
+     "text": "23:24:49 PASS         keyword \"Enter Text\" on ben (0.1s)",
      "step": 11
     },
     {
-     "text": "23:19:55 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Enter Text\" on ben",
      "step": 12
     },
     {
-     "text": "23:19:55 PASS         keyword \"Enter Text\" on ben (0.0s)",
+     "text": "23:24:49 PASS         keyword \"Enter Text\" on ben (0.0s)",
      "step": 12
     },
     {
-     "text": "23:19:55 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Press Element\" on ben",
      "step": 13
     },
     {
-     "text": "23:19:55 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:49 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 13
     },
     {
-     "text": "23:19:55 RUNNING      keyword \"Assert Presence\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Assert Presence\" on ben",
      "step": 14
     },
     {
-     "text": "23:19:55 PASS         keyword \"Assert Presence\" on ben (0.0s)",
+     "text": "23:24:49 PASS         keyword \"Assert Presence\" on ben (0.0s)",
      "step": 14
     },
     {
-     "text": "23:19:55 PASS       module \"Sign In\" on ben (0.3s)",
+     "text": "23:24:49 PASS       module \"Sign In\" on ben (0.2s)",
      "step": 15
     },
     {
-     "text": "23:19:55 PASS     test case \"Setup (Shoppers see one price)\" on ben (0.3s)",
+     "text": "23:24:49 PASS     test case \"Setup (Shoppers see one price)\" on ben (0.3s)",
      "step": 15
     },
     {
-     "text": "23:19:55 RUNNING  test case \"Shoppers see one price\" on ben",
+     "text": "23:24:49 RUNNING  test case \"Shoppers see one price\" on ben",
      "step": 15
     },
     {
-     "text": "23:19:55 RUNNING    module \"Find A Shoe\" on ben",
+     "text": "23:24:49 RUNNING    module \"Find A Shoe\" on ben",
      "step": 15
     },
     {
-     "text": "23:19:55 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Enter Text\" on ben",
      "step": 15
     },
     {
-     "text": "23:19:55 PASS         keyword \"Enter Text\" on ben (0.0s)",
+     "text": "23:24:49 PASS         keyword \"Enter Text\" on ben (0.0s)",
      "step": 15
     },
     {
-     "text": "23:19:55 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Press Element\" on ben",
      "step": 16
     },
     {
-     "text": "23:19:55 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:49 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 16
     },
     {
-     "text": "23:19:55 PASS       module \"Find A Shoe\" on ben (0.2s)",
+     "text": "23:24:49 PASS       module \"Find A Shoe\" on ben (0.2s)",
      "step": 17
     },
     {
-     "text": "23:19:55 RUNNING    module \"Read The Price\" on ben",
+     "text": "23:24:49 RUNNING    module \"Read The Price\" on ben",
      "step": 17
     },
     {
-     "text": "23:19:55 RUNNING      keyword \"Get Text\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Get Text\" on ben",
      "step": 17
     },
     {
-     "text": "23:19:55 PASS         keyword \"Get Text\" on ben (0.0s)",
+     "text": "23:24:49 PASS         keyword \"Get Text\" on ben (0.0s)",
      "step": 17
     },
     {
-     "text": "23:19:55 PASS       module \"Read The Price\" on ben (0.0s)",
+     "text": "23:24:49 PASS       module \"Read The Price\" on ben (0.0s)",
      "step": 18
     },
     {
-     "text": "23:19:55 RUNNING    module \"Agree On The Price\" on ben",
+     "text": "23:24:49 RUNNING    module \"Agree On The Price\" on ben",
      "step": 18
     },
     {
-     "text": "23:19:55 RUNNING      keyword \"Check Across Devices\" on ben",
+     "text": "23:24:49 RUNNING      keyword \"Check Across Devices\" on ben",
      "step": 18
     },
     {
-     "text": "23:20:03 PASS         keyword \"Launch App\" on ava (9.7s)",
+     "text": "23:24:51 PASS         keyword \"Launch App\" on ava (3.7s)",
      "step": 18
     },
     {
-     "text": "23:20:03 PASS       module \"Open Birch\" on ava (9.7s)",
+     "text": "23:24:51 PASS       module \"Open Birch\" on ava (3.7s)",
      "step": 19
     },
     {
-     "text": "23:20:03 RUNNING    module \"Sign In\" on ava",
+     "text": "23:24:51 RUNNING    module \"Sign In\" on ava",
      "step": 19
     },
     {
-     "text": "23:20:03 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:51 RUNNING      keyword \"Enter Text\" on ava",
      "step": 19
     },
     {
-     "text": "23:20:05 PASS         keyword \"Enter Text\" on ava (2.5s)",
+     "text": "23:24:52 PASS         keyword \"Enter Text\" on ava (1.5s)",
      "step": 19
     },
     {
-     "text": "23:20:05 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:52 RUNNING      keyword \"Enter Text\" on ava",
      "step": 20
     },
     {
-     "text": "23:20:05 PASS         keyword \"Enter Text\" on ava (0.1s)",
+     "text": "23:24:52 PASS         keyword \"Enter Text\" on ava (0.1s)",
      "step": 20
     },
     {
-     "text": "23:20:05 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:52 RUNNING      keyword \"Press Element\" on ava",
      "step": 21
     },
     {
-     "text": "23:20:05 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:52 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 21
     },
     {
-     "text": "23:20:05 RUNNING      keyword \"Assert Presence\" on ava",
+     "text": "23:24:52 RUNNING      keyword \"Assert Presence\" on ava",
      "step": 22
     },
     {
-     "text": "23:20:05 PASS         keyword \"Assert Presence\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Assert Presence\" on ava (0.0s)",
      "step": 22
     },
     {
-     "text": "23:20:05 PASS       module \"Sign In\" on ava (2.7s)",
+     "text": "23:24:53 PASS       module \"Sign In\" on ava (1.7s)",
      "step": 23
     },
     {
-     "text": "23:20:05 PASS     test case \"Setup (Shopper can add trail runners)\" on ava (12.5s)",
+     "text": "23:24:53 PASS     test case \"Setup (Shopper can add trail runners)\" on ava (5.4s)",
      "step": 23
     },
     {
-     "text": "23:20:05 RUNNING  test case \"Shopper can add trail runners\" on ava",
+     "text": "23:24:53 RUNNING  test case \"Shopper can add trail runners\" on ava",
      "step": 23
     },
     {
-     "text": "23:20:05 RUNNING    module \"Find A Shoe\" on ava",
+     "text": "23:24:53 RUNNING    module \"Find A Shoe\" on ava",
      "step": 23
     },
     {
-     "text": "23:20:05 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Enter Text\" on ava",
      "step": 23
     },
     {
-     "text": "23:20:05 PASS         keyword \"Enter Text\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Enter Text\" on ava (0.0s)",
      "step": 23
     },
     {
-     "text": "23:20:05 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Press Element\" on ava",
      "step": 24
     },
     {
-     "text": "23:20:06 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:53 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 24
     },
     {
-     "text": "23:20:06 PASS       module \"Find A Shoe\" on ava (0.2s)",
+     "text": "23:24:53 PASS       module \"Find A Shoe\" on ava (0.2s)",
      "step": 25
     },
     {
-     "text": "23:20:06 RUNNING    module \"Add To Cart\" on ava",
+     "text": "23:24:53 RUNNING    module \"Add To Cart\" on ava",
      "step": 25
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Press Element\" on ava",
      "step": 25
     },
     {
-     "text": "23:20:06 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:53 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 25
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Press Element\" on ava",
      "step": 26
     },
     {
-     "text": "23:20:06 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:53 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 26
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Assert Presence\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Assert Presence\" on ava",
      "step": 27
     },
     {
-     "text": "23:20:06 PASS         keyword \"Assert Presence\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Assert Presence\" on ava (0.0s)",
      "step": 27
     },
     {
-     "text": "23:20:06 PASS       module \"Add To Cart\" on ava (0.3s)",
+     "text": "23:24:53 PASS       module \"Add To Cart\" on ava (0.3s)",
      "step": 28
     },
     {
-     "text": "23:20:06 PASS     test case \"Shopper can add trail runners\" on ava (0.5s)",
+     "text": "23:24:53 PASS     test case \"Shopper can add trail runners\" on ava (0.5s)",
      "step": 28
     },
     {
-     "text": "23:20:06 RUNNING  test case \"Setup (Shoppers see one price)\" on ava",
+     "text": "23:24:53 RUNNING  test case \"Setup (Shoppers see one price)\" on ava",
      "step": 28
     },
     {
-     "text": "23:20:06 RUNNING    module \"Open Birch\" on ava",
+     "text": "23:24:53 RUNNING    module \"Open Birch\" on ava",
      "step": 28
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Launch App\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Launch App\" on ava",
      "step": 28
     },
     {
-     "text": "23:20:06 PASS         keyword \"Launch App\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Launch App\" on ava (0.0s)",
      "step": 28
     },
     {
-     "text": "23:20:06 PASS       module \"Open Birch\" on ava (0.0s)",
+     "text": "23:24:53 PASS       module \"Open Birch\" on ava (0.0s)",
      "step": 29
     },
     {
-     "text": "23:20:06 RUNNING    module \"Sign In\" on ava",
+     "text": "23:24:53 RUNNING    module \"Sign In\" on ava",
      "step": 29
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Enter Text\" on ava",
      "step": 29
     },
     {
-     "text": "23:20:06 PASS         keyword \"Enter Text\" on ava (0.1s)",
+     "text": "23:24:53 PASS         keyword \"Enter Text\" on ava (0.0s)",
      "step": 29
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Enter Text\" on ava",
      "step": 30
     },
     {
-     "text": "23:20:06 PASS         keyword \"Enter Text\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Enter Text\" on ava (0.0s)",
      "step": 30
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Press Element\" on ava",
      "step": 31
     },
     {
-     "text": "23:20:06 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:53 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 31
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Assert Presence\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Assert Presence\" on ava",
      "step": 32
     },
     {
-     "text": "23:20:06 PASS         keyword \"Assert Presence\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Assert Presence\" on ava (0.0s)",
      "step": 32
     },
     {
-     "text": "23:20:06 PASS       module \"Sign In\" on ava (0.3s)",
+     "text": "23:24:53 PASS       module \"Sign In\" on ava (0.3s)",
      "step": 33
     },
     {
-     "text": "23:20:06 PASS     test case \"Setup (Shoppers see one price)\" on ava (0.3s)",
+     "text": "23:24:53 PASS     test case \"Setup (Shoppers see one price)\" on ava (0.3s)",
      "step": 33
     },
     {
-     "text": "23:20:06 RUNNING  test case \"Shoppers see one price\" on ava",
+     "text": "23:24:53 RUNNING  test case \"Shoppers see one price\" on ava",
      "step": 33
     },
     {
-     "text": "23:20:06 RUNNING    module \"Find A Shoe\" on ava",
+     "text": "23:24:53 RUNNING    module \"Find A Shoe\" on ava",
      "step": 33
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Enter Text\" on ava",
      "step": 33
     },
     {
-     "text": "23:20:06 PASS         keyword \"Enter Text\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Enter Text\" on ava (0.0s)",
      "step": 33
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Press Element\" on ava",
      "step": 34
     },
     {
-     "text": "23:20:06 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:53 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 34
     },
     {
-     "text": "23:20:06 PASS       module \"Find A Shoe\" on ava (0.2s)",
+     "text": "23:24:53 PASS       module \"Find A Shoe\" on ava (0.2s)",
      "step": 35
     },
     {
-     "text": "23:20:06 RUNNING    module \"Read The Price\" on ava",
+     "text": "23:24:53 RUNNING    module \"Read The Price\" on ava",
      "step": 35
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Get Text\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Get Text\" on ava",
      "step": 35
     },
     {
-     "text": "23:20:06 PASS         keyword \"Get Text\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Get Text\" on ava (0.0s)",
      "step": 35
     },
     {
-     "text": "23:20:06 PASS       module \"Read The Price\" on ava (0.0s)",
+     "text": "23:24:53 PASS       module \"Read The Price\" on ava (0.0s)",
      "step": 36
     },
     {
-     "text": "23:20:06 RUNNING    module \"Agree On The Price\" on ava",
+     "text": "23:24:53 RUNNING    module \"Agree On The Price\" on ava",
      "step": 36
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Check Across Devices\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Check Across Devices\" on ava",
      "step": 36
     },
     {
-     "text": "23:20:06 PASS         keyword \"Check Across Devices\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Check Across Devices\" on ava (0.0s)",
      "step": 36
     },
     {
-     "text": "23:20:06 PASS       module \"Agree On The Price\" on ava (0.0s)",
+     "text": "23:24:53 PASS       module \"Agree On The Price\" on ava (0.0s)",
      "step": 37
     },
     {
-     "text": "23:20:06 PASS     test case \"Shoppers see one price\" on ava (0.2s)",
+     "text": "23:24:53 PASS     test case \"Shoppers see one price\" on ava (0.2s)",
      "step": 37
     },
     {
-     "text": "23:20:06 PASS         keyword \"Check Across Devices\" on ben (11.4s)",
+     "text": "23:24:53 PASS         keyword \"Check Across Devices\" on ben (4.3s)",
      "step": 37
     },
     {
-     "text": "23:20:06 PASS       module \"Agree On The Price\" on ben (11.4s)",
+     "text": "23:24:53 PASS       module \"Agree On The Price\" on ben (4.3s)",
      "step": 38
     },
     {
-     "text": "23:20:06 PASS     test case \"Shoppers see one price\" on ben (11.6s)",
+     "text": "23:24:53 PASS     test case \"Shoppers see one price\" on ben (4.5s)",
      "step": 38
     },
     {
-     "text": "23:20:06 RUNNING  test case \"Setup (Shopper can check out)\" on ava",
+     "text": "23:24:53 RUNNING  test case \"Setup (Shopper can check out)\" on ava",
      "step": 38
     },
     {
-     "text": "23:20:06 RUNNING    module \"Open Birch\" on ava",
+     "text": "23:24:53 RUNNING    module \"Open Birch\" on ava",
      "step": 38
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Launch App\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Launch App\" on ava",
      "step": 38
     },
     {
-     "text": "23:20:06 RUNNING  test case \"Setup (Shopper can check out)\" on ben",
+     "text": "23:24:53 RUNNING  test case \"Setup (Shopper can check out)\" on ben",
      "step": 38
     },
     {
-     "text": "23:20:06 RUNNING    module \"Open Birch\" on ben",
+     "text": "23:24:53 RUNNING    module \"Open Birch\" on ben",
      "step": 38
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Launch App\" on ben",
+     "text": "23:24:53 RUNNING      keyword \"Launch App\" on ben",
      "step": 38
     },
     {
-     "text": "23:20:06 PASS         keyword \"Launch App\" on ava (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Launch App\" on ava (0.0s)",
      "step": 38
     },
     {
-     "text": "23:20:06 PASS       module \"Open Birch\" on ava (0.0s)",
+     "text": "23:24:53 PASS       module \"Open Birch\" on ava (0.0s)",
      "step": 39
     },
     {
-     "text": "23:20:06 RUNNING    module \"Sign In\" on ava",
+     "text": "23:24:53 RUNNING    module \"Sign In\" on ava",
      "step": 39
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:53 RUNNING      keyword \"Enter Text\" on ava",
      "step": 39
     },
     {
-     "text": "23:20:06 PASS         keyword \"Launch App\" on ben (0.0s)",
+     "text": "23:24:53 PASS         keyword \"Launch App\" on ben (0.0s)",
      "step": 39
     },
     {
-     "text": "23:20:06 PASS       module \"Open Birch\" on ben (0.0s)",
+     "text": "23:24:53 PASS       module \"Open Birch\" on ben (0.0s)",
      "step": 40
     },
     {
-     "text": "23:20:06 RUNNING    module \"Sign In\" on ben",
+     "text": "23:24:53 RUNNING    module \"Sign In\" on ben",
      "step": 40
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:53 RUNNING      keyword \"Enter Text\" on ben",
      "step": 40
     },
     {
-     "text": "23:20:06 PASS         keyword \"Enter Text\" on ben (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Enter Text\" on ben (0.0s)",
      "step": 40
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Enter Text\" on ben",
      "step": 41
     },
     {
-     "text": "23:20:06 PASS         keyword \"Enter Text\" on ava (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Enter Text\" on ava (0.1s)",
      "step": 41
     },
     {
-     "text": "23:20:06 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Enter Text\" on ava",
      "step": 42
     },
     {
-     "text": "23:20:07 PASS         keyword \"Enter Text\" on ben (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Enter Text\" on ava (0.0s)",
      "step": 42
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ava",
      "step": 43
     },
     {
-     "text": "23:20:07 PASS         keyword \"Enter Text\" on ava (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Enter Text\" on ben (0.0s)",
      "step": 43
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ben",
      "step": 44
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 44
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Assert Presence\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Assert Presence\" on ben",
      "step": 45
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 45
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Assert Presence\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Assert Presence\" on ava",
      "step": 46
     },
     {
-     "text": "23:20:07 PASS         keyword \"Assert Presence\" on ben (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Assert Presence\" on ben (0.0s)",
      "step": 46
     },
     {
-     "text": "23:20:07 PASS       module \"Sign In\" on ben (0.3s)",
+     "text": "23:24:54 PASS       module \"Sign In\" on ben (0.2s)",
      "step": 47
     },
     {
-     "text": "23:20:07 PASS     test case \"Setup (Shopper can check out)\" on ben (0.3s)",
+     "text": "23:24:54 PASS     test case \"Setup (Shopper can check out)\" on ben (0.3s)",
      "step": 47
     },
     {
-     "text": "23:20:07 RUNNING  test case \"Shopper can check out\" on ben",
+     "text": "23:24:54 RUNNING  test case \"Shopper can check out\" on ben",
      "step": 47
     },
     {
-     "text": "23:20:07 RUNNING    module \"Find A Shoe\" on ben",
+     "text": "23:24:54 RUNNING    module \"Find A Shoe\" on ben",
      "step": 47
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Enter Text\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Enter Text\" on ben",
      "step": 47
     },
     {
-     "text": "23:20:07 PASS         keyword \"Assert Presence\" on ava (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Assert Presence\" on ava (0.0s)",
      "step": 47
     },
     {
-     "text": "23:20:07 PASS       module \"Sign In\" on ava (0.3s)",
+     "text": "23:24:54 PASS       module \"Sign In\" on ava (0.3s)",
      "step": 48
     },
     {
-     "text": "23:20:07 PASS     test case \"Setup (Shopper can check out)\" on ava (0.3s)",
+     "text": "23:24:54 PASS     test case \"Setup (Shopper can check out)\" on ava (0.3s)",
      "step": 48
     },
     {
-     "text": "23:20:07 RUNNING  test case \"Shopper can check out\" on ava",
+     "text": "23:24:54 RUNNING  test case \"Shopper can check out\" on ava",
      "step": 48
     },
     {
-     "text": "23:20:07 RUNNING    module \"Find A Shoe\" on ava",
+     "text": "23:24:54 RUNNING    module \"Find A Shoe\" on ava",
      "step": 48
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Enter Text\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Enter Text\" on ava",
      "step": 48
     },
     {
-     "text": "23:20:07 PASS         keyword \"Enter Text\" on ben (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Enter Text\" on ben (0.0s)",
      "step": 48
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ben",
      "step": 49
     },
     {
-     "text": "23:20:07 PASS         keyword \"Enter Text\" on ava (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Enter Text\" on ava (0.0s)",
      "step": 49
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ava",
      "step": 50
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 50
     },
     {
-     "text": "23:20:07 PASS       module \"Find A Shoe\" on ben (0.2s)",
+     "text": "23:24:54 PASS       module \"Find A Shoe\" on ben (0.2s)",
      "step": 51
     },
     {
-     "text": "23:20:07 RUNNING    module \"Add To Cart\" on ben",
+     "text": "23:24:54 RUNNING    module \"Add To Cart\" on ben",
      "step": 51
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ben",
      "step": 51
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 51
     },
     {
-     "text": "23:20:07 PASS       module \"Find A Shoe\" on ava (0.2s)",
+     "text": "23:24:54 PASS       module \"Find A Shoe\" on ava (0.2s)",
      "step": 52
     },
     {
-     "text": "23:20:07 RUNNING    module \"Add To Cart\" on ava",
+     "text": "23:24:54 RUNNING    module \"Add To Cart\" on ava",
      "step": 52
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ava",
      "step": 52
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 52
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ben",
      "step": 53
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 53
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ava",
      "step": 54
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 54
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Assert Presence\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Assert Presence\" on ben",
      "step": 55
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 55
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Assert Presence\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Assert Presence\" on ava",
      "step": 56
     },
     {
-     "text": "23:20:07 PASS         keyword \"Assert Presence\" on ben (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Assert Presence\" on ben (0.0s)",
      "step": 56
     },
     {
-     "text": "23:20:07 PASS       module \"Add To Cart\" on ben (0.3s)",
+     "text": "23:24:54 PASS       module \"Add To Cart\" on ben (0.3s)",
      "step": 57
     },
     {
-     "text": "23:20:07 RUNNING    module \"Check Out\" on ben",
+     "text": "23:24:54 RUNNING    module \"Check Out\" on ben",
      "step": 57
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ben",
      "step": 57
     },
     {
-     "text": "23:20:07 PASS         keyword \"Assert Presence\" on ava (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Assert Presence\" on ava (0.0s)",
      "step": 57
     },
     {
-     "text": "23:20:07 PASS       module \"Add To Cart\" on ava (0.3s)",
+     "text": "23:24:54 PASS       module \"Add To Cart\" on ava (0.3s)",
      "step": 58
     },
     {
-     "text": "23:20:07 RUNNING    module \"Check Out\" on ava",
+     "text": "23:24:54 RUNNING    module \"Check Out\" on ava",
      "step": 58
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ava",
      "step": 58
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 58
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ben",
      "step": 59
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 59
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Press Element\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Press Element\" on ava",
      "step": 60
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ben (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ben (0.1s)",
      "step": 60
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Assert Presence\" on ben",
+     "text": "23:24:54 RUNNING      keyword \"Assert Presence\" on ben",
      "step": 61
     },
     {
-     "text": "23:20:07 PASS         keyword \"Press Element\" on ava (0.1s)",
+     "text": "23:24:54 PASS         keyword \"Press Element\" on ava (0.1s)",
      "step": 61
     },
     {
-     "text": "23:20:07 RUNNING      keyword \"Assert Presence\" on ava",
+     "text": "23:24:54 RUNNING      keyword \"Assert Presence\" on ava",
      "step": 62
     },
     {
-     "text": "23:20:07 PASS         keyword \"Assert Presence\" on ava (0.0s)",
+     "text": "23:24:54 PASS         keyword \"Assert Presence\" on ava (0.0s)",
      "step": 62
     },
     {
-     "text": "23:20:07 PASS       module \"Check Out\" on ava (0.3s)",
+     "text": "23:24:54 PASS       module \"Check Out\" on ava (0.3s)",
      "step": 63
     },
     {
-     "text": "23:20:07 PASS     test case \"Shopper can check out\" on ava (0.8s)",
+     "text": "23:24:54 PASS     test case \"Shopper can check out\" on ava (0.8s)",
      "step": 63
     },
     {
-     "text": "23:20:12 FAIL         keyword \"Assert Presence\" on ben (5.0s): 'Order placed' is not on the screen. [E0201]",
+     "text": "23:24:59 FAIL         keyword \"Assert Presence\" on ben (5.0s): 'Order placed' is not on the screen. [E0201]",
      "step": 63
     },
     {
-     "text": "23:20:13 FAIL       module \"Check Out\" on ben (5.9s) [E0201]",
+     "text": "23:25:00 FAIL       module \"Check Out\" on ben (5.9s) [E0201]",
      "step": 64
     },
     {
-     "text": "23:20:13 FAIL     test case \"Shopper can check out\" on ben (6.4s) [E0201]",
+     "text": "23:25:00 FAIL     test case \"Shopper can check out\" on ben (6.4s) [E0201]",
      "step": 64
     },
     {
-     "text": "6 test case runs on 2 devices in 23.4s",
+     "text": "6 test case runs on 2 devices in 16.3s",
      "step": 64
     },
     {
