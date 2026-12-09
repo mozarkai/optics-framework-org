@@ -360,6 +360,45 @@ Good to know:
 
 See [Call APIs from a test](/docs/advanced/api-calls) for a full walkthrough.
 
+## Meet across devices
+
+Unreleased: on `main`, not in a release yet. These keywords are for a suite that runs on several devices at once with [`optics execute --on`](/docs/run/devices#meet-at-a-point). A run whose steps name their devices refuses them with E0501, because its devices already take turns.
+
+### Wait For Devices
+
+Waits until every device of the run reaches the same point. Then all of them go on at the same moment.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `point` | Required | The name of the meeting point. Every device waits at the same name. |
+| `timeout` | `60` | Seconds to wait for the other devices. |
+
+```csv
+Buy The Last Pair,Wait For Devices,ready
+```
+
+### Check Across Devices
+
+Checks the value of every device against one rule, once every device has given its value. Add `store_as=name` to keep each value with the devices that had it.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `value` | Required | The value of this device, such as text that a step read. |
+| `rule` | Required | `same`, or `<value>: exactly <n>`, `<value>: at most <n>` or `<value>: at least <n>`. |
+| `timeout` | `60` | Seconds to wait for the other devices. |
+
+```csv
+Agree On The Price,Check Across Devices,${price},same
+Book The Last Seat,Check Across Devices,${status},Booked: exactly 1
+```
+
+Good to know:
+
+- A `${name}` in `rule` takes the value of each device, so `${ticket}: exactly 1` checks that every device got a different ticket.
+- A rule that does not hold fails with E0401 and lists each value: `'same' does not hold: 2.1 on ava; 2.2 on ben.` A rule that is not one of these fails with E0403.
+- A device that ended the test case without reaching the point, or was lost, is not waited for.
+- With one device, or with `--split`, the meeting goes on at once, and Check Across Devices checks the one value.
+
 ## Worked example: sign in as each user
 
 This suite signs in as two Birch users, reads each user's tier from a data file, and checks for the gold badge only for gold users.

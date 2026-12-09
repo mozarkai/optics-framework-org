@@ -228,6 +228,7 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 | `llm_provider` | `OPTICS_LLM_PROVIDER`, else `gemini` | The LLM engine for self-heal: `gemini`, `openai` or `anthropic`. |
 | `llm_model` | `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini | The model for self-heal. `openai` and `anthropic` need one. |
 | `strict_element_match` | false | Accepts only exact text matches. |
+| `devices` | `{}` | Unreleased: on `main`. One session for each entry, such as `{"ava": {...}, "ben": {...}}`. An entry can set `driver`, `app`, `url`, `elements_sources` and `values`, which replace those of the call, and `capabilities`, which add to the call's. The reply gives the `session_id` of each device. Pass it on every call. A value that `store_as` keeps on one device is `${name}` on each of them. See [Use the block from code and tools](/docs/create/devices#use-the-block-from-code-and-tools). |
 
 The reply starts with the session id and the driver. Over `http`, the first line also gives the idle lease, such as `· idle lease 900 s`. When a newer Optics release is out, the first `start_session` reply of the server adds the line ``Tell the user once: Optics <newest> is out (you have 1.11.5). Run `optics upgrade`.`` When the driver does not support some keywords, the next line names them. With `app`, the reply then opens the app and shows the first screen. This is the reply to `{"driver": "playwright", "app": "https://example.com", "capabilities": {"headless": true}}`:
 

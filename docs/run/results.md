@@ -37,6 +37,7 @@ birch-tests/execution_output/
 | `failed_steps_elements.json` | When a step fails, with `save_captures: true` | See each element on the screen of the failed step, with its label and bounds. |
 | `internal_logs.log`, `execution_logs.log` | With `file_log: true` | Read every attempt Optics made, including which ways of finding an element failed. |
 | `logs.json` | With `json_log: true` | Feed results into your own dashboards. |
+| `<device>/`, `report.html` | Unreleased: on `main`. In a [pool run](/docs/run/devices#read-the-report), each device writes its files to its own folder, and `report.html` shows the test cases by device. In a run of [several devices](/docs/create/devices#read-the-results), the failure and end-of-run files end with `_<device>`. | See which device failed, and what each device showed. |
 | `detected_errors_<id>.json` | When an [error screen](/docs/run/error-detection) was found | See which error definition matched. |
 
 ::scene{name="results" caption="On the left, the screenshot saved before the step. On the right, the same screen with a green box around the element Optics found. The log says which way found it."}

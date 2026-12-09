@@ -37,6 +37,8 @@ flowchart LR
     Q -->|"a website"| W["browser · browser_profile · mobile_web"]
     Q -->|"a device you cannot install on"| B["ble_camera · ble_usb"]
     Q -->|"a desktop app"| D["mac_local · mac_cloud · windows_cloud"]
+    Q -->|"a mainframe"| M["mainframe"]
+    Q -->|"two devices in one test"| S["two_browsers"]
 ```
 
 | Sample | What the suite does | What you need |
@@ -54,6 +56,8 @@ flowchart LR
 | `mac_local` | Types a note in TextEdit, checks it and clears it. | Appium and appium-xa11y-driver on your Mac |
 | `mac_cloud` | Adds 7 and 8 in Calculator on a cloud Mac. | A Mac Host with Appium and an SSH tunnel |
 | `windows_cloud` | Adds 7 and 8 in Calculator on a Windows VM. | A Windows Host with Appium and an SSH tunnel |
+| `two_browsers` | Unreleased: on `main`. Two browsers search Wikipedia in one test case. The second searches for the article that the first read. See [Use several devices in one test](/docs/create/devices). | Nothing more: Playwright starts Chromium |
+| `mainframe` | Unreleased: on `main`. Signs on to a bank on a 3270 terminal and checks two accounts. See [Mainframe](/docs/platforms/mainframe). | The bank simulator in the sample, which needs only Python |
 
 The TV samples drive Birch, the sample shoe store of these docs. Tizen and webOS drive only a debug build of your own app, so replace the app id and the text in `elements.csv` with the values of your app.
 

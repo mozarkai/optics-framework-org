@@ -59,6 +59,9 @@ The server does not read config.yaml or the test files of your project. Each ses
 | `GET` | `/v1/sessions/{id}/screen_elements` | A screenshot and its elements from the same frame. `data` is `{"screenshot", "elements"}` directly, not under `result`. |
 | `GET` | `/v1/sessions/{id}/events` | A stream of keyword events. See [Streams](#streams). |
 | `GET` | `/v1/sessions/{id}/workspace/stream` | A stream of screenshots and elements whenever the screen changes. See [Streams](#streams). |
+| `POST` | `/v1/sessions/{id}/locators` | Unreleased: on `main`. Measures every locator of one element on several looks at the screen. See [Check locators](#check-locators). |
+| `POST` | `/v1/project/edits` | Unreleased: on `main`. Takes the text of project files and the steps, elements and test case steps to add. Returns only the files that change, or `400` with E0501 when a change would alter what the files hold. At most 5 MB. |
+| `GET` | `/builder` | Unreleased: on `main`. The [test builder](/docs/create/builder) page. |
 | `GET` | `/v1/keywords` | Every keyword, including flow control. See [Keyword list](#keyword-list). |
 | `DELETE` | `/v1/sessions/{id}/stop` | Closes the app and ends the session. Returns `{"status": "terminated"}`. |
 
@@ -223,6 +226,7 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
 | `elements_csv` | string | Elements as CSV text, with the `Element_Name` and `Element_ID` columns, that the modules use. |
 | `permissions` | object | Android permissions to set as the session starts, such as `{"camera": "allow"}`. See [permissions](/docs/reference/config#permissions). |
+| `devices` | object | Unreleased: on `main`. One session for each device, as in a [`devices` block](/docs/reference/config#devices): `{"ava": {"driver_sources": [...], "values": {...}}}`. The reply adds `devices: {"ava": {"session_id": "<id>-ava", "driver_id"}}`. Send each step to the session of its device. |
 | `appium_url`, `appium_config` | | Deprecated. Use `driver_sources`. |
 
 Engine names are the same as in [config.yaml](/docs/reference/config#engine-lists). LLM credentials never go in the request, and neither does the server the `openai` engine calls. Set them in the server's environment (`OPENAI_BASE_URL` for the server). A session cannot set `api_key_env` or the `anthropic` `platform`, so each engine reads its default variables, such as `GEMINI_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, and Claude runs on the Claude API. See [Environment variables](/docs/reference/cli#environment-variables).
@@ -400,10 +404,24 @@ $ curl -s -X DELETE http://127.0.0.1:8000/v1/sessions/$SID/stop
 Optics writes `junit_output.xml` for the session to the temporary folder of the session. The server deletes the folder when the session stops.
 :::
 
+## Check locators
+
+Unreleased: on `main`, not in a release yet. `POST /v1/sessions/{id}/locators` picks one element and measures every locator that can find it: its attributes, text, class, the source's XPath, and OCR text and an image where those engines are set up. The [builder](/docs/create/builder#check-locators-over-http) shows a reply.
+
+| Field | Default | What it does |
+|---|---|---|
+| `at`, `locator` or `element` | Required, exactly one | The element: a point `[x, y]` in window coordinates, a locator, or an element name of the session. |
+| `looks` | `["reread", "scroll"]` | How to look at the screen again: `reread`, `scroll`, `viewport` (`{"name": "viewport", "size": [390, 844]}`), `color_scheme` or `reload`. At most 16. |
+| `timeout_s` | `30` | Seconds for all the looks. A look that starts after it is `not_checked`. |
+| `secret` | `false` | Treats the element as a secret field: no label, and no text, OCR or image locator. |
+
+Each candidate in the reply has `survived` (looks on which it found the same element), `checked` and `broke_on`. `order` lists the candidates from best to worst.
+
 ## Limits
 
 - Sessions live in memory. `optics live` and `optics mcp` cannot see them. When the server stops, it ends every session and closes its drivers.
-- There's no record or save endpoint. Write the steps you ran into [project files](/docs/reference/files) to replay them with `optics execute`.
+- There's no record or save endpoint. Write the steps you ran into [project files](/docs/reference/files) to replay them with `optics execute`. Unreleased: on `main`, `POST /v1/project/edits` adds steps to file text that you send.
+- Unreleased: on `main`, the requests of one session run one at a time, in the order they come.
 - Error detection doesn't run over HTTP.
 - A `ble` session names the dongle by its `serial`, never by `port`. The `serial` must be a plugged-in airhand dongle, or the session fails with E0501: `ble: no plugged-in airhand dongle has the serial <serial>`.
 - A `camera_screenshot` source reads only the camera that the server sets in `WEBCAM_SCREENSHOT_URL`. A `url` or a `camera_index` in the request is refused with E0501. See [Test production devices](/docs/platforms/production).

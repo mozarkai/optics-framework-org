@@ -512,6 +512,8 @@ optics1.quit()
 optics2.quit()
 ```
 
+Unreleased: on `main`, one config can name several devices in a `devices` block. One `Optics` object then drives all of them, and they share one store of values: `optics.device("ava").press_element("Sign in")`. See [Use several devices in one test](/docs/create/devices#use-the-block-from-code-and-tools).
+
 ## Handle errors
 
 Most failures raise `OpticsError`. It has the error `code`, a `message`, a `hint` with the next step, and `details` that can be `None`. `str(e)` is the code and the reason, such as `E0201: None of '//button[@id='a']' and 'Nope' is on the screen.` Compare `code` with the `Code` enum:

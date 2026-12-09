@@ -69,6 +69,10 @@ $ pytest test_generated.py
 - **Suite Setup and Suite Teardown** become ordinary tests.
 - **Image templates** are copied only if they're in an `input_templates/` folder at the project's top level.
 
+## Several devices
+
+Unreleased: on `main`. For a project with a [`devices` block](/docs/create/devices), the code runs each step on its device: `pick_a_shoe(optics.device('ava'))` in pytest, and a `Use Device    ava` line before the step in Robot. A `store_as` cell becomes `optics.store_element(...)`, so later steps on any device read the value. For a suite with no `device` column, `--on ava` writes the code for that one device.
+
 ## See also
 
 - [Use Optics from Python](/docs/create/python)

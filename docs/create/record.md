@@ -12,7 +12,7 @@ time: 10 min
 
 ## Before you begin
 
-You need a project with a working `config.yaml` that has **exactly one** driver enabled. Any project from `optics quickstart` or the [first test tutorial](/docs/get-started/first-test) works. For a phone, start the Appium server and your emulator first. See [Android](/docs/platforms/android) or [iOS](/docs/platforms/ios).
+You need a project with a working `config.yaml` that has **exactly one** driver enabled. Any project from `optics quickstart` or the [first test tutorial](/docs/get-started/first-test) works. Unreleased: on `main`, a project with a [`devices` block](/docs/create/devices) works too: Optics opens every device, and `/device <name>` chooses the device that the steps run on. For a phone, start the Appium server and your emulator first. See [Android](/docs/platforms/android) or [iOS](/docs/platforms/ios).
 
 ## Start a session
 
@@ -100,7 +100,7 @@ When a password field is on screen, `/save` also hides a value that you type int
 | `/save <test_case> <module>` | Save the recorded steps as a module in a test case. |
 | `/elements` | Show every element defined in the project, with its locators, in a popup. |
 | `/screenshot` | Save a screenshot to `screenshots/`. The history shows the path. |
-| `/device` | List the Android (`adb`) and iOS (`idevice_id`) devices on this computer and pick one (Appium only). `/device <id>` switches directly. The device must match the platform in config.yaml. |
+| `/device` | List the Android (`adb`) and iOS (`idevice_id`) devices on this computer and pick one (Appium only). `/device <id>` switches directly. The device must match the platform in config.yaml. Unreleased: on `main`, with a `devices` block, `/device` lists the devices of the block and switches between them, on any driver. Save the steps of one device before you switch: `/save` writes that device in the `device` column. |
 | `/help` | Show help. |
 | `/quit`, `/exit` | Close the app, end the session and leave. `quit` and `exit` without the slash work too. If you have unsaved steps, Optics warns you once; `/quit` again discards them. |
 

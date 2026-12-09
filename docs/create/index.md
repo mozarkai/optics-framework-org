@@ -13,6 +13,7 @@ Optics gives you several ways to turn a user flow into a test. They all end in t
 :::cards{cols="2"}
 - [Write it](/docs/create/write): List the steps in a spreadsheet or text editor. Anyone can read and review them. {No code}
 - [Record it](/docs/create/record): Run steps one at a time against the live app in `optics live`. What works is saved. {No code}
+- [Build it in the browser](/docs/create/builder): Pick elements on the live screen, see which locators hold, and save the steps. {Unreleased}
 - [Describe it](/docs/create/describe): Type what you want in plain English. An AI model drives the app and keeps the steps. {AI}
 - [Delegate it](/docs/create/agent): Connect your AI agent with `optics mcp`. It explores the app and writes the suite. {AI}
 - [Code it in Python](/docs/create/python): Call keywords from pytest or any Python script. {Code}

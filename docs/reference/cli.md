@@ -291,6 +291,7 @@ optics dry_run <folder> [--runner NAME] [--output auto|tree|plain|jsonl|none]
 | `--runner` | `test_runner` | The runner. Leave the default. |
 | `--output` | `auto` | How the dry run shows progress. See [Choose the output](#choose-the-output). |
 | `--include`, `--exclude` | All test cases | Checks only some test cases. See [Pick test cases](#pick-test-cases). |
+| `--on DEVICE ...` | None | Unreleased: on `main`. Checks the suite once for each of these devices of the [`devices` block](/docs/reference/config#devices), with its values. It opens and leases no device. |
 
 A dry run checks that:
 
@@ -345,6 +346,9 @@ optics execute <folder> [--runner NAME] [--output auto|tree|plain|jsonl|none]
 | `--output` | `auto` | How the run shows progress: `auto`, `tree`, `plain`, `jsonl` or `none`. See [Choose the output](#choose-the-output). |
 | `--include` | All test cases | Runs only the test cases with these names. |
 | `--exclude` | None | Skips the test cases with these names. |
+| `--on DEVICE ...` | None | Unreleased: on `main`. Runs the suite on these devices of the [`devices` block](/docs/reference/config#devices), at once. Matching ignores case and accepts `*` and `?`. See [Run a suite on many devices](/docs/run/devices). |
+| `--split` | Off | Unreleased: on `main`. With `--on`, shares the test cases out across the devices. |
+| `--repeat N` | `1` | Unreleased: on `main`. Runs each test case `N` times, shared across the `--on` devices. See [Find flaky tests](/docs/run/flaky). |
 
 ### Choose the output
 
@@ -500,7 +504,7 @@ Type a keyword with its parameters, for example `press_element ${sign_in}` or `e
 | Command | What it does |
 |---|---|
 | `/save <test_case> <module>` | Saves the steps you've run since the last save as a module and a test case in CSV. Names can't contain spaces. |
-| `/device [id]` | Lists connected Android and iOS devices, or switches to one. Appium only. |
+| `/device [id]` | Lists connected Android and iOS devices, or switches to one. Appium only. Unreleased: on `main`, with a [`devices` block](/docs/create/devices#use-the-block-from-code-and-tools) it switches to a device of the block, on any driver. |
 | `/elements` | Shows the named elements in the project. |
 | `/screenshot` | Saves a screenshot to `screenshots/` in the project. |
 | `/help` | Shows help. |
@@ -583,6 +587,7 @@ optics generate <folder> [--framework pytest|robot] [--output FILE]
 | `folder` | Required | The project folder. |
 | `--framework` | `pytest` | `pytest` or `robot`. |
 | `--output` | `test_generated.py` or `test_generated.robot` | A file name, not a path. The file always goes in `<folder>/generated/Tests/`. |
+| `--on DEVICE` | None | Unreleased: on `main`. Writes the code that runs a suite with no `device` column on this device of the `devices` block. |
 
 It writes:
 
@@ -699,6 +704,10 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | `OPTICS_MCP_CALL_TIMEOUT_S` | `mcp` | Seconds that one tool call can take. Default `100`. |
 | `OPTICS_CORS_ORIGINS` | `serve` | Web origins that can call the server, separated by commas. Empty by default, so no web page can call it. `*` stops the server with E0501. |
 | `OPTICS_ALLOWED_HOSTS` | `serve`, `mcp` over HTTP | Host names that the server answers in addition to loopback names, separated by commas. When set, the check applies on any address. Other hosts get `421`. |
+| `OPTICS_DEVICE_IDLE_S` | `execute`, `live`, `serve` | Unreleased: on `main`. Seconds before Optics sends a small command to a device that waits for its turn, so its server keeps the session. Default `240`. `0` sends none. |
+| `OPTICS_SERVE_CLIENT_IDLE_S` | `serve` | Unreleased: on `main`. Seconds with no request after which `optics serve` stops keeping a client's devices awake. Default `900`. `0` keeps them awake. |
+| `OPTICS_API_TOKEN` | `serve` | A token that every request but `/` and `/health` must send as `Authorization: Bearer <token>`. None by default. |
+| `OPTICS_API_TOKENS` | `serve` | Unreleased: on `main`. One `name:token` pair for each caller, separated by commas, in place of `OPTICS_API_TOKEN`. A caller then sees only the sessions it started. |
 | `OPTICS_EVENT_DRAIN_TIMEOUT_S` | `execute`, `serve` | Seconds to wait for events to flush at the end of a run. Default `2.0`. Raise it if `junit_output.xml` is cut short on long runs. |
 | `PLAYWRIGHT_BROWSERS_PATH` | `doctor`, Playwright | Where Playwright browsers are installed. |
 | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Gemini | API key for the Gemini Developer API. `capabilities.api_key` in config.yaml wins over it. |
