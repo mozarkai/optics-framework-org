@@ -19,12 +19,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from importlib.metadata import distribution, version
 from pathlib import Path
 
-import numpy as np
 import yaml
+from optics_output import final_events, green_box
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +35,7 @@ RUNS = [("turns", "birch-devices", []), ("pool", "birch-shoppers", ["--on", "ava
 SHOT = re.compile(r"^(\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d)-(\d{6})-(?:pre_\w+|\w+_detection_result)\.jpg$")
 LINE = re.compile(r'^\d\d:\d\d:\d\d (PASS|FAIL|ERROR) +keyword "(.+?)"(?: on (\w+))?')
 SCREEN_HEIGHT = 840
+SUITE_FILES = ("config.yaml", "test_cases/test_cases.csv", "modules/modules.csv", "test_data/elements.csv")
 
 
 def commit():
@@ -52,13 +53,6 @@ def execute(project, args, work):
         f.write("json_log: true\n")
     proc = subprocess.run([str(OPTICS), "execute", project, *args, "--output", "plain"], cwd=work, capture_output=True, text=True)
     return proc, work / project / "execution_output"
-
-
-def final_events(events):
-    last = {}
-    for event in events:
-        last[event["entity_id"]] = event
-    return list(last.values())
 
 
 def module_rows(project):
@@ -82,19 +76,12 @@ def keywords(events, rows):
         if [k["name"] for k in kws] != want:
             raise SystemExit(f"{module['name']}: ran {[k['name'] for k in kws]}, the suite has {want}")
         case = by_id[module["parent_id"]]
-        out += [(case, module, kw, row) for kw, row in zip(kws, rows[module["name"]])]
+        out += [(case, module, kw, row) for kw, row in zip(kws, rows[module["name"]], strict=False)]
     return out
 
 
 def shot_time(m):
     return datetime.strptime(m[1] + m[2], "%Y-%m-%dT%H-%M-%S%f").timestamp()
-
-
-def green_box(path):
-    """The rectangle Optics drew on a detection screenshot, in the screenshot's own pixels."""
-    b = np.asarray(Image.open(path).convert("RGB"), dtype=np.int16)
-    ys, xs = np.nonzero((b[..., 1] > 200) & (b[..., 0] < 90) & (b[..., 2] < 90))
-    return None if len(xs) < 20 else [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
 
 
 def webp(src, dest):
@@ -106,20 +93,24 @@ def webp(src, dest):
     return f"runs/devices/{dest.parent.name}/{dest.name}?v={digest}", scale
 
 
+def owner(steps, t, name):
+    """The one step that ran when a screenshot was written; one written as a step ended belongs to it."""
+    near = [s for s in steps if s["t0"] - 0.005 <= t <= s["t1"] + 0.005]
+    inside = [s for s in near if s["t0"] <= t <= s["t1"]]
+    found = inside if len(inside) == 1 else near
+    if len(found) != 1:
+        raise SystemExit(f"{name} falls in {len(found)} steps")
+    return found[0]
+
+
 def attach(steps, folders, folder):
     """Give each step the screenshots Optics took while it ran; every screenshot belongs to one step."""
     for src in folders:
         for path in sorted(src.glob("*.jpg")):
             if not (m := SHOT.match(path.name)):
                 continue
-            t = shot_time(m)
-            owners = [s for s in steps if s["t0"] - 0.005 <= t <= s["t1"] + 0.005 and (len(folders) == 1 or s["device"] == src.name)]
-            inside = [s for s in owners if s["t0"] <= t <= s["t1"]]
-            if len(inside) == 1:
-                owners = inside
-            if len(owners) != 1:
-                raise SystemExit(f"{path.name} falls in {len(owners)} steps")
-            step, kind = owners[0], "found" if "detection_result" in path.name else "pre"
+            mine = steps if len(folders) == 1 else [s for s in steps if s["device"] == src.name]
+            step, kind = owner(mine, shot_time(m), path.name), "found" if "detection_result" in path.name else "pre"
             if kind in step:
                 continue
             step[kind], scale = webp(path, folder / f"{step['n']:02d}-{kind}.webp")
@@ -188,7 +179,8 @@ def record(run_id, project, args, work):
     attach(steps, folders, folder)
     for s in steps:
         del s["t0"], s["t1"]
-    names = list(devices(project))
+    named = devices(project)
+    outs = {d: src / d if pool else src for d in named}
     sizes = {s["device"]: Image.open(OUT / s["found"].split("?")[0].removeprefix("runs/devices/")).size for s in steps if "found" in s}
     files = []
     for f in folders:
@@ -200,10 +192,11 @@ def record(run_id, project, args, work):
     files.append("terminal.txt")
     return {
         "id": run_id, "project": project, "command": " ".join(["optics", "execute", project, *args]), "exit": proc.returncode,
-        "date": datetime.now(timezone.utc).date().isoformat(), "devices": {d: {**v, "size": sizes[d]} for d, v in devices(project).items()}, "steps": steps,
-        "lines": plain(proc.stdout, steps, work), "files": files,
-        "end": {d: screen(src / d if pool else src, folder, f"*end_of_run_{d}.jpg", f"end-{d}.webp") for d in names},
-        "failure": {d: shot for d in names if (shot := screen(src / d if pool else src, folder, f"*failure_*_{d}.jpg", f"failure-{d}.webp"))},
+        "date": datetime.now(UTC).date().isoformat(),
+        "devices": {d: {**v, "size": sizes[d]} for d, v in named.items()},
+        "steps": steps, "lines": plain(proc.stdout, steps, work), "files": files,
+        "end": {d: screen(out, folder, f"*end_of_run_{d}.jpg", f"end-{d}.webp") for d, out in outs.items()},
+        "failure": {d: shot for d, out in outs.items() if (shot := screen(out, folder, f"*failure_*_{d}.jpg", f"failure-{d}.webp"))},
     }
 
 
@@ -213,7 +206,7 @@ def main():
     data = {
         "optics": version("optics-framework"), "commit": commit(), "playwright": version("playwright"),
         "platform": f"{ {'Darwin': 'macOS'}.get(platform.system(), platform.system())} {platform.machine()}",
-        "suites": {p: {f: (SITE / p / f).read_text() for f in ("config.yaml", "test_cases/test_cases.csv", "modules/modules.csv", "test_data/elements.csv")} for _, p, _ in RUNS},
+        "suites": {p: {f: (SITE / p / f).read_text() for f in SUITE_FILES} for _, p, _ in RUNS},
         "runs": runs,
     }
     (SITE / "runs" / "devices-run.js").write_text("window.DEVICES_RUN = " + json.dumps(data, indent=1, ensure_ascii=False) + ";\n")

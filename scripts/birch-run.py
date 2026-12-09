@@ -26,7 +26,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from importlib.metadata import version
 from pathlib import Path
 
-import numpy as np
+from optics_output import final_events, green_box
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,14 +73,6 @@ def tree(stdout):
     return "\n".join(line.rstrip() for line in lines[start:]).strip()
 
 
-def final_events(events):
-    """The last event of each entity, in the order the entities started."""
-    last = {}
-    for event in events:
-        last[event["entity_id"]] = event
-    return list(last.values())
-
-
 def module_rows():
     rows = {}
     with open(SUITE / "modules/modules.csv", newline="") as f:
@@ -112,16 +104,6 @@ def captures(folder):
         elif m := FOUND.match(path.name):
             shots.append(("found", found_time(m), path))
     return shots
-
-
-def green_box(found):
-    """The rectangle Optics drew on a detection screenshot, from its pure green pixels."""
-    b = np.asarray(Image.open(found).convert("RGB"), dtype=np.int16)
-    green = (b[..., 1] > 200) & (b[..., 0] < 90) & (b[..., 2] < 90)
-    ys, xs = np.nonzero(green)
-    if len(xs) < 20:
-        return None
-    return [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
 
 
 def webp(src, dest):
