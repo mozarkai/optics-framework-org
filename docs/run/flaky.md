@@ -20,11 +20,7 @@ $ optics execute birch-tests --repeat 10 --include "Shopper can check out"
 
 Each test case runs 10 times, as `Shopper can check out [run 1]` to `[run 10]`. Setup and teardown run around each one, as usual. Use `--include` to repeat only the test case that you suspect.
 
-When the runs disagree, the last line names the test case and the likely cause:
-
-```text
-Flaky Shopper can check out · 8/16 failed · step 1 Find A Shoe › Enter Text · likely device, screen state (8/8 failed on ben, 0/8 elsewhere)
-```
+A flaky test case gets one line at the end of the run. It names the step where the passing and failing runs part, and the likely cause. [Repeat across devices](#repeat-across-devices) shows one.
 
 ## Repeat across devices
 
@@ -32,6 +28,12 @@ With [`--on`](/docs/run/devices), the repeats are shared across the devices. Thi
 
 ```shell
 $ optics execute birch-shoppers --on ava ben --repeat 16 --include "Shopper can check out"
+```
+
+The run ends with this line:
+
+```text
+Flaky Shopper can check out · 8/16 failed · step 1 Find A Shoe › Enter Text · likely device, screen state (8/8 failed on ben, 0/8 elsewhere)
 ```
 
 ![The report.html of a repeat run: Shopper can check out failed 8 of 16 times. Likely causes: device, 8 of 8 failed on ben and 0 of 8 elsewhere; and screen state at Find A Shoe, Enter Text.](/media/docs/devices-flaky-report.webp)
@@ -59,7 +61,7 @@ A repeat run writes these files to `execution_output/`, beside the [usual ones](
 |---|---|
 | `flaky.json` | Each flaky test case: how many runs passed and failed, the step where they part, the named causes and each comparison with its p-value. |
 | `runs.jsonl` | One line for each step of each run: its time, result, screen fingerprint and open requests. |
-| `report.html` | The flaky test cases and their likely causes, then each run of each test case. |
+| `report.html` | With `--on`: the flaky test cases and their likely causes, then each run of each test case on each device. |
 
 `flaky.json` has `"flaky": []` when every test case passed or failed every time.
 

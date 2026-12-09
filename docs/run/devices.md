@@ -16,7 +16,45 @@ Device pools are on the `main` branch of Optics. No release has them yet, so [in
 
 ## Run on every device at once
 
-The suite needs a [`devices` block](/docs/create/devices#name-your-devices) in `config.yaml`, and its steps name no device: each device runs the whole suite on its own. Name the devices with `--on`:
+The suite needs a [`devices` block](/docs/create/devices#name-your-devices) in `config.yaml`, and its steps name no device: each device runs the whole suite on its own.
+
+The examples on this page run [`birch-shoppers`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-shoppers), a Birch suite for two browsers that look like phones. Each device opens a different release of Birch:
+
+```yaml title="config.yaml"
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "Pixel 7"}
+    values:
+      email: ava@birch.shop
+      release: "2.1"
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "iPhone 15"}
+    values:
+      email: ben@birch.shop
+      release: "2.2"
+```
+
+```csv title="test_cases/test_cases.csv"
+test_case,test_step
+Setup,Open Birch
+Setup,Sign In
+Shopper can add trail runners,Find A Shoe
+Shopper can add trail runners,Add To Cart
+Shoppers see one price,Find A Shoe
+Shoppers see one price,Read The Price
+Shoppers see one price,Agree On The Price
+Shopper can check out,Find A Shoe
+Shopper can check out,Add To Cart
+Shopper can check out,Check Out
+```
+
+`Open Birch` opens `https://optics-framework.org/birch/?release=${release}`, so each device reads its own `release`. Name the devices with `--on`:
 
 ```shell
 $ optics execute birch-shoppers --on ava ben
@@ -38,7 +76,7 @@ Differs by device:
 Report: birch-shoppers/execution_output/report.html
 ```
 
-Ben's phone has release 2.2 of Birch, which signs the shopper out at checkout. Ava's phone has 2.1. **Differs by device** lists each test case that passed on some devices and failed on others: a bug that only some devices have.
+Release 2.2 of Birch signs the shopper out at checkout, so only Ben's checkout fails. **Differs by device** lists each test case that passed on some devices and failed on others: a bug that only some devices have.
 
 - `--on` matches device names as `--include` matches test cases: it ignores case, and `*` and `?` are wildcards. `--on "*"` runs on every device of the block.
 - Each device runs in its own process, with its own Suite Setup and Suite Teardown. Its files go to `execution_output/<device>/`.
@@ -57,6 +95,8 @@ PASS     test case "Shopper can add trail runners" on ava (0.5s)
 FAIL     test case "Shopper can check out" on ben (6.4s) [E0201]
 3 test case runs on 2 devices in 11.7s (7.1s of test case time)
 ```
+
+The `Setup (…)` lines are left out here.
 
 - The longest test cases go first, so no device is left with a long one at the end. Optics takes the times from the last `junit_output.xml`. A test case with no time gets the mean.
 - When a device is lost during a test case, the test case goes back to the queue once, and another device runs it. The report notes that it moved.
@@ -107,7 +147,7 @@ Agree On The Price,Check Across Devices,${price},same
 | `<value>: at most <n>` | No more than `n` devices have it. |
 | `<value>: at least <n>` | At least `n` devices have it. |
 
-A `${name}` in the rule takes the value of each device. `${ticket}: exactly 1` checks that every device got a different ticket. A rule that does not hold fails with E0401 and lists each value with its devices: `'same' does not hold: $164 on ava; $128 on ben.` A rule that is not one of these fails with E0403.
+A `${name}` in the rule takes the value of each device. `${ticket}: exactly 1` checks that every device got a different ticket. A rule that does not hold fails with E0401 and lists each value with its devices: `'same' does not hold: 2.1 on ava; 2.2 on ben.` A rule that is not one of these fails with E0403.
 
 - A device that ended the test case without reaching the point, or was lost, is not waited for.
 - With `--split`, only one device runs each test case, so a meeting goes on at once.
@@ -159,7 +199,7 @@ $ optics execute birch-tests --on cloud --split
 
 ## Stop a run
 
-Press [[Ctrl]]+[[C]] once to stop every device. Each device ends its session and writes its part of the report, and the pool writes `junit_output.xml` and `report.html`. A third [[Ctrl]]+[[C]] ends every device at once. The exit code is `130`, as for a single run.
+Press [[Ctrl]]+[[C]] to stop the run. Each device stops as a single run stops: its running test case is an error, and it ends its session. The pool then writes `junit_output.xml` and `report.html`. A second [[Ctrl]]+[[C]] also stops the devices that still connect, and a third ends every device at once. The exit code is `130`.
 
 ## Options
 

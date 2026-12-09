@@ -65,7 +65,7 @@ PS> py -3.12 -m venv .venv
 PS> .venv\Scripts\pip install "optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main"
 PS> .venv\Scripts\python -m playwright install chromium
 PS> .venv\Scripts\Activate.ps1
-PS> optics execute --help | Select-String -- "--on"
+PS> optics execute --help | Select-String -Pattern '--on'
 ```
 :::
 
@@ -107,17 +107,42 @@ The plain lines also show each keyword. They are left out here.
 
 ## Name your devices
 
-Add a `devices` block to `config.yaml`. Each key is a name that you choose, such as `ava` and `ben`, or `rider` and `driver`. Each entry has its own driver and, if you need them, its own values. Here Ava uses Birch on an Android emulator and Ben uses it on an iPhone simulator:
+Add a `devices` block to `config.yaml`. Each key is a name that you choose, such as `ava` and `ben`, or `rider` and `driver`. Each entry has its own driver and, if you need them, its own values.
+
+The examples on this page use [Birch](/birch/), a demo shop. Ava and Ben use it in two browsers that look like a Pixel 7 and an iPhone 15, so you can run the examples with no phone. The full project is [`birch-devices`](https://github.com/mozarkai/optics-framework-org/tree/main/site/birch-devices).
+
+:::tabs{group="devices"}
+::tab[Two browsers]
+```yaml title="config.yaml"
+elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source: {enabled: true}
+  - playwright_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "Pixel 7"}
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "iPhone 15"}
+    values:
+      email: ben@birch.shop
+```
+
+::tab[Two phones]
+The same block for your own app on an Android emulator and an iPhone simulator:
 
 ```yaml title="config.yaml"
 elements_sources:
-  - appium_find_element:
-      enabled: true
-  - appium_page_source:
-      enabled: true
-  - appium_screenshot:
-      enabled: true
-
+  - appium_find_element: {enabled: true}
+  - appium_page_source: {enabled: true}
+  - appium_screenshot: {enabled: true}
 devices:
   ava:
     driver_sources:
@@ -140,11 +165,14 @@ devices:
           capabilities:
             platformName: iOS
             automationName: XCUITest
-            udid: 5E0A1C2D-7B44-4F1A-9C36-2B8E4D6F0A11
+            udid: "<udid of the simulator>"
             bundleId: com.birch.shop
     values:
       email: ben@birch.shop
 ```
+
+Take each `udid` from `adb devices` or `xcrun simctl list devices booted`.
+:::
 
 - **Names** start with a letter or a digit and hold letters, digits, `-` and `_`. Two names cannot differ only by case or by a `-`, because the names go into file names.
 - **Drivers**: each device needs its own enabled driver. Do not enable a driver at the top level of a file that has a `devices` block.
@@ -200,6 +228,7 @@ All devices share one store of values. A value that one device keeps with `store
 
 ```csv title="modules/modules.csv"
 module_name,module_step,param_1,param_2
+Open Birch,Launch App,https://optics-framework.org/birch/
 Sign In,Enter Text,${email_field},${email}
 Sign In,Enter Text,${password_field},birch-demo
 Sign In,Press Element,Sign in
@@ -212,11 +241,33 @@ Find The Same Shoe,Press Element,Add to cart
 Find The Same Shoe,Assert Presence,Added to cart
 ```
 
+```csv title="test_data/elements.csv"
+Element_Name,Element_ID
+email_field,//input[@id='email']
+password_field,//input[@id='password']
+search_field,css=#search
+product_name,css=.pinfo h1
+```
+
 - `${email}` is a value of each device, so `Sign In` types `ava@birch.shop` on Ava's phone and `ben@birch.shop` on Ben's.
 - `Pick A Shoe` runs on Ava's phone and keeps the product name as `shoe`. `Find The Same Shoe` runs on Ben's phone and types `${shoe}`, which is `Trail Runner 2`.
 - A device reads its own values first. A step cannot store a name that a device value has: it fails with E0403.
 
 Use this for one-time codes, order numbers, chat messages and anything else that one side makes and the other side must see.
+
+Run the project. Each module line names its device:
+
+```shell
+$ optics execute birch-devices --output plain
+RUNNING  test case "Ava shares a shoe with Ben"
+PASS       module "Open Birch" on ava (0.0s)
+PASS       module "Open Birch" on ben (0.0s)
+PASS       module "Sign In" on ava (0.6s)
+PASS       module "Sign In" on ben (0.3s)
+PASS       module "Pick A Shoe" on ava (0.2s)
+PASS       module "Find The Same Shoe" on ben (0.3s)
+PASS     test case "Ava shares a shoe with Ben" (1.4s)
+```
 
 ## Use the block from code and tools
 
@@ -233,7 +284,7 @@ optics = Optics()
 optics.setup_from_file("config.yaml")
 ava, ben = optics.device("ava"), optics.device("ben")
 for phone in (ava, ben):
-    phone.launch_app()
+    phone.launch_app("https://optics-framework.org/birch/")
     phone.enter_text("//input[@id='email']", "${email}")
     phone.enter_text("//input[@id='password']", "birch-demo")
     phone.press_element("Sign in")
