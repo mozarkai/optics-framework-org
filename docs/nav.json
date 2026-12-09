@@ -13,10 +13,10 @@
       "title": "Create tests",
       "groups": [
         { "title": null, "pages": ["create/index"] },
-        { "title": "No code", "pages": ["create/write", "create/record", "create/describe"] },
+        { "title": "No code", "pages": ["create/write", "create/record", "create/builder", "create/describe"] },
         { "title": "With an AI agent", "pages": ["create/agent"] },
         { "title": "In code", "pages": ["create/python", "create/robot"] },
-        { "title": "Organise a suite", "pages": ["create/organise", "create/yaml"] }
+        { "title": "Organise a suite", "pages": ["create/organise", "create/yaml", "create/devices"] }
       ]
     },
     {
@@ -32,7 +32,8 @@
       "title": "Run and report",
       "groups": [
         { "title": null, "pages": ["run/index", "run/results", "run/error-detection"] },
-        { "title": "Run every day", "pages": ["run/ci", "run/checklist"] }
+        { "title": "Run every day", "pages": ["run/ci", "run/checklist"] },
+        { "title": "Many devices", "pages": ["run/devices", "run/flaky"] }
       ]
     },
     {
