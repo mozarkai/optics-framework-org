@@ -121,7 +121,7 @@ A name is secret when it contains one of these words: `pass`, `password`, `passw
 
 A value must have 4 or more characters to be masked. This also applies to a value with `@:`.
 
-Optics does not hide a value from the elements file, `Run Loop` or an `Invoke API` `extract` by its name. To hide an elements-file value, start it with `@:`: `password,@:correct-horse`. Optics logs `****` and types the value without the prefix.
+Optics does not hide a value from the elements file or `Run Loop` by its name. It hides an `Invoke API` `extract` with a secret name, such as `access_token`, and a variable with a secret name that an API call sends, such as `${api_password}`. To hide an elements-file value, start it with `@:`: `password,@:correct-horse`. Optics logs `****` and types the value without the prefix.
 
 For real secrets, do not commit them. Read them from the environment at run time:
 
@@ -131,7 +131,7 @@ Sign In,Read Data,ENV:BIRCH_PASSWORD,store_as=password
 Sign In,Enter Text,${password_field},${password}
 ```
 
-Set `BIRCH_PASSWORD` in your shell or CI secrets. `api_details.log` and `api_details.har` are not masked, so a secret in an API call shows there in clear text.
+Set `BIRCH_PASSWORD` in your shell or CI secrets. `api_details.log` and `api_details.har` mask only the `Authorization`, cookie and API key headers, so a secret in the URL or the body of an API call shows there in clear text.
 
 ## See also
 
