@@ -334,11 +334,11 @@
   function explainStep(rec) {
     var step = rec.step, kw = cat.keywords[S.slug(step.keyword)], r = X.reach(model);
     var insideFlow = !r.direct.has(step.module) && r.via.has(step.module);
-    var split = S.splitStoreAs(step.params), bound = kw ? X.bind(kw, split.params, insideFlow) : split.params.map(function (p) { return { p: p, value: p.v }; });
+    var split = S.splitStoreAs(step.params), bound = kw ? X.bind(kw, split.params) : split.params.map(function (p) { return { p: p, value: p.v }; });
     var parts = rowParts(step, kw, split, bound, r), title = kw ? sentence(kw, bound) : esc(step.keyword);
     return head(insideFlow ? "Step in a module run by " + r.via.get(step.module)[0].kw : "Step", title) + rowFailure(step.row) + rowNotes(step.row) +
       '<div class="xp-split"><div class="xp-tokens">' + parts.tokens.join("") + '</div><svg class="xp-wires" aria-hidden="true"></svg><ol class="xp-boxes">' + parts.boxes.join("") + "</ol></div>" +
-      (kw ? flowBox(kw, split.params, step) + aoiBox(bound) + defaultsBox(kw, bound) : "");
+      (kw ? flowBox(kw, split.params) + aoiBox(bound) + defaultsBox(kw, bound) : "");
   }
 
   function rowParts(step, kw, split, bound, r) {
@@ -346,9 +346,10 @@
     var add = function (text, cls, i, label, body) { tokens.push(tok(text, cls, i)); boxes.push(box(i, label, body)); };
     if (step.nameAt) add(step.module, "t-mod", "m", "Module", moduleBox(step, r));
     add(step.keyword, kw ? "t-kw" : "t-kw t-unknown", "k", "Keyword", keywordBox(step, kw));
-    bound.forEach(function (b, i) { add(b.p.v, tokClass(b.p.v), i, paramLabel(b), paramBox(b, kw, i, bound)); });
+    var unseen = X.unseenByDryRun(model, step, r);
+    bound.forEach(function (b, i) { add(b.p.v, tokClass(b.p.v), i, paramLabel(b), paramBox(b, kw, i, bound, unseen)); });
     if (split.storeAs) add(split.storeAs.cell.v, "t-store", "s", "store_as", storeBox(split.storeAs, kw));
-    step.dropped.filter(function (d) { return d.end > d.start; }).forEach(function (d, i) { add(cellText(d), "t-drop", "d" + i, "Dropped", "<p>This cell has no header above it, so Optics never reads it.</p>"); });
+    step.dropped.filter(function (d) { return d.end > d.start; }).forEach(function (d, i) { add(cellText(d), "t-drop", "d" + i, "Dropped", "<p>This cell is past the header. It continues the last column, which is not a param_ column, so Optics never reads it.</p>"); });
     return { tokens: tokens, boxes: boxes };
   }
 
@@ -377,7 +378,7 @@
     var who = direct.map(function (d) { return "test case " + chip(d.tc, "s-mod"); }).concat(via.map(function (v) { return v.kw + " in " + chip(v.from, "s-mod"); }));
     var n = (S.moduleDef(model, step.module) || []).length;
     return "<p>" + n + (n === 1 ? " step" : " steps") + ". " + (who.length ? "Run by " + who.join(", ") + "." : "Nothing runs this module.") + "</p>" +
-      (!direct.length && via.length ? "<p>optics dry_run only checks modules that a test case names, so it skips this one. Steps here read no name=value and use only the first value of each element.</p>" : "");
+      (!direct.length && via.length ? "<p>optics dry_run only checks modules that a test case names, so it skips this one. When it runs, its steps work like any other: name=value binds by name, and each value of an element is tried in turn.</p>" : "");
   }
 
   function keywordBox(step, kw) {
@@ -387,12 +388,14 @@
     return "<p>Optics has no keyword with this name." + (hint ? " The closest is " + esc(hint.split("'")[1]) + "." : "") + ' <a href="' + docs("docs/reference/keywords/") + '">All keywords</a></p>';
   }
 
-  function paramBox(b, kw, i, bound) {
+  function paramBox(b, kw, i, bound, unseen) {
     if (!kw) return varsBox(b.value, kw);
     if (b.extra) return "<p>" + esc(kw.title) + " has no parameter left for this value.</p>";
+    var past = b.p.past ? "<p>No header is above this cell, so Optics reads it as the next column, " + esc(b.p.slot) + ".</p>" : "";
     var special = SPECIAL_PARAMS[kw.slug] ? SPECIAL_PARAMS[kw.slug](b, kw, i, bound) : null;
-    if (special !== null) return special;
-    var what = paramDocs(b, kw);
+    if (special !== null) return past + special;
+    if (kw.definesVariable && b.name === kw.params[0].name && !b.clash) return past + defineBox(b, kw, unseen !== null);
+    var what = past + paramDocs(b, kw);
     if (/^elements?$/.test(b.name)) return what + ladder(b.value);
     return what + varsBox(b.value, kw);
   }
@@ -434,6 +437,7 @@
       if (f.kind === "empty") return "an elements row with no value " + loc(f.at);
       if (f.kind === "Invoke API") return "Invoke API " + esc(f.api) + " (" + esc(f.path) + ") when it runs";
       if (f.kind === "Run Loop") return "Run Loop in " + esc(f.module) + ", inside " + esc(f.target) + " only";
+      if (f.kind === "defines") return esc(f.keyword) + " in " + esc(f.module) + " " + loc(f.at);
       return esc(f.kind) + " in " + esc(f.module) + " " + loc(f.at);
     });
     var first = el && el.values.length ? " First value: " + chip(masked(el.values[0].v), "s-lit") + "." : "";
@@ -450,9 +454,15 @@
     }).join("") + "</ol>";
   }
 
+  function defineBox(b, kw, unseen) {
+    var name = S.wholeVarName(b.value) || b.value.trim();
+    return "<p>" + esc(kw.title) + " keeps its value in " + chip("${" + name + "}", "s-var") + ". Later steps read it, also in later test cases.</p>" +
+      (unseen ? "<p>optics dry_run takes the first value in the row, as written, as the variable, so it does not count " + chip("${" + name + "}", "s-var") + " as defined. Write it first and without a name to keep the dry run in step.</p>" : "");
+  }
+
   function storeBox(store, kw) {
     if (!store.v) return "<p>store_as needs a name, such as <code>store_as=balance</code>.</p>";
-    if (kw && !kw.returns) return "<p>" + esc(kw.title) + " returns no value, so it takes no store_as.</p>";
+    if (kw && !kw.returns) return "<p>" + esc(kw.title) + " returns no value, so store_as fails the step with E0403 when it runs.</p>";
     return "<p>Keeps what " + esc(kw ? kw.title : "the keyword") + " returns in " + chip("${" + store.v + "}", "s-var") + ". Later steps read it, also in later test cases.</p>";
   }
 
@@ -464,12 +474,13 @@
       (rest.length ? '<dl class="xp-defaults">' + rest.map(function (p) { return "<div><dt>" + esc(p.name) + "</dt><dd>" + esc(p.default === null ? "empty" : p.default === "" ? '""' : p.default) + "</dd></div>"; }).join("") + "</dl>" : "");
   }
 
-  function flowBox(kw, params, step) {
+  function flowBox(kw, params) {
     if (kw.slug === "run_loop") return loopBox(params);
     if (kw.slug === "condition") return conditionBox(params);
-    if (kw.slug === "invoke_api") return apiCallBox(params[0]);
-    if (kw.slug === "execute_module" && params[0]) return targetSteps(params[0].v);
-    if (kw.slug === "read_data" && params[1]) return queryBox(params[1].v);
+    var target = kw.slug === "execute_module" && X.arg(kw, params, "module_name"), query = kw.slug === "read_data" && X.arg(kw, params, "query");
+    if (kw.slug === "invoke_api") return apiCallBox(X.arg(kw, params, "api_identifier"));
+    if (target) return targetSteps(target.v);
+    if (query) return queryBox(query.v);
     return "";
   }
 
@@ -556,7 +567,7 @@
     var body = el.values.length ? ladder("${" + el.name + "}") : "<p>This row has no value, so a step that uses ${" + esc(el.name) + "} fails with E0201.</p>";
     var from = X.provenance(model, el.name).filter(function (f) { return f.kind !== "elements" && f.kind !== "empty"; });
     return head("Element", esc(el.name)) + '<div class="xp-body">' + body +
-      (from.length ? "<p>A step also writes it: " + from.map(function (f) { return esc(f.kind) + (f.at ? " " + loc(f.at) : ""); }).join(", ") + ". The new value replaces these.</p>" : "") +
+      (from.length ? "<p>A step also writes it: " + from.map(function (f) { return esc(f.keyword || f.kind) + (f.at ? " " + loc(f.at) : ""); }).join(", ") + ". The new value replaces these.</p>" : "") +
       "<p>" + (used.length ? "Used by " + used.length + (used.length === 1 ? " step" : " steps") + ": " + used.map(function (u) { return loc(u.at); }).join(" ") : "No step uses it.") + "</p></div>";
   }
 
@@ -570,15 +581,20 @@
 
   function explainApi(rec) {
     var used = [];
-    model.modules.forEach(function (m) { m.steps.forEach(function (s) { if (S.slug(s.keyword) === "invoke_api" && s.params[0] && s.params[0].v === rec.col.key + "." + rec.api.key) used.push(s); }); });
+    model.modules.forEach(function (m) {
+      m.steps.forEach(function (s) {
+        var api = S.slug(s.keyword) === "invoke_api" && X.arg(cat.keywords.invoke_api, S.splitStoreAs(s.params).params, "api_identifier");
+        if (api && api.v === rec.col.key + "." + rec.api.key) used.push(s);
+      });
+    });
     return head("API", esc(rec.col.key + "." + rec.api.key), rec.api.name ? '<span class="xp-sub">' + esc(rec.api.name) + "</span>" : "") +
       '<div class="xp-body">' + requestCard(rec.col, rec.api) + "<p>" + (used.length ? "Called by " + used.map(function (s) { return loc(s.row); }).join(" ") : "No step calls it. Write <code>Invoke API," + esc(rec.col.key + "." + rec.api.key) + "</code>.") + "</p></div>";
   }
 
   var HEADERS = {
-    test_cases: "Each row adds one step to a test case: the name of a module to run. Rows with the same test_case run in order.",
-    modules: "Each row is one step: the module it belongs to, a keyword, and its values. Each param_ column holds one value. A cell past the last header is dropped.",
-    elements: "Each row gives a name one or more values. Every column whose name starts with Element_ID holds a value. Repeat a name on more rows to add fallbacks.",
+    test_cases: "Each row adds one step to a test case: the name of a module to run. Rows with the same test_case run in order. When test_step is the last column, cells past the header add more steps.",
+    modules: "Each row is one step: the module it belongs to, a keyword, and its values. Each param_ column holds one value. A cell past the header continues the last column, so after param_3 it is read as param_4.",
+    elements: "Each row gives a name one or more values. Every column whose name starts with Element_ID holds a value, and so does a cell past the header when the last column is one. Repeat a name on more rows to add fallbacks.",
     error_definitions: "Each row is an error to look for on the last screen of a run. error_code and match_string are required.",
   };
 

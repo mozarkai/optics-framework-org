@@ -9,6 +9,7 @@ example and every fixture suite), so `npm test` can hold the browser analyser to
 
 import inspect
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -52,8 +53,9 @@ def parameter(p: inspect.Parameter) -> dict:
 
 def keyword(cls: type, name: str) -> dict:
     method = getattr(cls, name)
+    signature = inspect.signature(method)
     params = [
-        parameter(p) for p in inspect.signature(method).parameters.values()
+        parameter(p) for p in signature.parameters.values()
         if p.name != "self" and p.kind is not inspect.Parameter.KEYWORD_ONLY
     ]
     entry = {"slug": name, "group": cls.__name__, "params": params}
@@ -61,7 +63,10 @@ def keyword(cls: type, name: str) -> dict:
         entry["raw"] = raw
     if getattr(method, "_substitutes_own_vars", False):
         entry["substitutesOwnVars"] = True
-    if getattr(method, "_stores_result", False):
+    if getattr(method, "_defines_variable", False):
+        entry["definesVariable"] = True
+    # The rule `optics serve` uses for KeywordInfo.returns: store_as keeps a value only when one comes back.
+    if signature.return_annotation not in (None, type(None), "None"):
         entry["returns"] = True
     return entry
 
@@ -107,7 +112,9 @@ def dry_run(project: Path) -> dict:
         xml = copy / "execution_output" / "junit_output.xml"
         if xml.exists():
             return {"exit": run.returncode, "cases": junit_cases(xml)}
-        return {"exit": run.returncode, "output": " ".join((run.stdout + run.stderr).split())}
+        # Leave out the log line's clock time and source line, which change on every run and release.
+        output = re.sub(r"\b\d{2}:\d{2}:\d{2}\b|\S+\.py:\d+", "", run.stdout + run.stderr)
+        return {"exit": run.returncode, "output": " ".join(output.split())}
 
 
 root = Path(__file__).resolve().parent.parent

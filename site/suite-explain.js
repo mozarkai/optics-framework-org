@@ -26,8 +26,12 @@
     assert_equality: "Fail unless {output} equals {expression}", capture_screenshot: "Take a screenshot", capture_pagesource: "Save the UI tree",
     get_interactive_elements: "List the elements you can tap or type into", get_screen_elements: "Take a screenshot and list every element",
     execute_module: "Run the module {module_name}", run_loop: "Run {target} in a loop", condition: "Run the first module whose condition is true",
-    read_data: "Read {file_path}", evaluate: "Compute {expression}", date_evaluate: "Move {date} by {expression}",
+    read_data: "Read {file_path} into {input_element}", evaluate: "Set {param1} to {param2}", date_evaluate: "Set {param1} to {param2} moved by {param3}",
     invoke_api: "Call the API {api_identifier}",
+    get_window_titles: "List the titles of the windows", switch_window: "Switch to the window {title}, waiting up to {timeout} s",
+    close_window: "Close a window or tab", execute_main_script: "Run {script} in the Electron main process",
+    handle_dialogs: "Answer the next dialogs with {answer}", get_dialog_message: "Return the message of the last dialog",
+    upload_file: "Give {paths} to {element}", wait_for_download: "Wait up to {timeout} s for a download and save it",
   };
 
   var HOW = {
@@ -49,13 +53,13 @@
 
   function isNamed(param) { return !/^(\/|\/\/|\()/.test(param) && /(^|[^=!<>])=(?!=)/.test(param); }
 
-  // DataReader.split_params_by_signature; a step run by a flow keyword gets no named params.
-  function bind(kw, params, positionalOnly) {
+  // step_params.step_arguments: name=value binds by name, also in a module that a flow keyword runs.
+  function bind(kw, params) {
     var names = kw.params.map(function (p) { return p.name; }), out = [];
     var named = new Set(params.filter(function (p) { return isNamed(p.v); }).map(function (p) { return p.v.split("=")[0].trim(); }));
     var locatorFirst = names[0] === "element" && !named.has("element");
     params.forEach(function (p, i) {
-      if (!positionalOnly && isNamed(p.v)) {
+      if (isNamed(p.v)) {
         var key = p.v.slice(0, p.v.indexOf("=")).trim(), slot = i === 0 && locatorFirst && /^(text|css|xpath)$/.test(key);
         if (names.indexOf(key) >= 0 && !slot) return out.push({ p: p, name: key, value: p.v.slice(p.v.indexOf("=") + 1).trim(), named: true });
       }
@@ -92,6 +96,22 @@
     return missing ? "missing a required argument: '" + missing.name + "'" : null;
   }
 
+  // The value a parameter gets, by name or by position, as { v, at }; null when the row leaves it out.
+  function arg(kw, params, name) {
+    var b = bind(kw, params).filter(function (x) { return x.name === name && !x.clash; })[0];
+    return b ? { v: b.value, at: b.p.at } : null;
+  }
+
+  // The variable a run sets but dry_run 1.11.7 does not: dry_run defines the first cell as written,
+  // even name=value, and checks only the modules a test case names.
+  function unseenByDryRun(p, step, r) {
+    var kw = p.catalogue.keywords[S.slug(step.keyword)], params = S.splitStoreAs(step.params).params;
+    var run = kw && kw.definesVariable && r.direct.has(step.module) && arg(kw, params, kw.params[0].name);
+    if (!run) return null;
+    var name = S.wholeVarName(run.v) || run.v.trim();
+    return S.definedName(kw, params) === name ? null : name;
+  }
+
   function checkParams(keyword, kw, params) {
     var error = bindError(kw, params);
     return error && keyword + " cannot take these params: " + error;
@@ -121,6 +141,8 @@
     var add = function (kind, at, extra) { found.push(Object.assign({ kind: kind, at: at, module: step.module }, extra)); };
     if (split.storeAs && split.storeAs.v === name) add("store_as", split.storeAs.cell.at);
     if (!kw) return;
+    var def = kw.definesVariable && arg(kw, split.params, kw.params[0].name);
+    if (def && (S.wholeVarName(def.v) || def.v.trim()) === name) add("defines", def.at, { keyword: kw.title });
     if (kw.slug === "run_loop") loopVars(split.params).forEach(function (v) { if (v.name === name) add("Run Loop", v.at, { target: first.v }); });
   }
 
@@ -143,7 +165,9 @@
 
   function flowTargets(p, kw, params) {
     if (!kw || !params.length) return [];
-    if (kw.slug === "execute_module" || kw.slug === "run_loop") return [{ name: params[0].v, at: params[0].at }];
+    if (kw.slug === "run_loop") return [{ name: params[0].v, at: params[0].at }];
+    var target = kw.slug === "execute_module" && arg(kw, params, "module_name");
+    if (target) return [{ name: target.v, at: target.at }];
     if (kw.slug !== "condition") return [];
     return conditionParts(p, params).flatMap(function (c) {
       return [c.module ? { name: c.module, at: c.at } : null, { name: c.target.v, at: c.target.at }].filter(Boolean);
@@ -172,14 +196,15 @@
   function note(level, at, text, docs) { return { level: level, at: at, text: text, docs: docs }; }
 
   function stepNotes(p, step, r, out) {
-    step.dropped.filter(function (at) { return at.end > at.start; }).forEach(function (at) { out.push(note("warn", at, "Optics drops this cell. Its column has no header, so add a param_ column to the header row.", DOCS.params)); });
+    step.dropped.filter(function (at) { return at.end > at.start; }).forEach(function (at) { out.push(note("warn", at, "Optics drops this cell. A cell past the header continues the last column, and the last column here is not a param_ column, so end the header row with the param_ columns.", DOCS.params)); });
     emptySlide(step, out);
     var kw = p.catalogue.keywords[S.slug(step.keyword)];
     if (!kw) return;
-    var params = S.splitStoreAs(step.params).params, insideFlow = !r.direct.has(step.module) && r.via.has(step.module);
-    var bound = bind(kw, params, insideFlow);
+    var split = S.splitStoreAs(step.params), params = split.params, insideFlow = !r.direct.has(step.module) && r.via.has(step.module);
+    var bound = bind(kw, params);
     bound.forEach(function (b) { paramNotes(p, kw, b, insideFlow, out); });
-    if (insideFlow) missingNote(kw, params, step, out);
+    if (insideFlow) missingNote(kw, bound, step, out);
+    if (split.storeAs && split.storeAs.v && !kw.returns) out.push(note("fail", split.storeAs.cell.at, kw.title + " returns no value, so store_as fails the step with E0403 when it runs. optics dry_run does not check this.", DOCS.variables));
     aoiNote(bound, step, out);
     flowNotes(p, kw, params, step, out);
   }
@@ -193,14 +218,12 @@
 
   function paramNotes(p, kw, b, insideFlow, out) {
     if (b.extra) out.push(note("fail", b.p.at, kw.title + " takes " + kw.params.length + " values at most, so this one is too many. " + (insideFlow ? "The step fails when it runs." : "optics dry_run fails the step with E0403."), kw.url));
-    if (insideFlow && isNamed(b.value) && !/^\s*store_as\s*=/.test(b.value) && kw.params.some(function (x) { return x.name === b.value.split("=")[0].trim(); })) {
-      out.push(note("warn", b.p.at, "A module run by Execute Module, Run Loop or Condition reads no name=value, so this reaches " + kw.title + " as the text " + b.value + ".", DOCS.flow));
-    }
     if (b.name === "element" || b.name === "elements") locatorNotes(p, b, out);
   }
 
-  function missingNote(kw, params, step, out) {
-    var missing = kw.params.slice(params.length).filter(function (x) { return x.required; })[0];
+  function missingNote(kw, bound, step, out) {
+    var set = new Set(bound.map(function (b) { return b.name; }));
+    var missing = kw.params.filter(function (x) { return x.required && !set.has(x.name); })[0];
     if (missing) out.push(note("fail", step.at, kw.title + " needs " + missing.name + ". optics dry_run does not check a module that a flow keyword runs, so the step fails when it runs.", kw.url));
   }
 
@@ -229,10 +252,10 @@
   }
 
   var FLOW_NOTES = {
-    execute_module: function (p, kw, params, step, out) { targetNote(p, params[0], step, out); },
+    execute_module: function (p, kw, params, step, out) { targetNote(p, arg(kw, params, "module_name"), step, out); },
     run_loop: loopNotes,
     condition: conditionNotes,
-    invoke_api: function (p, kw, params, step, out) { if (params[0]) apiNote(p, params[0], out); },
+    invoke_api: function (p, kw, params, step, out) { var api = arg(kw, params, "api_identifier"); if (api) apiNote(p, api, out); },
   };
   function flowNotes(p, kw, params, step, out) {
     if (FLOW_NOTES[kw.slug]) FLOW_NOTES[kw.slug](p, kw, params, step, out);
@@ -297,7 +320,9 @@
     var found = [];
     eachStep(p, function (s) {
       var kw = p.catalogue.keywords[S.slug(s.keyword)];
-      if (kw && kw.slug === "read_data" && s.params[0] && path.indexOf(s.params[0].v.replace(/^\.\//, "")) >= 0) found.push(s);
+      var file = kw && kw.slug === "read_data" && arg(kw, S.splitStoreAs(s.params).params, "file_path");
+      var name = file ? file.v.replace(/^\.\//, "") : "";
+      if (name && path.indexOf(name) >= 0) found.push(s);
     });
     return found;
   }
@@ -309,7 +334,7 @@
   }
 
   root.OpticsExplain = {
-    SAY: SAY, HOW: HOW, AOI: AOI, DOCS: DOCS, bind: bind, checkParams: checkParams, provenance: provenance, locators: locators, reach: reach, notes: notes,
+    SAY: SAY, HOW: HOW, AOI: AOI, DOCS: DOCS, bind: bind, arg: arg, unseenByDryRun: unseenByDryRun, checkParams: checkParams, provenance: provenance, locators: locators, reach: reach, notes: notes,
     conditionParts: conditionParts, loopVars: loopVars, aoiValues: aoiValues, recordAt: recordAt, usages: usages, isNamed: isNamed,
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);
