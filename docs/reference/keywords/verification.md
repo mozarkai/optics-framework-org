@@ -40,7 +40,7 @@ Fails unless the elements exist in the app within the timeout.
 | `timeout_str` | `30` | Seconds to wait. |
 | `rule` | `any` | `any` passes when one element is found. `all` needs every element. |
 | `event_name` | Empty | Label for a timed event. See [Event names](/docs/reference/keywords/#event-names). |
-| `fail` | `true` | Has almost no effect. A missing element fails the step even when it's `false`. |
+| `fail` | `true` | With `false`, a missing element doesn't fail the step. The keyword returns `false` instead, which you can keep with `store_as`. |
 
 ```csv
 Sign In,Assert Presence,Welcome
@@ -75,7 +75,7 @@ Fails unless the elements are on screen within the timeout. It takes the same pa
 | `timeout_str` | `30` | Seconds to wait. |
 | `rule` | `any` | `any` or `all`. |
 | `event_name` | Empty | Label for a timed event. |
-| `fail` | `true` | Has almost no effect, as with Assert Presence. |
+| `fail` | `true` | With `false`, the keyword returns `false` instead of failing the step, as with Assert Presence. |
 
 ```csv
 Home,Assert Visibility,${promo_banner},10
@@ -194,7 +194,7 @@ Checkout,Is Element,${terms_checkbox},checked,5
 Good to know:
 
 - `visible` checks presence in the UI tree, the same way Assert Presence does.
-- `invisible` doesn't wait for an element to go away. If the element is there, the step fails at once. If it isn't, the step waits the full timeout, then passes. When a popup is on screen at that time, the popup rules run first, and a popup with no rule fails the step with E0206.
+- `invisible` waits for an element to go away. If the element isn't there, the step passes at once. If it is, Optics looks again every half second and passes as soon as it's gone. If it's still there when the timeout ends, the step fails. When a popup is on screen at that time, the popup rules run first, and a popup with no rule fails the step with E0206.
 - `enabled`, `disabled`, `checked` and `unchecked` need an element found in the UI tree or in a web page. OCR and image matches do not have these states. An element found only by OCR or image fails the step with error E0401: `Cannot check the <state> state of '<element>': it was found only by OCR or image.`
 - On a web page, Optics reads the state from the page. This includes a web page that Appium drives in a mobile browser. `disabled` and `aria-disabled="true"` count as disabled. `aria-checked`, `checked` and `selected` count as checked.
 - On Samsung Tizen and LG webOS TVs, `checked` and `unchecked` fail with error E0105. See [TV](/docs/platforms/tv).
