@@ -11,7 +11,7 @@ A suite earns its keep when it runs on every change. In CI, Optics needs the sam
 
 ## Run a web suite
 
-Web suites are the easiest to run in CI, because the browser runs on the CI machine itself.
+Web suites are the easiest to run in CI, because the browser runs on the CI machine itself. Each example below installs Optics and Chromium, runs the suite, publishes `junit_output.xml` to the system's own test report, and keeps `execution_output/` for a failed run.
 
 :::tabs{group="ci"}
 ::tab[GitHub Actions]
@@ -70,6 +70,117 @@ optics-web:
     reports:
       junit: birch-tests/execution_output/junit_output.xml
 ```
+::tab[Jenkins]
+```groovy title="Jenkinsfile"
+pipeline {
+  agent {
+    docker {
+      image 'python:3.12-bookworm'
+      args '-u root:root'
+    }
+  }
+
+  stages {
+    stage('Install Optics and the browser') {
+      steps {
+        sh '''
+          pip install "optics-framework[playwright]"
+          python -m playwright install --with-deps chromium
+        '''
+      }
+    }
+
+    stage('Run the suite') {
+      steps {
+        sh 'optics execute birch-tests'
+      }
+    }
+  }
+
+  post {
+    always {
+      junit testResults: 'birch-tests/execution_output/junit_output.xml', allowEmptyResults: true
+      archiveArtifacts artifacts: 'birch-tests/execution_output/**', allowEmptyArchive: true
+    }
+  }
+}
+```
+
+Publish from `post { always { ... } }`. A failing suite makes `optics execute` exit non-zero, which fails the stage, and anything after that stage never runs. The Docker agent runs as `root` so `--with-deps` can install the browser's system packages. `allowEmptyResults` keeps a run that could not start at all from being reported as an empty test report instead of the real error.
+::tab[Azure DevOps]
+```yaml title="azure-pipelines.yml"
+trigger:
+  - main
+
+pr:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+
+  - script: |
+      pip install "optics-framework[playwright]"
+      python -m playwright install --with-deps chromium
+    displayName: Install Optics and the browser
+
+  - script: optics execute birch-tests
+    displayName: Run the suite
+
+  - task: PublishTestResults@2
+    condition: always()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: birch-tests/execution_output/junit_output.xml
+      testRunTitle: Optics
+
+  - task: PublishBuildArtifacts@1
+    condition: failed()
+    inputs:
+      pathToPublish: birch-tests/execution_output
+      artifactName: optics-output
+```
+
+A task waits for every step before it to succeed, so without `condition: always()` the run step's failure skips the publish and the results never reach the **Tests** tab. Leave `failTaskOnFailedTests` alone: the run step has already failed the job.
+::tab[CircleCI]
+```yaml title=".circleci/config.yml"
+version: 2.1
+
+jobs:
+  web:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+
+      - run:
+          name: Install Optics and the browser
+          command: |
+            pip install "optics-framework[playwright]"
+            sudo python -m playwright install-deps chromium
+            python -m playwright install chromium
+
+      - run:
+          name: Run the suite
+          command: optics execute birch-tests
+
+      - store_test_results:
+          path: birch-tests/execution_output/junit_output.xml
+
+      - store_artifacts:
+          path: birch-tests/execution_output
+
+workflows:
+  optics:
+    jobs:
+      - web
+```
+
+`store_test_results` and `store_artifacts` run even after a step has failed, so the report and the output reach CircleCI without a condition. `store_test_results` takes a single file as well as a directory. Install the browser's system packages with `sudo` and the browser itself as the job's own user, so the run finds it in that user's cache.
 :::
 
 CI machines have no display, so set `headless: true` under the Playwright `capabilities` in `config.yaml`:
@@ -85,7 +196,7 @@ driver_sources:
 
 To use a browser grid instead of a local browser, set the Playwright `url` and keep the token in a CI secret. Then you do not need `playwright install`. See [Use a remote browser](/docs/platforms/web#use-a-remote-browser).
 
-The `permissions` block lets the report step post its check. Without it, the step logs `Resource not accessible by integration` and no check appears. Pull requests from forks always get a read-only token, so on those the results are in the job log only.
+On GitHub Actions, the `permissions` block lets the report step post its check. Without it, the step logs `Resource not accessible by integration` and no check appears. Pull requests from forks always get a read-only token, so on those the results are in the job log only.
 
 ## Run an Android suite
 
