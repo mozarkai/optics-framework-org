@@ -358,11 +358,11 @@ optics execute <folder> [--runner NAME] [--output auto|tree|plain|jsonl|none]
 |---|---|
 | `auto` | The default. The live tree in a terminal. `plain` when stdout is not a terminal, for example in CI or in a pipe. |
 | `tree` | The live result tree and the summary. `--use-printer` is the same. |
-| `plain` | One line for each test case, module and keyword when it starts and when it ends. |
-| `jsonl` | One JSON object for each of the same events. |
+| `plain` | A flushed line for each test case, module, keyword and acted-on popup event. Lines show `RUNNING` when the event starts and its result when it ends. A failed run also gets a `run` failure line. |
+| `jsonl` | One ASCII JSON object per line for each emitted event. It uses the same events as `plain`, including a failed run's `execution` event. |
 | `none` | No progress. Only the logs. `--no-use-printer` is the same. |
 
-With `plain` and `jsonl`, the progress lines go to stdout and the logs go to stderr. Optics writes each line at once, so a CI log shows the run while it continues. A failed step shows its reason one time, and the module and test case above it show only the code. This is the Birch suite with no OCR engine, so `Assert Presence` cannot read `Free returns`:
+With `plain` and `jsonl`, progress goes to stdout and console logs go to stderr. Optics flushes each line as it arrives, so a CI log shows progress while the run continues. A failed step shows its reason once; a parent module or test case that reports the same failure shows only the error code. This is the Birch suite with no OCR engine, so `Assert Presence` cannot read `Free returns`:
 
 ```terminal
 $ optics execute birch-tests | cat
@@ -384,7 +384,7 @@ $ optics execute birch-tests | cat
 
 `plain` and `jsonl` show no totals and no **Failures** box. A run that passes ends with the last `PASS` line. A run that fails ends with `FAIL run "Execution": Some test cases failed`. An on-screen error from [error detection](/docs/run/error-detection) shows as a failed test case before that line, with each match: `FAIL     test case "on-screen-error-detection": PAY_FAIL | high | payment failed | Payment was declined`. Read `junit_output.xml` for the totals.
 
-A step that self-heal recovered shows `HEALED` in place of `PASS`. Each `jsonl` line has the fields `entity_type` (`test_case`, `module`, `keyword` or `execution`), `name`, `status`, `message`, `code`, `elapsed`, `timestamp`, `entity_id` and `parent_id`. To keep the events in a file, send stdout to it:
+A step recovered by self-heal shows `HEALED` in plain output in place of `PASS`. Each JSONL line is the serialized `Event` object, with these fields: `entity_type`, `entity_id`, `name`, `status`, `message`, `code`, `parent_id`, `extra`, `timestamp`, `args`, `start_time`, `end_time`, `elapsed` and `logs`. Nullable fields are `null` when they have no value. Emitted `entity_type` values are `test_case`, `module`, `keyword`, `popup` and `execution`; popup events are included only when `args.verdict` is not `none`, and `execution` is emitted for a failed run. Each line is ASCII, so non-ASCII text is escaped for JSON. To keep the events in a file, send stdout to it:
 
 ```shell
 $ optics execute ./birch-tests --output jsonl > events.jsonl
