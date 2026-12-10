@@ -32,7 +32,7 @@ Open a new terminal window, then check that the `optics` command works:
 
 ```shell
 $ optics --version
-Optics Framework 1.11.5
+Optics Framework 1.11.7
 ```
 
 ### Create a project
@@ -49,7 +49,7 @@ It asks a few questions. Every question has a default, shown in brackets. For th
 |---|---|
 | What do you want to automate? | `web` |
 | Install Playwright, Selenium now? | Yes |
-| Start from the 'playwright' example? | Yes |
+| Start from the 'browser' example, so you have a test that runs straight away? | Yes |
 | Project name | Press Enter to keep `my-optics-project` |
 | Where should the project live? | Press Enter for the current folder |
 | Overwrite the template's config.yaml with your own answers? | No |
@@ -68,15 +68,15 @@ A browser window opens, visits example.com, looks for some text and closes. Ever
 
 ```terminal
 Test Suite
-├── Playwright Suite Setup                               |      3.03s |    PASS
-│   └── Open Example Page                                |      3.03s |    PASS
-│       └── Launch App (https://example.com)             |      3.03s |    PASS
-├── TC1 Verify Landing                                   |      0.12s |    PASS
-│   └── Verify Example Page                              |      0.12s |    PASS
-│       └── Validate Element (text=This domain is for... |      0.12s |    PASS
-└── Playwright Suite Teardown                            |      0.06s |    PASS
-    └── Close Browser                                    |      0.06s |    PASS
-        └── Close And Terminate App                      |      0.06s |    PASS
+├── Browser Suite Setup                                  |      3.19s |    PASS
+│   └── Open Example Page                                |      3.19s |    PASS
+│       └── Launch App (https://example.com)             |      3.19s |    PASS
+├── Check The Example Page                               |      0.15s |    PASS
+│   └── Verify Example Page                              |      0.15s |    PASS
+│       └── Validate Element (text=This domain is for... |      0.15s |    PASS
+└── Browser Suite Teardown                               |      0.38s |    PASS
+    └── Close Browser                                    |      0.38s |    PASS
+        └── Close And Terminate App                      |      0.38s |    PASS
 ╭──────────────────────────────────────────────────────────────────────────────╮
 │ Total Test Cases: 3 | Passed: 3 | Failed: 0                                  │
 ╰──────────────────────────────────────────────────────────────────────────────╯
@@ -94,22 +94,22 @@ Description,text=Welcome to Example
 Run the test again. This time it fails:
 
 ```terminal
-├── TC1 Verify Landing                                   |     11.41s |    FAIL
-│   └── Verify Example Page                              |     10.81s |    FAIL
-│       └── Validate Element (text=Welcome to Example)   |     10.03s |    FAIL
+├── Check The Example Page                               |     11.28s |    FAIL
+│   └── Verify Example Page                              |     10.68s |    FAIL
+│       └── Validate Element (text=Welcome to Example)   |     10.01s |    FAIL
 ...
 │ Total Test Cases: 3 | Passed: 2 | Failed: 1                                  │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭────────────────────────────────── Failures ──────────────────────────────────╮
-│ TC1 Verify Landing › Verify Example Page › Validate Element (text=Welcome to │
-│ Example)                                                                     │
+│ Check The Example Page › Verify Example Page › Validate Element              │
+│ (text=Welcome to Example)                                                    │
 │ Description is not on the screen. Looked for 'text=Welcome to Example'.      │
 │ OCR is off, so text that shows only in images was not searched. Add a        │
 │ text_detection engine to config.yaml to search it.                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ```
 
-The tree shows where the run stopped: the test case `TC1 Verify Landing`, its module `Verify Example Page`, and the step `Validate Element`. **Failures** names the step, the element and the value that Optics looked for. Optics waited for the text, and the page did not show it. The last line is a hint: Optics did not also read the screenshot, because no [OCR engine](/docs/elements/text-and-images#turn-on-ocr) is configured.
+The tree shows where the run stopped: the test case `Check The Example Page`, its module `Verify Example Page`, and the step `Validate Element`. **Failures** names the step, the element and the value that Optics looked for. Optics waited for the text, and the page did not show it. The last line is a hint: Optics did not also read the screenshot, because no [OCR engine](/docs/elements/text-and-images#turn-on-ocr) is configured.
 
 Change the `Description` row back to its original text. Run the test again, and every step passes.
 :::
