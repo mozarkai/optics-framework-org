@@ -123,10 +123,16 @@ $ curl -N http://127.0.0.1:8000/v1/sessions/$SESSION/events
 
 ## Keep the server safe
 
-The server has **no authentication**. Anyone who can reach it can control the connected device.
+By default the server has **no authentication**. Anyone who can reach it can control the connected device.
 
 - Keep the default `--host 127.0.0.1`, so only your machine can reach it.
-- If another machine must call it, put it behind a proxy that adds authentication, on a trusted network.
+- If another machine must call it, set `OPTICS_API_TOKEN` before you start the server. Every request then needs `Authorization: Bearer <token>`, or it gets `401`. Only `/` and `/health` stay open, for health checks. The token travels in plain text, so serve over HTTPS or a trusted network.
+
+  ```shell
+  $ export OPTICS_API_TOKEN=$(openssl rand -hex 32)
+  $ optics serve --host 0.0.0.0
+  $ curl -H "Authorization: Bearer $OPTICS_API_TOKEN" http://server:8000/v1/keywords
+  ```
 - Run one worker (the default). Sessions live in the server's memory, so several workers would lose track of each other's sessions.
 - Web pages cannot call the server. To let your own web app call it, list the origin of the app in `OPTICS_CORS_ORIGINS`.
 - The server answers only requests whose `Host` is a loopback name, such as `localhost`. Add other names to `OPTICS_ALLOWED_HOSTS`.
