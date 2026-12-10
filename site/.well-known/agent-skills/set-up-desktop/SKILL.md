@@ -65,7 +65,7 @@ Over MCP, call `start_session` with `driver="appium"`, `url="http://127.0.0.1:47
 
 A session must have its app. To use an app that runs now, set the `appName` capability in place of `app`. The app stays open at the end.
 
-For a project, run `optics init notes --template desktop_editor` and change `platformName` and `app`. [Test desktop apps](https://optics-framework.org/docs/platforms/desktop.md) has the full file, the key names and the locators for each OS.
+For a project, run `optics init notes --template mac_local` and change `platformName` and `app`. [Test desktop apps](https://optics-framework.org/docs/platforms/desktop.md) has the full file, the key names and the locators for each OS.
 
 ## Tips
 

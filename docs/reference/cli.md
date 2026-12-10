@@ -83,7 +83,7 @@ optics init [name] [--path DIR] [--template NAME] [--force] [--git-init]
 | `--git-init` | Off | Runs `git init` in the new project. Skipped quietly if Git isn't installed. |
 | `--name` | | Deprecated. Pass the name as the first argument instead. |
 
-In a terminal without `--template`, Optics shows a numbered list: `(Blank project)`, Contacts, Clock, Calendar, YouTube, Gmail Web, Playwright Web, Mobile Web and Desktop Editor. Press [[Enter]] on a blank answer to cancel.
+In a terminal without `--template`, Optics shows a numbered list of the samples in [Start from an example](/docs/get-started/examples), with `(Blank project)` first. Press [[Enter]] on a blank answer to cancel.
 
 A blank project contains:
 
