@@ -41,6 +41,7 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `log_path` | None | One file for both logs instead of two. Used only with `file_log: true`. |
 | `json_log` | `false` | Writes a JSON array of every test, module and keyword event to `logs.json` at the end of the run. |
 | `json_path` | None | Where to write the JSON events instead of `<output>/logs.json`. `~` is expanded. |
+| `timing_report` | `true` | Writes `timing.json`, where the time of each keyword went, and prints one summary line at the end of `optics execute`. See [See where the time went](/docs/run/results#see-where-the-time-went). |
 | `console` | `true` | **Has no effect.** Nothing reads it. Use `log_level` to control console output. |
 | `execution_output_path` | `<project>/execution_output` | Where results, screenshots and logs go. A path that starts with `./` or `../` is relative to the project folder. Other relative paths are relative to the folder you run `optics` from. In the Python SDK without `project_path`, the default is `execution_output` in the current folder. |
 | `include` | None | Run only these test cases. See [include and exclude](#include-and-exclude). |
