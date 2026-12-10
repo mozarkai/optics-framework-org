@@ -194,7 +194,7 @@ Checkout,Is Element,${terms_checkbox},checked,5
 Good to know:
 
 - `visible` checks presence in the UI tree, the same way Assert Presence does.
-- `invisible` doesn't wait for an element to go away. If the element is there, the step fails at once. If it isn't, the step waits the full timeout, then passes. When a popup is on screen at that time, the popup rules run first, and a popup with no rule fails the step with E0206.
+- `invisible` looks again about every half second and passes as soon as the element is gone. If the element is still there when the timeout ends, the step fails. When the element is gone and a popup is on screen, the popup rules run first, and a popup with no rule fails the step with E0206.
 - `enabled`, `disabled`, `checked` and `unchecked` need an element found in the UI tree or in a web page. OCR and image matches do not have these states. An element found only by OCR or image fails the step with error E0401: `Cannot check the <state> state of '<element>': it was found only by OCR or image.`
 - On a web page, Optics reads the state from the page. This includes a web page that Appium drives in a mobile browser. `disabled` and `aria-disabled="true"` count as disabled. `aria-checked`, `checked` and `selected` count as checked.
 - On Samsung Tizen and LG webOS TVs, `checked` and `unchecked` fail with error E0105. See [TV](/docs/platforms/tv).
