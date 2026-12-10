@@ -70,6 +70,44 @@ optics-web:
     reports:
       junit: birch-tests/execution_output/junit_output.xml
 ```
+::tab[Azure DevOps]
+```yaml title="azure-pipelines.yml"
+trigger:
+  - "*"
+
+pr:
+  - "*"
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+
+  - script: |
+      pip install "optics-framework[playwright]"
+      python -m playwright install --with-deps chromium
+    displayName: Install Optics and the browser
+
+  - script: optics execute birch-tests
+    displayName: Run the suite
+
+  - task: PublishTestResults@2
+    condition: always()
+    displayName: Publish results
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: birch-tests/execution_output/junit_output.xml
+
+  - task: PublishPipelineArtifact@1
+    condition: and(failed(), exists('birch-tests/execution_output/'))
+    displayName: Keep the run output
+    inputs:
+      targetPath: birch-tests/execution_output/
+      artifact: optics-output
+```
 :::
 
 CI machines have no display, so set `headless: true` under the Playwright `capabilities` in `config.yaml`:
