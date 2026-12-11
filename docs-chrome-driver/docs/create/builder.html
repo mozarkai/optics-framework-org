@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build steps in the browser · Optics Framework docs</title>
+  <meta name="description" content="The Optics test builder is a page of optics serve. Pick an element on a live screen, compare its locators on several looks, add and run steps, and write modules, elements and test cases into your project folder.">
+  <meta name="ai-summary" content="The Optics test builder is a page of optics serve. Pick an element on a live screen, compare its locators on several looks, add and run steps, and write modules, elements and test cases into your project folder.">
+  <link rel="canonical" href="https://optics-framework.org/docs/create/builder">
+  <link rel="alternate" type="text/markdown" href="builder.md" title="This page as Markdown">
+  <meta property="og:title" content="Build steps in the browser · Optics Framework docs">
+  <meta property="og:description" content="The Optics test builder is a page of optics serve. Pick an element on a live screen, compare its locators on several looks, add and run steps, and write modules, elements and test cases into your project folder.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css?v=b079e71ae1">
+  <link rel="stylesheet" href="../../docs.css?v=0239e8697c">
+  <link rel="stylesheet" href="../../scenes.css?v=dfaca74b88">
+</head>
+<body class="docs " data-docs-root="../../docs/"><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav docs-nav">
+    <div class="docs-bar">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="../../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <a class="docs-label" href="../../docs/">Docs</a>
+      <button class="search-open" type="button" aria-haspopup="dialog" aria-label="Search the docs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span class="search-ph">Search the docs</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+      <div class="nav-actions">
+        <a class="nav-text" href="https://github.com/mozarkai/optics-framework">GitHub</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="dtabs" aria-label="Documentation sections"><a class="dtab" href="../../docs/get-started/">Get started</a><a class="dtab on" href="../../docs/create/" aria-current="true">Create tests</a><a class="dtab" href="../../docs/elements/">Find elements</a><a class="dtab" href="../../docs/run/">Run and report</a><a class="dtab" href="../../docs/platforms/">Platforms</a><a class="dtab" href="../../docs/advanced/">Advanced</a><a class="dtab" href="../../docs/guides/">Guides</a><a class="dtab" href="../../docs/reference/">Reference</a><a class="dtab" href="../../docs/contribute/">Contribute</a><a class="dtab" href="../../docs/help/">Help</a></nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <div class="sidebar-inner"><div class="side-section" data-section="get-started"><p class="side-title">Get started</p><ul><li><a href="../../docs/get-started/">Overview</a></li><li><a href="../../docs/get-started/quickstart">Quickstart</a></li><li><a href="../../docs/get-started/install">Install</a></li><li><a href="../../docs/get-started/examples">Examples</a></li></ul><p class="side-group">Learn the basics</p><ul><li><a href="../../docs/get-started/first-test">Write your first test</a></li><li><a href="../../docs/get-started/concepts">Core concepts</a></li><li><a href="../../docs/get-started/next-steps">Next steps</a></li></ul></div><div class="side-section open" data-section="create"><p class="side-title">Create tests</p><ul><li><a href="../../docs/create/">Overview</a></li></ul><p class="side-group">No code</p><ul><li><a href="../../docs/create/write">Write it</a></li><li><a href="../../docs/create/record">Record it</a></li><li><a href="../../docs/create/builder" aria-current="page">Builder<span class="side-status">Unreleased</span></a></li><li><a href="../../docs/create/describe">Describe it</a></li></ul><p class="side-group">With an AI agent</p><ul><li><a href="../../docs/create/agent">Delegate it</a></li></ul><p class="side-group">In code</p><ul><li><a href="../../docs/create/python">Python</a></li><li><a href="../../docs/create/robot">Robot Framework</a></li></ul><p class="side-group">Organise a suite</p><ul><li><a href="../../docs/create/organise">Organise a suite</a></li><li><a href="../../docs/create/yaml">YAML format</a></li><li><a href="../../docs/create/devices">Several devices<span class="side-status">Unreleased</span></a></li></ul></div><div class="side-section" data-section="elements"><p class="side-title">Find elements</p><ul><li><a href="../../docs/elements/">Overview</a></li><li><a href="../../docs/elements/define">Define elements</a></li></ul><p class="side-group">When the UI tree is not enough</p><ul><li><a href="../../docs/elements/text-and-images">Text and images</a></li><li><a href="../../docs/elements/area-of-interest">Area of interest</a></li><li><a href="../../docs/elements/self-heal">AI self-heal</a></li></ul></div><div class="side-section" data-section="run"><p class="side-title">Run and report</p><ul><li><a href="../../docs/run/">Overview</a></li><li><a href="../../docs/run/results">Results</a></li><li><a href="../../docs/run/error-detection">Error detection</a></li></ul><p class="side-group">Run every day</p><ul><li><a href="../../docs/run/ci">Run tests in CI</a></li><li><a href="../../docs/run/checklist">Readiness checklist</a></li></ul><p class="side-group">Many devices</p><ul><li><a href="../../docs/run/devices">Many devices<span class="side-status">Unreleased</span></a></li><li><a href="../../docs/run/flaky">Flaky tests<span class="side-status">Unreleased</span></a></li></ul></div><div class="side-section" data-section="platforms"><p class="side-title">Platforms</p><ul><li><a href="../../docs/platforms/">Overview</a></li></ul><p class="side-group">Targets</p><ul><li><a href="../../docs/platforms/android">Android</a></li><li><a href="../../docs/platforms/ios">iOS</a></li><li><a href="../../docs/platforms/web">Web</a></li><li><a href="../../docs/platforms/mobile-web">Mobile web</a></li><li><a href="../../docs/platforms/tv">TV</a></li><li><a href="../../docs/platforms/desktop">Desktop</a></li><li><a href="../../docs/platforms/electron">Electron</a></li><li><a href="../../docs/platforms/mainframe">Mainframe<span class="side-status">Unreleased</span></a></li><li><a href="../../docs/platforms/production">Production devices</a></li></ul></div><div class="side-section" data-section="advanced"><p class="side-title">Advanced</p><ul><li><a href="../../docs/advanced/">Overview</a></li></ul><p class="side-group">Logic and data</p><ul><li><a href="../../docs/advanced/variables">Variables</a></li><li><a href="../../docs/advanced/data-driven">Data-driven tests</a></li><li><a href="../../docs/advanced/conditions">Conditions and loops</a></li><li><a href="../../docs/advanced/popups">Popups</a></li><li><a href="../../docs/advanced/api-calls">Call APIs</a></li></ul><p class="side-group">Integrate</p><ul><li><a href="../../docs/advanced/http-api">HTTP API</a></li><li><a href="../../docs/advanced/generate">Generate code</a></li></ul></div><div class="side-section" data-section="guides"><p class="side-title">Guides</p><ul><li><a href="../../docs/guides/">Overview</a></li></ul><p class="side-group">Task guides</p><ul><li><a href="../../docs/guides/smart-tv-apps">Smart TV apps</a></li><li><a href="../../docs/guides/desktop-apps">Desktop apps</a></li><li><a href="../../docs/guides/protected-apps">Apps that block screenshots</a></li><li><a href="../../docs/guides/ai-agent-phone">AI agent on a phone</a></li></ul><p class="side-group">Compare</p><ul><li><a href="../../docs/guides/appium-alternatives">Appium alternatives</a></li><li><a href="../../docs/guides/best-open-source-mobile-test-frameworks">Best open-source frameworks</a></li><li><a href="../../docs/guides/optics-vs-maestro">Optics vs Maestro</a></li><li><a href="../../docs/guides/optics-and-appium">Optics and Appium</a></li></ul></div><div class="side-section" data-section="reference"><p class="side-title">Reference</p><ul><li><a href="../../docs/reference/">Reference</a></li></ul><p class="side-group">Keywords</p><ul><li><a href="../../docs/reference/keywords/">Keywords</a></li><li><a href="../../docs/reference/keywords/app">App management</a></li><li><a href="../../docs/reference/keywords/actions">Actions</a></li><li><a href="../../docs/reference/keywords/verification">Verification</a></li><li><a href="../../docs/reference/keywords/flow">Flow control</a></li></ul><p class="side-group">Tools and files</p><ul><li><a href="../../docs/reference/cli">CLI</a></li><li><a href="../../docs/reference/config">config.yaml</a></li><li><a href="../../docs/reference/files">Project files</a></li><li><a href="../../docs/reference/engines">Engines and extras</a></li><li><a href="../../docs/reference/mcp">MCP server reference</a></li><li><a href="../../docs/reference/http-api">HTTP API reference</a></li><li><a href="../../docs/reference/errors">Error codes</a></li></ul></div><div class="side-section" data-section="contribute"><p class="side-title">Contribute</p><ul><li><a href="../../docs/contribute/">Overview</a></li><li><a href="../../docs/contribute/setup">Development setup</a></li></ul><p class="side-group">How Optics is built</p><ul><li><a href="../../docs/contribute/architecture">Architecture</a></li><li><a href="../../docs/contribute/components">Components</a></li><li><a href="../../docs/contribute/engines">Engines</a></li><li><a href="../../docs/contribute/strategies">Strategies</a></li><li><a href="../../docs/contribute/execution">Execution</a></li><li><a href="../../docs/contribute/events">Event system</a></li><li><a href="../../docs/contribute/errors">Error handling</a></li><li><a href="../../docs/contribute/logging">Logging</a></li></ul><p class="side-group">Entry points</p><ul><li><a href="../../docs/contribute/cli-layer">CLI layer</a></li><li><a href="../../docs/contribute/api-layer">REST API layer</a></li><li><a href="../../docs/contribute/library-layer">Python library layer</a></li></ul><p class="side-group">Change Optics</p><ul><li><a href="../../docs/contribute/extending">Extend Optics</a></li><li><a href="../../docs/contribute/decisions">Decisions</a></li><li><a href="../../docs/contribute/roadmap">Help wanted</a></li></ul></div><div class="side-section" data-section="help"><p class="side-title">Help</p><ul><li><a href="../../docs/help/">Overview</a></li><li><a href="../../docs/help/troubleshooting">Troubleshooting</a></li><li><a href="../../docs/help/faq">FAQ</a></li><li><a href="../../docs/help/glossary">Glossary</a></li></ul></div></div>
+    </aside>
+    <div class="scrim" hidden></div>
+
+    <main id="main" class="doc">
+      <article class="doc-article">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/">Docs</a><span class="sep" aria-hidden="true">/</span><a href="../../docs/create/">Create tests</a><span class="sep" aria-hidden="true">/</span><span>No code</span></nav>
+        <header class="doc-head">
+          <h1>Build steps in the browser</h1>
+          <p class="doc-summary">Pick an element on the live screen, see which locators hold, run each step, and save the steps into your project from a browser page.</p>
+          <div class="doc-meta">
+            <span class="doc-status">Unreleased</span><p class="doc-level">Beginner, about 8 min</p>
+            <div class="page-actions">
+              <button class="page-copy" type="button" data-md="builder.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                <span>Copy page</span>
+              </button>
+              <a class="page-md" href="builder.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15V9l2.5 3L12 9v6M15.5 9v6m0 0L13.5 13m2 2 2-2"/></svg>
+                <span>View as Markdown</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <div class="prose">
+<p>The builder is a page of <code class="ic">optics serve</code>. It shows the live screen of a session. You pick an element, and Optics measures every locator that can find it, on more than one look at the screen. You add steps, run each one, and save them into your project folder as modules, elements and test cases.</p>
+<p>The builder is on the <code class="ic">main</code> branch of Optics. No release has it yet, so <a href="../../docs/create/devices#install-from-main">install from main</a> first.</p>
+<p><img src="../../media/docs/builder-locators.webp?v=1fa8b8b5b9" alt="The Optics test builder: the live screen of the Birch shop on the left, the elements on the screen in the middle, with h1 &quot;Trail Runner 2&quot; chosen, and its locators below. Each locator shows its kind and how many of three looks it held. The Steps panel and the Save into the project panel are on the right." loading="lazy"></p>
+<ol class="doc-steps"><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2 id="start-the-server">Start the server<a class="anchor" href="#start-the-server" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="optics serve">Copy</button><pre><code><span class="prompt">$</span> <b>optics</b> serve</code></pre></figure>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">2</span><h2 id="open-the-builder">Open the builder<a class="anchor" href="#open-the-builder" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<p>Open <code class="ic">http://127.0.0.1:8000/builder</code> in Chrome or Edge. Other browsers can pick, run and measure, but only Chrome and Edge can write files into a folder.</p>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2 id="open-your-project">Open your project<a class="anchor" href="#open-your-project" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<p>Click <strong>Open project folder</strong> and choose the folder of your suite. The builder reads its modules, elements and test cases. Nothing is sent to a file until you click <strong>Write files</strong>.</p>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">4</span><h2 id="start-a-session">Start a session<a class="anchor" href="#start-a-session" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<p>Click <strong>Start session</strong>. The builder takes the drivers and sources from the project's <code class="ic">config.yaml</code>. To change them, open <strong>Session sources</strong>. To use a session that runs already, paste its id and click <strong>Use session</strong>. For a <a href="../../docs/create/devices"><code class="ic">devices</code> block</a>, paste the session id of one device, such as <code class="ic">&lt;id&gt;-ava</code>.</p>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">5</span><h2 id="pick-an-element">Pick an element<a class="anchor" href="#pick-an-element" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<p>Click an element on the screen, or choose it in <strong>Elements on the screen</strong>. The builder gives it a name and measures its locators.</p>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">6</span><h2 id="add-and-run-steps">Add and run steps<a class="anchor" href="#add-and-run-steps" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<p>Choose a keyword. The element is already in its first param. Click <strong>Add and run</strong> to run the step on the device, or <strong>Add step</strong> to add it without running it.</p>
+</div></li><li class="step-item"><div class="step-head"><span class="step-num" aria-hidden="true">7</span><h2 id="save-into-the-project">Save into the project<a class="anchor" href="#save-into-the-project" aria-label="Link to this section">#</a></h2></div><div class="step-body">
+<p>Type a <strong>Module</strong> name. To add the module to a test case too, type the <strong>Test case</strong> name, and for a <code class="ic">devices</code> block, the <strong>Device</strong> of the step. Click <strong>Preview changes</strong> to see each line that the builder adds, then <strong>Write files</strong>.</p></div></li></ol>
+<h2 id="read-the-locators">Read the locators<a class="anchor" href="#read-the-locators" aria-label="Link to this section">#</a></h2>
+<p>The builder asks Optics for every locator of the element: its id and other attributes, its text, its class, the source's own XPath, and OCR text and an image where those engines are set up. Then it looks at the screen again and counts which locators still find the same element:</p>
+<div class="table-wrap"><table><thead><tr><th>Look</th><th>What changes</th></tr></thead><tbody><tr><td><code class="ic">now</code></td><td>Nothing. The screen as it is.</td></tr><tr><td><code class="ic">reread</code></td><td>Optics reads the screen again. A locator that finds a different element now depends on something that moves.</td></tr><tr><td><code class="ic">scroll</code></td><td>The screen scrolls and comes back.</td></tr></tbody></table></div>
+<p>The <strong>Held</strong> column counts the looks on which the locator found one element, the same one. The builder ticks the best one. The order is: held on most looks, then one match on every look, then fewest matches, then the kind (data attribute, id, attribute, text, source, class, OCR, image, position). Tick more than one locator to save a fallback list for the element.</p>
+<h2 id="secret-values">Secret values<a class="anchor" href="#secret-values" aria-label="Link to this section">#</a></h2>
+<p>For a password field, the builder ticks <strong>is secret: never save it</strong> under the typed value. Tick it for any other value that must stay out of the files, and type the name of an environment variable. The value runs on the device, but the builder keeps it only in the page's memory. The saved test reads it from that variable with a <code class="ic">Read Data</code> step, and the logs mask it.</p>
+<h2 id="save-rules">Save rules<a class="anchor" href="#save-rules" aria-label="Link to this section">#</a></h2>
+<ul><li>The builder only adds lines. It does not change or remove a line that the project has.</li><li>It keeps each file's own format: its line endings, quotes and indentation.</li><li>A new step goes after the last step of its module, in the file that defines the module.</li><li>Before it writes, the builder reads each file again. If a file changed since you opened the folder, it writes nothing, and you open the folder again.</li><li>Optics reads the result as a run would. It refuses a change that would make the project mean something else.</li></ul>
+<h2 id="check-locators-over-http">Check locators over HTTP<a class="anchor" href="#check-locators-over-http" aria-label="Link to this section">#</a></h2>
+<p>The builder uses one route of the <a href="../../docs/reference/http-api#check-locators">HTTP API</a>, which your own tools can call too. Give it exactly one of <code class="ic">at</code> (a point), <code class="ic">locator</code> or <code class="ic">element</code> (a name of the session):</p>
+<figure class="code doc-code" data-lang="shell"><button class="copy" type="button" aria-label="Copy code" data-copy="curl -s -X POST http://127.0.0.1:8000/v1/sessions/$SID/locators \
+  -H 'Content-Type: application/json' -d '{&quot;locator&quot;: &quot;Trail Runner 2&quot;}'">Copy</button><pre><code><span class="prompt">$</span> <b>curl</b> <span class="c-info">-s</span> <span class="c-info">-X</span> POST http://127.0.0.1:8000/v1/sessions/$SID/locators \
+<span class="prompt">&gt;</span>   <span class="c-info">-H</span> 'Content-Type: application/json' <span class="c-info">-d</span> '{"locator": "Trail Runner 2"}'</code></pre></figure>
+<figure class="code doc-code" data-lang="json"><button class="copy" type="button" aria-label="Copy code" data-copy="{
+  &quot;target&quot;: {&quot;label&quot;: &quot;Trail Runner 2&quot;, &quot;cls&quot;: &quot;h1&quot;, &quot;bounds&quot;: [18, 322, 394, 359], &quot;secret&quot;: false},
+  &quot;looks&quot;: [
+    {&quot;name&quot;: &quot;now&quot;, &quot;ran&quot;: true},
+    {&quot;name&quot;: &quot;reread 1&quot;, &quot;ran&quot;: true, &quot;target&quot;: &quot;followed&quot;, &quot;agree&quot;: &quot;5 of 5&quot;},
+    {&quot;name&quot;: &quot;scroll&quot;, &quot;ran&quot;: true, &quot;target&quot;: &quot;followed&quot;, &quot;agree&quot;: &quot;5 of 5&quot;}
+  ],
+  &quot;candidates&quot;: [
+    {&quot;locator&quot;: &quot;xpath=//h1[@tabindex=\&quot;-1\&quot;]&quot;, &quot;kind&quot;: &quot;attribute&quot;, &quot;saved&quot;: false,
+     &quot;results&quot;: [{&quot;look&quot;: &quot;now&quot;, &quot;count&quot;: 1, &quot;found&quot;: &quot;same&quot;}, {&quot;look&quot;: &quot;reread 1&quot;, &quot;count&quot;: 1, &quot;found&quot;: &quot;same&quot;},
+                 {&quot;look&quot;: &quot;scroll&quot;, &quot;count&quot;: 1, &quot;found&quot;: &quot;same&quot;}],
+     &quot;survived&quot;: 3, &quot;checked&quot;: 3, &quot;broke_on&quot;: []},
+    {&quot;locator&quot;: &quot;Trail Runner 2&quot;, &quot;kind&quot;: &quot;text&quot;, &quot;saved&quot;: false, &quot;results&quot;: [&quot;…&quot;], &quot;survived&quot;: 3, &quot;checked&quot;: 3, &quot;broke_on&quot;: []}
+  ],
+  &quot;order&quot;: [0, 1, 2, 4, 3],
+  &quot;tie_break&quot;: &quot;kind: data-attr, id, attribute, text, source, class, ocr, image, position&quot;
+}">Copy</button><pre><code>{
+  <span class="c-mod">"target"</span>: {<span class="c-mod">"label"</span>: <span class="c-lit">"Trail Runner 2"</span>, <span class="c-mod">"cls"</span>: <span class="c-lit">"h1"</span>, <span class="c-mod">"bounds"</span>: [18, 322, 394, 359], <span class="c-mod">"secret"</span>: <span class="c-info">false</span>},
+  <span class="c-mod">"looks"</span>: [
+    {<span class="c-mod">"name"</span>: <span class="c-lit">"now"</span>, <span class="c-mod">"ran"</span>: <span class="c-info">true</span>},
+    {<span class="c-mod">"name"</span>: <span class="c-lit">"reread 1"</span>, <span class="c-mod">"ran"</span>: <span class="c-info">true</span>, <span class="c-mod">"target"</span>: <span class="c-lit">"followed"</span>, <span class="c-mod">"agree"</span>: <span class="c-lit">"5 of 5"</span>},
+    {<span class="c-mod">"name"</span>: <span class="c-lit">"scroll"</span>, <span class="c-mod">"ran"</span>: <span class="c-info">true</span>, <span class="c-mod">"target"</span>: <span class="c-lit">"followed"</span>, <span class="c-mod">"agree"</span>: <span class="c-lit">"5 of 5"</span>}
+  ],
+  <span class="c-mod">"candidates"</span>: [
+    {<span class="c-mod">"locator"</span>: <span class="c-lit">"xpath=//h1[@tabindex=\"-1\"]"</span>, <span class="c-mod">"kind"</span>: <span class="c-lit">"attribute"</span>, <span class="c-mod">"saved"</span>: <span class="c-info">false</span>,
+     <span class="c-mod">"results"</span>: [{<span class="c-mod">"look"</span>: <span class="c-lit">"now"</span>, <span class="c-mod">"count"</span>: <span class="c-info">1</span>, <span class="c-mod">"found"</span>: <span class="c-lit">"same"</span>}, {<span class="c-mod">"look"</span>: <span class="c-lit">"reread 1"</span>, <span class="c-mod">"count"</span>: <span class="c-info">1</span>, <span class="c-mod">"found"</span>: <span class="c-lit">"same"</span>},
+                 {<span class="c-mod">"look"</span>: <span class="c-lit">"scroll"</span>, <span class="c-mod">"count"</span>: <span class="c-info">1</span>, <span class="c-mod">"found"</span>: <span class="c-lit">"same"</span>}],
+     <span class="c-mod">"survived"</span>: <span class="c-info">3</span>, <span class="c-mod">"checked"</span>: <span class="c-info">3</span>, <span class="c-mod">"broke_on"</span>: []},
+    {<span class="c-mod">"locator"</span>: <span class="c-lit">"Trail Runner 2"</span>, <span class="c-mod">"kind"</span>: <span class="c-lit">"text"</span>, <span class="c-mod">"saved"</span>: <span class="c-info">false</span>, <span class="c-mod">"results"</span>: [<span class="c-lit">"…"</span>], <span class="c-mod">"survived"</span>: <span class="c-info">3</span>, <span class="c-mod">"checked"</span>: <span class="c-info">3</span>, <span class="c-mod">"broke_on"</span>: []}
+  ],
+  <span class="c-mod">"order"</span>: [0, 1, 2, 4, 3],
+  <span class="c-mod">"tie_break"</span>: <span class="c-lit">"kind: data-attr, id, attribute, text, source, class, ocr, image, position"</span>
+}</code></pre></figure>
+<p><code class="ic">order</code> lists the candidates from best to worst. <code class="ic">broke_on</code> names each look on which a locator lost the element. Add <code class="ic">viewport</code> (<code class="ic">{"name": "viewport", "size": [390, 844]}</code>), <code class="ic">color_scheme</code> or <code class="ic">reload</code> to <code class="ic">looks</code> to test more. <code class="ic">reload</code> loses what the page held, such as typed text.</p>
+<h2 id="protect-the-server">Protect the server<a class="anchor" href="#protect-the-server" aria-label="Link to this section">#</a></h2>
+<p><code class="ic">optics serve</code> has no token by default, so use it on your own machine. On a shared machine, set <code class="ic">OPTICS_API_TOKEN</code> before you start it, and paste the same token into <strong>API token</strong> in the builder. Every <code class="ic">/v1/</code> route then needs it.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<div class="cards cols-2"><a class="card" href="../../docs/create/record"><span class="card-title">Record a test</span><span class="card-text">Record steps from the terminal with <code class="ic">optics live</code>.</span></a><a class="card" href="../../docs/elements/define"><span class="card-title">Define elements</span><span class="card-text">Names, locators and fallback lists.</span></a><a class="card" href="../../docs/advanced/http-api"><span class="card-title">Run keywords over HTTP</span><span class="card-text">The server that the builder uses.</span></a><a class="card" href="../../docs/create/devices"><span class="card-title">Use several devices in one test</span><span class="card-text">Save steps for each device of a test case.</span></a></div>
+        </div>
+        <footer class="doc-foot">
+          <div class="helpful" data-issue="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Build%20steps%20in%20the%20browser&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fcreate%2Fbuilder%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">
+            <p>Was this page helpful?</p>
+            <div class="helpful-btns">
+              <button type="button" data-vote="yes">Yes</button>
+              <button type="button" data-vote="no">No</button>
+            </div>
+            <p class="helpful-thanks" hidden>Thanks for telling us. <a href="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Build%20steps%20in%20the%20browser&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Fcreate%2Fbuilder%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">Tell us what was missing</a> and we will fix it.</p>
+          </div>
+          <nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="../../docs/create/record"><span>Previous</span>Record it</a><a class="pager-next" href="../../docs/create/describe"><span>Next</span>Describe it</a></nav>
+          <p class="doc-edit"><a href="https://github.com/mozarkai/optics-framework-org/edit/main/docs/create/builder.md">Edit this page on GitHub</a><a href="https://github.com/mozarkai/optics-framework/issues">Ask a question</a></p>
+        </footer>
+      </article>
+      <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#start-the-server">Start the server</a></li><li class="toc-l2"><a href="#open-the-builder">Open the builder</a></li><li class="toc-l2"><a href="#open-your-project">Open your project</a></li><li class="toc-l2"><a href="#start-a-session">Start a session</a></li><li class="toc-l2"><a href="#pick-an-element">Pick an element</a></li><li class="toc-l2"><a href="#add-and-run-steps">Add and run steps</a></li><li class="toc-l2"><a href="#save-into-the-project">Save into the project</a></li><li class="toc-l2"><a href="#read-the-locators">Read the locators</a></li><li class="toc-l2"><a href="#secret-values">Secret values</a></li><li class="toc-l2"><a href="#save-rules">Save rules</a></li><li class="toc-l2"><a href="#check-locators-over-http">Check locators over HTTP</a></li><li class="toc-l2"><a href="#protect-the-server">Protect the server</a></li><li class="toc-l2"><a href="#see-also">See also</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../../#install">Install</a></li><li><a href="../../playground">Playground</a></li><li><a href="../../releases">Releases</a></li><li><a href="../../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../../docs/get-started/">Get started</a></li><li><a href="../../docs/guides/">Guides</a></li><li><a href="../../docs/reference/keywords/">Keyword reference</a></li><li><a href="../../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../../blog">Blog</a></li><li><a href="../../leaderboard">Leaderboard</a></li><li><a href="../../feed.xml">RSS feed</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../../llms.txt">llms.txt</a></li><li><a href="../../agents.md">Agent setup</a></li><li><a href="../../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../../about">About</a><a href="../../contact">Contact</a><a href="../../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" aria-label="Search the docs">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="search-input" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <button class="search-close" type="button" aria-label="Close search">Esc</button>
+    </div>
+    <ul class="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty" hidden>No pages match. Try a keyword name such as <code class="ic">Press Element</code> or a command such as <code class="ic">optics live</code>.</p>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../../app.js?v=aaa72e04a3" defer></script>
+  <script src="../../track.js?v=213b98788c" defer></script>
+  <script src="../../docs.js?v=096cddadbf" defer></script>
+  <script src="../../scenes.js?v=6b863b536f" defer></script>
+  <script src="../../scene-defs.js?v=df1ff9dbe5" defer></script>
+<!--/email_off--></body>
+</html>
