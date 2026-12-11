@@ -664,7 +664,7 @@ optics chrome uninstall
 
 | Command | What it does |
 |---|---|
-| `setup` | Registers the bridge with each browser that it finds, opens the extensions page and waits until the extension connects. `--browser` selects one of `chrome`, `chrome-beta`, `chromium`, `brave` and `msedge`. `--no-wait` prints the steps and exits. `--no-open` leaves the browser closed. |
+| `setup` | Registers the bridge with each browser that it finds, opens the browser, prints the steps to load the extension and waits until the extension connects. `--browser` selects one of `chrome`, `chrome-beta`, `chromium`, `brave` and `msedge`. `--no-wait` prints the steps and exits. `--no-open` leaves the browser closed. |
 | `status` | Lists each browser profile, its state and the selector to use as `capabilities.profile`. |
 | `default` | Selects the connected browser that a run uses when its config sets no `profile`. |
 | `where` | Prints the extension folder, the native host files and the socket of the bridge. |

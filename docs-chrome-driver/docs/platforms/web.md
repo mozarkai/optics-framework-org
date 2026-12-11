@@ -239,7 +239,7 @@ Each of the three options keeps sign-ins in a different place:
 | The `chrome` driver | You are signed in to Chrome, Brave or Edge on this computer. | Your own browser profile. The run opens its own tab in it. |
 | `user_data_dir` (Playwright) | You want to sign in once in the Optics browser and keep the sign-in for later runs. | A folder that stays between runs. |
 
-Set up the browser one time. The command registers the Optics Chrome Bridge with each browser that it finds, opens the extensions page and tells you which folder to load:
+Set up the browser one time. The command registers the Optics Chrome Bridge with each browser that it finds and opens the browser. It puts the address of the extensions page on your clipboard and tells you which folder to load there:
 
 ```shell
 $ optics chrome setup
