@@ -6717,7 +6717,7 @@ Every run then opens a fresh context with the saved sign-ins, on this computer o
 
 ## Start signed in with a browser profile
 
-Use the `chrome` driver when you are signed in to the site in Chrome, Brave or Edge on the same computer. Optics drives that browser through its own extension, so the run has your sign-ins and you do not sign in again.
+Use the `chrome` driver when you are signed in to the site in Chrome, Brave or Edge on the same computer. Optics drives that browser through its own extension, so the run has your sign-ins and you do not sign in again. Use version 125 or later of the browser.
 
 The `chrome` driver is on the `main` branch of Optics. No release has it yet, so [install from main](https://optics-framework.org/docs/create/devices#install-from-main) first. A release starts signed in with `profile` in the Playwright capabilities instead: the directory of a Chrome or Edge profile, its name or its account email.
 
@@ -6757,7 +6757,7 @@ The `browser_profile` sample starts signed in to GitHub this way: `optics init g
 
 `Launch App` with a URL opens a tab for the run. At the end, Optics closes only the tabs that it opened. `Launch App` without a URL uses the tab that you have in front and leaves it open.
 
-The toolbar badge of the extension shows `ON` when Optics is connected and `RUN` while a command runs. To pause Optics for a profile, clear **Allow Optics to control this profile** in the popup.
+The toolbar badge of the extension shows `ON` when Optics is connected and `RUN` while a command runs. To pause Optics for a profile, clear **Allow Optics to control this profile** in the popup. A pause also ends the dialog answers that `Handle Dialogs` set.
 
 **Note:**
 A press that must open a new window needs a real click. Set `trusted_input: true` in the capabilities of the driver. See the [Chrome capabilities](https://optics-framework.org/docs/reference/config#chrome-capabilities).
