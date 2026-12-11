@@ -216,10 +216,10 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 
 | Parameter | Default | What it does |
 |---|---|---|
-| `driver` | `appium` | `appium`, `selenium`, `playwright` or `ble`. |
+| `driver` | `appium` | `appium`, `selenium`, `playwright`, `chrome` or `ble`. |
 | `app` | "" | An app id or URL to open after the session starts. |
 | `url` | Appium: `http://127.0.0.1:4723` | The driver's server URL. For Playwright, the endpoint of a [remote browser](/docs/platforms/web#use-a-remote-browser). |
-| `capabilities` | `{}` | The driver's capabilities, as in [config.yaml](/docs/reference/config#examples-by-platform). For a phone-sized page, add `"device": "Pixel 7"`. See [Emulate a phone](/docs/platforms/web#emulate-a-phone). For a signed-in web session, add `profile`. See [Sign in with a browser profile](#sign-in-with-a-browser-profile). |
+| `capabilities` | `{}` | The driver's capabilities, as in [config.yaml](/docs/reference/config#examples-by-platform). For a phone-sized page, add `"device": "Pixel 7"`. See [Emulate a phone](/docs/platforms/web#emulate-a-phone). For a signed-in web session, see [Sign in with a browser profile](#sign-in-with-a-browser-profile). |
 | `elements_sources` | Every source of the driver | For Appium: `appium_find_element`, `appium_page_source`, `appium_web` and `appium_screenshot`. With `[]`, the session starts without the screen. See [Sessions without a screen source](#sessions-without-a-screen-source). An entry can also be a config.yaml entry with capabilities. See [Use a webcam](#use-a-webcam). |
 | `text_detection` | none, or the camera default | OCR engines, for example `["rapidocr"]`. A session that reads the screen only as a picture, from a camera or `usb_screenshot`, gets the fastest installed engine: `apple_vision`, then `rapidocr`, `easyocr` and `pytesseract`. `[]` turns OCR off. |
 | `image_detection` | none, or the camera default | Image engines, for example `["templatematch"]`. A session that reads a camera or `usb_screenshot` gets `templatematch`. |
@@ -277,7 +277,7 @@ This opens a website in a visible Chromium:
 }
 ```
 
-A later `launch_app(app="<url>")` opens another page in the same browser. The capabilities are those of Playwright in config.yaml, such as `browser`, `channel`, `headless`, `viewport`, `profile` and `element_timeout_ms`. See [Test websites](/docs/platforms/web).
+A later `launch_app(app="<url>")` opens another page in the same browser. The capabilities are those of Playwright in config.yaml, such as `browser`, `channel`, `headless`, `viewport` and `element_timeout_ms`. See [Test websites](/docs/platforms/web).
 
 For a desktop app, give the app and the OS. The session starts the app. On macOS, it attaches to the app if the app runs:
 
@@ -345,25 +345,33 @@ See [Test production devices](/docs/platforms/production) for the dongle and the
 
 ### Sign in with a browser profile
 
-A web flow that needs a sign-in can start with the sign-ins of a local Chrome or Edge profile. The agent reads the `optics://browser-profiles` resource and shows the list to you. Each entry has a `channel`, a `directory`, a `name` and the `email` of the account:
+Unreleased: on `main`, not in a release yet. In a release, each row of the resource is `{channel, directory, name, email}`, and the agent passes one of those values as `capabilities.profile` of the `playwright` driver.
 
-```json
-[{"channel": "chrome", "directory": "Default", "name": "Work", "email": "me@example.com"}]
-```
-
-After you choose a profile, the agent passes its `directory`, `name` or `email` as `capabilities.profile`:
+A web flow that needs a sign-in can run in your own Chrome, Brave or Edge, with the sign-ins of one of its profiles. The session uses the `chrome` driver, which needs `optics chrome setup` one time. The agent reads the `optics://browser-profiles` resource and shows the rows to you. Each row has the browser, the profile, its `status` and a `selector`:
 
 ```json
 {
-  "driver": "playwright",
-  "capabilities": {"profile": "me@example.com"},
+  "broker_running": true,
+  "connected_count": 1,
+  "browsers": [
+    {"browser": "chrome", "browser_name": "Google Chrome", "status": "connected", "profile_name": "Work", "email": "me@example.com", "selector": "Work"}
+  ]
+}
+```
+
+After you choose a row, the agent passes its `selector` as `capabilities.profile`:
+
+```json
+{
+  "driver": "chrome",
+  "capabilities": {"profile": "Work"},
   "app": "https://app.example.com"
 }
 ```
 
-The browser starts with the sign-ins of that profile. If you choose no profile, the agent asks you for the credentials and types them with `type_text`. A `profile` that matches none, or more than one, fails with `E0501` and lists the profiles. Add `channel` (`chrome`, `chrome-beta` or `msedge`) to choose between browsers.
+The session opens its own tab in that browser and closes only that tab at the end. If no row is `connected`, the agent asks you to run `optics chrome setup`. If you choose no profile, the agent asks you for the credentials and types them with `type_text`. A `profile` that Optics does not know fails with `E0501` and lists the selectors. The agent also asks before it uses a tab that you have open.
 
-A profile holds the sign-ins of the person who runs the server. For this reason only a `stdio` server lists and accepts profiles. The `http` transport and `optics serve` refuse `profile`. Every API session refuses `user_data_dir`. Set both in the `config.yaml` of a project instead. See [Start signed in with a browser profile](/docs/platforms/web#start-signed-in-with-a-browser-profile) for what a profile carries over.
+The browser holds the sign-ins of the person who runs the server. For this reason only a `stdio` server lists the browsers and accepts the `chrome` driver. The `http` transport and `optics serve` refuse it. Every API session refuses `user_data_dir`. Set it in the `config.yaml` of a project instead. See [Start signed in with a browser profile](/docs/platforms/web#start-signed-in-with-a-browser-profile).
 
 ### Action replies
 
@@ -553,7 +561,7 @@ Resources are read-only data your agent can fetch by URI.
 |---|---|---|
 | `optics://keywords` | JSON | The keywords `run_keyword` accepts, as `{keyword, params, about}`. With one session open, only the keywords its driver supports. |
 | `optics://project-format` | Markdown | How to write a CSV project: the files, columns, `${name}` variables, secrets and flow-control keywords. |
-| `optics://browser-profiles` | JSON | The Chrome and Edge profiles on the machine that runs the server, as `{channel, directory, name, email}`. Use one as `capabilities.profile`. |
+| `optics://browser-profiles` | JSON | The Chrome, Brave and Edge profiles on the machine that runs the server, as `{channel, directory, name, email}`. Use one as `capabilities.profile`. Unreleased: on `main`, each row has a `status` and a `selector` for the `chrome` driver. |
 | `optics://session/{session_id}/screenshot` | PNG | The current screen. |
 | `optics://session/{session_id}/source` | JSON | `{"page_source", "timestamp"}`: the UI tree or HTML. |
 | `optics://session/{session_id}/elements` | JSON | The elements on the screen as `{i, label, cls, bounds, act, rid, loc, offscreen}`. Appium, Appium web and Playwright only. It has no refs. |
