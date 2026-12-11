@@ -263,7 +263,7 @@ elements_sources:
 
 The `browser_profile` sample starts signed in to GitHub this way: `optics init gh --template browser_profile`.
 
-`optics chrome status` lists each profile, its state and the selector to use as `profile`: the name of the profile, its directory, its account email or the label that you set in the toolbar popup of the extension. Without `profile`, the run uses the default browser, which you choose with `optics chrome default <selector>` or in the popup. A `profile` that Optics does not know stops the run with [E0501](https://optics-framework.org/docs/reference/errors#e05-files-and-config) and lists the selectors. Optics never uses another profile in its place.
+`optics chrome status` lists each profile, its state and the selector to use as `profile`: the name of the profile, its directory, its account email or the label that you set in the toolbar popup of the extension. The selector that it shows names only that profile. When two browsers have a profile of the same name, set `browser` too. Without `profile`, the run uses the default browser, which you choose with `optics chrome default <selector>` or in the popup. A `profile` that Optics does not know stops the run with [E0501](https://optics-framework.org/docs/reference/errors#e05-files-and-config) and lists the selectors. Optics never uses another profile in its place.
 
 `Launch App` with a URL opens a tab for the run. At the end, Optics closes only the tabs that it opened. `Launch App` without a URL uses the tab that you have in front and leaves it open.
 

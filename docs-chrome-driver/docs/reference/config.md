@@ -181,7 +181,7 @@ Enable the sources that match your driver. We recommend the locator, page source
 | `playwright_find_element` | `playwright` | Finds elements by `xpath=`, `css=`, `text=`, `label=`, `placeholder=`, `role=`, `id=`, `data-testid=`, `data-test=` and `data-test-id=` locators. A value with no prefix is tried as text, label, placeholder, button name and link name. |
 | `playwright_page_source` | `playwright` | Searches the page and lists interactive elements. |
 | `playwright_screenshot` | `playwright` | Screenshots for OCR and image matching. |
-| `chrome_screen` | `chrome` | Unreleased: on `main`. Finds elements by `css=`, `xpath=`, `id=`, `testid=`, `role=`, `text=`, `label=`, `placeholder=`, `alt=` and `title=` locators, in the page and its iframes. Takes screenshots and lists interactive elements. |
+| `chrome_screen` | `chrome` | Unreleased: on `main`. Finds elements by `css=`, `xpath=`, `id=`, `testid=`, `role=`, `text=`, `label=`, `placeholder=`, `alt=` and `title=` locators, in the page and its iframes. Takes screenshots and lists the interactive elements of the page. To use an element that is in an iframe, write its locator. |
 | `camera_screenshot` | Any | Frames from a webcam, an HTTP(S) screenshot URL or a TCP frame server. Used with `ble`, or after the screenshot source of a driver for screens that the driver cannot capture. See [BLE and camera](#ble-and-camera). |
 
 `optics doctor` fails a project when no enabled element source starts with the name of the enabled driver, and `camera_screenshot` is not enabled. For `ble`, it only shows a warning: a `ble` project with no element source uses positions and keys only.
@@ -506,8 +506,8 @@ Unreleased: on `main`, not in a release yet. The `chrome` driver drives a browse
 
 | Capability | Default | What it does |
 |---|---|---|
-| `browser` | None | `chrome`, `chrome-beta`, `chrome-for-testing`, `chromium`, `brave` or `msedge`. Without it, the run uses the default connected browser. |
-| `profile` | None | A selector from `optics chrome status`: the name of the profile, its directory, its account email or its label. The run uses only that profile. |
+| `browser` | None | `chrome`, `chrome-beta`, `chrome-for-testing`, `chromium`, `brave` or `msedge`. Without it, the run uses the default connected browser. Set it with `profile` when two browsers have a profile of the same name. On Windows, use `chrome` for Chrome Beta. |
+| `profile` | None | The selector that `optics chrome status` shows for the profile: its name, its directory, its account email or its label. The run uses only that profile. |
 | `tab` | `auto` | `auto` opens a tab for `Launch App` with a URL and uses the tab in front for `Launch App` without one. `new` always opens a tab. `active` loads the URL in the tab in front. |
 | `auto_launch` | `true` | Starts a closed profile that has the extension. |
 | `auto_setup` | `true` | Writes the extension files and the native host on the first run. In CI, Optics does this only for a profile that already has the extension. |
@@ -521,7 +521,7 @@ Unreleased: on `main`, not in a release yet. The `chrome` driver drives a browse
 
 Keywords that need real input use the debugger of the browser, and the browser shows its debugging bar while they run: `Press Keycode`, a press at a point, `Swipe`, `Long Press Element`, `Drag Element`, `Upload File` and each press with `trusted_input`.
 
-In a [devices](#devices) block, give each `chrome` device its own `profile`.
+In a [devices](#devices) block, give each `chrome` device its own `profile`. Two devices can use the same profile name when each sets a different `browser`.
 
 ## TV
 
