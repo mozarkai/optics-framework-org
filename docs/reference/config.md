@@ -131,6 +131,45 @@ A tool of your own that reads config.yaml, for example to see if `driver_sources
 
 A Playwright `url` and `capabilities.headers` are the exception. The driver resolves them when it connects, so it can mask the values in its errors. An unset variable in them still stops the command when it reads the file. Do not use `$from` in `headers`. Write each header on its own line.
 
+## Connect to an authenticated Appium hub
+
+Use the complete WebDriver URL your device provider gives you, including its port and base path. For example, BrowserStack uses `https://hub-cloud.browserstack.com/wd/hub`. A local Appium server can use `/` instead. Do not add or remove `/wd/hub` without checking your provider's endpoint.
+
+Keep credentials in environment variables. This example uses BrowserStack's namespaced capability block; another provider can require a different block. Copy that provider's capability names and authentication fields. Optics passes them to Appium unchanged.
+
+```yaml title="config.yaml (remote Android app)"
+driver_sources:
+  - appium:
+      enabled: true
+      url: "${APPIUM_HUB_URL}"
+      capabilities:
+        platformName: Android
+        "appium:automationName": UiAutomator2
+        "appium:deviceName": "${DEVICE_NAME}"
+        "appium:platformVersion": "${PLATFORM_VERSION}"
+        "appium:app": "${APPIUM_APP}"
+        "bstack:options":
+          userName: "${BROWSERSTACK_USERNAME}"
+          accessKey: "${BROWSERSTACK_ACCESS_KEY}"
+elements_sources:
+  - appium_find_element: {enabled: true}
+  - appium_page_source: {enabled: true}
+  - appium_screenshot: {enabled: true}
+```
+
+Set `APPIUM_HUB_URL` to the provider's URL. Set `DEVICE_NAME` and `PLATFORM_VERSION` to a device configuration it supports. Upload your app to the provider and set `APPIUM_APP` to the returned app reference, for example `bs://<uploaded-app-id>`. Supply the username and access key through your shell or your CI system's secret store. See [BrowserStack's Appium capabilities](https://www.browserstack.com/docs/app-automate/capabilities) for its current fields.
+
+Then check the project and run it:
+
+```shell
+$ optics doctor my_project
+$ optics execute my_project
+```
+
+An unset or empty required environment variable stops config loading with `E0501`. Keep `${...}` references in the committed config. When you export the suite with `optics generate`, keep those references in the generated project and supply the variables when it runs. Inspect the generated files before committing them. Avoid `--keep-secrets`: it retains literal credentials instead of redacting them. Environment references are supported; a hard-coded secret is still a secret in the original config and its history.
+
+If the connection fails, check the complete URL and the provider's authentication fields first. A local device's `udid` and a cloud provider's model name are different selections. A remote provider can choose the physical device for you; use its capability contract rather than copying an emulator's id.
+
 ## Engine lists
 
 `driver_sources`, `elements_sources`, `text_detection`, `image_detection` and `llm_models` are lists. Each item is an engine name with its settings:
