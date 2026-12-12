@@ -162,6 +162,7 @@ Enable one driver. `optics live` refuses more than one, and `optics doctor` warn
 | `appium` | `appium` | Android, iOS, Android TV, Samsung Tizen TV and LG webOS TV apps, and macOS, Linux and Windows desktop apps, through an Appium server. |
 | `selenium` | `selenium` | Chrome or Firefox through a Selenium server or Grid. |
 | `playwright` | `playwright` | Chromium, Firefox or WebKit, on this computer or a remote browser. See [Playwright capabilities](#playwright-capabilities). |
+| `chrome` | None | Unreleased: on `main`. Your own Chrome, Brave or Edge on this computer, with its sign-ins, through the Optics extension. See [Chrome capabilities](#chrome-capabilities). |
 | `ble` | `ble` | An iOS, Android, macOS, Windows or Linux device, through an airhand dongle that it sees as a Bluetooth keyboard and mouse. For devices with no automation access. See [BLE and camera](#ble-and-camera). |
 
 ### elements_sources
@@ -180,6 +181,7 @@ Enable the sources that match your driver. We recommend the locator, page source
 | `playwright_find_element` | `playwright` | Finds elements by `xpath=`, `css=`, `text=`, `label=`, `placeholder=`, `role=`, `id=`, `data-testid=`, `data-test=` and `data-test-id=` locators. A value with no prefix is tried as text, label, placeholder, button name and link name. |
 | `playwright_page_source` | `playwright` | Searches the page and lists interactive elements. |
 | `playwright_screenshot` | `playwright` | Screenshots for OCR and image matching. |
+| `chrome_screen` | `chrome` | Unreleased: on `main`. Finds elements by `css=`, `xpath=`, `id=`, `testid=`, `role=`, `text=`, `label=`, `placeholder=`, `alt=` and `title=` locators, in the page and its iframes. Takes screenshots and lists the interactive elements of the page and of its iframes. An element in an iframe has a `frame=<iframe locator> >> <locator>` locator, which finds it in that iframe only. |
 | `camera_screenshot` | Any | Frames from a webcam, an HTTP(S) screenshot URL or a TCP frame server. Used with `ble`, or after the screenshot source of a driver for screens that the driver cannot capture. See [BLE and camera](#ble-and-camera). |
 
 `optics doctor` fails a project when no enabled element source starts with the name of the enabled driver, and `camera_screenshot` is not enabled. For `ble`, it only shows a warning: a `ble` project with no element source uses positions and keys only.
@@ -479,11 +481,11 @@ Optics reads each key from `capabilities` or from the top level of the `playwrig
 | `browser` | `chromium` | `chromium`, `firefox` or `webkit`. `optics setup` downloads only Chromium. |
 | `headless` | `false` | `true` starts the browser without a window. A remote browser ignores it. |
 | `channel` | None | `chrome`, `chrome-beta` or `msedge`. Starts that installed browser in place of Playwright's Chromium. A remote browser ignores it. |
-| `profile` | None | A local Chrome or Edge profile: its directory (`Default`, `Profile 1`), its name or its account email. The run starts with a copy of its sign-ins. Not with `url`, `storage_state` or `user_data_dir`. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile). |
-| `user_data_dir` | None | A folder that the browser keeps as its user data directory. Sign-ins stay from run to run. Not with `url`, `storage_state` or `profile`. A path that starts with `./` must exist. |
+| `profile` | None | A local Chrome or Edge profile: its directory (`Default`, `Profile 1`), its name or its account email. The run starts with a copy of its sign-ins. Unreleased: on `main`, the [`chrome` driver](#chrome-capabilities) replaces it, and Playwright stops the run with E0501. |
+| `user_data_dir` | None | A folder that the browser keeps as its user data directory. Sign-ins stay from run to run. Not with `url` or `storage_state`. A path that starts with `./` must exist. |
 | `viewport` | `{width: 1280, height: 800}` | The page size. It replaces the screen size of a `device`. |
 | `device` | None | A Playwright device name, such as `"iPhone 15"`. It sets the screen size, user agent and touch input. An unknown name fails with [E0501](https://optics-framework.org/docs/reference/errors#e05-files-and-config). See [Emulate a phone](https://optics-framework.org/docs/platforms/web#emulate-a-phone). |
-| `storage_state` | None | A browser state file that Playwright saved, relative to the project folder. The run starts with its cookies and storage. Not with `profile` or `user_data_dir`. See [Start signed in from a saved file](https://optics-framework.org/docs/platforms/web#start-signed-in-from-a-saved-file). |
+| `storage_state` | None | A browser state file that Playwright saved, relative to the project folder. The run starts with its cookies and storage. Not with `user_data_dir`. See [Start signed in from a saved file](https://optics-framework.org/docs/platforms/web#start-signed-in-from-a-saved-file). |
 | `protocol` | `cdp` | How Optics connects to the browser in `url`: `cdp` (Chromium only) or `playwright`. See [Use a remote browser](https://optics-framework.org/docs/platforms/web#use-a-remote-browser). |
 | `headers` | None | HTTP headers for the connection to a remote browser, as `{name: value}`. |
 | `context` | `new` | `existing` uses the remote browser's own context and open tab. You cannot use it with `device` or `storage_state`. |
@@ -497,6 +499,31 @@ Optics reads each key from `capabilities` or from the top level of the `playwrig
 Optics ignores a capability that it does not know and logs a warning. Local Chromium starts without the automation flags, so `navigator.webdriver` is `false`.
 
 Set `url` on the entry to connect to a remote browser instead of starting one. `${NAME}` in `url` or in a `headers` value is read from the environment. If the variable is not set, the run stops with E0501. Sessions that `optics serve` and `optics mcp` start refuse `${NAME}` in `url` and `headers`, a `storage_state` file path and `user_data_dir`. They accept `profile` only from `optics mcp` on stdio.
+
+### Chrome capabilities
+
+Unreleased: on `main`, not in a release yet. The `chrome` driver drives a browser that you use: Chrome, Chrome Beta, Chrome for Testing, Chromium, Brave or Edge. Run `optics chrome setup` one time for each browser. [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile) shows the setup.
+
+| Capability | Default | What it does |
+|---|---|---|
+| `browser` | None | `chrome`, `chrome-beta`, `chrome-for-testing`, `chromium`, `brave` or `msedge`. Without it, the run uses the default connected browser. Set it with `profile` when two browsers have a profile of the same name. On Windows, use `chrome` for Chrome Beta. |
+| `profile` | None | The selector that `optics chrome status` shows for the profile: its name, its directory, its account email or its label. The run uses only that profile. |
+| `tab` | `auto` | `auto` opens a tab for `Launch App` with a URL and uses the tab in front for `Launch App` without one. `new` always opens a tab. `active` loads the URL in the tab in front. |
+| `auto_launch` | `true` | Starts a closed profile that has the extension. |
+| `auto_setup` | `true` | Writes the extension files and the native host on the first run. In CI, Optics does this only for a profile that already has the extension. |
+| `trusted_input` | `false` | `true` presses elements with real mouse input, so a press can open a new window. |
+| `allowed_origins` | None | A list of origins, such as `https://app.example.com`. The run stays on these origins, and a page of another origin fails the step with E0401. An iframe is part of the page that shows it. |
+| `element_timeout_ms` | `10000` | The wait for an element before an action. |
+| `navigation_timeout_ms` | `60000` | The limit for a page load from Launch App or Go Back. |
+| `settle_timeout_ms` | `3000` | The wait for the page to stop changes before Optics reads it. `0` turns it off. |
+| `connect_timeout_ms` | `20000` | The limit for the connection to the browser. |
+| `action_timeout_ms` | `15000` | The limit for each other browser call. |
+
+Keywords that need real input use the debugger of the browser, and the browser shows its debugging bar while they run: `Press Keycode`, a press at a point, `Swipe`, `Long Press Element`, `Drag Element`, `Upload File` and each press with `trusted_input`. A screenshot reads the size of the page area through the debugger too, so the bar shows from the first screenshot of a run.
+
+`Swipe` scrolls the page the way `Scroll` does for the same direction. A run that used a clipboard keyword empties the clipboard when it ends. A `Launch App` whose page does not start to load within `navigation_timeout_ms` fails with E0401.
+
+In a [devices](#devices) block, give each `chrome` device its own `profile`. Two devices can use the same profile name when each sets a different `browser`.
 
 ## TV
 

@@ -29,11 +29,13 @@ On Android and iOS, the app keeps its data between sessions, so a user that sign
 
 ## 2. Use a browser profile (MCP)
 
-1. Read `optics://browser-profiles`. It lists the Chrome and Edge profiles of this computer.
+1. Read `optics://browser-profiles`. It lists the browser profiles of this computer.
 2. Ask the person which profile to use.
-3. Call `start_session` with `driver="playwright"`, the URL as `app`, and `capabilities={"profile": "<name or email>"}`.
+3. Call `start_session` with the URL as `app`. The rows tell you the driver:
+   - A row with a `selector`: `driver="chrome"` and `capabilities={"profile": "<selector>"}`. The session opens its own tab in the person's browser and closes only that tab at the end. If no row has the `status` `connected`, ask the person to run `optics chrome setup`, then read the resource again.
+   - A row with a `directory` and no `selector`: `driver="playwright"` and `capabilities={"profile": "<name or email>"}`. Optics uses a temporary copy of the profile and deletes it at the end.
 
-Optics uses a temporary copy of the profile and deletes it at the end. The real profile does not change. If the person selects no profile, ask them for the credentials and go to step 4.
+Ask before you use a tab that the person has open (`start_session` with no `app`, or `capabilities.tab="active"`). If the person selects no profile, ask them for the credentials and go to step 4.
 
 ## 3. Use a saved sign-in state (suite, CI)
 

@@ -159,7 +159,7 @@ These rules keep Playwright and Selenium uniform. Change them in one place, not 
 #### Tabs, profiles and capabilities (Playwright)
 
 - `Playwright._follow_pages` keeps `driver.page` on the front tab. A tab or popup that opens takes over. A tab that closes hands back to the tab that opened it. `Go Back` in an opened tab with no history closes that tab.
-- `capabilities.profile` copies a local Chrome or Edge profile's sign-in state into a temporary user data folder (`Playwright._open_persistent`). It drops `--use-mock-keychain` and `--password-store=basic`, so the browser decrypts the copy with the OS keychain. The copy is deleted on cleanup.
+- `capabilities.profile` is refused with `E0501` when the driver starts. A signed-in browser runs through the `chrome` driver (`engines/drivers/chrome.py`), which talks to the Optics extension through a local broker (`engines/drivers/chrome_bridge/`).
 - A capability key outside `Playwright._CAPABILITIES` is logged as ignored.
 
 #### Remote browsers (Playwright)

@@ -120,7 +120,7 @@ Do the section below that matches the task the person gave you. If the task was 
 2. If the task does not name a flow, pick the main flow of the app, for example sign in, search or checkout. Tell the person which flow you picked.
 3. Call `start_session` with `"driver": "playwright"`, `"app"` set to the URL and `"capabilities": {"headless": true}`. For a phone-sized page, add `"device": "Pixel 7"` to the capabilities.
 4. Act on rows by their ref with `tap`, `type_text`, `batch` (for a form), `press_key` and `scroll`. Add `expect_present` to each action, so that the reply verifies the result. Do not tap by coordinates.
-5. If the app needs a sign-in, read `optics://browser-profiles` and ask the person which profile to use. If they choose none, ask for test credentials.
+5. If the app needs a sign-in, read `optics://browser-profiles` and ask the person which profile to use. If its row has a `selector`, start the session with `"driver": "chrome"` and that `selector` as `capabilities.profile`. If they choose none, ask for test credentials.
 6. Read `optics://session/{session_id}/steps` for the steps as ready `modules.csv` and `elements.csv` rows, and `optics://project-format` for the file rules. The steps stay readable after `terminate_session`.
 7. Write the suite in a new folder of the project, for example `tests/optics/`. A typed secret comes back as `<redacted>`. Replace it with a `Read Data,ENV:NAME,store_as=name` step, and tell the person which variable to set. Set `headless: true` in `config.yaml` if this machine has no display.
 8. Run `OPTICS dry_run tests/optics`, then `OPTICS execute tests/optics`. Fix the steps that fail and run again.

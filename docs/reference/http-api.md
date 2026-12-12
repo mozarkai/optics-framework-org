@@ -233,7 +233,7 @@ The server does not read its own environment or files for a caller. It refuses t
 - A `$NAME` or `${NAME}` reference in a driver `url` or in a `capabilities.headers` value. Send the value itself.
 - A file path in `capabilities.storage_state`. Send the state as a JSON object.
 - `capabilities.user_data_dir`. Set it in a project's config.yaml instead.
-- `capabilities.profile`. A browser profile holds the sign-ins of the person who runs the server, so only a local stdio MCP server accepts it.
+- `capabilities.profile`. A browser profile holds the sign-ins of the person who runs the server, so only a local stdio MCP server accepts it. Unreleased: on `main`, the `chrome` driver replaces it, and the server refuses that driver for the same reason.
 - `project_path`, and `credentials_path` in any capabilities.
 - A `file:` URL, or another URL that opens a local resource of the browser, such as `chrome:`, `view-source:` or `about:` other than `about:blank`. This applies to `Launch App` and to each capability value, including a browser argument such as `--app=<url>`.
 - `Read Data` from a file or from `ENV:`. A step can't send rows either: each parameter is a string or a list of strings. Read the data in your client and send the values in the steps.

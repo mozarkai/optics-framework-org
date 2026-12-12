@@ -30,7 +30,7 @@ The BLE driver drives a phone or computer through an airhand USB dongle that the
 
 ### Browser profile
 
-A browser profile is the set of sign-ins, cookies and settings that Chrome or Edge keeps for one person. Set `profile` in the Playwright capabilities, and Optics starts the browser with a temporary copy of it. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile).
+A browser profile is the set of sign-ins, cookies and settings that Chrome, Brave or Edge keeps for one person. Set `profile` in the Playwright capabilities, and Optics starts the browser with a temporary copy of it. Unreleased: on `main`, the `chrome` driver runs the test in a tab of that profile instead. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile).
 
 ## C
 

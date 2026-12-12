@@ -650,6 +650,26 @@ $ optics list Asert Presense
 
 When `optics dry_run` finds a step with the wrong parameters, its hint names the `optics list <keyword>` command to run. For examples, see [Keywords](https://optics-framework.org/docs/reference/keywords/).
 
+## `optics chrome`
+
+Unreleased: on `main`. Sets up and shows the Optics Chrome Bridge, which lets the [`chrome` driver](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile) drive your own Chrome, Brave or Edge.
+
+```text
+optics chrome setup [--browser NAME] [--no-wait] [--no-open]
+optics chrome status [--json]
+optics chrome default SELECTOR
+optics chrome where
+optics chrome uninstall
+```
+
+| Command | What it does |
+|---|---|
+| `setup` | Registers the bridge with each browser that it finds, opens the browser, prints the steps to load the extension and waits until the extension connects. `--browser` selects one of `chrome`, `chrome-beta`, `chrome-for-testing`, `chromium`, `brave` and `msedge`. `--no-wait` prints the steps and exits. `--no-open` leaves the browser closed. |
+| `status` | Lists each browser profile, its state and the selector to use as `capabilities.profile`. |
+| `default` | Selects the connected browser that a run uses when its config sets no `profile`. |
+| `where` | Prints the extension folder, the native host files and the socket of the bridge. |
+| `uninstall` | Removes the files that `setup` wrote. |
+
 ## `optics completion`
 
 Turns on tab completion for `optics` in bash or zsh.

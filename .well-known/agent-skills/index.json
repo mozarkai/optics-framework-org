@@ -132,7 +132,7 @@
       "type": "skill-md",
       "description": "Sign in to an app or a website in an Optics session or suite, and keep passwords, tokens and one-time codes out of files, logs and reports. Use when a flow needs a sign-in, when a suite types a credential, or when a secret shows in a log or a commit.",
       "url": "/.well-known/agent-skills/sign-in-and-secrets/SKILL.md",
-      "digest": "sha256:72cccddc69ba40ceb025821b8665e3202a1106ac73455a9ee369160902ad2be9"
+      "digest": "sha256:41e76b0e77d83781e1303c9e9157f1a9de74739924e98443b5ed50e4e99dbd64"
     },
     {
       "name": "test-mobile-web",

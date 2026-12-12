@@ -822,13 +822,16 @@ Android TV moves the focus with Android key numbers, such as `23` for the center
 
 ## Browsers
 
-`browser` runs as it is. `browser_profile` copies the sign-ins of a Chrome profile into a temporary folder, so the suite starts signed in, and your profile does not change. Set the profile with an environment variable, or edit `config.yaml`:
+`browser` runs as it is. `browser_profile` starts signed in with the sign-ins of a Chrome profile: set `OPTICS_BROWSER_PROFILE` to the profile folder, its name or its account email.
+
+Unreleased: on `main`, `browser_profile` runs in your own Chrome, Brave or Edge. Set up the browser one time, then run the suite:
 
 ```shell
-$ OPTICS_BROWSER_PROFILE="Profile 1" optics execute demo
+$ optics chrome setup
+$ optics execute demo
 ```
 
-The value is the profile folder, its name or its account email. [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile) has the details.
+The suite uses the default connected browser. To use another profile, set `profile` in `config.yaml` to a selector from `optics chrome status`. [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile) has the details.
 
 ## Devices over Bluetooth
 
@@ -6714,46 +6717,54 @@ Every run then opens a fresh context with the saved sign-ins, on this computer o
 
 ## Start signed in with a browser profile
 
-Use a browser profile when you are signed in to the site in Chrome or Edge on the same computer. Optics copies the sign-ins of that profile, so you do not sign in again. Each of the three options keeps sign-ins in a different place:
+Use the `chrome` driver when you are signed in to the site in Chrome, Brave or Edge on the same computer. Optics drives that browser through its own extension, so the run has your sign-ins and you do not sign in again. Use version 125 or later of the browser.
+
+The `chrome` driver is on the `main` branch of Optics. No release has it yet, so [install from main](https://optics-framework.org/docs/create/devices#install-from-main) first. A release starts signed in with `profile` in the Playwright capabilities instead: the directory of a Chrome or Edge profile, its name or its account email.
+
+Each of the three options keeps sign-ins in a different place:
 
 | Option | Use it when | Sign-ins come from |
 |---|---|---|
-| `storage_state` | The run must work on any computer, in CI, with `device` or in a remote browser. | A file that Playwright saved. See [Start signed in from a saved file](#start-signed-in-from-a-saved-file). |
-| `profile` | You are signed in to Chrome or Edge on this computer. | A temporary copy of that profile. Optics deletes the copy at the end of the session. |
-| `user_data_dir` | You want to sign in once in the Optics browser and keep the sign-in for later runs. | A folder that stays between runs. |
+| `storage_state` (Playwright) | The run must work on any computer, in CI, with `device` or in a remote browser. | A file that Playwright saved. See [Start signed in from a saved file](#start-signed-in-from-a-saved-file). |
+| The `chrome` driver | You are signed in to Chrome, Brave or Edge on this computer. | Your own browser profile. The run opens its own tab in it. |
+| `user_data_dir` (Playwright) | You want to sign in once in the Optics browser and keep the sign-in for later runs. | A folder that stays between runs. |
 
-The `browser_profile` sample starts signed in to GitHub this way: `optics init gh --template browser_profile`.
+Set up the browser one time. The command registers the Optics Chrome Bridge with each browser that it finds and opens the browser. It puts the address of the extensions page on your clipboard and tells you which folder to load there:
 
-Set `profile` to the directory of the profile (`Default`, `Profile 1`), its name or its account email:
+```shell
+$ optics chrome setup
+```
+
+Then enable the driver and its element source. They need no Playwright install:
 
 `config.yaml`:
 
 ```yaml
 driver_sources:
-  - playwright:
+  - chrome:
       enabled: true
       capabilities:
-        profile: me@example.com
-        channel: chrome
+        profile: Work                        # optional, a selector from `optics chrome status`
+
+elements_sources:
+  - chrome_screen:
+      enabled: true
 ```
 
-Optics copies the cookies, local storage and preferences of the profile into a temporary folder. It starts the browser with the copy. The real profile does not change. `channel` is `chrome`, `chrome-beta` or `msedge`. Without it, Optics uses the browser that owns the profile.
+The `browser_profile` sample starts signed in to GitHub this way: `optics init gh --template browser_profile`.
 
-Most site sign-ins carry over. Google accounts are signed out in a copy. If the value matches no profile, or more than one, the run stops with [E0501](https://optics-framework.org/docs/reference/errors#e05-files-and-config) and lists the profiles that Optics found:
+`optics chrome status` lists each profile, its state and the selector to use as `profile`: the name of the profile, its directory, its account email or the label that you set in the toolbar popup of the extension. The selector that it shows names only that profile. When two browsers have a profile of the same name, set `browser` too. Without `profile`, the run uses the default browser, which you choose with `optics chrome default <selector>` or in the popup. A `profile` that Optics does not know stops the run with [E0501](https://optics-framework.org/docs/reference/errors#e05-files-and-config) and lists the selectors. Optics never uses another profile in its place.
 
-```terminal
-No browser profile 'nobody@example.com'. Profiles: chrome 'Default' (Person 1, not signed in); chrome 'Profile 1' (Birch tester, tester@birch.example)
-```
+`Launch App` with a URL opens a tab for the run. At the end, Optics closes only the tabs that it opened. `Launch App` without a URL uses the tab that you have in front and leaves it open.
 
-To keep the sign-in between runs, set `user_data_dir` to a folder, for example `~/optics-browser`. Sign in once in the window that opens. A path that starts with `./` is relative to the project folder and must exist.
+The toolbar badge of the extension shows `ON` when Optics is connected and `RUN` while a command runs. To pause Optics for a profile, clear **Allow Optics to control this profile** in the popup. A pause also ends the dialog answers that `Handle Dialogs` set.
 
-`profile` and `user_data_dir` apply to a browser that Optics starts. Each of these stops the run with E0501:
+**Note:**
+A press that must open a new window needs a real click. Set `trusted_input: true` in the capabilities of the driver. See the [Chrome capabilities](https://optics-framework.org/docs/reference/config#chrome-capabilities).
 
-- `profile` or `user_data_dir` with a remote `url`.
-- `profile` with `user_data_dir`.
-- `profile` or `user_data_dir` with `storage_state`.
+The `chrome` driver runs on the computer that has the browser. `optics serve` and `optics mcp --transport http` refuse it, and no session API accepts `user_data_dir`. A local `optics mcp` on stdio lists the browsers in the `optics://browser-profiles` resource. See [MCP server reference](https://optics-framework.org/docs/reference/mcp).
 
-`optics serve` refuses `profile`. `optics mcp --transport http` refuses it too, and no session API accepts `user_data_dir`. A local `optics mcp` on stdio lists the profiles in the `optics://browser-profiles` resource. See [MCP server reference](https://optics-framework.org/docs/reference/mcp).
+To keep a sign-in between Playwright runs, set `user_data_dir` to a folder, for example `~/optics-browser`. Sign in once in the window that opens. A path that starts with `./` is relative to the project folder and must exist. `user_data_dir` applies to a browser that Optics starts: with a remote `url` or with `storage_state`, the run stops with E0501.
 
 ## Use a remote browser
 
@@ -13725,6 +13736,26 @@ $ optics list Asert Presense
 
 When `optics dry_run` finds a step with the wrong parameters, its hint names the `optics list <keyword>` command to run. For examples, see [Keywords](https://optics-framework.org/docs/reference/keywords/).
 
+## `optics chrome`
+
+Unreleased: on `main`. Sets up and shows the Optics Chrome Bridge, which lets the [`chrome` driver](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile) drive your own Chrome, Brave or Edge.
+
+```text
+optics chrome setup [--browser NAME] [--no-wait] [--no-open]
+optics chrome status [--json]
+optics chrome default SELECTOR
+optics chrome where
+optics chrome uninstall
+```
+
+| Command | What it does |
+|---|---|
+| `setup` | Registers the bridge with each browser that it finds, opens the browser, prints the steps to load the extension and waits until the extension connects. `--browser` selects one of `chrome`, `chrome-beta`, `chrome-for-testing`, `chromium`, `brave` and `msedge`. `--no-wait` prints the steps and exits. `--no-open` leaves the browser closed. |
+| `status` | Lists each browser profile, its state and the selector to use as `capabilities.profile`. |
+| `default` | Selects the connected browser that a run uses when its config sets no `profile`. |
+| `where` | Prints the extension folder, the native host files and the socket of the bridge. |
+| `uninstall` | Removes the files that `setup` wrote. |
+
 ## `optics completion`
 
 Turns on tab completion for `optics` in bash or zsh.
@@ -14024,6 +14055,7 @@ Enable one driver. `optics live` refuses more than one, and `optics doctor` warn
 | `appium` | `appium` | Android, iOS, Android TV, Samsung Tizen TV and LG webOS TV apps, and macOS, Linux and Windows desktop apps, through an Appium server. |
 | `selenium` | `selenium` | Chrome or Firefox through a Selenium server or Grid. |
 | `playwright` | `playwright` | Chromium, Firefox or WebKit, on this computer or a remote browser. See [Playwright capabilities](#playwright-capabilities). |
+| `chrome` | None | Unreleased: on `main`. Your own Chrome, Brave or Edge on this computer, with its sign-ins, through the Optics extension. See [Chrome capabilities](#chrome-capabilities). |
 | `ble` | `ble` | An iOS, Android, macOS, Windows or Linux device, through an airhand dongle that it sees as a Bluetooth keyboard and mouse. For devices with no automation access. See [BLE and camera](#ble-and-camera). |
 
 ### elements_sources
@@ -14042,6 +14074,7 @@ Enable the sources that match your driver. We recommend the locator, page source
 | `playwright_find_element` | `playwright` | Finds elements by `xpath=`, `css=`, `text=`, `label=`, `placeholder=`, `role=`, `id=`, `data-testid=`, `data-test=` and `data-test-id=` locators. A value with no prefix is tried as text, label, placeholder, button name and link name. |
 | `playwright_page_source` | `playwright` | Searches the page and lists interactive elements. |
 | `playwright_screenshot` | `playwright` | Screenshots for OCR and image matching. |
+| `chrome_screen` | `chrome` | Unreleased: on `main`. Finds elements by `css=`, `xpath=`, `id=`, `testid=`, `role=`, `text=`, `label=`, `placeholder=`, `alt=` and `title=` locators, in the page and its iframes. Takes screenshots and lists the interactive elements of the page and of its iframes. An element in an iframe has a `frame=<iframe locator> >> <locator>` locator, which finds it in that iframe only. |
 | `camera_screenshot` | Any | Frames from a webcam, an HTTP(S) screenshot URL or a TCP frame server. Used with `ble`, or after the screenshot source of a driver for screens that the driver cannot capture. See [BLE and camera](#ble-and-camera). |
 
 `optics doctor` fails a project when no enabled element source starts with the name of the enabled driver, and `camera_screenshot` is not enabled. For `ble`, it only shows a warning: a `ble` project with no element source uses positions and keys only.
@@ -14341,11 +14374,11 @@ Optics reads each key from `capabilities` or from the top level of the `playwrig
 | `browser` | `chromium` | `chromium`, `firefox` or `webkit`. `optics setup` downloads only Chromium. |
 | `headless` | `false` | `true` starts the browser without a window. A remote browser ignores it. |
 | `channel` | None | `chrome`, `chrome-beta` or `msedge`. Starts that installed browser in place of Playwright's Chromium. A remote browser ignores it. |
-| `profile` | None | A local Chrome or Edge profile: its directory (`Default`, `Profile 1`), its name or its account email. The run starts with a copy of its sign-ins. Not with `url`, `storage_state` or `user_data_dir`. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile). |
-| `user_data_dir` | None | A folder that the browser keeps as its user data directory. Sign-ins stay from run to run. Not with `url`, `storage_state` or `profile`. A path that starts with `./` must exist. |
+| `profile` | None | A local Chrome or Edge profile: its directory (`Default`, `Profile 1`), its name or its account email. The run starts with a copy of its sign-ins. Unreleased: on `main`, the [`chrome` driver](#chrome-capabilities) replaces it, and Playwright stops the run with E0501. |
+| `user_data_dir` | None | A folder that the browser keeps as its user data directory. Sign-ins stay from run to run. Not with `url` or `storage_state`. A path that starts with `./` must exist. |
 | `viewport` | `{width: 1280, height: 800}` | The page size. It replaces the screen size of a `device`. |
 | `device` | None | A Playwright device name, such as `"iPhone 15"`. It sets the screen size, user agent and touch input. An unknown name fails with [E0501](https://optics-framework.org/docs/reference/errors#e05-files-and-config). See [Emulate a phone](https://optics-framework.org/docs/platforms/web#emulate-a-phone). |
-| `storage_state` | None | A browser state file that Playwright saved, relative to the project folder. The run starts with its cookies and storage. Not with `profile` or `user_data_dir`. See [Start signed in from a saved file](https://optics-framework.org/docs/platforms/web#start-signed-in-from-a-saved-file). |
+| `storage_state` | None | A browser state file that Playwright saved, relative to the project folder. The run starts with its cookies and storage. Not with `user_data_dir`. See [Start signed in from a saved file](https://optics-framework.org/docs/platforms/web#start-signed-in-from-a-saved-file). |
 | `protocol` | `cdp` | How Optics connects to the browser in `url`: `cdp` (Chromium only) or `playwright`. See [Use a remote browser](https://optics-framework.org/docs/platforms/web#use-a-remote-browser). |
 | `headers` | None | HTTP headers for the connection to a remote browser, as `{name: value}`. |
 | `context` | `new` | `existing` uses the remote browser's own context and open tab. You cannot use it with `device` or `storage_state`. |
@@ -14359,6 +14392,31 @@ Optics reads each key from `capabilities` or from the top level of the `playwrig
 Optics ignores a capability that it does not know and logs a warning. Local Chromium starts without the automation flags, so `navigator.webdriver` is `false`.
 
 Set `url` on the entry to connect to a remote browser instead of starting one. `${NAME}` in `url` or in a `headers` value is read from the environment. If the variable is not set, the run stops with E0501. Sessions that `optics serve` and `optics mcp` start refuse `${NAME}` in `url` and `headers`, a `storage_state` file path and `user_data_dir`. They accept `profile` only from `optics mcp` on stdio.
+
+### Chrome capabilities
+
+Unreleased: on `main`, not in a release yet. The `chrome` driver drives a browser that you use: Chrome, Chrome Beta, Chrome for Testing, Chromium, Brave or Edge. Run `optics chrome setup` one time for each browser. [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile) shows the setup.
+
+| Capability | Default | What it does |
+|---|---|---|
+| `browser` | None | `chrome`, `chrome-beta`, `chrome-for-testing`, `chromium`, `brave` or `msedge`. Without it, the run uses the default connected browser. Set it with `profile` when two browsers have a profile of the same name. On Windows, use `chrome` for Chrome Beta. |
+| `profile` | None | The selector that `optics chrome status` shows for the profile: its name, its directory, its account email or its label. The run uses only that profile. |
+| `tab` | `auto` | `auto` opens a tab for `Launch App` with a URL and uses the tab in front for `Launch App` without one. `new` always opens a tab. `active` loads the URL in the tab in front. |
+| `auto_launch` | `true` | Starts a closed profile that has the extension. |
+| `auto_setup` | `true` | Writes the extension files and the native host on the first run. In CI, Optics does this only for a profile that already has the extension. |
+| `trusted_input` | `false` | `true` presses elements with real mouse input, so a press can open a new window. |
+| `allowed_origins` | None | A list of origins, such as `https://app.example.com`. The run stays on these origins, and a page of another origin fails the step with E0401. An iframe is part of the page that shows it. |
+| `element_timeout_ms` | `10000` | The wait for an element before an action. |
+| `navigation_timeout_ms` | `60000` | The limit for a page load from Launch App or Go Back. |
+| `settle_timeout_ms` | `3000` | The wait for the page to stop changes before Optics reads it. `0` turns it off. |
+| `connect_timeout_ms` | `20000` | The limit for the connection to the browser. |
+| `action_timeout_ms` | `15000` | The limit for each other browser call. |
+
+Keywords that need real input use the debugger of the browser, and the browser shows its debugging bar while they run: `Press Keycode`, a press at a point, `Swipe`, `Long Press Element`, `Drag Element`, `Upload File` and each press with `trusted_input`. A screenshot reads the size of the page area through the debugger too, so the bar shows from the first screenshot of a run.
+
+`Swipe` scrolls the page the way `Scroll` does for the same direction. A run that used a clipboard keyword empties the clipboard when it ends. A `Launch App` whose page does not start to load within `navigation_timeout_ms` fails with E0401.
+
+In a [devices](#devices) block, give each `chrome` device its own `profile`. Two devices can use the same profile name when each sets a different `browser`.
 
 ## TV
 
@@ -15564,10 +15622,10 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 
 | Parameter | Default | What it does |
 |---|---|---|
-| `driver` | `appium` | `appium`, `selenium`, `playwright` or `ble`. |
+| `driver` | `appium` | `appium`, `selenium`, `playwright`, `chrome` or `ble`. |
 | `app` | "" | An app id or URL to open after the session starts. |
 | `url` | Appium: `http://127.0.0.1:4723` | The driver's server URL. For Playwright, the endpoint of a [remote browser](https://optics-framework.org/docs/platforms/web#use-a-remote-browser). |
-| `capabilities` | `{}` | The driver's capabilities, as in [config.yaml](https://optics-framework.org/docs/reference/config#examples-by-platform). For a phone-sized page, add `"device": "Pixel 7"`. See [Emulate a phone](https://optics-framework.org/docs/platforms/web#emulate-a-phone). For a signed-in web session, add `profile`. See [Sign in with a browser profile](#sign-in-with-a-browser-profile). |
+| `capabilities` | `{}` | The driver's capabilities, as in [config.yaml](https://optics-framework.org/docs/reference/config#examples-by-platform). For a phone-sized page, add `"device": "Pixel 7"`. See [Emulate a phone](https://optics-framework.org/docs/platforms/web#emulate-a-phone). For a signed-in web session, see [Sign in with a browser profile](#sign-in-with-a-browser-profile). |
 | `elements_sources` | Every source of the driver | For Appium: `appium_find_element`, `appium_page_source`, `appium_web` and `appium_screenshot`. With `[]`, the session starts without the screen. See [Sessions without a screen source](#sessions-without-a-screen-source). An entry can also be a config.yaml entry with capabilities. See [Use a webcam](#use-a-webcam). |
 | `text_detection` | none, or the camera default | OCR engines, for example `["rapidocr"]`. A session that reads the screen only as a picture, from a camera or `usb_screenshot`, gets the fastest installed engine: `apple_vision`, then `rapidocr`, `easyocr` and `pytesseract`. `[]` turns OCR off. |
 | `image_detection` | none, or the camera default | Image engines, for example `["templatematch"]`. A session that reads a camera or `usb_screenshot` gets `templatematch`. |
@@ -15625,7 +15683,7 @@ This opens a website in a visible Chromium:
 }
 ```
 
-A later `launch_app(app="<url>")` opens another page in the same browser. The capabilities are those of Playwright in config.yaml, such as `browser`, `channel`, `headless`, `viewport`, `profile` and `element_timeout_ms`. See [Test websites](https://optics-framework.org/docs/platforms/web).
+A later `launch_app(app="<url>")` opens another page in the same browser. The capabilities are those of Playwright in config.yaml, such as `browser`, `channel`, `headless`, `viewport` and `element_timeout_ms`. See [Test websites](https://optics-framework.org/docs/platforms/web).
 
 For a desktop app, give the app and the OS. The session starts the app. On macOS, it attaches to the app if the app runs:
 
@@ -15693,25 +15751,33 @@ See [Test production devices](https://optics-framework.org/docs/platforms/produc
 
 ### Sign in with a browser profile
 
-A web flow that needs a sign-in can start with the sign-ins of a local Chrome or Edge profile. The agent reads the `optics://browser-profiles` resource and shows the list to you. Each entry has a `channel`, a `directory`, a `name` and the `email` of the account:
+Unreleased: on `main`, not in a release yet. In a release, each row of the resource is `{channel, directory, name, email}`, and the agent passes one of those values as `capabilities.profile` of the `playwright` driver.
 
-```json
-[{"channel": "chrome", "directory": "Default", "name": "Work", "email": "me@example.com"}]
-```
-
-After you choose a profile, the agent passes its `directory`, `name` or `email` as `capabilities.profile`:
+A web flow that needs a sign-in can run in your own Chrome, Brave or Edge, with the sign-ins of one of its profiles. The session uses the `chrome` driver, which needs `optics chrome setup` one time. The agent reads the `optics://browser-profiles` resource and shows the rows to you. Each row has the browser, the profile, its `status` and a `selector`:
 
 ```json
 {
-  "driver": "playwright",
-  "capabilities": {"profile": "me@example.com"},
+  "broker_running": true,
+  "connected_count": 1,
+  "browsers": [
+    {"browser": "chrome", "browser_name": "Google Chrome", "status": "connected", "profile_name": "Work", "email": "me@example.com", "selector": "Work"}
+  ]
+}
+```
+
+After you choose a row, the agent passes its `selector` as `capabilities.profile`:
+
+```json
+{
+  "driver": "chrome",
+  "capabilities": {"profile": "Work"},
   "app": "https://app.example.com"
 }
 ```
 
-The browser starts with the sign-ins of that profile. If you choose no profile, the agent asks you for the credentials and types them with `type_text`. A `profile` that matches none, or more than one, fails with `E0501` and lists the profiles. Add `channel` (`chrome`, `chrome-beta` or `msedge`) to choose between browsers.
+The session opens its own tab in that browser and closes only that tab at the end. If no row is `connected`, the agent asks you to run `optics chrome setup`. If you choose no profile, the agent asks you for the credentials and types them with `type_text`. A `profile` that Optics does not know fails with `E0501` and lists the selectors. The agent also asks before it uses a tab that you have open.
 
-A profile holds the sign-ins of the person who runs the server. For this reason only a `stdio` server lists and accepts profiles. The `http` transport and `optics serve` refuse `profile`. Every API session refuses `user_data_dir`. Set both in the `config.yaml` of a project instead. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile) for what a profile carries over.
+The browser holds the sign-ins of the person who runs the server. For this reason only a `stdio` server lists the browsers and accepts the `chrome` driver. The `http` transport and `optics serve` refuse it. Every API session refuses `user_data_dir`. Set it in the `config.yaml` of a project instead. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile).
 
 ### Action replies
 
@@ -15901,7 +15967,7 @@ Resources are read-only data your agent can fetch by URI.
 |---|---|---|
 | `optics://keywords` | JSON | The keywords `run_keyword` accepts, as `{keyword, params, about}`. With one session open, only the keywords its driver supports. |
 | `optics://project-format` | Markdown | How to write a CSV project: the files, columns, `${name}` variables, secrets and flow-control keywords. |
-| `optics://browser-profiles` | JSON | The Chrome and Edge profiles on the machine that runs the server, as `{channel, directory, name, email}`. Use one as `capabilities.profile`. |
+| `optics://browser-profiles` | JSON | The Chrome, Brave and Edge profiles on the machine that runs the server, as `{channel, directory, name, email}`. Use one as `capabilities.profile`. Unreleased: on `main`, each row has a `status` and a `selector` for the `chrome` driver. |
 | `optics://session/{session_id}/screenshot` | PNG | The current screen. |
 | `optics://session/{session_id}/source` | JSON | `{"page_source", "timestamp"}`: the UI tree or HTML. |
 | `optics://session/{session_id}/elements` | JSON | The elements on the screen as `{i, label, cls, bounds, act, rid, loc, offscreen}`. Appium, Appium web and Playwright only. It has no refs. |
@@ -16308,7 +16374,7 @@ The server does not read its own environment or files for a caller. It refuses t
 - A `$NAME` or `${NAME}` reference in a driver `url` or in a `capabilities.headers` value. Send the value itself.
 - A file path in `capabilities.storage_state`. Send the state as a JSON object.
 - `capabilities.user_data_dir`. Set it in a project's config.yaml instead.
-- `capabilities.profile`. A browser profile holds the sign-ins of the person who runs the server, so only a local stdio MCP server accepts it.
+- `capabilities.profile`. A browser profile holds the sign-ins of the person who runs the server, so only a local stdio MCP server accepts it. Unreleased: on `main`, the `chrome` driver replaces it, and the server refuses that driver for the same reason.
 - `project_path`, and `credentials_path` in any capabilities.
 - A `file:` URL, or another URL that opens a local resource of the browser, such as `chrome:`, `view-source:` or `about:` other than `about:blank`. This applies to `Launch App` and to each capability value, including a browser argument such as `--app=<url>`.
 - `Read Data` from a file or from `ENV:`. A step can't send rows either: each parameter is a string or a list of strings. Read the data in your client and send the values in the steps.
@@ -16587,7 +16653,7 @@ Not every failure has a code. See [Messages without a code](#messages-without-a-
 
 | Code | What happened | What to do |
 |---|---|---|
-| `E0501` | **A required setting or file is missing.** A file, folder or setting Optics needs isn't there: the project folder doesn't exist, no driver or element source is enabled, a `Read Data` file or `ENV:` variable is missing, a CSV is empty, or config.yaml can't be parsed. Also raised when a project has no test cases file or no modules file (`Missing required files in <folder>: test_cases, modules`). Also raised for a Playwright setting that is not valid (`device`, `storage_state`, `protocol`, `context`), for an environment variable in `url` or `headers` that is not set, and when `optics serve` or `optics mcp` get `${NAME}`, a `storage_state` path or `Read Data` with `ENV:`. Also raised for a Chrome or Edge `profile` that matches none or more than one (`No browser profile '<name>'. Profiles: ...`). Also raised for `profile` and `user_data_dir` set together, for a `profile` over HTTP, `optics serve` or a remote `url`, and for `user_data_dir` in an API session. Also raised for a `credentials_path` file that is missing or is not a Google service account key. Also raised for a `$NAME` or `${NAME}` in config.yaml when the environment variable is not set or is empty (`The config uses ${NAME}, but the NAME environment variable is not set or is empty.`), and for a `./` path in config.yaml that does not exist. `optics serve` and `optics mcp` over HTTP also raise it for `project_path`, `credentials_path`, a `file:` URL and a `Read Data` file, and `optics serve` for `OPTICS_CORS_ORIGINS=*`. Also raised for a config.yaml value that is not valid, such as a value of the wrong type, a popup rule or a `permissions` entry, and for a rule in `popup_rules.json` that is not valid. The message names the setting and the value, such as `popup_rules['Rate Us'].action.type: Input should be 'tap', 'back', 'alert', 'module' or 'none' (got 'swipe')`. In `optics live`, also raised by `/save` with nothing recorded and by plain-English mode with no LLM engine enabled. | Check the path or setting in the message. Set the environment variable before the run. For a profile, pick one from the list in the message. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile). Run `optics doctor <folder>` to check config.yaml. Enable one driver and its element sources. |
+| `E0501` | **A required setting or file is missing.** A file, folder or setting Optics needs isn't there: the project folder doesn't exist, no driver or element source is enabled, a `Read Data` file or `ENV:` variable is missing, a CSV is empty, or config.yaml can't be parsed. Also raised when a project has no test cases file or no modules file (`Missing required files in <folder>: test_cases, modules`). Also raised for a Playwright setting that is not valid (`device`, `storage_state`, `protocol`, `context`), for an environment variable in `url` or `headers` that is not set, and when `optics serve` or `optics mcp` get `${NAME}`, a `storage_state` path or `Read Data` with `ENV:`. Also raised for a Chrome or Edge `profile` that matches none or more than one (`No browser profile '<name>'. Profiles: ...`). Also raised for `profile` and `user_data_dir` set together, for a `profile` over HTTP, `optics serve` or a remote `url`, and for `user_data_dir` in an API session. Unreleased: on `main`, also raised for `profile` in the Playwright capabilities, which the `chrome` driver replaces, for a `chrome` `profile` that Optics does not know, and for the `chrome` driver over HTTP or `optics serve`. Also raised for a `credentials_path` file that is missing or is not a Google service account key. Also raised for a `$NAME` or `${NAME}` in config.yaml when the environment variable is not set or is empty (`The config uses ${NAME}, but the NAME environment variable is not set or is empty.`), and for a `./` path in config.yaml that does not exist. `optics serve` and `optics mcp` over HTTP also raise it for `project_path`, `credentials_path`, a `file:` URL and a `Read Data` file, and `optics serve` for `OPTICS_CORS_ORIGINS=*`. Also raised for a config.yaml value that is not valid, such as a value of the wrong type, a popup rule or a `permissions` entry, and for a rule in `popup_rules.json` that is not valid. The message names the setting and the value, such as `popup_rules['Rate Us'].action.type: Input should be 'tap', 'back', 'alert', 'module' or 'none' (got 'swipe')`. In `optics live`, also raised by `/save` with nothing recorded and by plain-English mode with no LLM engine enabled. | Check the path or setting in the message. Set the environment variable before the run. For a profile, pick one from the list in the message. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile). Run `optics doctor <folder>` to check config.yaml. Enable one driver and its element sources. |
 | `E0503` | **A setting has a value that is not valid.** A config list or API file has the wrong shape, or a YAML file can't be parsed. Also raised for an empty `--include` or `--exclude` name. Also raised for an elements file with `Element_Name` but no `Element_ID` column, for example `Element_Name,Element_Locator`: `The elements file has Element_Name but no Element_ID column, so no element has a locator.` Also raised when two test cases have the same setup or teardown role: `The test cases have more than one test setup: '<first>' and '<second>'`. | Write each engine as a list item with a name: `- appium: {enabled: true, ...}`. Check YAML indentation. See [config.yaml](https://optics-framework.org/docs/reference/config#engine-lists) and [API definitions](https://optics-framework.org/docs/reference/files#api-definitions). For an elements file, use the header `Element_Name,Element_ID`. For two setups, keep one name that ends with "Setup" and rename the other. See [Setup and teardown](https://optics-framework.org/docs/reference/files#setup-and-teardown). |
 
 ## E06: Modules and engines
@@ -17359,7 +17425,7 @@ The BLE driver drives a phone or computer through an airhand USB dongle that the
 
 ### Browser profile
 
-A browser profile is the set of sign-ins, cookies and settings that Chrome or Edge keeps for one person. Set `profile` in the Playwright capabilities, and Optics starts the browser with a temporary copy of it. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile).
+A browser profile is the set of sign-ins, cookies and settings that Chrome, Brave or Edge keeps for one person. Set `profile` in the Playwright capabilities, and Optics starts the browser with a temporary copy of it. Unreleased: on `main`, the `chrome` driver runs the test in a tab of that profile instead. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile).
 
 ## C
 
