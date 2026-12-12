@@ -35,9 +35,7 @@ Then install the dependency groups for your work:
 
 | Work | Command |
 |---|---|
-| All work (code, tests and documentation) | `poetry install --with dev,test,docs` |
-| Changes to the source code | `poetry install --with dev,test` |
-| Changes to the documentation | `poetry install --with docs` |
+| Changes to the source code and tests | `poetry install --with dev,test` |
 | Default installation (only the runtime dependencies) | `poetry install` |
 
 The `dev` group has the tools: `ruff`, `bandit`, `pre-commit`, `commitizen`, `pylint`, `tox`, `pytest` and `pytest-cov`. The `test` group adds `pytest-mock`, `pytest-asyncio` and `httpx2`. The test configuration needs `pytest-asyncio`, so install the `test` group too before you run the tests.
