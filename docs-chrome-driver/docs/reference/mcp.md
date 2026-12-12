@@ -220,7 +220,7 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 
 | Parameter | Default | What it does |
 |---|---|---|
-| `driver` | `appium` | `appium`, `selenium`, `playwright` or `ble`. |
+| `driver` | `appium` | `appium`, `selenium`, `playwright`, `chrome` or `ble`. |
 | `app` | "" | An app id or URL to open after the session starts. |
 | `url` | Appium: `http://127.0.0.1:4723` | The driver's server URL. For Playwright, the endpoint of a [remote browser](https://optics-framework.org/docs/platforms/web#use-a-remote-browser). |
 | `capabilities` | `{}` | The driver's capabilities, as in [config.yaml](https://optics-framework.org/docs/reference/config#examples-by-platform). For a phone-sized page, add `"device": "Pixel 7"`. See [Emulate a phone](https://optics-framework.org/docs/platforms/web#emulate-a-phone). For a signed-in web session, see [Sign in with a browser profile](#sign-in-with-a-browser-profile). |

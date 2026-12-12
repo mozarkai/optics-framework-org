@@ -519,7 +519,9 @@ Unreleased: on `main`, not in a release yet. The `chrome` driver drives a browse
 | `connect_timeout_ms` | `20000` | The limit for the connection to the browser. |
 | `action_timeout_ms` | `15000` | The limit for each other browser call. |
 
-Keywords that need real input use the debugger of the browser, and the browser shows its debugging bar while they run: `Press Keycode`, a press at a point, `Swipe`, `Long Press Element`, `Drag Element`, `Upload File` and each press with `trusted_input`.
+Keywords that need real input use the debugger of the browser, and the browser shows its debugging bar while they run: `Press Keycode`, a press at a point, `Swipe`, `Long Press Element`, `Drag Element`, `Upload File` and each press with `trusted_input`. A screenshot reads the size of the page area through the debugger too, so the bar shows from the first screenshot of a run.
+
+`Swipe` scrolls the page the way `Scroll` does for the same direction. A run that used a clipboard keyword empties the clipboard when it ends. A `Launch App` whose page does not start to load within `navigation_timeout_ms` fails with E0401.
 
 In a [devices](#devices) block, give each `chrome` device its own `profile`. Two devices can use the same profile name when each sets a different `browser`.
 
