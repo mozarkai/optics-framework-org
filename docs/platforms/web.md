@@ -218,44 +218,53 @@ Every run then opens a fresh context with the saved sign-ins, on this computer o
 
 ## Start signed in with a browser profile
 
-Use a browser profile when you are signed in to the site in Chrome or Edge on the same computer. Optics copies the sign-ins of that profile, so you do not sign in again. Each of the three options keeps sign-ins in a different place:
+Use the `chrome` driver when you are signed in to the site in Chrome, Brave or Edge on the same computer. Optics drives that browser through its own extension, so the run has your sign-ins and you do not sign in again. Use version 125 or later of the browser.
+
+The `chrome` driver is on the `main` branch of Optics. No release has it yet, so [install from main](/docs/create/devices#install-from-main) first. A release starts signed in with `profile` in the Playwright capabilities instead: the directory of a Chrome or Edge profile, its name or its account email.
+
+Each of the three options keeps sign-ins in a different place:
 
 | Option | Use it when | Sign-ins come from |
 |---|---|---|
-| `storage_state` | The run must work on any computer, in CI, with `device` or in a remote browser. | A file that Playwright saved. See [Start signed in from a saved file](#start-signed-in-from-a-saved-file). |
-| `profile` | You are signed in to Chrome or Edge on this computer. | A temporary copy of that profile. Optics deletes the copy at the end of the session. |
-| `user_data_dir` | You want to sign in once in the Optics browser and keep the sign-in for later runs. | A folder that stays between runs. |
+| `storage_state` (Playwright) | The run must work on any computer, in CI, with `device` or in a remote browser. | A file that Playwright saved. See [Start signed in from a saved file](#start-signed-in-from-a-saved-file). |
+| The `chrome` driver | You are signed in to Chrome, Brave or Edge on this computer. | Your own browser profile. The run opens its own tab in it. |
+| `user_data_dir` (Playwright) | You want to sign in once in the Optics browser and keep the sign-in for later runs. | A folder that stays between runs. |
 
-The `browser_profile` sample starts signed in to GitHub this way: `optics init gh --template browser_profile`.
+Set up the browser one time. The command registers the Optics Chrome Bridge with each browser that it finds and opens the browser. It puts the address of the extensions page on your clipboard and tells you which folder to load there:
 
-Set `profile` to the directory of the profile (`Default`, `Profile 1`), its name or its account email:
+```shell
+$ optics chrome setup
+```
+
+Then enable the driver and its element source. They need no Playwright install:
 
 ```yaml title="config.yaml"
 driver_sources:
-  - playwright:
+  - chrome:
       enabled: true
       capabilities:
-        profile: me@example.com
-        channel: chrome
+        profile: Work                        # optional, a selector from `optics chrome status`
+
+elements_sources:
+  - chrome_screen:
+      enabled: true
 ```
 
-Optics copies the cookies, local storage and preferences of the profile into a temporary folder. It starts the browser with the copy. The real profile does not change. `channel` is `chrome`, `chrome-beta` or `msedge`. Without it, Optics uses the browser that owns the profile.
+The `browser_profile` sample starts signed in to GitHub this way: `optics init gh --template browser_profile`.
 
-Most site sign-ins carry over. Google accounts are signed out in a copy. If the value matches no profile, or more than one, the run stops with [E0501](/docs/reference/errors#e05-files-and-config) and lists the profiles that Optics found:
+`optics chrome status` lists each profile, its state and the selector to use as `profile`: the name of the profile, its directory, its account email or the label that you set in the toolbar popup of the extension. The selector that it shows names only that profile. When two browsers have a profile of the same name, set `browser` too. Without `profile`, the run uses the default browser, which you choose with `optics chrome default <selector>` or in the popup. A `profile` that Optics does not know stops the run with [E0501](/docs/reference/errors#e05-files-and-config) and lists the selectors. Optics never uses another profile in its place.
 
-```terminal
-No browser profile 'nobody@example.com'. Profiles: chrome 'Default' (Person 1, not signed in); chrome 'Profile 1' (Birch tester, tester@birch.example)
-```
+`Launch App` with a URL opens a tab for the run. At the end, Optics closes only the tabs that it opened. `Launch App` without a URL uses the tab that you have in front and leaves it open.
 
-To keep the sign-in between runs, set `user_data_dir` to a folder, for example `~/optics-browser`. Sign in once in the window that opens. A path that starts with `./` is relative to the project folder and must exist.
+The toolbar badge of the extension shows `ON` when Optics is connected and `RUN` while a command runs. To pause Optics for a profile, clear **Allow Optics to control this profile** in the popup. A pause also ends the dialog answers that `Handle Dialogs` set.
 
-`profile` and `user_data_dir` apply to a browser that Optics starts. Each of these stops the run with E0501:
+:::note
+A press that must open a new window needs a real click. Set `trusted_input: true` in the capabilities of the driver. See the [Chrome capabilities](/docs/reference/config#chrome-capabilities).
+:::
 
-- `profile` or `user_data_dir` with a remote `url`.
-- `profile` with `user_data_dir`.
-- `profile` or `user_data_dir` with `storage_state`.
+The `chrome` driver runs on the computer that has the browser. `optics serve` and `optics mcp --transport http` refuse it, and no session API accepts `user_data_dir`. A local `optics mcp` on stdio lists the browsers in the `optics://browser-profiles` resource. See [MCP server reference](/docs/reference/mcp).
 
-`optics serve` refuses `profile`. `optics mcp --transport http` refuses it too, and no session API accepts `user_data_dir`. A local `optics mcp` on stdio lists the profiles in the `optics://browser-profiles` resource. See [MCP server reference](/docs/reference/mcp).
+To keep a sign-in between Playwright runs, set `user_data_dir` to a folder, for example `~/optics-browser`. Sign in once in the window that opens. A path that starts with `./` is relative to the project folder and must exist. `user_data_dir` applies to a browser that Optics starts: with a remote `url` or with `storage_state`, the run stops with E0501.
 
 ## Use a remote browser
 

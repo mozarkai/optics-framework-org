@@ -76,13 +76,16 @@ Android TV moves the focus with Android key numbers, such as `23` for the center
 
 ## Browsers
 
-`browser` runs as it is. `browser_profile` copies the sign-ins of a Chrome profile into a temporary folder, so the suite starts signed in, and your profile does not change. Set the profile with an environment variable, or edit `config.yaml`:
+`browser` runs as it is. `browser_profile` starts signed in with the sign-ins of a Chrome profile: set `OPTICS_BROWSER_PROFILE` to the profile folder, its name or its account email.
+
+Unreleased: on `main`, `browser_profile` runs in your own Chrome, Brave or Edge. Set up the browser one time, then run the suite:
 
 ```shell
-$ OPTICS_BROWSER_PROFILE="Profile 1" optics execute demo
+$ optics chrome setup
+$ optics execute demo
 ```
 
-The value is the profile folder, its name or its account email. [Start signed in with a browser profile](/docs/platforms/web#start-signed-in-with-a-browser-profile) has the details.
+The suite uses the default connected browser. To use another profile, set `profile` in `config.yaml` to a selector from `optics chrome status`. [Start signed in with a browser profile](/docs/platforms/web#start-signed-in-with-a-browser-profile) has the details.
 
 ## Devices over Bluetooth
 
