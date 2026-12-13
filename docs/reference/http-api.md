@@ -235,7 +235,7 @@ $ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/recordings" \
 >   -d "{\"name\": \"chime.wav\", \"audio_base64\": \"$(base64 < chime.wav | tr -d '\n')\"}"
 ```
 
-- The name ends in `.wav`. The file is a 16-bit WAV file of at most 60 seconds and 12 MiB, else the server answers `400`. A session keeps at most 32 recordings. A recording with a name that the session has replaces the earlier one.
+- The name ends in `.wav`. The file is a 16-bit WAV file of at most 60 seconds and 7 MiB, else the server answers `400`. A session keeps at most 32 recordings. A recording with a name that the session has replaces the earlier one.
 - A second upload with the same name replaces the first. The server deletes the files when the session ends.
 
 #### Get the sound
