@@ -293,7 +293,7 @@ In `junit_output.xml`, each listening step holds the WAV file name and what the 
 
 ## Run audio tests from other tools
 
-- **`optics live`** has the audio keywords when the project's config.yaml has an audio source.
+- **`optics live`** has the audio keywords when the project's config.yaml has an audio source. A request in plain words reads the screen at each step, so it needs an elements source. On a device with sound only, type the keywords.
 - **Python and Robot Framework** have the audio keywords. Put `audio_sources` in the config of `Setup`. See [Write tests in Python](/docs/create/python).
 - **`optics serve`** has the audio keywords. A session takes `audio_sources` and the speech engines, and you can upload recordings and get the sound. See [Audio over HTTP](/docs/reference/http-api#audio-over-http).
 
