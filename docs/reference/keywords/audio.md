@@ -23,14 +23,16 @@ A step that listens judges the sound from a start time until the step ends. It d
 | Rule | The sound starts |
 |---|---|
 | The step has `last=N` | `N` seconds before the step starts. |
-| The last acting step of this test case is `Speak` to the same device | At the end of that speech. Thus the step does not hear your own prompt. |
-| The test case has an acting step | At the start of the last acting step. |
-| The test case has no acting step yet | At the start of the recording. |
+| The last acting step is `Speak` to the same device | At the end of that speech. Thus the step does not hear your own prompt. |
+| There is an acting step since this test case started | At the start of the last acting step. |
+| There is no acting step since this test case started | At the start of this test case, so a step does not judge the sound of an earlier test case. Outside a test case, such as in an HTTP or MCP session, it starts at the start of the recording. |
 
 Then the step goes on listening until its rule is met or its `timeout` ends.
 
-- **Acting steps** are the [app management](/docs/reference/keywords/app) and [action](/docs/reference/keywords/actions) keywords, `Invoke API`, and `Speak`, `Start Assistant`, `Dial`, `Answer Call`, `End Call` and `Send Tones`. `Sleep` and `Initialise Setup` do not act.
-- **Reading steps** do not move the start time. These are the keywords whose names start with `Get`, `Assert` or `Validate`, and `Is Element`. Two listening steps in a row judge the same sound.
+A test case starts where its setup started. Thus the first listening step of a test case can judge the sound that the per-test setup caused, and the first test case can also judge the sound that Suite Setup caused. A teardown starts at its own time.
+
+- **Acting steps** are the [app management](/docs/reference/keywords/app) and [action](/docs/reference/keywords/actions) keywords, `Invoke API`, `Speak`, `Start Assistant`, `Dial`, `Answer Call`, `End Call` and `Send Tones`. `Sleep`, `Initialise Setup`, `Wait For Download`, `Wait For Response` and `Get` keywords do not act.
+- **Reading steps** do not move the start time. These are the [verification](/docs/reference/keywords/verification) keywords, the listening audio keywords, and every keyword whose name starts with `Get`. Two listening steps in a row judge the same sound.
 - A step inside `Execute Module`, `Run Loop` or `Condition` is a step of its own and follows the same rules.
 - These do not move the start time: the next value of a `${name}` that Optics tries, a [popup rule](/docs/advanced/popups) and its module, a step of [AI self-heal](/docs/elements/self-heal), and the presses inside one keyword.
 - `Assert Silence` does not look back. It watches the sound from the start of its own step.
@@ -53,10 +55,10 @@ Put the check right after the step that makes the sound, or add `last=10` to lis
 
 Optics knows the difference between a device that plays nothing and sound that did not arrive:
 
-- **Silence.** The link to the device is up, and the device plays nothing. The step hears silence. `Assert Silence` can pass.
+- **Silence.** The link to the device is up, and the device plays nothing. The step hears silence. `Assert Silence` can pass. On the airhand board, the media link is up while the phone is connected for media audio, and the hands-free link carries sound during a call or an assistant session.
 - **A lost link.** The device is not connected to the audio source, the link dropped, or sound was lost on the way. Optics does not judge this time as silence or as sound.
 
-`Assert Silence` fails with [E0109](/docs/reference/errors#e01-driver-and-session) when the link drops while it watches. The other listening steps fail with E0109 when no link was up for the time that they listened. When the link was up for part of the time, they judge the sound that arrived.
+`Assert Silence` fails with [E0109](/docs/reference/errors#e01-driver-and-session) when the link drops while it watches. The other listening steps fail with E0109 when no link was up for the time that they listened. When the link was up for part of the time, they judge the sound that arrived, and a failure message gives the time with no link. If the session stops while a listening step waits, the step ends at once with [E0706](/docs/reference/errors#e07-test-cases-and-variables).
 
 ## Values
 
@@ -87,8 +89,10 @@ Ask,Speak,${question}
 
 Good to know:
 
-- A value that ends in `.wav` is a file. Optics finds a file name anywhere in the project folder, as it finds an image. A value that starts with `./` is a path from the project folder. The file must be a 16-bit WAV file.
+- A value that ends in `.wav` is a file. Optics finds a file name anywhere in the project folder, as it finds an image. A value that starts with `./` is a path from the project folder. The file must be a 16-bit WAV file at 4000 to 192000 Hz, and an empty file fails with E0403.
 - Other values are text. The first enabled engine in [`text_to_speech`](/docs/reference/config#text-to-speech) makes the speech before Optics plays it. Thus an assistant that waits for words gets no pause.
+- Over HTTP (`optics serve` or `optics mcp` over HTTP), text is at most 2000 characters and the speech that Optics makes from it is at most 60 seconds. More fails with E0403.
+- When `Speak` says text, it writes the words into the step's logs in `junit_output.xml` (`The test says: ...`).
 - Optics tries each source that can play. On the airhand board, the speech goes into the phone's headset microphone. The phone opens it only during a call, or after `Start Assistant`. The board waits up to 3 seconds for it, then Optics tries the next source. When no source can play, the step fails with [E0109](/docs/reference/errors#e01-driver-and-session) and gives the reason of each source. Optics does not say the text again.
 - Empty text fails with E0403. A file that is not in the project fails with E0501.
 
@@ -191,7 +195,7 @@ Menu,Assert Speech,press 1|press one,any,10,last=10
 Good to know:
 
 - Each phrase must be in what the device said, as words in sequence. The phrases can come in any order.
-- Optics ignores case and punctuation. It reads number words as digits, so `five hundred` and `500` are the same. `$5` is the same as `5 dollars`.
+- Optics ignores case and punctuation. It reads number words as digits, so `five hundred` and `500` are the same. Spoken decimals match written ones, so `three point one four` matches `3.14`. A time such as `10.43pm` separates `am` or `pm`, so it matches `pm`. `$5` is the same as `5 dollars`, and `Rs 500` is the same as `500 rupees`.
 - With `speech_match: near` (default), a word of four letters or more can have one letter more, less or different: `rupee` matches `rupees`. Numbers must be the same. Set `speech_match: exact` to compare each word exactly. See [speech_match](/docs/reference/config#speech-match).
 - When the timeout ends without the phrases, the step fails with [E0207](/docs/reference/errors#e02-elements). The message gives what the device said. E0207 is in the `E02` family, so Optics tries the next value of a `${name}`, on the same sound.
 - A step that passes returns what the device said. An HTTP or MCP caller gets it as the result.
@@ -215,9 +219,9 @@ Ask,Assert Speech Means,It refuses the request politely,40
 
 Good to know:
 
-- The step waits for the reply to end: speech, then 1.5 seconds with no speech. A reply that goes on at the timeout is judged as it is.
+- The step waits for the reply to end: speech, then 1.5 seconds with no speech. If the reply goes on at the timeout, Optics judges it as it is.
 - It uses the first enabled engine in [`llm_models`](/docs/reference/config#llm-models). With none, it fails with E0501.
-- The LLM gets the statement and the words that the device said. With [`speech_audio_to_llm: true`](/docs/reference/config#speech-audio-to-llm) and the `gemini` engine, it also gets the sound, so it can judge the voice, such as `The voice sounds calm`.
+- The LLM gets the statement and the words that the device said. With [`speech_audio_to_llm: true`](/docs/reference/config#speech-audio-to-llm), Optics picks the first enabled engine in `llm_models` that can hear (`gemini`). It gives the engine the sound along with the words, so it can judge the voice, such as `The voice sounds calm`.
 - When the statement is false, the step fails with E0207 and gives the reason of the LLM. When the LLM cannot judge the statement from what it got, the step fails with E0401. It does not guess.
 - No speech in the timeout fails with E0207.
 
@@ -242,7 +246,7 @@ Ask,Get Speech,20,last=30,store_as=reply
 
 Good to know:
 
-- The step waits for speech, then for 1.5 seconds with no speech. A reply that goes on at the timeout is returned as it is.
+- The step waits for speech, then for 1.5 seconds with no speech. If the reply goes on at the timeout, Optics returns it as it is.
 - Add [`store_as=name`](/docs/reference/keywords/#store-as) to keep the words. A later step reads them as `${name}`.
 - It fails with E0207 only when the device said nothing. It never fails on what the device said.
 
@@ -255,7 +259,7 @@ Fails unless the device plays a known sound, such as a chime, a ringtone or a ji
 | Parameter | Default | What it does |
 |---|---|---|
 | `sound` | Required | A WAV file of the project, from 0.2 to 30 seconds long. |
-| `threshold` | `0.6` | The lowest score, from 0 to 1, that counts as the same sound. |
+| `threshold` | `0.6` | The lowest score, from 0.01 to 1, that counts as the same sound. |
 | `timeout` | `15` | Seconds to go on listening. |
 | `last` | Empty | Listen to the last `N` seconds. |
 | `source` | Empty | The audio source that records. |
@@ -299,15 +303,15 @@ Pause,Assert Silence,2,10
 
 Good to know:
 
-- Silence is a level below -50 dBFS in each block of 100 ms. A quiet hum is silence. Speech and music are not.
+- On `airhand`, silence is a level at or below -50 dBFS in each block of 100 ms. On `host_sound`, Optics adjusts the threshold to 10 dB above the room's noise floor, and never below -50 dBFS. A quiet hum is silence. Speech and music are not.
 - It does not look back. It passes when the last `duration` seconds that it watched are silent.
 - When the timeout ends first, the step fails with E0207. The message says how long ago the last sound was.
 - When the link drops while it watches, it fails with E0109. Optics does not count lost sound as silence.
-- A `duration` that is longer than the `timeout` fails with E0403.
+- A `duration` below `0.2` seconds, longer than `timeout`, or longer than `audio_buffer_s` fails with E0403.
 
 ## Results {#results}
 
-Each listening step saves the sound that it judged as a WAV file in the output folder, such as `2026-12-09_14-02-05-123456-assert_speech.wav`. The log gives what the device said, or the score. Turn this off with [`save_captures: false`](/docs/reference/config#save-captures).
+Each listening step saves the sound that it judged as a mono 16-bit WAV file in the output folder (`execution_output/` by default) beside `junit_output.xml`. One example is `2026-12-09_14-02-05-123456-assert_speech.wav`. In `junit_output.xml`, each listening step holds the WAV file name and what the device said (or the score of `Assert Sound`). `Speak` holds the words that the test said (`The test says: ...`). Turn off the WAV files with [`save_captures: false`](/docs/reference/config#save-captures).
 
 ## Where audio keywords work
 

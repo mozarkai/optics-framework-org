@@ -243,6 +243,8 @@ With `E0305`, Optics saves the frame as `camera_blind_<time>.jpg`. `Press Elemen
 | `launch` | The default of the platform | The methods that `Launch App` tries, in sequence. See [Open apps](#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
 | `media_volume` | `full` | Unreleased. Android only. When the `airhand` audio source starts to record, the driver sets the media volume to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| `assistant_phrase` | `"Open {app}"` | Unreleased. On an iPhone (`ios`) and an Android phone (`android`). The phrase that the `assistant` launch method speaks to open an app. It must hold `{app}`. |
+| `assistant_names` | `{}` | Unreleased. On an iPhone (`ios`) and an Android phone (`android`). Maps an app name to the spoken name that the `assistant` launch method says, such as `{"Calc": "Calculator"}`. |
 
 ### Open apps
 
@@ -256,6 +258,7 @@ With `E0305`, Optics saves the frame as `camera_blind_<time>.jpg`. `Press Elemen
 | `search_key` | The Search media key, the name, Enter | None |
 | `home_icon` | Home, then a tap on the icon above the name of the app. It needs a camera and finds only apps on the first home screen. Use it for launchers that have no app drawer, or that give Meta to the assistant. | Second on `ios` and `android` |
 | `drawer_list` | Home, Meta, then Optics scrolls the app list until it shows the name, at most 15 times, and taps the icon above the name. It needs a camera. Use it for launchers that have no search box. | Last on `android` |
+| `assistant` | Unreleased. Starts the voice assistant (`Start Assistant`) and speaks `Open <app>` (or `assistant_phrase`) through the `airhand` audio source. Works on both an iPhone (`ios`) and an Android phone (`android`), with or without a camera. With a camera, Optics checks that the screen changes. | Last on `ios` and `android` when `airhand` is enabled under `audio_sources` |
 
 ```yaml title="config.yaml"
 capabilities:
@@ -266,7 +269,7 @@ capabilities:
 
 With a camera and an OCR engine, Optics checks each method. After it types the name, the screen must show the name two times: in the search box and as a result. After Enter, both must be gone from where they were. The match ignores case and spaces, joins words that OCR reads apart on one line, and accepts a result label that the launcher cut off with an ellipsis. If a method fails, Optics presses Home and tries the next method. When all methods fail, `Launch App` stops with `E0405`. When a method other than the first opens the app, Optics tries that method first at the next `Launch App` of the session. The log gives the `launch` value that tries that method first in every run.
 
-Without a camera, Optics uses the first method that needs no camera and does not check the result. When the camera reads no text after Enter, Optics does not check the result either, and the log says so. On `linux`, there is no default method. Without `launch: [search_key]`, `Launch App` fails with `E0105`.
+Without a camera, Optics uses the first method that needs no camera and does not check the result. When the camera reads no text after Enter, Optics does not check the result either, and the log says so. Setting `launch: [assistant]` needs `airhand` enabled under `audio_sources` (without it, `Launch App` fails with `E0501`), and works without a camera. On `linux`, there is no default method. Without `launch: [search_key]`, `Launch App` fails with `E0105`.
 
 On iOS, do not press `home` just before `Launch App`. Home a few seconds after Spotlight opened an app shows Spotlight again.
 
@@ -329,7 +332,7 @@ A frame server receives the line `screenshot`. It replies with the size of the p
 | XPath, CSS and UI-tree text | There is no UI tree. Use visible text or images. |
 | [Error detection](/docs/run/error-detection) | It needs a page source. Add `Assert Presence` checks for the error messages that you know. |
 | Start Assistant, Dial, Answer Call, End Call, Send Tones | Unreleased. Headset commands through the board. The phone must be connected to **airhand audio**. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
-| Speak, Assert Speech, Get Speech, Assert Sound, Assert Silence | Unreleased. With the `airhand` audio source. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| Speak, Assert Speech, Assert Speech Means, Get Speech, Assert Sound, Assert Silence | Unreleased. With the `airhand` audio source. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 
 On the iOS home screen, tap the icon of an app, not its name. Use an image of the icon, give `Press Element` on the name an `offset_y` up to the icon, or use `Launch App`.
 
@@ -380,7 +383,7 @@ Know these limits:
 
 ## Hear and speak to the device
 
-Unreleased: not in a release yet. The airhand board can also carry the sound of the phone. With the `airhand` audio source, a test checks what the phone says and plays, speaks to its voice assistant, and controls a call with no tap on the screen. Use a board with an original ESP32 module and airhand firmware 0.2.2 or later. On the phone, select **airhand audio** in the Bluetooth settings too.
+Unreleased: not in a release yet. The airhand board can also carry the sound of the phone. With the `airhand` audio source, a test checks what the phone says and plays, speaks to its voice assistant, and controls a call with no tap on the screen. Use a board with an original ESP32 module and airhand firmware 0.2.2 or later. On the phone, select **airhand audio** in the Bluetooth settings and turn on media audio and calls for it.
 
 ```yaml title="config.yaml"
 audio_sources:
@@ -394,11 +397,13 @@ Ask The Time,Speak,What time is it?
 Ask The Time,Assert Speech,the time is|it's,any,15
 ```
 
+With `airhand` enabled, `Launch App` can also open an app through the voice assistant (`launch: [assistant]`) on both an iPhone (`ios`) and an Android phone (`android`).
+
 [Hear and speak to a device](/docs/guides/audio) gives the setup, the rule for which sound a step judges, and examples for media sound and calls.
 
 ## Use it in optics live, serve and MCP
 
-`optics live`, `optics serve` and `optics mcp` work with the `ble` driver. `optics live` needs an enabled element source, so use it with a camera. A session with a camera and no other element source gets the screen rows from OCR. Each row is a text that OCR reads, so `observe`, `check` and the plain-English mode of `optics live` can see the screen. OCR cannot tell a button from a label, and it can read a line differently in a new frame.
+`optics live`, `optics serve` and `optics mcp` work with the `ble` driver. `optics live` needs an enabled element source (or an enabled audio source, unreleased), so use it with a camera or with `airhand`. A session with a camera and no other element source gets the screen rows from OCR. Each row is a text that OCR reads, so `observe`, `check` and the plain-English mode of `optics live` can see the screen. OCR cannot tell a button from a label, and it can read a line differently in a new frame.
 
 For `optics serve` and `optics mcp`, start a session with `driver: ble` and the `platform` and `frame` capabilities. A remote session names the dongle by `serial`, never by `port`. It uses only the camera that the server sets in `WEBCAM_SCREENSHOT_URL`, and a `url` on `camera_screenshot` is refused. See [MCP server](/docs/reference/mcp).
 
@@ -444,8 +449,8 @@ Optics refuses a config that has a v1 setting, and `optics doctor` names the set
 ## If it is not working
 
 - **"No airhand dongle is plugged in" (`E0106`).** Plug in the dongle, then run `optics doctor` again.
-- **"no device connected".** On the device, select **airhand** in the Bluetooth settings.
-- **"connected, but the link is not encrypted".** On the device, forget **airhand** and pair again.
+- **"no device connected", or the device does not connect.** On the device, open the Bluetooth settings and select **airhand HID**. If it does not connect, forget the airhand rows there and run `airhand pair`.
+- **"connected, but the link is not encrypted".** On the device, forget **airhand HID** in the Bluetooth settings and pair again.
 - **"set serial (the dongle's USB serial number) or port, not both".** Remove one of the two from config.yaml.
 - **"launch methods drawer_search need a key or an app_search that platform ios does not have".** Remove the method from `launch`, or use a method of the platform.
 - **"find_screen: pointer needs a driver that shows a pointer" (`E0501`).** On Android, the dongle has no pointer. Use `brightness`, `frame` or `deskew_corners`.

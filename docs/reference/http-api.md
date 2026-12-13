@@ -223,6 +223,7 @@ $ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/action" \
 - The server permits the `airhand` source, because it hears only the device under test. It opens only a board whose USB serial the server lists in `OPTICS_BLE_SERIALS`.
 - The server refuses `host_sound` with E0501, because it would record the room of the server.
 - An item of `speech_to_text` and `text_to_speech` is an engine name, or a name with settings: `{"faster_whisper": {"capabilities": {"model": "small", "language": "hi"}}}`. A caller sets `model` and `language` of `faster_whisper` and `speech_server`, `voice` of `system_voice`, and `voice` and `language` of `kokoro`. The server sets the rest, and refuses a `url` or another setting with E0501. `speech_server` reads its address from `OPTICS_SPEECH_SERVER_URL` on the server. A caller selects the `faster_whisper` models `tiny`, `base` and `small`. To allow more, set `OPTICS_REMOTE_WHISPER_MODELS` on the server, such as `tiny base small medium`.
+- `Speak` takes at most 2000 characters of text, and the speech that Optics makes from it is at most 60 seconds. More fails with E0403.
 - The server saves no sound files. To get the sound, use `GET /v1/sessions/{id}/audio`.
 
 #### Upload a recording
@@ -235,8 +236,8 @@ $ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/recordings" \
 >   -d "{\"name\": \"chime.wav\", \"audio_base64\": \"$(base64 < chime.wav | tr -d '\n')\"}"
 ```
 
-- The name ends in `.wav`. The file is a 16-bit WAV file of at most 60 seconds and 7 MiB, else the server answers `400`. A session keeps at most 32 recordings. A recording with a name that the session has replaces the earlier one.
-- A second upload with the same name replaces the first. The server deletes the files when the session ends.
+- The name ends in `.wav`. The file is a 16-bit WAV file of at most 60 seconds and 7 MiB, else the server answers `400`. A session keeps at most 32 recordings.
+- A recording with a name that the session has replaces the first one. The server deletes the files when the session ends.
 
 #### Get the sound
 

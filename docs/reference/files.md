@@ -439,7 +439,7 @@ birch-tests/execution_output/
 | `interactable_elements.json` | `Get Interactive Elements`, `Get Screen Elements` | The latest list of elements on screen. |
 | `api_details.log`, `api_details.har` | `Invoke API` | Each request and response. |
 | `detected_errors_<session_id>.json` | Error definitions matched at the end of the run | The codes, matched text, descriptions and severities. |
-| `<time>-<keyword>.wav` | Unreleased. Each audio step that listens, with `save_captures: true` | The sound that the step judged, as mono 16-bit WAV. See [Audio keywords](/docs/reference/keywords/audio#results). |
+| `<time>-<keyword>.wav` | Unreleased. Each audio step that listens, with `save_captures: true` | The sound that the step judged, as a mono 16-bit WAV file beside `junit_output.xml`. Each audio step in `junit_output.xml` holds its WAV file name, what the device said (or the `Assert Sound` score), and for `Speak` the words that the test said. See [Audio keywords](/docs/reference/keywords/audio#results). |
 
 Screenshots are JPEG files named `<timestamp>-<name>.jpg`.
 

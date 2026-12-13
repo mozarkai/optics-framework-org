@@ -8,7 +8,7 @@ time: 20 min
 status: Unreleased
 ---
 
-Optics can hear a device and speak to it. A test can check that an app plays its chime, that a video stops, that a voice assistant gives the correct answer, or that a phone menu says the correct words. Nothing is installed on the device.
+Optics can hear a device and speak to it. A test can check that an app plays its chime, that a video stops, that a voice assistant gives the correct answer, or that a phone menu says the correct words. You install nothing on the device.
 
 | To | Use |
 |---|---|
@@ -34,7 +34,7 @@ Use `airhand` when Optics drives the phone over Bluetooth. Use `host_sound` with
 
 - **For `airhand`:** a board with an original ESP32 module, such as the ESP32-WROVER-E or the ESP32-WROOM-32E, and the [airhand](https://github.com/chinmayajha/airhand) firmware 0.2.2 or later. Audio uses Classic Bluetooth, which the ESP32-S3, C3 and C6 do not have.
 - **For `host_sound`:** a sound input, a sound output, or both, that your computer lists.
-- **To check speech:** a speech engine. `faster_whisper` runs on your computer. It downloads its model, about 150 MB, the first time that it runs.
+- **To check speech:** a speech engine. `faster_whisper` runs on your computer. It downloads its model, about 145 MB, the first time that it runs.
 - **To speak text:** a voice engine. `system_voice` uses the voice of macOS and needs nothing installed. On Linux and Windows, use `kokoro`. It runs on your computer and downloads its model, about 120 MB, the first time that it runs.
 
 ## Set up
@@ -52,7 +52,7 @@ The `audio` bundle installs `host_sound`, `faster_whisper` and `kokoro`. To inst
 
 ### Pair the audio of the board
 
-The board shows two names in the Bluetooth settings of the phone: **airhand HID** and **airhand audio**, each with a code of six characters. Select **airhand HID** for touch and keys, as in [Set up](/docs/platforms/production#set-up). Then select **airhand audio**. After that, the board connects the audio each time that the phone connects.
+The board shows two names in the Bluetooth settings of the phone: **airhand HID** and **airhand audio**, each with a code of six characters. Select **airhand HID** for touch and keys, as in [Set up](/docs/platforms/production#set-up). Then select **airhand audio**, and turn on media audio and calls for it. After that, the board connects the audio each time that the phone connects.
 
 While the phone is connected to **airhand audio**, it sends its sound to the board and not to its loudspeaker.
 
@@ -78,7 +78,7 @@ text_to_speech:
 
 A test of sound and speech needs no camera, so this file has no element source. Add a [camera](/docs/platforms/production#set-up) when the test also taps on the screen. [Audio](/docs/reference/config#audio) lists every setting.
 
-To start from a complete project, run `optics init my-voice-tests --template ble_assistant`, or `--template ble_voice_menu` for a call. `optics configure` also asks if the test hears and speaks to the device, and writes these settings.
+To start from a complete project, run `optics init my-voice-tests --template ble_assistant`, or `--template ble_voice_menu` for a call. `ble_assistant` asks what day it is today, which needs no internet on the phone. `optics configure` also asks if the test hears and speaks to the device, and writes these settings.
 
 ### Check the setup
 
@@ -156,6 +156,27 @@ Ask The Weather,Assert Speech Means,It gives a forecast for tomorrow,30
 
 It needs an engine in [`llm_models`](/docs/reference/config#llm-models). When the statement is false, the step fails with E0207 and gives the reason of the LLM. Use `Assert Speech` when you know the words: it needs no LLM and gives the same result each time.
 
+## Open an app with the voice assistant
+
+With `airhand` enabled under `audio_sources`, `Launch App` can open an app through the voice assistant. It works on an iPhone (`platform: ios`) and an Android phone (`platform: android`), with or without a camera:
+
+```yaml title="config.yaml"
+driver_sources:
+  - ble:
+      enabled: true
+      capabilities:
+        platform: ios   # or android
+        frame: {width: 1170, height: 2532}
+        launch: [assistant]
+        assistant_phrase: "Open {app}"
+        assistant_names:
+          Calc: Calculator
+audio_sources:
+  - airhand: {enabled: true}
+```
+
+Use `assistant_phrase` to change the spoken command, and `assistant_names` when you want Optics to say a different name for an app. See [Open apps](/docs/platforms/production#open-apps).
+
 ## Check a sound and silence
 
 The `airhand` source also records the media sound of the phone: music, video and the sounds of an app. This module starts a video, checks the words of its first scene, then pauses it and checks that the sound stops. It taps on the screen, so config.yaml needs a camera:
@@ -176,6 +197,20 @@ Notify,Assert Sound,sent.wav,0.6,10
 ```
 
 `Assert Sound` finds the same recording played again and gives a score from 0 to 1. Cut the file from a recording of the device. Each listening step saves the sound that it judged, which is a good start.
+
+:::tip[Check music or an app's sound]
+To check music or an app's sound without a camera, start playback with `Press Keycode` `playpause`. The `ble` driver sends it as a media key. Check the sound with `Assert Sound` and a WAV file cut from a recording of the same track. Then pause with `Press Keycode` `playpause` and check silence with `Assert Silence`. `Press Keycode` `previous` starts the track from its beginning, so each run hears the same part:
+
+```csv
+Track,Press Keycode,playpause
+Track,Press Keycode,previous
+Track,Assert Sound,track.wav,0.6,15
+Track,Press Keycode,playpause
+Track,Assert Silence,2,10
+```
+
+To make the WAV file, run `Get Speech` once while the track plays. Open the WAV file that `Get Speech` saved in `execution_output/`. Cut a 0.2 to 30 second part of the track as a 16-bit WAV file. Save that file in the project folder.
+:::
 
 ## Test a call with a voice menu
 
@@ -205,7 +240,7 @@ line,+15555550123
 account,12345678
 ```
 
-Each `Assert Speech` listens from the last acting step. Thus the first prompt is checked from `Dial`, and each answer from the `Send Tones` before it.
+Each `Assert Speech` listens from the last acting step. Thus Optics checks the first prompt from `Dial`, and each answer from the `Send Tones` before it.
 
 :::important
 A test records the real sound of a device. Call only numbers that you own, or that you have permission to call and record.
@@ -220,7 +255,7 @@ Order,Speak,Where is my order?
 Order,Get Speech,store_as=status
 ```
 
-A later step reads the words as `${status}`. `Get Speech` fails only when the device says nothing, so use it for a reply that changes each time. To check the words, use `Assert Speech`.
+A later step reads the words as `${status}`. `Get Speech` does not check what the device said. It fails with E0207 only when the device says nothing, so use it for a reply that changes each time. To check the words, use `Assert Speech`.
 
 ## Speak a recording
 
@@ -252,7 +287,9 @@ audio_sources:
 
 ## Read the results
 
-Each listening step saves the sound that it judged as a WAV file in the output folder, such as `2026-12-09_14-02-05-123456-assert_speech.wav`. The log gives what the device said, or the score of `Assert Sound`. Listen to the file when a step fails: it holds the sound from the start of the window to the end of the step.
+Each run writes `junit_output.xml` to `execution_output/` (or `execution_output_path`). Each listening step (`Assert Speech`, `Assert Speech Means`, `Get Speech`, `Assert Sound`, `Assert Silence`) saves the sound that it judged as a mono 16-bit WAV file beside `junit_output.xml`. One example is `2026-12-09_14-02-05-123456-assert_speech.wav`.
+
+In `junit_output.xml`, each listening step holds the WAV file name and what the device said (or the score of `Assert Sound`). `Speak` writes the words that the test said (`The test says: ...`) into its step in `junit_output.xml`. Listen to the saved WAV file when a step fails: it holds the sound from the start of the window to the end of the step.
 
 ## Run audio tests from other tools
 
@@ -267,11 +304,13 @@ An agent that uses the [MCP server](/docs/reference/mcp#hear-and-speak-to-the-de
 ## Tips
 
 - **Keep the phone connected to airhand audio.** A phone that is not connected plays from its loudspeaker, and Optics records no sound.
+- **Reconnect the board if the phone does not connect.** Open Bluetooth settings on the phone and select **airhand HID**. If it does not connect, forget the airhand rows there and run `airhand pair`.
+- **Give a phone time after a switch.** When a session names another paired phone in the `ble` capability `host`, the board switches to it. Optics then waits for the sound links of that phone, for at most 60 seconds: a headset step waits for the hands-free link, and a session that records waits for the media link too. An iPhone can use most of that time.
 - **Let Optics set the media volume.** Android sends its media sound to the board at the media volume, so the `ble` driver sets it to full when the recording starts. To keep the volume of the phone, set the `ble` capability [`media_volume: null`](/docs/reference/config#ble-and-camera).
 - **Give a reply enough time.** An assistant can take a few seconds to answer. Set the `timeout` of `Assert Speech` to the longest time that the reply can take.
 - **Speak to apps that use a headset.** Calls, call apps and voice assistants listen to the headset microphone of the board. For other apps, use a loudspeaker with `host_sound`.
 - **Record a reference on the same link.** Call sound is at 8 or 16 kHz, so a chime with only high tones can score low there.
-- **Keep the sound on your computer.** `faster_whisper` and `system_voice` run on your computer. Only an engine that you point at a server, such as `speech_server`, sends sound out.
+- **Keep the sound on your computer.** `faster_whisper`, `system_voice` and `kokoro` run on your computer. Only an engine that you point at a server, such as `speech_server`, sends sound out.
 
 ## See also
 

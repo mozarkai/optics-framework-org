@@ -613,9 +613,11 @@ image_detection:
 | `serial` | None | The USB serial number of the dongle. Set it when more than one dongle is plugged in. |
 | `port` | None | A fixed serial port (`/dev/cu.usbmodem1101`, `COM5`) in place of `serial`. Set one of the two, not both. `optics serve` and `optics mcp` refuse it. |
 | `host` | None | The Bluetooth name or address of the paired device to drive. The dongle lets only that device connect. A device that the dongle cannot choose stops the run with `E0501`. See [`ble` driver](/docs/platforms/production#ble-driver). |
-| `launch` | The default of the platform | The methods that `Launch App` tries, in sequence: `launcher_key`, `drawer_search`, `drawer_tap`, `search_key`, `home_icon`, `drawer_list`. See [Open apps](/docs/platforms/production#open-apps). |
+| `launch` | The default of the platform | The methods that `Launch App` tries, in sequence: `launcher_key`, `drawer_search`, `drawer_tap`, `search_key`, `home_icon`, `drawer_list`, `assistant` (`ios` and `android`, unreleased). See [Open apps](/docs/platforms/production#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
 | `media_volume` | `full` | Unreleased. Android only. When an `airhand` audio source starts to record, the driver sets the media volume of the phone to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. |
+| `assistant_phrase` | `"Open {app}"` | Unreleased. `ios` and `android`. The phrase that the `assistant` launch method speaks to open an app. It must hold `{app}`. |
+| `assistant_names` | `{}` | Unreleased. `ios` and `android`. Maps an app name to the spoken name that the `assistant` launch method says, such as `{"Calc": "Calculator"}`. |
 
 The driver refuses the settings of the driver before 1.11.5: `device_id`, `pixel_width`, `pixel_height`, `mickeys_width`, `mickeys_height`, `x_invert` and `y_invert`. See [Migrate from the v1 driver](/docs/platforms/production#migrate-from-the-v1-driver).
 
@@ -686,6 +688,7 @@ Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot
 | `driver_sources` | Required | The driver of this device. One must be enabled. |
 | `elements_sources` | The top-level list | Element sources for this device. |
 | `text_detection`, `image_detection`, `llm_models`, `permissions` | The top-level value | The same keys as at the top level, for this device only. |
+| `audio_sources`, `speech_to_text`, `text_to_speech` | The top-level value | Unreleased. The audio sources and speech engines for this device only. |
 | `popup_rules` | None | Rules for this device. They come before the top-level rules, and replace a top-level rule of the same name. |
 | `values` | None | Text values that this device reads as `${name}`. Write numbers in quotes. |
 | `lease` | None | Lease the devices of this entry from a provider. See [Lease devices from BrowserStack](/docs/run/devices#lease-devices-from-browserstack). |
@@ -768,7 +771,7 @@ Optics uses the first enabled entry. With no entry, it uses `system_voice` on ma
 speech_match: exact
 ```
 
-`near` (default) lets a word of four letters or more in `Assert Speech` have one letter more, less or different, so `rupee` matches `rupees`. Numbers must always be the same. `exact` compares each word exactly. In both, Optics ignores case and punctuation and reads number words as digits.
+`near` (default) lets a word of four letters or more in `Assert Speech` have one letter more, less or different, so `rupee` matches `rupees`. Numbers must always be the same. `exact` compares each word exactly. In both, Optics ignores case and punctuation and reads number words as digits. Spoken decimals match written ones (`three point one four` matches `3.14`), and a time such as `10.43pm` matches `pm`.
 
 ### speech_audio_to_llm
 

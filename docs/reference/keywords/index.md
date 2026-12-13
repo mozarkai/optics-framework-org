@@ -167,7 +167,7 @@ These keywords return a value:
 
 - Launch App, Get App Version and Get Driver Session Id
 - Get Text, Execute Script and Execute Main Script
-- Get Speech (unreleased), which returns the words that the device said
+- Get Speech and Assert Speech (unreleased), which return the words that the device said, and Assert Sound (unreleased), which returns the match score
 - Get Window Titles, Get Dialog Message and Wait For Download
 - Assert Presence, Assert Visibility and Validate Screen, which return `True` or `False`, and Assert Equality, which returns `True`
 - Capture Screenshot, Capture Pagesource, Get Interactive Elements and Get Screen Elements

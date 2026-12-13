@@ -228,7 +228,7 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 | `llm_provider` | `OPTICS_LLM_PROVIDER`, else `gemini` | The LLM engine for self-heal: `gemini`, `openai` or `anthropic`. |
 | `llm_model` | `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini | The model for self-heal. `openai` and `anthropic` need one. |
 | `strict_element_match` | false | Accepts only exact text matches. |
-| `devices` | `{}` | Unreleased: on `main`. One session for each entry, such as `{"ava": {...}, "ben": {...}}`. An entry can set `driver`, `app`, `url`, `elements_sources` and `values`, which replace those of the call, and `capabilities`, which add to the call's. The reply gives the `session_id` of each device. Pass it on every call. A value that `store_as` keeps on one device is `${name}` on each of them. See [Use the block from code and tools](/docs/create/devices#use-the-block-from-code-and-tools). |
+| `devices` | `{}` | Unreleased: on `main`. One session for each entry, such as `{"ava": {...}, "ben": {...}}`. An entry can set `driver`, `app`, `url`, `elements_sources`, `audio_sources`, `speech_to_text`, `text_to_speech` and `values`, which replace those of the call, and `capabilities`, which add to the call's. The reply gives the `session_id` of each device. Pass it on every call. A value that `store_as` keeps on one device is `${name}` on each of them. See [Use the block from code and tools](/docs/create/devices#use-the-block-from-code-and-tools). |
 | `audio_sources` | `[]` | Unreleased. To hear and speak to the device: `["airhand"]` for the board of the `ble` driver, or a config.yaml entry such as `host_sound` with its capabilities. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 | `speech_to_text` | `faster_whisper` | Unreleased. The speech engine, as in [config.yaml](/docs/reference/config#speech-to-text). For another language: `[{"faster_whisper": {"capabilities": {"language": "hi"}}}]`. |
 | `text_to_speech` | `system_voice` on macOS, `kokoro` elsewhere | Unreleased. The voice engine, as in [config.yaml](/docs/reference/config#text-to-speech). |
@@ -367,9 +367,9 @@ run_keyword(keyword="get_speech", params={"timeout": "20"})
 - `observe` starts with a line on the sound since the last action, such as `heard since the last action: 4.2 s of sound, and get_speech gives the words in it`. When the sound link dropped, the line also says for how long.
 - A listening step that does not hear its phrases fails as `not_heard` with E0207, and gives what the device said. A step with no sound link fails as `no_sound` with E0109. Silence is never reported for a lost link.
 - What the device says is data, as the text on the screen is.
-- `speak`, `send_tones` and `dial` take a `${name}` value, as `type_text` does. A value is secret only when it is marked `@:`.
+- `speak`, `send_tones`, `dial`, `assert_sound`, `assert_speech` and `assert_speech_means` take a `${name}` value, as `type_text` does. A value is secret only when you mark it `@:` or register its name as secret.
 - The steps of the session record the audio steps, so the [steps resource](#the-steps-resource) gives a suite that replays them.
-- A `stdio` server permits `host_sound`. An `http` server refuses it with `E0501`, because it would record the room of the server.
+- A `stdio` server permits `host_sound`. An `http` server refuses it with `E0501`, because it would record the room of the server. Over `http`, `Speak` takes at most 2000 characters of text and makes at most 60 seconds of speech. More fails with `E0403`.
 
 ### Sign in with a browser profile
 
