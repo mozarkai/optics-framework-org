@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio keywords · Optics Framework docs</title>
+  <meta name="description" content="Learn how to speak to a device, start a call or its voice assistant, and check the speech, the sounds and the silence that it gives back.">
+  <meta name="ai-summary" content="Learn how to speak to a device, start a call or its voice assistant, and check the speech, the sounds and the silence that it gives back.">
+  <link rel="canonical" href="https://optics-framework.org/docs/reference/keywords/audio">
+  <link rel="alternate" type="text/markdown" href="audio.md" title="This page as Markdown">
+  <meta property="og:title" content="Audio keywords · Optics Framework docs">
+  <meta property="og:description" content="Learn how to speak to a device, start a call or its voice assistant, and check the speech, the sounds and the silence that it gives back.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../../../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../../../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../../styles.css?v=b079e71ae1">
+  <link rel="stylesheet" href="../../../docs.css?v=0239e8697c">
+  <link rel="stylesheet" href="../../../scenes.css?v=dfaca74b88">
+</head>
+<body class="docs " data-docs-root="../../../docs/"><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav docs-nav">
+    <div class="docs-bar">
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="../../../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <a class="docs-label" href="../../../docs/">Docs</a>
+      <button class="search-open" type="button" aria-haspopup="dialog" aria-label="Search the docs">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <span class="search-ph">Search the docs</span>
+        <kbd class="search-kbd">/</kbd>
+      </button>
+      <div class="nav-actions">
+        <a class="nav-text" href="https://github.com/mozarkai/optics-framework">GitHub</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="dtabs" aria-label="Documentation sections"><a class="dtab" href="../../../docs/get-started/">Get started</a><a class="dtab" href="../../../docs/create/">Create tests</a><a class="dtab" href="../../../docs/elements/">Find elements</a><a class="dtab" href="../../../docs/run/">Run and report</a><a class="dtab" href="../../../docs/platforms/">Platforms</a><a class="dtab" href="../../../docs/advanced/">Advanced</a><a class="dtab" href="../../../docs/guides/">Guides</a><a class="dtab on" href="../../../docs/reference/" aria-current="true">Reference</a><a class="dtab" href="../../../docs/contribute/">Contribute</a><a class="dtab" href="../../../docs/help/">Help</a></nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation">
+      <div class="sidebar-inner"><div class="side-section" data-section="get-started"><p class="side-title">Get started</p><ul><li><a href="../../../docs/get-started/">Overview</a></li><li><a href="../../../docs/get-started/quickstart">Quickstart</a></li><li><a href="../../../docs/get-started/install">Install</a></li><li><a href="../../../docs/get-started/examples">Examples</a></li></ul><p class="side-group">Learn the basics</p><ul><li><a href="../../../docs/get-started/first-test">Write your first test</a></li><li><a href="../../../docs/get-started/concepts">Core concepts</a></li><li><a href="../../../docs/get-started/next-steps">Next steps</a></li></ul></div><div class="side-section" data-section="create"><p class="side-title">Create tests</p><ul><li><a href="../../../docs/create/">Overview</a></li></ul><p class="side-group">No code</p><ul><li><a href="../../../docs/create/write">Write it</a></li><li><a href="../../../docs/create/record">Record it</a></li><li><a href="../../../docs/create/builder">Builder<span class="side-status">Unreleased</span></a></li><li><a href="../../../docs/create/describe">Describe it</a></li></ul><p class="side-group">With an AI agent</p><ul><li><a href="../../../docs/create/agent">Delegate it</a></li></ul><p class="side-group">In code</p><ul><li><a href="../../../docs/create/python">Python</a></li><li><a href="../../../docs/create/robot">Robot Framework</a></li></ul><p class="side-group">Organise a suite</p><ul><li><a href="../../../docs/create/organise">Organise a suite</a></li><li><a href="../../../docs/create/yaml">YAML format</a></li><li><a href="../../../docs/create/devices">Several devices<span class="side-status">Unreleased</span></a></li></ul></div><div class="side-section" data-section="elements"><p class="side-title">Find elements</p><ul><li><a href="../../../docs/elements/">Overview</a></li><li><a href="../../../docs/elements/define">Define elements</a></li></ul><p class="side-group">When the UI tree is not enough</p><ul><li><a href="../../../docs/elements/text-and-images">Text and images</a></li><li><a href="../../../docs/elements/area-of-interest">Area of interest</a></li><li><a href="../../../docs/elements/self-heal">AI self-heal</a></li></ul></div><div class="side-section" data-section="run"><p class="side-title">Run and report</p><ul><li><a href="../../../docs/run/">Overview</a></li><li><a href="../../../docs/run/results">Results</a></li><li><a href="../../../docs/run/error-detection">Error detection</a></li></ul><p class="side-group">Run every day</p><ul><li><a href="../../../docs/run/ci">Run tests in CI</a></li><li><a href="../../../docs/run/checklist">Readiness checklist</a></li></ul><p class="side-group">Many devices</p><ul><li><a href="../../../docs/run/devices">Many devices<span class="side-status">Unreleased</span></a></li><li><a href="../../../docs/run/flaky">Flaky tests<span class="side-status">Unreleased</span></a></li></ul></div><div class="side-section" data-section="platforms"><p class="side-title">Platforms</p><ul><li><a href="../../../docs/platforms/">Overview</a></li></ul><p class="side-group">Targets</p><ul><li><a href="../../../docs/platforms/android">Android</a></li><li><a href="../../../docs/platforms/ios">iOS</a></li><li><a href="../../../docs/platforms/web">Web</a></li><li><a href="../../../docs/platforms/mobile-web">Mobile web</a></li><li><a href="../../../docs/platforms/tv">TV</a></li><li><a href="../../../docs/platforms/desktop">Desktop</a></li><li><a href="../../../docs/platforms/electron">Electron</a></li><li><a href="../../../docs/platforms/mainframe">Mainframe<span class="side-status">Unreleased</span></a></li><li><a href="../../../docs/platforms/production">Production devices</a></li></ul></div><div class="side-section" data-section="advanced"><p class="side-title">Advanced</p><ul><li><a href="../../../docs/advanced/">Overview</a></li></ul><p class="side-group">Logic and data</p><ul><li><a href="../../../docs/advanced/variables">Variables</a></li><li><a href="../../../docs/advanced/data-driven">Data-driven tests</a></li><li><a href="../../../docs/advanced/conditions">Conditions and loops</a></li><li><a href="../../../docs/advanced/popups">Popups</a></li><li><a href="../../../docs/advanced/api-calls">Call APIs</a></li></ul><p class="side-group">Integrate</p><ul><li><a href="../../../docs/advanced/http-api">HTTP API</a></li><li><a href="../../../docs/advanced/generate">Generate code</a></li></ul></div><div class="side-section" data-section="guides"><p class="side-title">Guides</p><ul><li><a href="../../../docs/guides/">Overview</a></li></ul><p class="side-group">Task guides</p><ul><li><a href="../../../docs/guides/smart-tv-apps">Smart TV apps</a></li><li><a href="../../../docs/guides/desktop-apps">Desktop apps</a></li><li><a href="../../../docs/guides/protected-apps">Apps that block screenshots</a></li><li><a href="../../../docs/guides/audio">Hear and speak<span class="side-status">Unreleased</span></a></li><li><a href="../../../docs/guides/ai-agent-phone">AI agent on a phone</a></li></ul><p class="side-group">Compare</p><ul><li><a href="../../../docs/guides/appium-alternatives">Appium alternatives</a></li><li><a href="../../../docs/guides/best-open-source-mobile-test-frameworks">Best open-source frameworks</a></li><li><a href="../../../docs/guides/optics-vs-maestro">Optics vs Maestro</a></li><li><a href="../../../docs/guides/optics-and-appium">Optics and Appium</a></li></ul></div><div class="side-section open" data-section="reference"><p class="side-title">Reference</p><ul><li><a href="../../../docs/reference/">Reference</a></li></ul><p class="side-group">Keywords</p><ul><li><a href="../../../docs/reference/keywords/">Keywords</a></li><li><a href="../../../docs/reference/keywords/app">App management</a></li><li><a href="../../../docs/reference/keywords/actions">Actions</a></li><li><a href="../../../docs/reference/keywords/verification">Verification</a></li><li><a href="../../../docs/reference/keywords/audio" aria-current="page">Audio<span class="side-status">Unreleased</span></a></li><li><a href="../../../docs/reference/keywords/flow">Flow control</a></li></ul><p class="side-group">Tools and files</p><ul><li><a href="../../../docs/reference/cli">CLI</a></li><li><a href="../../../docs/reference/config">config.yaml</a></li><li><a href="../../../docs/reference/files">Project files</a></li><li><a href="../../../docs/reference/engines">Engines and extras</a></li><li><a href="../../../docs/reference/mcp">MCP server reference</a></li><li><a href="../../../docs/reference/http-api">HTTP API reference</a></li><li><a href="../../../docs/reference/errors">Error codes</a></li></ul></div><div class="side-section" data-section="contribute"><p class="side-title">Contribute</p><ul><li><a href="../../../docs/contribute/">Overview</a></li><li><a href="../../../docs/contribute/setup">Development setup</a></li></ul><p class="side-group">How Optics is built</p><ul><li><a href="../../../docs/contribute/architecture">Architecture</a></li><li><a href="../../../docs/contribute/components">Components</a></li><li><a href="../../../docs/contribute/engines">Engines</a></li><li><a href="../../../docs/contribute/strategies">Strategies</a></li><li><a href="../../../docs/contribute/execution">Execution</a></li><li><a href="../../../docs/contribute/events">Event system</a></li><li><a href="../../../docs/contribute/errors">Error handling</a></li><li><a href="../../../docs/contribute/logging">Logging</a></li></ul><p class="side-group">Entry points</p><ul><li><a href="../../../docs/contribute/cli-layer">CLI layer</a></li><li><a href="../../../docs/contribute/api-layer">REST API layer</a></li><li><a href="../../../docs/contribute/library-layer">Python library layer</a></li></ul><p class="side-group">Change Optics</p><ul><li><a href="../../../docs/contribute/extending">Extend Optics</a></li><li><a href="../../../docs/contribute/decisions">Decisions</a></li><li><a href="../../../docs/contribute/roadmap">Help wanted</a></li></ul></div><div class="side-section" data-section="help"><p class="side-title">Help</p><ul><li><a href="../../../docs/help/">Overview</a></li><li><a href="../../../docs/help/troubleshooting">Troubleshooting</a></li><li><a href="../../../docs/help/faq">FAQ</a></li><li><a href="../../../docs/help/glossary">Glossary</a></li></ul></div></div>
+    </aside>
+    <div class="scrim" hidden></div>
+
+    <main id="main" class="doc">
+      <article class="doc-article">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../docs/">Docs</a><span class="sep" aria-hidden="true">/</span><a href="../../../docs/reference/">Reference</a><span class="sep" aria-hidden="true">/</span><span>Keywords</span></nav>
+        <header class="doc-head">
+          <h1>Audio keywords</h1>
+          <p class="doc-summary">Learn how to speak to a device, start a call or its voice assistant, and check the speech, the sounds and the silence that it gives back.</p>
+          <div class="doc-meta">
+            <span class="doc-status">Unreleased</span>
+            <div class="page-actions">
+              <button class="page-copy" type="button" data-md="audio.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+                <span>Copy page</span>
+              </button>
+              <a class="page-md" href="audio.md">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 15V9l2.5 3L12 9v6M15.5 9v6m0 0L13.5 13m2 2 2-2"/></svg>
+                <span>View as Markdown</span>
+              </a>
+            </div>
+          </div>
+        </header>
+        <div class="prose">
+<p>Audio keywords hear the device and speak to it. They need an audio source in config.yaml, such as the airhand board or a sound card of your computer. <a href="../../../docs/guides/audio">Hear and speak to a device</a> shows the setup.</p>
+<figure class="code doc-code has-title" data-lang="csv"><figcaption><span>modules/modules.csv</span></figcaption><button class="copy" type="button" aria-label="Copy code" data-copy="module_name,module_step,param_1,param_2,param_3
+Ask The Time,Start Assistant
+Ask The Time,Speak,What time is it?
+Ask The Time,Assert Speech,the time is|it's,any,15">Copy</button><pre><code><span class="c-dim">module_name,module_step,param_1,param_2,param_3</span>
+<span class="c-mod">Ask The Time</span><span class="c-dim">,</span><b>Start Assistant</b>
+<span class="c-mod">Ask The Time</span><span class="c-dim">,</span><b>Speak</b><span class="c-dim">,</span>What time is it?
+<span class="c-mod">Ask The Time</span><span class="c-dim">,</span><b>Assert Speech</b><span class="c-dim">,</span>the time is|it's<span class="c-dim">,</span>any<span class="c-dim">,</span>15</code></pre></figure>
+<p>See <a href="../../../docs/reference/keywords/">Keywords</a> for the rules all keywords share.</p>
+<h2 id="which-sound-a-step-judges">Which sound a step judges<a class="anchor" href="#which-sound-a-step-judges" aria-label="Link to this section">#</a></h2>
+<p>A step that listens judges the sound from a start time until the step ends. It does not judge all the sound of the session. Optics finds the start time with the first rule that applies:</p>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>The sound starts</th></tr></thead><tbody><tr><td>The step has <code class="ic">last=N</code></td><td><code class="ic">N</code> seconds before the step starts.</td></tr><tr><td>The last acting step of this test case is <code class="ic">Speak</code> to the same device</td><td>At the end of that speech. Thus the step does not hear your own prompt.</td></tr><tr><td>The test case has an acting step</td><td>At the start of the last acting step.</td></tr><tr><td>The test case has no acting step yet</td><td>At the start of the recording.</td></tr></tbody></table></div>
+<p>Then the step goes on listening until its rule is met or its <code class="ic">timeout</code> ends.</p>
+<ul><li><strong>Acting steps</strong> are the <a href="../../../docs/reference/keywords/app">app management</a> and <a href="../../../docs/reference/keywords/actions">action</a> keywords, <code class="ic">Invoke API</code>, and <code class="ic">Speak</code>, <code class="ic">Start Assistant</code>, <code class="ic">Dial</code>, <code class="ic">Answer Call</code>, <code class="ic">End Call</code> and <code class="ic">Send Tones</code>. <code class="ic">Sleep</code> and <code class="ic">Initialise Setup</code> do not act.</li><li><strong>Reading steps</strong> do not move the start time. These are the keywords whose names start with <code class="ic">Get</code>, <code class="ic">Assert</code> or <code class="ic">Validate</code>, and <code class="ic">Is Element</code>. Two listening steps in a row judge the same sound.</li><li>A step inside <code class="ic">Execute Module</code>, <code class="ic">Run Loop</code> or <code class="ic">Condition</code> is a step of its own and follows the same rules.</li><li>These do not move the start time: the next value of a <code class="ic">${name}</code> that Optics tries, a <a href="../../../docs/advanced/popups">popup rule</a> and its module, a step of <a href="../../../docs/elements/self-heal">AI self-heal</a>, and the presses inside one keyword.</li><li><code class="ic">Assert Silence</code> does not look back. It watches the sound from the start of its own step.</li></ul>
+<p>Optics keeps the last <code class="ic">audio_buffer_s</code> seconds of sound, 120 by default. A start time that is older than the buffer starts at the oldest sound that Optics keeps.</p>
+<aside class="callout callout-mistake"><p class="callout-title">Common mistake</p><p>An acting step between the sound and the check moves the start time. In this module, <code class="ic">Press Element</code> comes after the chime, so <code class="ic">Assert Sound</code> does not hear the chime:</p>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Pay,Press Element,Pay now
+Pay,Press Element,Done
+Pay,Assert Sound,paid.wav">Copy</button><pre><code><span class="c-dim">Pay,Press Element,Pay now</span>
+<span class="c-mod">Pay</span><span class="c-dim">,</span><b>Press Element</b><span class="c-dim">,</span>Done
+<span class="c-mod">Pay</span><span class="c-dim">,</span><b>Assert Sound</b><span class="c-dim">,</span>paid.wav</code></pre></figure>
+<p>Put the check right after the step that makes the sound, or add <code class="ic">last=10</code> to listen to the last 10 seconds.</p></aside>
+<h2 id="silence-and-a-lost-link">Silence and a lost link<a class="anchor" href="#silence-and-a-lost-link" aria-label="Link to this section">#</a></h2>
+<p>Optics knows the difference between a device that plays nothing and sound that did not arrive:</p>
+<ul><li><strong>Silence.</strong> The link to the device is up, and the device plays nothing. The step hears silence. <code class="ic">Assert Silence</code> can pass.</li><li><strong>A lost link.</strong> The device is not connected to the audio source, the link dropped, or sound was lost on the way. Optics does not judge this time as silence or as sound.</li></ul>
+<p><code class="ic">Assert Silence</code> fails with <a href="../../../docs/reference/errors#e01-driver-and-session">E0109</a> when the link drops while it watches. The other listening steps fail with E0109 when no link was up for the time that they listened. When the link was up for part of the time, they judge the sound that arrived.</p>
+<h2 id="values">Values<a class="anchor" href="#values" aria-label="Link to this section">#</a></h2>
+<p>Each value is text, as for every keyword. The number values of audio keywords, such as <code class="ic">timeout</code>, <code class="ic">last</code>, <code class="ic">threshold</code> and <code class="ic">duration</code>, take decimals: <code class="ic">last=2.5</code> is correct. Timeouts are in seconds, at most <code class="ic">3600</code>. A <code class="ic">last</code> that is more than <code class="ic">audio_buffer_s</code> fails with E0403, as does a value that is not a number.</p>
+<p>The listening keywords take <code class="ic">source</code>. Leave it empty. When you set it, it must be the name of the audio source that records the device, such as <code class="ic">airhand</code>. A device has one source that records: the first source in <code class="ic">audio_sources</code> that can record.</p>
+<h2 id="speak-and-control-the-device">Speak and control the device<a class="anchor" href="#speak-and-control-the-device" aria-label="Link to this section">#</a></h2>
+<h3 id="speak">Speak<a class="anchor" href="#speak" aria-label="Link to this section">#</a></h3>
+<p>Says words to the device, or plays a WAV file into it. The step ends when the speech ends.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">speech</code></td><td>Required</td><td>The text to say, or the name of a WAV file of the project.</td></tr><tr><td><code class="ic">source</code></td><td>Empty</td><td>The audio source to play through. Empty tries each source in <code class="ic">audio_sources</code> in turn.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Ask,Speak,What is my balance?
+Ask,Speak,greeting.wav
+Ask,Speak,${question}">Copy</button><pre><code><span class="c-mod">Ask</span><span class="c-dim">,</span><b>Speak</b><span class="c-dim">,</span>What is my balance?
+<span class="c-mod">Ask</span><span class="c-dim">,</span><b>Speak</b><span class="c-dim">,</span>greeting.wav
+<span class="c-mod">Ask</span><span class="c-dim">,</span><b>Speak</b><span class="c-dim">,</span><span class="c-var">${question}</span></code></pre></figure>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="- Speak &quot;What is my balance?&quot;">Copy</button><pre><code>- Speak <span class="c-lit">"What is my balance?"</span></code></pre></figure>
+<p>Good to know:</p>
+<ul><li>A value that ends in <code class="ic">.wav</code> is a file. Optics finds a file name anywhere in the project folder, as it finds an image. A value that starts with <code class="ic">./</code> is a path from the project folder. The file must be a 16-bit WAV file.</li><li>Other values are text. The first enabled engine in <a href="../../../docs/reference/config#text-to-speech"><code class="ic">text_to_speech</code></a> makes the speech before Optics plays it. Thus an assistant that waits for words gets no pause.</li><li>Optics tries each source that can play. On the airhand board, the speech goes into the phone's headset microphone. The phone opens it only during a call, or after <code class="ic">Start Assistant</code>. The board waits up to 3 seconds for it, then Optics tries the next source. When no source can play, the step fails with <a href="../../../docs/reference/errors#e01-driver-and-session">E0109</a> and gives the reason of each source. Optics does not say the text again.</li><li>Empty text fails with E0403. A file that is not in the project fails with E0501.</li></ul>
+<h3 id="start-assistant">Start Assistant<a class="anchor" href="#start-assistant" aria-label="Link to this section">#</a></h3>
+<p>Starts the voice assistant of the phone, as the button of a headset does. The step ends when the assistant listens.</p>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Ask,Start Assistant
+Ask,Speak,What time is it?">Copy</button><pre><code><span class="c-dim">Ask,Start Assistant</span>
+<span class="c-mod">Ask</span><span class="c-dim">,</span><b>Speak</b><span class="c-dim">,</span>What time is it?</code></pre></figure>
+<p>Good to know:</p>
+<ul><li>It works with the <code class="ic">ble</code> driver and the airhand board. Other drivers fail with E0105.</li><li>The step waits up to 5 seconds for the phone to open its headset microphone. If the phone does not open it, the step fails with E0405.</li><li>When the phone has no hands-free link to the board, the step fails with E0109.</li><li>On an iPhone, the assistant is Siri. With Siri off, iOS starts Voice Control.</li></ul>
+<h3 id="dial">Dial<a class="anchor" href="#dial" aria-label="Link to this section">#</a></h3>
+<p>Starts a call from the phone, as a headset does. No tap on the screen is necessary.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">number</code></td><td>Required</td><td>The number to call: digits, with <code class="ic">+</code>, <code class="ic">*</code> and <code class="ic">#</code>.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Call,Dial,+15555550123">Copy</button><pre><code><span class="c-mod">Call</span><span class="c-dim">,</span><b>Dial</b><span class="c-dim">,</span>+15555550123</code></pre></figure>
+<p>Good to know:</p>
+<ul><li>It works with the <code class="ic">ble</code> driver and the airhand board. Other drivers fail with E0105.</li><li>The step waits up to 5 seconds for the call to start. If it does not start, the step fails with E0405.</li><li>A number with other characters, such as spaces or dashes, fails with E0403.</li><li>Call only numbers that you own, or that you have permission to record.</li></ul>
+<h3 id="answer-call">Answer Call<a class="anchor" href="#answer-call" aria-label="Link to this section">#</a></h3>
+<p>Answers the call that rings on the phone.</p>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Incoming,Answer Call">Copy</button><pre><code><span class="c-dim">Incoming,Answer Call</span></code></pre></figure>
+<p>The step waits up to 5 seconds for the call to be active, else it fails with E0405. It works with the <code class="ic">ble</code> driver only.</p>
+<h3 id="end-call">End Call<a class="anchor" href="#end-call" aria-label="Link to this section">#</a></h3>
+<p>Ends the call. When a call rings, End Call refuses it.</p>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Hang Up,End Call">Copy</button><pre><code><span class="c-dim">Hang Up,End Call</span></code></pre></figure>
+<p>The step waits up to 5 seconds for the phone to have no call, else it fails with E0405. It works with the <code class="ic">ble</code> driver only.</p>
+<h3 id="send-tones">Send Tones<a class="anchor" href="#send-tones" aria-label="Link to this section">#</a></h3>
+<p>Presses keys of the keypad during a call, for a voice menu that takes tones.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">digits</code></td><td>Required</td><td>The keys to press: <code class="ic">0</code> to <code class="ic">9</code>, <code class="ic">*</code> and <code class="ic">#</code>.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Menu,Send Tones,2
+Menu,Send Tones,1234#">Copy</button><pre><code><span class="c-dim">Menu,Send Tones,2</span>
+<span class="c-mod">Menu</span><span class="c-dim">,</span><b>Send Tones</b><span class="c-dim">,</span>1234#</code></pre></figure>
+<p>Other characters fail with E0403. It works with the <code class="ic">ble</code> driver only.</p>
+<h2 id="check-speech">Check speech<a class="anchor" href="#check-speech" aria-label="Link to this section">#</a></h2>
+<p>The speech keywords turn the sound into words with the first enabled engine in <a href="../../../docs/reference/config#speech-to-text"><code class="ic">speech_to_text</code></a>.</p>
+<h3 id="assert-speech">Assert Speech<a class="anchor" href="#assert-speech" aria-label="Link to this section">#</a></h3>
+<p>Fails unless the device says the phrases. The step stops as soon as it hears them.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">phrases</code></td><td>Required</td><td>One phrase, or several separated by <code class="ic">|</code>.</td></tr><tr><td><code class="ic">rule</code></td><td><code class="ic">all</code></td><td><code class="ic">all</code> needs every phrase. <code class="ic">any</code> needs one of them.</td></tr><tr><td><code class="ic">timeout</code></td><td><code class="ic">15</code></td><td>Seconds to go on listening.</td></tr><tr><td><code class="ic">last</code></td><td>Empty</td><td>Listen to the last <code class="ic">N</code> seconds. See <a href="#which-sound-a-step-judges">Which sound a step judges</a>.</td></tr><tr><td><code class="ic">source</code></td><td>Empty</td><td>The audio source that records.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Balance,Assert Speech,your balance is
+Balance,Assert Speech,five hundred rupees|thank you,all,20
+Menu,Assert Speech,press 1|press one,any,10,last=10">Copy</button><pre><code><span class="c-dim">Balance,Assert Speech,your balance is</span>
+<span class="c-mod">Balance</span><span class="c-dim">,</span><b>Assert Speech</b><span class="c-dim">,</span>five hundred rupees|thank you<span class="c-dim">,</span>all<span class="c-dim">,</span>20
+<span class="c-mod">Menu</span><span class="c-dim">,</span><b>Assert Speech</b><span class="c-dim">,</span>press 1|press one<span class="c-dim">,</span>any<span class="c-dim">,</span>10<span class="c-dim">,</span>last=10</code></pre></figure>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="- Assert Speech &quot;your balance is&quot; all 20">Copy</button><pre><code>- Assert Speech <span class="c-lit">"your balance is"</span> all 20</code></pre></figure>
+<p>Good to know:</p>
+<ul><li>Each phrase must be in what the device said, as words in sequence. The phrases can come in any order.</li><li>Optics ignores case and punctuation. It reads number words as digits, so <code class="ic">five hundred</code> and <code class="ic">500</code> are the same. <code class="ic">$5</code> is the same as <code class="ic">5 dollars</code>.</li><li>With <code class="ic">speech_match: near</code> (default), a word of four letters or more can have one letter more, less or different: <code class="ic">rupee</code> matches <code class="ic">rupees</code>. Numbers must be the same. Set <code class="ic">speech_match: exact</code> to compare each word exactly. See <a href="../../../docs/reference/config#speech-match">speech_match</a>.</li><li>When the timeout ends without the phrases, the step fails with <a href="../../../docs/reference/errors#e02-elements">E0207</a>. The message gives what the device said. E0207 is in the <code class="ic">E02</code> family, so Optics tries the next value of a <code class="ic">${name}</code>, on the same sound.</li><li>A step that passes returns what the device said. An HTTP or MCP caller gets it as the result.</li><li>A phrase that ends in <code class="ic">.wav</code> fails with E0403. To find a sound, use <a href="#assert-sound">Assert Sound</a>.</li></ul>
+<h3 id="assert-speech-means">Assert Speech Means<a class="anchor" href="#assert-speech-means" aria-label="Link to this section">#</a></h3>
+<p>Fails unless an LLM judges that a statement is true of what the device said. Use it when the words can change, but the meaning must not.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">statement</code></td><td>Required</td><td>What must be true of the reply, for example <code class="ic">It gives a time in the afternoon</code>.</td></tr><tr><td><code class="ic">timeout</code></td><td><code class="ic">30</code></td><td>Seconds to wait for the device to speak and stop.</td></tr><tr><td><code class="ic">last</code></td><td>Empty</td><td>Listen to the last <code class="ic">N</code> seconds.</td></tr><tr><td><code class="ic">source</code></td><td>Empty</td><td>The audio source that records.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Ask,Assert Speech Means,It gives a time in the afternoon
+Ask,Assert Speech Means,It refuses the request politely,40">Copy</button><pre><code><span class="c-dim">Ask,Assert Speech Means,It gives a time in the afternoon</span>
+<span class="c-mod">Ask</span><span class="c-dim">,</span><b>Assert Speech Means</b><span class="c-dim">,</span>It refuses the request politely<span class="c-dim">,</span>40</code></pre></figure>
+<p>Good to know:</p>
+<ul><li>The step waits for the reply to end: speech, then 1.5 seconds with no speech. A reply that goes on at the timeout is judged as it is.</li><li>It uses the first enabled engine in <a href="../../../docs/reference/config#llm-models"><code class="ic">llm_models</code></a>. With none, it fails with E0501.</li><li>The LLM gets the statement and the words that the device said. With <a href="../../../docs/reference/config#speech-audio-to-llm"><code class="ic">speech_audio_to_llm: true</code></a> and the <code class="ic">gemini</code> engine, it also gets the sound, so it can judge the voice, such as <code class="ic">The voice sounds calm</code>.</li><li>When the statement is false, the step fails with E0207 and gives the reason of the LLM. When the LLM cannot judge the statement from what it got, the step fails with E0401. It does not guess.</li><li>No speech in the timeout fails with E0207.</li></ul>
+<h3 id="get-speech">Get Speech<a class="anchor" href="#get-speech" aria-label="Link to this section">#</a></h3>
+<p>Gives the words that the device said, when it stops speaking.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">timeout</code></td><td><code class="ic">30</code></td><td>Seconds to wait for the device to speak and stop.</td></tr><tr><td><code class="ic">last</code></td><td>Empty</td><td>Listen to the last <code class="ic">N</code> seconds.</td></tr><tr><td><code class="ic">source</code></td><td>Empty</td><td>The audio source that records.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Ask,Get Speech,store_as=reply
+Ask,Get Speech,20,last=30,store_as=reply">Copy</button><pre><code><span class="c-mod">Ask</span><span class="c-dim">,</span><b>Get Speech</b><span class="c-dim">,</span>store_as=reply
+<span class="c-mod">Ask</span><span class="c-dim">,</span><b>Get Speech</b><span class="c-dim">,</span>20<span class="c-dim">,</span>last=30<span class="c-dim">,</span>store_as=reply</code></pre></figure>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="- Get Speech store_as=reply">Copy</button><pre><code>- Get Speech store_as=reply</code></pre></figure>
+<p>Good to know:</p>
+<ul><li>The step waits for speech, then for 1.5 seconds with no speech. A reply that goes on at the timeout is returned as it is.</li><li>Add <a href="../../../docs/reference/keywords/#store-as"><code class="ic">store_as=name</code></a> to keep the words. A later step reads them as <code class="ic">${name}</code>.</li><li>It fails with E0207 only when the device said nothing. It never fails on what the device said.</li></ul>
+<h2 id="check-sound">Check sound<a class="anchor" href="#check-sound" aria-label="Link to this section">#</a></h2>
+<h3 id="assert-sound">Assert Sound<a class="anchor" href="#assert-sound" aria-label="Link to this section">#</a></h3>
+<p>Fails unless the device plays a known sound, such as a chime, a ringtone or a jingle. It finds the same recording played again. It does not find speech in another voice.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">sound</code></td><td>Required</td><td>A WAV file of the project, from 0.2 to 30 seconds long.</td></tr><tr><td><code class="ic">threshold</code></td><td><code class="ic">0.6</code></td><td>The lowest score, from 0 to 1, that counts as the same sound.</td></tr><tr><td><code class="ic">timeout</code></td><td><code class="ic">15</code></td><td>Seconds to go on listening.</td></tr><tr><td><code class="ic">last</code></td><td>Empty</td><td>Listen to the last <code class="ic">N</code> seconds.</td></tr><tr><td><code class="ic">source</code></td><td>Empty</td><td>The audio source that records.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Pay,Press Element,Pay now
+Pay,Assert Sound,paid.wav
+Pay,Assert Sound,paid.wav,0.7,10">Copy</button><pre><code><span class="c-dim">Pay,Press Element,Pay now</span>
+<span class="c-mod">Pay</span><span class="c-dim">,</span><b>Assert Sound</b><span class="c-dim">,</span>paid.wav
+<span class="c-mod">Pay</span><span class="c-dim">,</span><b>Assert Sound</b><span class="c-dim">,</span>paid.wav<span class="c-dim">,</span>0.7<span class="c-dim">,</span>10</code></pre></figure>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="- Assert Sound paid.wav 0.7 10">Copy</button><pre><code>- Assert Sound paid.wav 0.7 10</code></pre></figure>
+<p>Good to know:</p>
+<ul><li>Optics compares the pattern of frequencies of the file with each part of the sound. A louder or a softer copy gets the same score.</li><li>The log gives the score and the time where Optics found the sound. A step that passes returns the score. When the step fails with E0207, the message gives the best score.</li><li>Cut the file from a recording of the device, with no silence before or after the sound. The clip that a step saves is a good start. See <a href="#results">Results</a>.</li><li>A file that is shorter than 0.2 seconds or longer than 30 seconds fails with E0403. A file that is not in the project fails with E0501.</li><li>Sound on a call is at 8 or 16 kHz. A sound that has only high tones can score low there. Record the reference on the same link.</li></ul>
+<h3 id="assert-silence">Assert Silence<a class="anchor" href="#assert-silence" aria-label="Link to this section">#</a></h3>
+<p>Fails unless the device becomes silent and stays silent, after the step starts.</p>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>What it does</th></tr></thead><tbody><tr><td><code class="ic">duration</code></td><td><code class="ic">2</code></td><td>The seconds of silence that are necessary, from <code class="ic">0.2</code>.</td></tr><tr><td><code class="ic">timeout</code></td><td><code class="ic">15</code></td><td>Seconds to wait for that silence.</td></tr><tr><td><code class="ic">source</code></td><td>Empty</td><td>The audio source that records.</td></tr></tbody></table></div>
+<figure class="code doc-code" data-lang="csv"><button class="copy" type="button" aria-label="Copy code" data-copy="Pause,Press Element,Pause
+Pause,Assert Silence,2,10">Copy</button><pre><code><span class="c-dim">Pause,Press Element,Pause</span>
+<span class="c-mod">Pause</span><span class="c-dim">,</span><b>Assert Silence</b><span class="c-dim">,</span>2<span class="c-dim">,</span>10</code></pre></figure>
+<figure class="code doc-code" data-lang="yaml"><button class="copy" type="button" aria-label="Copy code" data-copy="- Assert Silence 2 10">Copy</button><pre><code>- Assert Silence 2 10</code></pre></figure>
+<p>Good to know:</p>
+<ul><li>Silence is a level below -50 dBFS in each block of 100 ms. A quiet hum is silence. Speech and music are not.</li><li>It does not look back. It passes when the last <code class="ic">duration</code> seconds that it watched are silent.</li><li>When the timeout ends first, the step fails with E0207. The message says how long ago the last sound was.</li><li>When the link drops while it watches, it fails with E0109. Optics does not count lost sound as silence.</li><li>A <code class="ic">duration</code> that is longer than the <code class="ic">timeout</code> fails with E0403.</li></ul>
+<h2 id="results">Results<a class="anchor" href="#results" aria-label="Link to this section">#</a></h2>
+<p>Each listening step saves the sound that it judged as a WAV file in the output folder, such as <code class="ic">2026-12-09_14-02-05-123456-assert_speech.wav</code>. The log gives what the device said, or the score. Turn this off with <a href="../../../docs/reference/config#save-captures"><code class="ic">save_captures: false</code></a>.</p>
+<h2 id="where-audio-keywords-work">Where audio keywords work<a class="anchor" href="#where-audio-keywords-work" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>CSV and YAML suites and <code class="ic">optics live</code></strong> have every audio keyword.</li><li><strong>Python and Robot Framework</strong> have every audio keyword. See <a href="../../../docs/create/python">Write tests in Python</a>.</li><li><strong><code class="ic">optics serve</code></strong> has every audio keyword. Upload the WAV files of <code class="ic">Speak</code> and <code class="ic">Assert Sound</code> to the session first. See <a href="../../../docs/reference/http-api#audio-over-http">Audio over HTTP</a>.</li><li><strong>The MCP server</strong> runs them with <code class="ic">run_keyword</code> in a session with <code class="ic">audio_sources</code>. See <a href="../../../docs/reference/mcp#hear-and-speak-to-the-device">Hear and speak to the device</a>.</li></ul>
+        </div>
+        <footer class="doc-foot">
+          <div class="helpful" data-issue="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Audio%20keywords&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Freference%2Fkeywords%2Faudio%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">
+            <p>Was this page helpful?</p>
+            <div class="helpful-btns">
+              <button type="button" data-vote="yes">Yes</button>
+              <button type="button" data-vote="no">No</button>
+            </div>
+            <p class="helpful-thanks" hidden>Thanks for telling us. <a href="https://github.com/mozarkai/optics-framework/issues/new?title=Docs%3A%20Audio%20keywords&amp;body=Page%3A%20https%3A%2F%2Foptics-framework.org%2Fdocs%2Freference%2Fkeywords%2Faudio%0A%0AWhat%20was%20missing%20or%20wrong%3F%0A">Tell us what was missing</a> and we will fix it.</p>
+          </div>
+          <nav class="pager" aria-label="Previous and next page"><a class="pager-prev" href="../../../docs/reference/keywords/verification"><span>Previous</span>Verification</a><a class="pager-next" href="../../../docs/reference/keywords/flow"><span>Next</span>Flow control</a></nav>
+          <p class="doc-edit"><a href="https://github.com/mozarkai/optics-framework-org/edit/main/docs/reference/keywords/audio.md">Edit this page on GitHub</a><a href="https://github.com/mozarkai/optics-framework/issues">Ask a question</a></p>
+        </footer>
+      </article>
+      <nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="toc-l2"><a href="#which-sound-a-step-judges">Which sound a step judges</a></li><li class="toc-l2"><a href="#silence-and-a-lost-link">Silence and a lost link</a></li><li class="toc-l2"><a href="#values">Values</a></li><li class="toc-l2"><a href="#speak-and-control-the-device">Speak and control the device</a></li><li class="toc-l3"><a href="#speak">Speak</a></li><li class="toc-l3"><a href="#start-assistant">Start Assistant</a></li><li class="toc-l3"><a href="#dial">Dial</a></li><li class="toc-l3"><a href="#answer-call">Answer Call</a></li><li class="toc-l3"><a href="#end-call">End Call</a></li><li class="toc-l3"><a href="#send-tones">Send Tones</a></li><li class="toc-l2"><a href="#check-speech">Check speech</a></li><li class="toc-l3"><a href="#assert-speech">Assert Speech</a></li><li class="toc-l3"><a href="#assert-speech-means">Assert Speech Means</a></li><li class="toc-l3"><a href="#get-speech">Get Speech</a></li><li class="toc-l2"><a href="#check-sound">Check sound</a></li><li class="toc-l3"><a href="#assert-sound">Assert Sound</a></li><li class="toc-l3"><a href="#assert-silence">Assert Silence</a></li><li class="toc-l2"><a href="#results">Results</a></li><li class="toc-l2"><a href="#where-audio-keywords-work">Where audio keywords work</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../../../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../../../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../../../#install">Install</a></li><li><a href="../../../playground">Playground</a></li><li><a href="../../../releases">Releases</a></li><li><a href="../../../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../../../docs/get-started/">Get started</a></li><li><a href="../../../docs/guides/">Guides</a></li><li><a href="../../../docs/reference/keywords/">Keyword reference</a></li><li><a href="../../../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../../../blog">Blog</a></li><li><a href="../../../leaderboard">Leaderboard</a></li><li><a href="../../../feed.xml">RSS feed</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../../../llms.txt">llms.txt</a></li><li><a href="../../../agents.md">Agent setup</a></li><li><a href="../../../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../../../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../../../about">About</a><a href="../../../contact">Contact</a><a href="../../../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" aria-label="Search the docs">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+      <input class="search-input" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <button class="search-close" type="button" aria-label="Close search">Esc</button>
+    </div>
+    <ul class="search-results" role="listbox" aria-label="Results"></ul>
+    <p class="search-empty" hidden>No pages match. Try a keyword name such as <code class="ic">Press Element</code> or a command such as <code class="ic">optics live</code>.</p>
+  </dialog>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../../../app.js?v=aaa72e04a3" defer></script>
+  <script src="../../../track.js?v=213b98788c" defer></script>
+  <script src="../../../docs.js?v=096cddadbf" defer></script>
+  <script src="../../../scenes.js?v=6b863b536f" defer></script>
+  <script src="../../../scene-defs.js?v=df1ff9dbe5" defer></script>
+<!--/email_off--></body>
+</html>

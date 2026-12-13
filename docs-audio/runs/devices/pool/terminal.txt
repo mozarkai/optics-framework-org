@@ -1,0 +1,214 @@
+23:24:47 RUNNING  test case "Setup (Shopper can add trail runners)" on ben
+23:24:47 RUNNING    module "Open Birch" on ben
+23:24:47 RUNNING      keyword "Launch App" on ben
+23:24:47 RUNNING  test case "Setup (Shopper can add trail runners)" on ava
+23:24:47 RUNNING    module "Open Birch" on ava
+23:24:47 RUNNING      keyword "Launch App" on ava
+23:24:48 PASS         keyword "Launch App" on ben (0.6s)
+23:24:48 PASS       module "Open Birch" on ben (0.6s)
+23:24:48 RUNNING    module "Sign In" on ben
+23:24:48 RUNNING      keyword "Enter Text" on ben
+23:24:48 PASS         keyword "Enter Text" on ben (0.3s)
+23:24:48 RUNNING      keyword "Enter Text" on ben
+23:24:48 PASS         keyword "Enter Text" on ben (0.1s)
+23:24:48 RUNNING      keyword "Press Element" on ben
+23:24:48 PASS         keyword "Press Element" on ben (0.1s)
+23:24:48 RUNNING      keyword "Assert Presence" on ben
+23:24:48 PASS         keyword "Assert Presence" on ben (0.0s)
+23:24:48 PASS       module "Sign In" on ben (0.5s)
+23:24:48 PASS     test case "Setup (Shopper can add trail runners)" on ben (1.1s)
+23:24:48 RUNNING  test case "Shopper can add trail runners" on ben
+23:24:48 RUNNING    module "Find A Shoe" on ben
+23:24:48 RUNNING      keyword "Enter Text" on ben
+23:24:48 PASS         keyword "Enter Text" on ben (0.0s)
+23:24:48 RUNNING      keyword "Press Element" on ben
+23:24:48 PASS         keyword "Press Element" on ben (0.1s)
+23:24:48 PASS       module "Find A Shoe" on ben (0.2s)
+23:24:48 RUNNING    module "Add To Cart" on ben
+23:24:48 RUNNING      keyword "Press Element" on ben
+23:24:48 PASS         keyword "Press Element" on ben (0.1s)
+23:24:48 RUNNING      keyword "Press Element" on ben
+23:24:49 PASS         keyword "Press Element" on ben (0.1s)
+23:24:49 RUNNING      keyword "Assert Presence" on ben
+23:24:49 PASS         keyword "Assert Presence" on ben (0.0s)
+23:24:49 PASS       module "Add To Cart" on ben (0.3s)
+23:24:49 PASS     test case "Shopper can add trail runners" on ben (0.5s)
+23:24:49 RUNNING  test case "Setup (Shoppers see one price)" on ben
+23:24:49 RUNNING    module "Open Birch" on ben
+23:24:49 RUNNING      keyword "Launch App" on ben
+23:24:49 PASS         keyword "Launch App" on ben (0.0s)
+23:24:49 PASS       module "Open Birch" on ben (0.0s)
+23:24:49 RUNNING    module "Sign In" on ben
+23:24:49 RUNNING      keyword "Enter Text" on ben
+23:24:49 PASS         keyword "Enter Text" on ben (0.1s)
+23:24:49 RUNNING      keyword "Enter Text" on ben
+23:24:49 PASS         keyword "Enter Text" on ben (0.0s)
+23:24:49 RUNNING      keyword "Press Element" on ben
+23:24:49 PASS         keyword "Press Element" on ben (0.1s)
+23:24:49 RUNNING      keyword "Assert Presence" on ben
+23:24:49 PASS         keyword "Assert Presence" on ben (0.0s)
+23:24:49 PASS       module "Sign In" on ben (0.2s)
+23:24:49 PASS     test case "Setup (Shoppers see one price)" on ben (0.3s)
+23:24:49 RUNNING  test case "Shoppers see one price" on ben
+23:24:49 RUNNING    module "Find A Shoe" on ben
+23:24:49 RUNNING      keyword "Enter Text" on ben
+23:24:49 PASS         keyword "Enter Text" on ben (0.0s)
+23:24:49 RUNNING      keyword "Press Element" on ben
+23:24:49 PASS         keyword "Press Element" on ben (0.1s)
+23:24:49 PASS       module "Find A Shoe" on ben (0.2s)
+23:24:49 RUNNING    module "Read The Price" on ben
+23:24:49 RUNNING      keyword "Get Text" on ben
+23:24:49 PASS         keyword "Get Text" on ben (0.0s)
+23:24:49 PASS       module "Read The Price" on ben (0.0s)
+23:24:49 RUNNING    module "Agree On The Price" on ben
+23:24:49 RUNNING      keyword "Check Across Devices" on ben
+23:24:51 PASS         keyword "Launch App" on ava (3.7s)
+23:24:51 PASS       module "Open Birch" on ava (3.7s)
+23:24:51 RUNNING    module "Sign In" on ava
+23:24:51 RUNNING      keyword "Enter Text" on ava
+23:24:52 PASS         keyword "Enter Text" on ava (1.5s)
+23:24:52 RUNNING      keyword "Enter Text" on ava
+23:24:52 PASS         keyword "Enter Text" on ava (0.1s)
+23:24:52 RUNNING      keyword "Press Element" on ava
+23:24:52 PASS         keyword "Press Element" on ava (0.1s)
+23:24:52 RUNNING      keyword "Assert Presence" on ava
+23:24:53 PASS         keyword "Assert Presence" on ava (0.0s)
+23:24:53 PASS       module "Sign In" on ava (1.7s)
+23:24:53 PASS     test case "Setup (Shopper can add trail runners)" on ava (5.4s)
+23:24:53 RUNNING  test case "Shopper can add trail runners" on ava
+23:24:53 RUNNING    module "Find A Shoe" on ava
+23:24:53 RUNNING      keyword "Enter Text" on ava
+23:24:53 PASS         keyword "Enter Text" on ava (0.0s)
+23:24:53 RUNNING      keyword "Press Element" on ava
+23:24:53 PASS         keyword "Press Element" on ava (0.1s)
+23:24:53 PASS       module "Find A Shoe" on ava (0.2s)
+23:24:53 RUNNING    module "Add To Cart" on ava
+23:24:53 RUNNING      keyword "Press Element" on ava
+23:24:53 PASS         keyword "Press Element" on ava (0.1s)
+23:24:53 RUNNING      keyword "Press Element" on ava
+23:24:53 PASS         keyword "Press Element" on ava (0.1s)
+23:24:53 RUNNING      keyword "Assert Presence" on ava
+23:24:53 PASS         keyword "Assert Presence" on ava (0.0s)
+23:24:53 PASS       module "Add To Cart" on ava (0.3s)
+23:24:53 PASS     test case "Shopper can add trail runners" on ava (0.5s)
+23:24:53 RUNNING  test case "Setup (Shoppers see one price)" on ava
+23:24:53 RUNNING    module "Open Birch" on ava
+23:24:53 RUNNING      keyword "Launch App" on ava
+23:24:53 PASS         keyword "Launch App" on ava (0.0s)
+23:24:53 PASS       module "Open Birch" on ava (0.0s)
+23:24:53 RUNNING    module "Sign In" on ava
+23:24:53 RUNNING      keyword "Enter Text" on ava
+23:24:53 PASS         keyword "Enter Text" on ava (0.0s)
+23:24:53 RUNNING      keyword "Enter Text" on ava
+23:24:53 PASS         keyword "Enter Text" on ava (0.0s)
+23:24:53 RUNNING      keyword "Press Element" on ava
+23:24:53 PASS         keyword "Press Element" on ava (0.1s)
+23:24:53 RUNNING      keyword "Assert Presence" on ava
+23:24:53 PASS         keyword "Assert Presence" on ava (0.0s)
+23:24:53 PASS       module "Sign In" on ava (0.3s)
+23:24:53 PASS     test case "Setup (Shoppers see one price)" on ava (0.3s)
+23:24:53 RUNNING  test case "Shoppers see one price" on ava
+23:24:53 RUNNING    module "Find A Shoe" on ava
+23:24:53 RUNNING      keyword "Enter Text" on ava
+23:24:53 PASS         keyword "Enter Text" on ava (0.0s)
+23:24:53 RUNNING      keyword "Press Element" on ava
+23:24:53 PASS         keyword "Press Element" on ava (0.1s)
+23:24:53 PASS       module "Find A Shoe" on ava (0.2s)
+23:24:53 RUNNING    module "Read The Price" on ava
+23:24:53 RUNNING      keyword "Get Text" on ava
+23:24:53 PASS         keyword "Get Text" on ava (0.0s)
+23:24:53 PASS       module "Read The Price" on ava (0.0s)
+23:24:53 RUNNING    module "Agree On The Price" on ava
+23:24:53 RUNNING      keyword "Check Across Devices" on ava
+23:24:53 PASS         keyword "Check Across Devices" on ava (0.0s)
+23:24:53 PASS       module "Agree On The Price" on ava (0.0s)
+23:24:53 PASS     test case "Shoppers see one price" on ava (0.2s)
+23:24:53 PASS         keyword "Check Across Devices" on ben (4.3s)
+23:24:53 PASS       module "Agree On The Price" on ben (4.3s)
+23:24:53 PASS     test case "Shoppers see one price" on ben (4.5s)
+23:24:53 RUNNING  test case "Setup (Shopper can check out)" on ava
+23:24:53 RUNNING    module "Open Birch" on ava
+23:24:53 RUNNING      keyword "Launch App" on ava
+23:24:53 RUNNING  test case "Setup (Shopper can check out)" on ben
+23:24:53 RUNNING    module "Open Birch" on ben
+23:24:53 RUNNING      keyword "Launch App" on ben
+23:24:53 PASS         keyword "Launch App" on ava (0.0s)
+23:24:53 PASS       module "Open Birch" on ava (0.0s)
+23:24:53 RUNNING    module "Sign In" on ava
+23:24:53 RUNNING      keyword "Enter Text" on ava
+23:24:53 PASS         keyword "Launch App" on ben (0.0s)
+23:24:53 PASS       module "Open Birch" on ben (0.0s)
+23:24:53 RUNNING    module "Sign In" on ben
+23:24:53 RUNNING      keyword "Enter Text" on ben
+23:24:54 PASS         keyword "Enter Text" on ben (0.0s)
+23:24:54 RUNNING      keyword "Enter Text" on ben
+23:24:54 PASS         keyword "Enter Text" on ava (0.1s)
+23:24:54 RUNNING      keyword "Enter Text" on ava
+23:24:54 PASS         keyword "Enter Text" on ava (0.0s)
+23:24:54 RUNNING      keyword "Press Element" on ava
+23:24:54 PASS         keyword "Enter Text" on ben (0.0s)
+23:24:54 RUNNING      keyword "Press Element" on ben
+23:24:54 PASS         keyword "Press Element" on ben (0.1s)
+23:24:54 RUNNING      keyword "Assert Presence" on ben
+23:24:54 PASS         keyword "Press Element" on ava (0.1s)
+23:24:54 RUNNING      keyword "Assert Presence" on ava
+23:24:54 PASS         keyword "Assert Presence" on ben (0.0s)
+23:24:54 PASS       module "Sign In" on ben (0.2s)
+23:24:54 PASS     test case "Setup (Shopper can check out)" on ben (0.3s)
+23:24:54 RUNNING  test case "Shopper can check out" on ben
+23:24:54 RUNNING    module "Find A Shoe" on ben
+23:24:54 RUNNING      keyword "Enter Text" on ben
+23:24:54 PASS         keyword "Assert Presence" on ava (0.0s)
+23:24:54 PASS       module "Sign In" on ava (0.3s)
+23:24:54 PASS     test case "Setup (Shopper can check out)" on ava (0.3s)
+23:24:54 RUNNING  test case "Shopper can check out" on ava
+23:24:54 RUNNING    module "Find A Shoe" on ava
+23:24:54 RUNNING      keyword "Enter Text" on ava
+23:24:54 PASS         keyword "Enter Text" on ben (0.0s)
+23:24:54 RUNNING      keyword "Press Element" on ben
+23:24:54 PASS         keyword "Enter Text" on ava (0.0s)
+23:24:54 RUNNING      keyword "Press Element" on ava
+23:24:54 PASS         keyword "Press Element" on ben (0.1s)
+23:24:54 PASS       module "Find A Shoe" on ben (0.2s)
+23:24:54 RUNNING    module "Add To Cart" on ben
+23:24:54 RUNNING      keyword "Press Element" on ben
+23:24:54 PASS         keyword "Press Element" on ava (0.1s)
+23:24:54 PASS       module "Find A Shoe" on ava (0.2s)
+23:24:54 RUNNING    module "Add To Cart" on ava
+23:24:54 RUNNING      keyword "Press Element" on ava
+23:24:54 PASS         keyword "Press Element" on ben (0.1s)
+23:24:54 RUNNING      keyword "Press Element" on ben
+23:24:54 PASS         keyword "Press Element" on ava (0.1s)
+23:24:54 RUNNING      keyword "Press Element" on ava
+23:24:54 PASS         keyword "Press Element" on ben (0.1s)
+23:24:54 RUNNING      keyword "Assert Presence" on ben
+23:24:54 PASS         keyword "Press Element" on ava (0.1s)
+23:24:54 RUNNING      keyword "Assert Presence" on ava
+23:24:54 PASS         keyword "Assert Presence" on ben (0.0s)
+23:24:54 PASS       module "Add To Cart" on ben (0.3s)
+23:24:54 RUNNING    module "Check Out" on ben
+23:24:54 RUNNING      keyword "Press Element" on ben
+23:24:54 PASS         keyword "Assert Presence" on ava (0.0s)
+23:24:54 PASS       module "Add To Cart" on ava (0.3s)
+23:24:54 RUNNING    module "Check Out" on ava
+23:24:54 RUNNING      keyword "Press Element" on ava
+23:24:54 PASS         keyword "Press Element" on ben (0.1s)
+23:24:54 RUNNING      keyword "Press Element" on ben
+23:24:54 PASS         keyword "Press Element" on ava (0.1s)
+23:24:54 RUNNING      keyword "Press Element" on ava
+23:24:54 PASS         keyword "Press Element" on ben (0.1s)
+23:24:54 RUNNING      keyword "Assert Presence" on ben
+23:24:54 PASS         keyword "Press Element" on ava (0.1s)
+23:24:54 RUNNING      keyword "Assert Presence" on ava
+23:24:54 PASS         keyword "Assert Presence" on ava (0.0s)
+23:24:54 PASS       module "Check Out" on ava (0.3s)
+23:24:54 PASS     test case "Shopper can check out" on ava (0.8s)
+23:24:59 FAIL         keyword "Assert Presence" on ben (5.0s): 'Order placed' is not on the screen. [E0201]
+23:25:00 FAIL       module "Check Out" on ben (5.9s) [E0201]
+23:25:00 FAIL     test case "Shopper can check out" on ben (6.4s) [E0201]
+6 test case runs on 2 devices in 16.3s
+
+Differs by device:
+  "Shopper can check out": PASS on ava; FAIL on ben: 'Order placed' is not on the screen. [E0201]
+
+Report: birch-shoppers/execution_output/report.html
