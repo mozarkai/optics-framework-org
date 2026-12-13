@@ -111,6 +111,7 @@ Good to know:
 - The step waits up to 5 seconds for the phone to open its headset microphone. If the phone does not open it, the step fails with E0405.
 - When the phone has no hands-free link to the board, the step fails with E0109.
 - On an iPhone, the assistant is Siri. With Siri off, iOS starts Voice Control.
+- Make `Speak` the next step. An assistant that hears nothing closes the headset microphone after some seconds. A `Start Assistant` that comes while it closes does not open it again, and the `Speak` after it fails with E0109.
 
 ### Dial
 
