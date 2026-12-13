@@ -139,14 +139,14 @@
       "type": "skill-md",
       "description": "Write and run an Optics suite that calls a number from a phone, checks each prompt of its voice menu and answers with keypad tones or speech, through the airhand board. Use when a person asks to test a phone line, a call menu (IVR) or an incoming call.",
       "url": "/.well-known/agent-skills/test-a-phone-call/SKILL.md",
-      "digest": "sha256:0e9998202a28c5bce4bd3d9509ef5cc4a74dc00a0a74cd819498f639bb1e9196"
+      "digest": "sha256:7be5a896bcf70fbe6f647e6df3c595bcb30287789fe4cdb509d49b3cb5db0e2a"
     },
     {
       "name": "test-a-voice-assistant",
       "type": "skill-md",
       "description": "Write and run an Optics suite that starts the voice assistant of a phone, asks it a question and checks the spoken answer, through the airhand board. Use when a person asks to test a voice assistant, a spoken reply, or the speech or sound of an app.",
       "url": "/.well-known/agent-skills/test-a-voice-assistant/SKILL.md",
-      "digest": "sha256:1cde00d4f6275e5480a40582ed4cd2ecc3ab8b9fd80207ff542870a97eb37135"
+      "digest": "sha256:9b193c21aaac07de11a1ba07f8e4e01c9dab75caa611432f2e6e6a485df46243"
     },
     {
       "name": "test-mobile-web",
