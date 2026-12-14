@@ -799,6 +799,8 @@ flowchart LR
 | `mobile_web` | Searches Wikipedia in Chrome on Android. | Appium, and an Android emulator or phone |
 | `ble_camera` | Opens Settings on an iPhone over Bluetooth, and reads the screen through a webcam. | An airhand dongle and a webcam |
 | `ble_usb` | Opens Settings on an Android phone over Bluetooth, and reads the screen over USB. | An airhand dongle, `adb` and USB debugging |
+| `ble_assistant` | Unreleased. Starts the voice assistant of an Android phone, asks what day it is today (needs no internet on the phone), and checks that the reply names a day of the week. | An airhand board with an original ESP32 and the audio engines |
+| `ble_voice_menu` | Unreleased. Calls a voice menu from an Android phone, answers it by tone and by voice, and checks each prompt. | An airhand board with an original ESP32, a phone that can call, and the audio engines |
 | `mac_local` | Types a note in TextEdit, checks it and clears it. | Appium and appium-xa11y-driver on your Mac |
 | `mac_cloud` | Adds 7 and 8 in Calculator on a cloud Mac. | A Mac Host with Appium and an SSH tunnel |
 | `windows_cloud` | Adds 7 and 8 in Calculator on a Windows VM. | A Windows Host with Appium and an SSH tunnel |
@@ -841,6 +843,8 @@ The `ble` samples drive a device that has nothing installed. The dongle taps and
 |---|---|---|
 | `ble_camera` | A webcam aimed at the phone, with `find_screen: brightness` | `frame` equals `out_width` × `out_height` |
 | `ble_usb` | `adb` screenshots over USB | `frame` equals the size of the phone's screenshot |
+
+Unreleased: `ble_assistant` and `ble_voice_menu` are not in a release yet. They need no screen: they use the sound of the board. `ble_assistant` asks `What day is it today`, which needs no internet on the phone, and checks for a day of the week. Put the number of your menu in `test_data/elements.csv` of `ble_voice_menu`. [Hear and speak to a device](https://optics-framework.org/docs/guides/audio) covers the setup.
 
 Each step that taps waits first with Assert Presence, because a camera frame shows the screen only at one moment. [Test production devices](https://optics-framework.org/docs/platforms/production) covers the camera, the dongle and the setup.
 
@@ -8898,6 +8902,9 @@ With `E0305`, Optics saves the frame as `camera_blind_<time>.jpg`. `Press Elemen
 | `host` | None | The Bluetooth name or address of the paired device to drive, as `airhand hosts` shows it. The dongle lets only that device connect. A name that no paired device has, or that two devices have, stops the run with `E0501`. A device that does not connect in 20 seconds also stops the run with `E0501`. This needs airhand firmware 0.1.6 or later. |
 | `launch` | The default of the platform | The methods that `Launch App` tries, in sequence. See [Open apps](#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
+| `media_volume` | `full` | Unreleased. Android only. When the `airhand` audio source starts to record, the driver sets the media volume to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| `assistant_phrase` | `"Open {app}"` | Unreleased. On an iPhone (`ios`) and an Android phone (`android`). The phrase that the `assistant` launch method speaks to open an app. It must hold `{app}`. |
+| `assistant_names` | `{}` | Unreleased. On an iPhone (`ios`) and an Android phone (`android`). Maps an app name to the spoken name that the `assistant` launch method says, such as `{"Calc": "Calculator"}`. |
 
 ### Open apps
 
@@ -8911,6 +8918,7 @@ With `E0305`, Optics saves the frame as `camera_blind_<time>.jpg`. `Press Elemen
 | `search_key` | The Search media key, the name, Enter | None |
 | `home_icon` | Home, then a tap on the icon above the name of the app. It needs a camera and finds only apps on the first home screen. Use it for launchers that have no app drawer, or that give Meta to the assistant. | Second on `ios` and `android` |
 | `drawer_list` | Home, Meta, then Optics scrolls the app list until it shows the name, at most 15 times, and taps the icon above the name. It needs a camera. Use it for launchers that have no search box. | Last on `android` |
+| `assistant` | Unreleased. Starts the voice assistant (`Start Assistant`) and speaks `Open <app>` (or `assistant_phrase`) through the `airhand` audio source. Works on both an iPhone (`ios`) and an Android phone (`android`), with or without a camera. With a camera, Optics checks that the screen changes. | Last on `ios` and `android` when `airhand` is enabled under `audio_sources` |
 
 `config.yaml`:
 
@@ -8923,7 +8931,7 @@ capabilities:
 
 With a camera and an OCR engine, Optics checks each method. After it types the name, the screen must show the name two times: in the search box and as a result. After Enter, both must be gone from where they were. The match ignores case and spaces, joins words that OCR reads apart on one line, and accepts a result label that the launcher cut off with an ellipsis. If a method fails, Optics presses Home and tries the next method. When all methods fail, `Launch App` stops with `E0405`. When a method other than the first opens the app, Optics tries that method first at the next `Launch App` of the session. The log gives the `launch` value that tries that method first in every run.
 
-Without a camera, Optics uses the first method that needs no camera and does not check the result. When the camera reads no text after Enter, Optics does not check the result either, and the log says so. On `linux`, there is no default method. Without `launch: [search_key]`, `Launch App` fails with `E0105`.
+Without a camera, Optics uses the first method that needs no camera and does not check the result. When the camera reads no text after Enter, Optics does not check the result either, and the log says so. Setting `launch: [assistant]` needs `airhand` enabled under `audio_sources` (without it, `Launch App` fails with `E0501`), and works without a camera. On `linux`, there is no default method. Without `launch: [search_key]`, `Launch App` fails with `E0105`.
 
 On iOS, do not press `home` just before `Launch App`. Home a few seconds after Spotlight opened an app shows Spotlight again.
 
@@ -8985,6 +8993,8 @@ A frame server receives the line `screenshot`. It replies with the size of the p
 | Get Text | Not available. OCR and image matching give a position, not the text of an element. |
 | XPath, CSS and UI-tree text | There is no UI tree. Use visible text or images. |
 | [Error detection](https://optics-framework.org/docs/run/error-detection) | It needs a page source. Add `Assert Presence` checks for the error messages that you know. |
+| Start Assistant, Dial, Answer Call, End Call, Send Tones | Unreleased. Headset commands through the board. The phone must be connected to **airhand audio**. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| Speak, Assert Speech, Assert Speech Means, Get Speech, Assert Sound, Assert Silence | Unreleased. With the `airhand` audio source. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 
 On the iOS home screen, tap the icon of an app, not its name. Use an image of the icon, give `Press Element` on the name an `offset_y` up to the icon, or use `Launch App`.
 
@@ -9035,9 +9045,33 @@ Know these limits:
 
 `optics serve` and `optics mcp` refuse `usb_screenshot` from a remote session, because the server would read a phone attached to it. A local stdio MCP server permits it.
 
+## Hear and speak to the device
+
+Unreleased: not in a release yet. The airhand board can also carry the sound of the phone. With the `airhand` audio source, a test checks what the phone says and plays, speaks to its voice assistant, and controls a call with no tap on the screen. Use a board with an original ESP32 module and airhand firmware 0.2.2 or later. On the phone, select **airhand audio** in the Bluetooth settings and turn on media audio and calls for it.
+
+`config.yaml`:
+
+```yaml
+audio_sources:
+  - airhand: {enabled: true}
+```
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2,param_3
+Ask The Time,Start Assistant
+Ask The Time,Speak,What time is it?
+Ask The Time,Assert Speech,the time is|it's,any,15
+```
+
+With `airhand` enabled, `Launch App` can also open an app through the voice assistant (`launch: [assistant]`) on both an iPhone (`ios`) and an Android phone (`android`).
+
+[Hear and speak to a device](https://optics-framework.org/docs/guides/audio) gives the setup, the rule for which sound a step judges, and examples for media sound and calls.
+
 ## Use it in optics live, serve and MCP
 
-`optics live`, `optics serve` and `optics mcp` work with the `ble` driver. `optics live` needs an enabled element source, so use it with a camera. A session with a camera and no other element source gets the screen rows from OCR. Each row is a text that OCR reads, so `observe`, `check` and the plain-English mode of `optics live` can see the screen. OCR cannot tell a button from a label, and it can read a line differently in a new frame.
+`optics live`, `optics serve` and `optics mcp` work with the `ble` driver. `optics live` needs an enabled element source (or an enabled audio source, unreleased), so use it with a camera or with `airhand`. A session with a camera and no other element source gets the screen rows from OCR. Each row is a text that OCR reads, so `observe`, `check` and the plain-English mode of `optics live` can see the screen. OCR cannot tell a button from a label, and it can read a line differently in a new frame.
 
 For `optics serve` and `optics mcp`, start a session with `driver: ble` and the `platform` and `frame` capabilities. A remote session names the dongle by `serial`, never by `port`. It uses only the camera that the server sets in `WEBCAM_SCREENSHOT_URL`, and a `url` on `camera_screenshot` is refused. See [MCP server](https://optics-framework.org/docs/reference/mcp).
 
@@ -9084,8 +9118,8 @@ Optics refuses a config that has a v1 setting, and `optics doctor` names the set
 ## If it is not working
 
 - **"No airhand dongle is plugged in" (`E0106`).** Plug in the dongle, then run `optics doctor` again.
-- **"no device connected".** On the device, select **airhand** in the Bluetooth settings.
-- **"connected, but the link is not encrypted".** On the device, forget **airhand** and pair again.
+- **"no device connected", or the device does not connect.** On the device, open the Bluetooth settings and select **airhand HID**. If it does not connect, forget the airhand rows there and run `airhand pair`.
+- **"connected, but the link is not encrypted".** On the device, forget **airhand HID** in the Bluetooth settings and pair again.
 - **"set serial (the dongle's USB serial number) or port, not both".** Remove one of the two from config.yaml.
 - **"launch methods drawer_search need a key or an app_search that platform ios does not have".** Remove the method from `launch`, or use a method of the platform.
 - **"find_screen: pointer needs a driver that shows a pointer" (`E0501`).** On Android, the dongle has no pointer. Use `brightness`, `frame` or `deskew_corners`.
@@ -10197,6 +10231,7 @@ These pages start from a job, such as testing a TV app or letting an AI agent us
 - [Test macOS, Linux and Windows desktop apps with one framework](https://optics-framework.org/docs/guides/desktop-apps): Test native desktop apps with the same CSV tests as phones and browsers. (New)
 - [Test apps that block screenshots](https://optics-framework.org/docs/guides/protected-apps): Drive a locked phone through a Bluetooth dongle and read the screen with a camera. (Advanced)
 - [Let your AI agent drive a phone](https://optics-framework.org/docs/guides/ai-agent-phone): Give Claude Code, Cursor or Codex a real device over MCP.
+- [Hear and speak to a device](https://optics-framework.org/docs/guides/audio): Check what a phone says and plays, talk to its voice assistant and test a call menu. (Unreleased)
 
 ## Compare
 
@@ -10512,6 +10547,339 @@ Most failures on this setup come from the camera frame. Light the screen evenly,
 - [Test production devices](https://optics-framework.org/docs/platforms/production), the full procedure
 - [Find elements by text and image](https://optics-framework.org/docs/elements/text-and-images)
 - [Engines reference](https://optics-framework.org/docs/reference/engines)
+
+---
+
+Source: https://optics-framework.org/docs/guides/audio
+
+# Hear and speak to a device
+
+> Check what a phone says and plays, speak to its voice assistant, and test a call with a voice menu.
+
+Optics can hear a device and speak to it. A test can check that an app plays its chime, that a video stops, that a voice assistant gives the correct answer, or that a phone menu says the correct words. You install nothing on the device.
+
+| To | Use |
+|---|---|
+| Check the words that the device says | [Assert Speech](https://optics-framework.org/docs/reference/keywords/audio#assert-speech), [Get Speech](https://optics-framework.org/docs/reference/keywords/audio#get-speech) |
+| Check what a reply means, when its words can change | [Assert Speech Means](https://optics-framework.org/docs/reference/keywords/audio#assert-speech-means) |
+| Check a known sound, such as a chime | [Assert Sound](https://optics-framework.org/docs/reference/keywords/audio#assert-sound) |
+| Check that the device becomes silent | [Assert Silence](https://optics-framework.org/docs/reference/keywords/audio#assert-silence) |
+| Speak to the device | [Speak](https://optics-framework.org/docs/reference/keywords/audio#speak) |
+| Start the voice assistant, or control a call | [Start Assistant](https://optics-framework.org/docs/reference/keywords/audio#start-assistant), [Dial](https://optics-framework.org/docs/reference/keywords/audio#dial), [Answer Call](https://optics-framework.org/docs/reference/keywords/audio#answer-call), [End Call](https://optics-framework.org/docs/reference/keywords/audio#end-call), [Send Tones](https://optics-framework.org/docs/reference/keywords/audio#send-tones) |
+
+## Choose an audio source
+
+An audio source records the sound of the device, and plays sound into it. Add one to `audio_sources` in config.yaml.
+
+| Source | What it is | It records | It plays | Driver |
+|---|---|---|---|---|
+| `airhand` | The airhand board of the [`ble` driver](https://optics-framework.org/docs/platforms/production). The phone sends its sound to the board over Bluetooth, as to a headset. | The media sound and the call sound of the phone | Into the headset microphone of the phone, during a call or after `Start Assistant` | `ble` |
+| `host_sound` | A sound input and a sound output of your computer: a microphone, a loudspeaker, a USB sound card, or a cable from the headphone socket of the device | What the input hears | Through the output | Any |
+
+Use `airhand` when Optics drives the phone over Bluetooth. Use `host_sound` with Appium or Playwright, and for an app that does not use a headset microphone, such as a dictation app or a voice note app. A loudspeaker next to the phone reaches every app.
+
+## What you need
+
+- **For `airhand`:** a board with an original ESP32 module, such as the ESP32-WROVER-E or the ESP32-WROOM-32E, and the [airhand](https://github.com/chinmayajha/airhand) firmware 0.2.2 or later. Audio uses Classic Bluetooth, which the ESP32-S3, C3 and C6 do not have.
+- **For `host_sound`:** a sound input, a sound output, or both, that your computer lists.
+- **To check speech:** a speech engine. `faster_whisper` runs on your computer. It downloads its model, about 145 MB, the first time that it runs.
+- **To speak text:** a voice engine. `system_voice` uses the voice of macOS and needs nothing installed. On Linux and Windows, use `kokoro`. It runs on your computer and downloads its model, about 120 MB, the first time that it runs.
+
+## Set up
+
+### Install the engines
+
+Install the `ble` engine and the audio engines into the Python environment of Optics:
+
+```shell
+$ optics setup --install ble audio
+```
+
+The `audio` bundle installs `host_sound`, `faster_whisper` and `kokoro`. To install fewer, name them, such as `optics setup --install ble faster_whisper`.
+
+### Pair the audio of the board
+
+The board shows two names in the Bluetooth settings of the phone: **airhand HID** and **airhand audio**, each with a code of six characters. Select **airhand HID** for touch and keys, as in [Set up](https://optics-framework.org/docs/platforms/production#set-up). Then select **airhand audio**, and turn on media audio and calls for it. After that, the board connects the audio each time that the phone connects.
+
+While the phone is connected to **airhand audio**, it sends its sound to the board and not to its loudspeaker.
+
+### Write config.yaml
+
+`config.yaml`:
+
+```yaml
+driver_sources:
+  - ble:
+      enabled: true
+      capabilities:
+        platform: ios
+        frame: {width: 1170, height: 2532}
+elements_sources: []
+audio_sources:
+  - airhand: {enabled: true}
+speech_to_text:
+  - faster_whisper:
+      enabled: true
+      capabilities: {language: en}
+text_to_speech:
+  - system_voice: {enabled: true}   # kokoro on Linux and Windows
+```
+
+A test of sound and speech needs no camera, so this file has no element source. Add a [camera](https://optics-framework.org/docs/platforms/production#set-up) when the test also taps on the screen. [Audio](https://optics-framework.org/docs/reference/config#audio) lists every setting.
+
+To start from a complete project, run `optics init my-voice-tests --template ble_assistant`, or `--template ble_voice_menu` for a call. `ble_assistant` asks what day it is today, which needs no internet on the phone. `optics configure` also asks if the test hears and speaks to the device, and writes these settings.
+
+### Check the setup
+
+Run `optics doctor` on the project. The **Audio** rows show the media link and the hands-free link of the phone, a level of what the board hears, and the speech engines. Doctor makes a short phrase with the voice engine and reads it back with the speech engine.
+
+## Know which sound a step judges
+
+This is the one rule to know before you write audio steps. A step that listens does not judge all the sound of the session. It judges the sound from **the start of the last acting step**, and goes on listening until its rule is met or its `timeout` ends.
+
+```text
+  Start Assistant   Speak "What time is it?"    the phone answers       Assert Speech
+  |-----------------|=========================|~~~~~~~~~~~~~~~~~~~~~~~~|
+                                              ^ the sound starts here
+```
+
+Acting steps are the steps that change what the device does: taps, typing, `Launch App`, `Speak`, `Dial` and the other audio controls. Steps that start with `Assert`, `Get` or `Validate` only read.
+
+- **After `Speak`, the sound starts at the end of your speech.** Thus `Assert Speech` hears the reply, not your question.
+- **Two listening steps in a row judge the same sound.** `Assert Speech` and then `Get Speech` read the same reply.
+- **`last=N` listens to the last `N` seconds** in place of the rule. Use it when an acting step must come between the sound and the check. It stays in its test case, as each listening step does.
+- **`Assert Silence` does not look back.** It watches from the start of its own step.
+
+**Common mistake:**
+A tap between the sound and the check moves the start. Here the chime plays after `Pay now`, but `Done` is the last acting step, so `Assert Sound` listens only from `Done`:
+
+```csv
+Pay,Press Element,Pay now
+Pay,Press Element,Done
+Pay,Assert Sound,paid.wav
+```
+
+Put the check right after the step that makes the sound, or write `Pay,Assert Sound,paid.wav,last=10`.
+
+[Which sound a step judges](https://optics-framework.org/docs/reference/keywords/audio#which-sound-a-step-judges) gives the full rule.
+
+## Know silence from a lost link
+
+Optics knows the difference between a device that plays nothing and sound that did not arrive.
+
+- When the phone is connected and plays nothing, Optics hears **silence**.
+- When the phone is not connected to the audio source, or the link drops, Optics has **no sound** for that time. It does not count it as silence.
+
+So `Assert Silence` cannot pass on a phone that went out of range. It fails with [E0109](https://optics-framework.org/docs/reference/errors#e01-driver-and-session), "The device's sound did not reach the host". A check that finds the wrong sound or no speech fails with [E0207](https://optics-framework.org/docs/reference/errors#e02-elements) and gives what the device said.
+
+## Test a voice assistant
+
+The board starts the assistant as the button of a headset does. Then `Speak` asks the question into the headset microphone, and `Assert Speech` checks the answer.
+
+`test_cases/test_cases.csv`:
+
+```csv
+test_case,test_step
+Assistant tells the time,Ask The Time
+```
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2,param_3
+Ask The Time,Start Assistant
+Ask The Time,Speak,What time is it?
+Ask The Time,Assert Speech,the time is|it's,any,15
+```
+
+`Assert Speech` passes when it hears one of the phrases, because `rule` is `any`. Optics ignores case and punctuation, and reads number words as digits. On an iPhone with Siri off, iOS starts Voice Control in place of Siri.
+
+## Judge what a reply means
+
+An assistant can give the same answer in different words. `Assert Speech Means` gives the words of the reply to an LLM, with a statement, and passes when the LLM judges the statement true:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2
+Ask The Weather,Start Assistant
+Ask The Weather,Speak,Will it rain tomorrow?
+Ask The Weather,Assert Speech Means,It gives a forecast for tomorrow,30
+```
+
+It needs an engine in [`llm_models`](https://optics-framework.org/docs/reference/config#llm-models). When the statement is false, the step fails with E0207 and gives the reason of the LLM. Use `Assert Speech` when you know the words: it needs no LLM and gives the same result each time.
+
+## Open an app with the voice assistant
+
+With `airhand` enabled under `audio_sources`, `Launch App` can open an app through the voice assistant. It works on an iPhone (`platform: ios`) and an Android phone (`platform: android`), with or without a camera:
+
+`config.yaml`:
+
+```yaml
+driver_sources:
+  - ble:
+      enabled: true
+      capabilities:
+        platform: ios   # or android
+        frame: {width: 1170, height: 2532}
+        launch: [assistant]
+        assistant_phrase: "Open {app}"
+        assistant_names:
+          Calc: Calculator
+audio_sources:
+  - airhand: {enabled: true}
+```
+
+Use `assistant_phrase` to change the spoken command, and `assistant_names` when you want Optics to say a different name for an app. See [Open apps](https://optics-framework.org/docs/platforms/production#open-apps).
+
+## Check a sound and silence
+
+The `airhand` source also records the media sound of the phone: music, video and the sounds of an app. This module starts a video, checks the words of its first scene, then pauses it and checks that the sound stops. It taps on the screen, so config.yaml needs a camera:
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2,param_3
+Watch,Press Element,Play
+Watch,Assert Speech,welcome back to the show,all,20
+Watch,Press Element,Pause
+Watch,Assert Silence,2,10
+```
+
+To check a chime, a ringtone or a jingle, save it as a WAV file in the project and use `Assert Sound`:
+
+```csv
+Notify,Press Element,Send
+Notify,Assert Sound,sent.wav,0.6,10
+```
+
+`Assert Sound` finds the same recording played again and gives a score from 0 to 1. Cut the file from a recording of the device. Each listening step saves the sound that it judged, which is a good start.
+
+**Check music or an app's sound:**
+To check music or an app's sound without a camera, start playback with `Press Keycode` `playpause`. The `ble` driver sends it as a media key. Check the sound with `Assert Sound` and a WAV file cut from a recording of the same track. Then pause with `Press Keycode` `playpause` and check silence with `Assert Silence`. `Press Keycode` `previous` starts the track from its beginning, so each run hears the same part:
+
+```csv
+Track,Press Keycode,playpause
+Track,Press Keycode,previous
+Track,Assert Sound,track.wav,0.6,15
+Track,Press Keycode,playpause
+Track,Assert Silence,2,10
+```
+
+To make the WAV file, run `Get Speech` once while the track plays. Open the WAV file that `Get Speech` saved in `execution_output/`. Cut a 0.2 to 30 second part of the track as a 16-bit WAV file. Save that file in the project folder.
+
+## Test a call with a voice menu
+
+`Dial` starts a call with no tap on the screen. `Assert Speech` checks each prompt of the menu. `Send Tones` presses keypad keys, and `Speak` answers a menu that takes speech.
+
+`test_cases/test_cases.csv`:
+
+```csv
+test_case,test_step
+Caller hears the balance,Call The Line
+Caller hears the balance,Choose Balance
+Caller hears the balance,Hang Up
+```
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2,param_3
+Call The Line,Dial,${line}
+Call The Line,Assert Speech,for your balance press 1,all,30
+Choose Balance,Send Tones,1
+Choose Balance,Assert Speech,enter your account number,all,15
+Choose Balance,Send Tones,${account}#
+Choose Balance,Assert Speech,your balance is,all,20
+Hang Up,End Call
+```
+
+`test_data/elements.csv`:
+
+```csv
+Element_Name,Element_ID
+line,+15555550123
+account,12345678
+```
+
+Each `Assert Speech` listens from the last acting step. Thus Optics checks the first prompt from `Dial`, and each answer from the `Send Tones` before it.
+
+**Important:**
+A test records the real sound of a device. Call only numbers that you own, or that you have permission to call and record.
+
+## Keep what the device said
+
+`Get Speech` waits until the device stops speaking, then returns its words. Keep them with `store_as`:
+
+```csv
+Order,Speak,Where is my order?
+Order,Get Speech,store_as=status
+```
+
+A later step reads the words as `${status}`. `Get Speech` does not check what the device said. It fails with E0207 only when the device says nothing, so use it for a reply that changes each time. To check the words, use `Assert Speech`.
+
+## Speak a recording
+
+`Speak` takes text, or a WAV file of the project:
+
+```csv
+Ask,Speak,greeting.wav
+```
+
+Use a recording for a voice or a language that the voice engine does not have. The file must be a 16-bit WAV file. Optics finds it by name anywhere in the project folder, as it finds an image.
+
+## Use a sound card with Appium
+
+`host_sound` works with every driver. Connect the sound output of a USB sound card to a loudspeaker next to the phone, and its input to a microphone, or to a cable from the headphone socket of the phone. Then name the devices as your computer lists them:
+
+`config.yaml`:
+
+```yaml
+audio_sources:
+  - host_sound:
+      enabled: true
+      capabilities:
+        input: USB Audio Device
+        output: USB Audio Device
+```
+
+- Leave out `input` for a source that only plays, or `output` for a source that only records.
+- A name that your computer does not list stops the run with E0501, and the message lists the names that it has.
+- Give each session its own sound device. Two sessions on one microphone hear each other.
+- A microphone in a room also hears `Speak`. When one `host_sound` source records and plays, Optics removes the time of your own speech from what it records. Thus no step hears your question, also with `last=N`. The removed time is silent in the saved WAV file.
+
+## Read the results
+
+Each run writes `junit_output.xml` to `execution_output/` (or `execution_output_path`). Each listening step (`Assert Speech`, `Assert Speech Means`, `Get Speech`, `Assert Sound`, `Assert Silence`) saves the sound that it judged as a mono 16-bit WAV file beside `junit_output.xml`. One example is `2026-12-09_14-02-05-123456-assert_speech.wav`.
+
+In `junit_output.xml`, each listening step holds the WAV file name and what the device said (or the score of `Assert Sound`). `Speak` writes the words that the test said (`The test says: ...`) into its step in `junit_output.xml`. Listen to the saved WAV file when a step fails: it holds the sound from the start of the window to the end of the step.
+
+## Run audio tests from other tools
+
+- **`optics live`** has the audio keywords when the project's config.yaml has an audio source. A request in plain words reads the screen at each step, so it needs an elements source. On a device with sound only, type the keywords.
+- **Python and Robot Framework** have the audio keywords. Put `audio_sources` in the config of `Setup`. See [Write tests in Python](https://optics-framework.org/docs/create/python).
+- **`optics serve`** has the audio keywords. A session takes `audio_sources` and the speech engines, and you can upload recordings and get the sound. See [Audio over HTTP](https://optics-framework.org/docs/reference/http-api#audio-over-http).
+
+### Let an agent write audio tests
+
+An agent that uses the [MCP server](https://optics-framework.org/docs/reference/mcp#hear-and-speak-to-the-device) starts a session with `audio_sources` and runs the audio keywords with `run_keyword`. Thus it can speak to an assistant or walk a voice menu, read each reply with `get_speech`, and save the steps as a suite. The skills [test-a-voice-assistant](https://optics-framework.org/.well-known/agent-skills/test-a-voice-assistant/SKILL.md) and [test-a-phone-call](https://optics-framework.org/.well-known/agent-skills/test-a-phone-call/SKILL.md) give the agent each step.
+
+## Tips
+
+- **Keep the phone connected to airhand audio.** A phone that is not connected plays from its loudspeaker, and Optics records no sound.
+- **Reconnect the board if the phone does not connect.** Open Bluetooth settings on the phone and select **airhand HID**. If it does not connect, forget the airhand rows there and run `airhand pair`.
+- **Give a phone time after a switch.** When a session names another paired phone in the `ble` capability `host`, the board switches to it. Optics then waits for the sound links of that phone, for at most 60 seconds: a headset step waits for the hands-free link, and a session that records waits for the media link too. An iPhone can use most of that time.
+- **Let Optics set the media volume.** Android sends its media sound to the board at the media volume, so the `ble` driver sets it to full when the recording starts. To keep the volume of the phone, set the `ble` capability [`media_volume: null`](https://optics-framework.org/docs/reference/config#ble-and-camera).
+- **Give a reply enough time.** An assistant can take a few seconds to answer. Set the `timeout` of `Assert Speech` to the longest time that the reply can take.
+- **Speak to apps that use a headset.** Calls, call apps and voice assistants listen to the headset microphone of the board. For other apps, use a loudspeaker with `host_sound`.
+- **Record a reference on the same link.** Call sound is at 8 or 16 kHz, so a chime with only high tones can score low there.
+- **Keep the sound on your computer.** `faster_whisper`, `system_voice` and `kokoro` run on your computer. Only an engine that you point at a server, such as `speech_server`, sends sound out.
+
+## See also
+
+- [Audio keywords](https://optics-framework.org/docs/reference/keywords/audio)
+- [Audio settings in config.yaml](https://optics-framework.org/docs/reference/config#audio)
+- [Test production devices](https://optics-framework.org/docs/platforms/production)
 
 ---
 
@@ -11053,7 +11421,7 @@ A value like `css=#cart` stays positional, because `css` is not a parameter name
 
 ### Every value is a string
 
-Each keyword receives its parameters as text and converts them itself. Timeouts, counts, `index`, `repeat`, lengths and swipe percentages must be whole numbers. A decimal such as `2.5` fails the step. The exceptions are the `aoi_*` values and the `timeout` of Assert Text and Select Dropdown Option. Timeouts are always in seconds.
+Each keyword receives its parameters as text and converts them itself. Timeouts, counts, `index`, `repeat`, lengths and swipe percentages must be whole numbers. A decimal such as `2.5` fails the step. The exceptions are the `aoi_*` values, the `timeout` of Assert Text and Select Dropdown Option, and the number values of the unreleased [audio keywords](https://optics-framework.org/docs/reference/keywords/audio#values). Timeouts are always in seconds.
 
 ## Element arguments
 
@@ -11167,6 +11535,7 @@ These keywords return a value:
 
 - Launch App, Get App Version and Get Driver Session Id
 - Get Text, Execute Script and Execute Main Script
+- Get Speech and Assert Speech (unreleased), which return the words that the device said, and Assert Sound (unreleased), which returns the match score
 - Get Window Titles, Get Dialog Message and Wait For Download
 - Assert Presence, Assert Visibility and Validate Screen, which return `True` or `False`, and Assert Equality, which returns `True`
 - Capture Screenshot, Capture Pagesource, Get Interactive Elements and Get Screen Elements
@@ -11247,6 +11616,24 @@ Over [`optics serve`](https://optics-framework.org/docs/reference/cli), MCP and 
 | Get Interactive Elements | List the elements you can tap or type into | [Get Interactive Elements](https://optics-framework.org/docs/reference/keywords/verification#get-interactive-elements) |
 | Get Screen Elements | Take a screenshot and list every element | [Get Screen Elements](https://optics-framework.org/docs/reference/keywords/verification#get-screen-elements) |
 
+### Audio
+
+Unreleased: not in a release yet.
+
+| Keyword | What it does | Page |
+|---|---|---|
+| Speak | Say words to the device, or play a WAV file into it | [Speak](https://optics-framework.org/docs/reference/keywords/audio#speak) |
+| Start Assistant | Start the voice assistant of the phone | [Start Assistant](https://optics-framework.org/docs/reference/keywords/audio#start-assistant) |
+| Dial | Start a call from the phone | [Dial](https://optics-framework.org/docs/reference/keywords/audio#dial) |
+| Answer Call | Answer the call that rings | [Answer Call](https://optics-framework.org/docs/reference/keywords/audio#answer-call) |
+| End Call | End the call, or refuse the call that rings | [End Call](https://optics-framework.org/docs/reference/keywords/audio#end-call) |
+| Send Tones | Press keypad keys during a call | [Send Tones](https://optics-framework.org/docs/reference/keywords/audio#send-tones) |
+| Assert Speech | Fail unless the device says the phrases | [Assert Speech](https://optics-framework.org/docs/reference/keywords/audio#assert-speech) |
+| Assert Speech Means | Fail unless an LLM judges a statement true of what the device said | [Assert Speech Means](https://optics-framework.org/docs/reference/keywords/audio#assert-speech-means) |
+| Get Speech | Return the words that the device said | [Get Speech](https://optics-framework.org/docs/reference/keywords/audio#get-speech) |
+| Assert Sound | Fail unless the device plays a known sound | [Assert Sound](https://optics-framework.org/docs/reference/keywords/audio#assert-sound) |
+| Assert Silence | Fail unless the device becomes silent | [Assert Silence](https://optics-framework.org/docs/reference/keywords/audio#assert-silence) |
+
 ### Flow control
 
 | Keyword | What it does | Page |
@@ -11266,7 +11653,7 @@ Press Checkbox and Press Radio Button still work but log a warning. Use [Press E
 ## Where each keyword works
 
 - **CSV and YAML suites, `optics live` and `optics serve`** have every keyword on this page.
-- **The MCP server** gives a small set of core tools by default. Its `run_keyword` tool runs most other keywords, but not the flow control keywords. See [MCP server](https://optics-framework.org/docs/reference/mcp).
+- **The MCP server** gives a small set of core tools by default. Its `run_keyword` tool runs most other keywords, but not the flow control keywords. The unreleased audio keywords need a session with `audio_sources`. See [MCP server](https://optics-framework.org/docs/reference/mcp).
 - **Python and Robot Framework** have every keyword except Execute Module, Initialise Setup and the three deprecated ones. Some parameters differ. See [Write tests in Python](https://optics-framework.org/docs/create/python).
 - **`optics generate`** skips flow-control keywords and a few others when it converts a suite to code.
 
@@ -12611,6 +12998,332 @@ Good to know:
 
 ---
 
+Source: https://optics-framework.org/docs/reference/keywords/audio
+
+# Audio keywords
+
+> Learn how to speak to a device, start a call or its voice assistant, and check the speech, the sounds and the silence that it gives back.
+
+Audio keywords hear the device and speak to it. They need an audio source in config.yaml, such as the airhand board or a sound card of your computer. [Hear and speak to a device](https://optics-framework.org/docs/guides/audio) shows the setup.
+
+`modules/modules.csv`:
+
+```csv
+module_name,module_step,param_1,param_2,param_3
+Ask The Time,Start Assistant
+Ask The Time,Speak,What time is it?
+Ask The Time,Assert Speech,the time is|it's,any,15
+```
+
+See [Keywords](https://optics-framework.org/docs/reference/keywords/) for the rules all keywords share.
+
+## Which sound a step judges
+
+A step that listens judges the sound from a start time until the step ends. It does not judge all the sound of the session. Optics finds the start time with the first rule that applies:
+
+| Rule | The sound starts |
+|---|---|
+| The step has `last=N` | `N` seconds before the step starts, and not before the start of this test case. |
+| The last acting step is `Speak` to the same device | At the end of that speech. Thus the step does not hear your own prompt. |
+| There is an acting step since this test case started | At the start of the last acting step. |
+| There is no acting step since this test case started | At the start of this test case, so a step does not judge the sound of an earlier test case. Outside a test case, such as in an HTTP or MCP session, it starts at the start of the recording. |
+
+Then the step goes on listening until its rule is met or its `timeout` ends.
+
+A test case starts where its setup started. Thus the first listening step of a test case can judge the sound that the per-test setup caused, and the first test case can also judge the sound that Suite Setup caused. A teardown starts at its own time.
+
+- **Acting steps** are the [app management](https://optics-framework.org/docs/reference/keywords/app) and [action](https://optics-framework.org/docs/reference/keywords/actions) keywords, `Invoke API`, `Speak`, `Start Assistant`, `Dial`, `Answer Call`, `End Call` and `Send Tones`. `Sleep`, `Initialise Setup`, `Wait For Download`, `Wait For Response` and `Get` keywords do not act.
+- **Reading steps** do not move the start time. These are the [verification](https://optics-framework.org/docs/reference/keywords/verification) keywords, the listening audio keywords, and every keyword whose name starts with `Get`. Two listening steps in a row judge the same sound.
+- A step inside `Execute Module`, `Run Loop` or `Condition` is a step of its own and follows the same rules.
+- These do not move the start time: the next value of a `${name}` that Optics tries, a [popup rule](https://optics-framework.org/docs/advanced/popups) and its module, a step of [AI self-heal](https://optics-framework.org/docs/elements/self-heal), and the presses inside one keyword.
+- `Assert Silence` does not look back. It watches the sound from the start of its own step.
+
+Optics keeps the last `audio_buffer_s` seconds of sound, 120 by default. A start time that is older than the buffer starts at the oldest sound that Optics keeps.
+
+**Common mistake:**
+An acting step between the sound and the check moves the start time. In this module, `Press Element` comes after the chime, so `Assert Sound` does not hear the chime:
+
+```csv
+Pay,Press Element,Pay now
+Pay,Press Element,Done
+Pay,Assert Sound,paid.wav
+```
+
+Put the check right after the step that makes the sound, or add `last=10` to listen to the last 10 seconds.
+
+## Silence and a lost link
+
+Optics knows the difference between a device that plays nothing and sound that did not arrive:
+
+- **Silence.** The link to the device is up, and the device plays nothing. The step hears silence. `Assert Silence` can pass. On the airhand board, the media link is up while the phone is connected for media audio, and the hands-free link carries sound during a call or an assistant session.
+- **A lost link.** The device is not connected to the audio source, the link dropped, or sound was lost on the way. Optics does not judge this time as silence or as sound.
+
+`Assert Silence` fails with [E0109](https://optics-framework.org/docs/reference/errors#e01-driver-and-session) when the link drops while it watches. The other listening steps fail with E0109 when no link was up for the time that they listened. When the link was up for part of the time, they judge the sound that arrived, and a failure message gives the time with no link. If the session stops while a listening step waits, the step ends at once with [E0706](https://optics-framework.org/docs/reference/errors#e07-test-cases-and-variables).
+
+## Values
+
+Each value is text, as for every keyword. The number values of audio keywords, such as `timeout`, `last`, `threshold` and `duration`, take decimals: `last=2.5` is correct. Timeouts are in seconds, at most `3600`. A `last` that is more than `audio_buffer_s` fails with E0403, as does a value that is not a number.
+
+The listening keywords take `source`. Leave it empty. When you set it, it must be the name of the audio source that records the device, such as `airhand`. A device has one source that records: the first source in `audio_sources` that can record.
+
+## Speak and control the device
+
+### Speak
+
+Says words to the device, or plays a WAV file into it. The step ends when the speech ends.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `speech` | Required | The text to say, or the name of a WAV file of the project. |
+| `source` | Empty | The audio source to play through. Empty tries each source in `audio_sources` in turn. |
+
+```csv
+Ask,Speak,What is my balance?
+Ask,Speak,greeting.wav
+Ask,Speak,${question}
+```
+
+```yaml
+- Speak "What is my balance?"
+```
+
+Good to know:
+
+- A value that ends in `.wav` is a file. Optics finds a file name anywhere in the project folder, as it finds an image. A value that starts with `./` is a path from the project folder. The file must be a 16-bit WAV file at 4000 to 192000 Hz, and an empty file fails with E0403.
+- Other values are text. The first enabled engine in [`text_to_speech`](https://optics-framework.org/docs/reference/config#text-to-speech) makes the speech before Optics plays it. Thus an assistant that waits for words gets no pause.
+- Over HTTP (`optics serve` or `optics mcp` over HTTP), text is at most 2000 characters and the speech that Optics makes from it is at most 60 seconds. More fails with E0403.
+- When `Speak` says text, it writes the words into the step's logs in `junit_output.xml` (`The test says: ...`).
+- Optics tries each source that can play. On the airhand board, the speech goes into the phone's headset microphone. The phone opens it only during a call, or after `Start Assistant`. The board waits up to 3 seconds for it, then Optics tries the next source. When no source can play, the step fails with [E0109](https://optics-framework.org/docs/reference/errors#e01-driver-and-session) and gives the reason of each source. Optics does not say the text again.
+- Empty text fails with E0403. A file that is not in the project fails with E0501.
+
+### Start Assistant
+
+Starts the voice assistant of the phone, as the button of a headset does. The step ends when the assistant listens.
+
+```csv
+Ask,Start Assistant
+Ask,Speak,What time is it?
+```
+
+Good to know:
+
+- It works with the `ble` driver and the airhand board. Other drivers fail with E0105.
+- The step waits up to 5 seconds for the phone to open its headset microphone. If the phone does not open it, the step fails with E0405.
+- When the phone has no hands-free link to the board, the step fails with E0109.
+- On an iPhone, the assistant is Siri. With Siri off, iOS starts Voice Control.
+- Make `Speak` the next step. An assistant that hears nothing closes the headset microphone after some seconds. A `Start Assistant` that comes while it closes does not open it again, and the `Speak` after it fails with E0109.
+
+### Dial
+
+Starts a call from the phone, as a headset does. No tap on the screen is necessary.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `number` | Required | The number to call: digits, with `+`, `*` and `#`. |
+
+```csv
+Call,Dial,+15555550123
+```
+
+Good to know:
+
+- It works with the `ble` driver and the airhand board. Other drivers fail with E0105.
+- The step waits up to 5 seconds for the call to start. If it does not start, the step fails with E0405.
+- A number with other characters, such as spaces or dashes, fails with E0403.
+- Call only numbers that you own, or that you have permission to record.
+
+### Answer Call
+
+Answers the call that rings on the phone.
+
+```csv
+Incoming,Answer Call
+```
+
+The step waits up to 5 seconds for the call to be active, else it fails with E0405. It works with the `ble` driver only.
+
+### End Call
+
+Ends the call. When a call rings, End Call refuses it.
+
+```csv
+Hang Up,End Call
+```
+
+The step waits up to 5 seconds for the phone to have no call, else it fails with E0405. It works with the `ble` driver only.
+
+### Send Tones
+
+Presses keys of the keypad during a call, for a voice menu that takes tones.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `digits` | Required | The keys to press: `0` to `9`, `*` and `#`. |
+
+```csv
+Menu,Send Tones,2
+Menu,Send Tones,1234#
+```
+
+Other characters fail with E0403. It works with the `ble` driver only.
+
+## Check speech
+
+The speech keywords turn the sound into words with the first enabled engine in [`speech_to_text`](https://optics-framework.org/docs/reference/config#speech-to-text).
+
+### Assert Speech
+
+Fails unless the device says the phrases. The step stops as soon as it hears them.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `phrases` | Required | One phrase, or several separated by `\|`. |
+| `rule` | `all` | `all` needs every phrase. `any` needs one of them. |
+| `timeout` | `15` | Seconds to go on listening. |
+| `last` | Empty | Listen to the last `N` seconds. See [Which sound a step judges](#which-sound-a-step-judges). |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Balance,Assert Speech,your balance is
+Balance,Assert Speech,five hundred rupees|thank you,all,20
+Menu,Assert Speech,press 1|press one,any,10,last=10
+```
+
+```yaml
+- Assert Speech "your balance is" all 20
+```
+
+Good to know:
+
+- Each phrase must be in what the device said, as words in sequence. The phrases can come in any order.
+- Optics ignores case and punctuation. It reads number words as digits, so `five hundred` and `500` are the same. Spoken decimals match written ones, so `three point one four` matches `3.14`. A time such as `10.43pm` separates `am` or `pm`, so it matches `pm`. `$5` is the same as `5 dollars`, and `Rs 500` is the same as `500 rupees`.
+- With `speech_match: near` (default), a word of four letters or more can have one letter more, less or different: `rupee` matches `rupees`. Numbers must be the same. Set `speech_match: exact` to compare each word exactly. See [speech_match](https://optics-framework.org/docs/reference/config#speech-match).
+- When the timeout ends without the phrases, the step fails with [E0207](https://optics-framework.org/docs/reference/errors#e02-elements). The message gives what the device said. E0207 is in the `E02` family, so Optics tries the next value of a `${name}`, on the same sound.
+- A step that passes returns what the device said. An HTTP or MCP caller gets it as the result.
+- A phrase that ends in `.wav` fails with E0403. To find a sound, use [Assert Sound](#assert-sound).
+
+### Assert Speech Means
+
+Fails unless an LLM judges that a statement is true of what the device said. Use it when the words can change, but the meaning must not.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `statement` | Required | What must be true of the reply, for example `It gives a time in the afternoon`. |
+| `timeout` | `30` | Seconds to wait for the device to speak and stop. |
+| `last` | Empty | Listen to the last `N` seconds. |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Ask,Assert Speech Means,It gives a time in the afternoon
+Ask,Assert Speech Means,It refuses the request politely,40
+```
+
+Good to know:
+
+- The step waits for the reply to end: speech, then 1.5 seconds with no speech. If the reply goes on at the timeout, Optics judges it as it is.
+- It uses the first enabled engine in [`llm_models`](https://optics-framework.org/docs/reference/config#llm-models). With none, it fails with E0501.
+- The LLM gets the statement and the words that the device said. With [`speech_audio_to_llm: true`](https://optics-framework.org/docs/reference/config#speech-audio-to-llm), Optics picks the first enabled engine in `llm_models` that can hear (`gemini`). It gives the engine the sound along with the words, so it can judge the voice, such as `The voice sounds calm`.
+- When the statement is false, the step fails with E0207 and gives the reason of the LLM. When the LLM cannot judge the statement from what it got, the step fails with E0401. It does not guess.
+- No speech in the timeout fails with E0207.
+
+### Get Speech
+
+Gives the words that the device said, when it stops speaking.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `timeout` | `30` | Seconds to wait for the device to speak and stop. |
+| `last` | Empty | Listen to the last `N` seconds. |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Ask,Get Speech,store_as=reply
+Ask,Get Speech,20,last=30,store_as=reply
+```
+
+```yaml
+- Get Speech store_as=reply
+```
+
+Good to know:
+
+- The step waits for speech, then for 1.5 seconds with no speech. If the reply goes on at the timeout, Optics returns it as it is.
+- Add [`store_as=name`](https://optics-framework.org/docs/reference/keywords/#store-as) to keep the words. A later step reads them as `${name}`.
+- It fails with E0207 only when the device said nothing. It never fails on what the device said.
+
+## Check sound
+
+### Assert Sound
+
+Fails unless the device plays a known sound, such as a chime, a ringtone or a jingle. It finds the same recording played again. It does not find speech in another voice.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `sound` | Required | A WAV file of the project, from 0.2 to 30 seconds long. |
+| `threshold` | `0.6` | The lowest score, from 0.01 to 1, that counts as the same sound. |
+| `timeout` | `15` | Seconds to go on listening. |
+| `last` | Empty | Listen to the last `N` seconds. |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Pay,Press Element,Pay now
+Pay,Assert Sound,paid.wav
+Pay,Assert Sound,paid.wav,0.7,10
+```
+
+```yaml
+- Assert Sound paid.wav 0.7 10
+```
+
+Good to know:
+
+- Optics compares the pattern of frequencies of the file with each part of the sound. A louder or a softer copy gets the same score.
+- The log gives the score and the time where Optics found the sound. A step that passes returns the score. When the step fails with E0207, the message gives the best score.
+- Cut the file from a recording of the device, with no silence before or after the sound. The clip that a step saves is a good start. See [Results](#results).
+- A file that is shorter than 0.2 seconds or longer than 30 seconds fails with E0403. A file that is not in the project fails with E0501.
+- Sound on a call is at 8 or 16 kHz. A sound that has only high tones can score low there. Record the reference on the same link.
+
+### Assert Silence
+
+Fails unless the device becomes silent and stays silent, after the step starts.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `duration` | `2` | The seconds of silence that are necessary, from `0.2`. |
+| `timeout` | `15` | Seconds to wait for that silence. |
+| `source` | Empty | The audio source that records. |
+
+```csv
+Pause,Press Element,Pause
+Pause,Assert Silence,2,10
+```
+
+```yaml
+- Assert Silence 2 10
+```
+
+Good to know:
+
+- On `airhand`, silence is a level at or below -50 dBFS in each block of 100 ms. On `host_sound`, Optics adjusts the threshold to 10 dB above the room's noise floor, and never below -50 dBFS. A quiet hum is silence. Speech and music are not.
+- It does not look back. It passes when the last `duration` seconds that it watched are silent.
+- Optics measures silence in blocks of 100 ms, so it rounds `duration` to a whole number of blocks.
+- When the timeout ends first, the step fails with E0207. The message says how long ago the last sound was.
+- When the link drops while it watches, it fails with E0109. Optics does not count lost sound as silence.
+- A `duration` below `0.2` seconds, longer than `timeout`, or longer than `audio_buffer_s` fails with E0403.
+
+## Results
+
+Each listening step saves the sound that it judged as a mono 16-bit WAV file in the output folder (`execution_output/` by default) beside `junit_output.xml`. One example is `2026-12-09_14-02-05-123456-assert_speech.wav`. In `junit_output.xml`, each listening step holds the WAV file name and what the device said (or the score of `Assert Sound`). `Speak` holds the words that the test said (`The test says: ...`). Turn off the WAV files with [`save_captures: false`](https://optics-framework.org/docs/reference/config#save-captures).
+
+## Where audio keywords work
+
+- **CSV and YAML suites and `optics live`** have every audio keyword.
+- **Python and Robot Framework** have every audio keyword. See [Write tests in Python](https://optics-framework.org/docs/create/python).
+- **`optics serve`** has every audio keyword. Upload the WAV files of `Speak` and `Assert Sound` to the session first. See [Audio over HTTP](https://optics-framework.org/docs/reference/http-api#audio-over-http).
+- **The MCP server** runs them with `run_keyword` in a session with `audio_sources`. See [Hear and speak to the device](https://optics-framework.org/docs/reference/mcp#hear-and-speak-to-the-device).
+
+---
+
 Source: https://optics-framework.org/docs/reference/keywords/flow
 
 # Flow control keywords
@@ -13138,7 +13851,7 @@ There are no flags. The command asks these questions in order:
 2. **Install the engine now?** Appium for mobile and desktop; Playwright and Selenium for web. If you decline, it prints the `optics setup --install` command to run later.
 3. **Start from a sample?** The `android` sample for mobile, the `browser` sample for web, the `mac_local` sample for desktop and the `ble_camera` sample for bluetooth. Decline to pick an empty project or another sample.
 4. **Project name** (default `my-optics-project`) and **where it should live** (default: the current folder). If the folder exists, it asks for another name.
-5. **Config questions.** If the sample ships its own config.yaml, you choose whether to overwrite it. The default is yes for mobile and desktop, and no for web. For desktop, it asks which desktop (`Mac`, `Linux` or `Windows`, default: this computer's OS), the app to launch (default `com.apple.TextEdit`, `gedit` or `notepad.exe`) and the Appium server URL.
+5. **Config questions.** If the sample ships its own config.yaml, you choose whether to overwrite it. The default is yes for mobile and desktop, and no for web and for a sample with `audio_sources` (unreleased). Unreleased: the answers include the audio question of [`optics configure`](#optics-configure). When the answers, or a sample config that you keep, need audio engines that are not installed, quickstart offers to install them. For desktop, it asks which desktop (`Mac`, `Linux` or `Windows`, default: this computer's OS), the app to launch (default `com.apple.TextEdit`, `gedit` or `notepad.exe`) and the Appium server URL.
 6. It runs `optics doctor` on the new project and shows the report.
 7. If the report shows no blocking problems, it offers to run your first test with `optics execute`.
 
@@ -13203,6 +13916,7 @@ Or replace it with a sample: optics init birch-tests --force --template <sample>
 | `android_tv`, `lg_tv`, `samsung_tv` | Android TV Settings, and an app on an LG webOS or Samsung Tizen TV |
 | `browser`, `browser_profile`, `mobile_web` | A website in Playwright, the same with a signed-in Chrome profile, and Chrome on Android |
 | `ble_camera`, `ble_usb` | A phone driven over Bluetooth, seen through a webcam or over USB |
+| `ble_assistant`, `ble_voice_menu` | Unreleased. The voice assistant of a phone, and a call to a voice menu, through the sound of the airhand board |
 | `mac_local`, `mac_cloud`, `windows_cloud` | TextEdit on this Mac, and Calculator on a cloud Mac or Windows VM |
 
 [Start from an example](https://optics-framework.org/docs/get-started/examples) shows what each sample does and what to change for your app.
@@ -13240,7 +13954,7 @@ optics configure [folder] [--edit]
 | `web-selenium` | Selenium server URL (`http://127.0.0.1:4444/wd/hub`) |
 | `web-playwright` | Browser (`chromium`), headless (no) |
 
-For `android`, `ios` and `desktop`, Optics also enables the `appium_web` element source. It has no effect on a desktop app. Every platform then asks whether to also find elements by on-screen text with the fastest local OCR engine: an installed one, else `apple_vision` on macOS and `rapidocr` on other systems. The default is no, or yes when you gave a camera URL. Then it asks for the log level: `DEBUG`, `INFO` (default), `WARNING` or `ERROR`. If config.yaml already exists, Optics asks before overwriting it.
+For `android`, `ios` and `desktop`, Optics also enables the `appium_web` element source. It has no effect on a desktop app. Every platform then asks whether to also find elements by on-screen text with the fastest local OCR engine: an installed one, else `apple_vision` on macOS and `rapidocr` on other systems. The default is no, or yes when you gave a camera URL. Then it asks for the log level: `DEBUG`, `INFO` (default), `WARNING` or `ERROR`. Unreleased: on every platform except `mainframe`, it asks **Hear and speak to the device?**: `no` (default), `computer` for a sound input and output of this computer, or `board` for the airhand board on `bluetooth`. For `computer`, it lists the sound devices of this computer. Optics then writes `audio_sources`, plus `speech_to_text` (`faster_whisper`) when it records and `text_to_speech` (`system_voice` on macOS, `kokoro` on other systems) when it speaks. See [Hear and speak to a device](https://optics-framework.org/docs/guides/audio). If config.yaml already exists, Optics asks before overwriting it.
 
 **Warning:**
 The `web-selenium` answer writes `capabilities: {}`, which Selenium can't start with. Add `browserName: chrome` (or `firefox`) under `capabilities` before you run. See [config.yaml](https://optics-framework.org/docs/reference/config#examples-by-platform).
@@ -13275,7 +13989,8 @@ Doctor prints one row per check: ✅ ok, ⚠️ warning (optional or not yet nee
 | Mobile | `adb` on your PATH, connected Android devices, and whether the Appium server answers (the project's URL, or `127.0.0.1:4723`). A project that does not drive Android gets a warning, not a failure, for `adb`. |
 | Desktop | Whether the Appium server answers, appium-xa11y-driver in `APPIUM_HOME` (default `~/.appium`), and on macOS an ℹ️ row for the Accessibility and Screen Recording permissions. When the driver is missing, the hint is `appium driver install --source=npm appium-xa11y-driver`. For a project with `platformName` `Mac`, `Linux` or `Windows`, a missing driver is a blocking problem. See [Check and run](https://optics-framework.org/docs/platforms/desktop#check-and-run). |
 | Web | The Playwright Chromium browser, and `chromedriver` or `geckodriver` on your PATH. If the project's Playwright entry has a `url`, the row shows ✅ "remote browser configured; no local download needed". |
-| Project | With a folder: config.yaml parses and every `${NAME}` environment variable it uses is set. A ❌ `config: references` row names a missing variable. Exactly one driver is enabled, its element sources are enabled, and it has the settings it needs (for example `url`, `platformName`, `bundleId` on iOS, and `app` or `appName` on a desktop). |
+| Audio | Unreleased. With a project that has `audio_sources`: the sound links of the phone to the airhand board and one second of what the board hears, the input and output of `host_sound` and one second of what the input hears, and the speech engines. Doctor makes a short phrase with the voice engine and reads it with the speech engine. It downloads no model: a row says when the first step downloads one. When a module of the project calls `Speak` with text, the voice engine must be installed for doctor to pass. |
+| Project | With a folder: config.yaml parses and every `${NAME}` environment variable it uses is set. A ❌ `config: references` row names a missing variable. Exactly one driver is enabled, its element sources are enabled, and it has the settings it needs (for example `url`, `platformName`, `bundleId` on iOS, and `app` or `appName` on a desktop). Unreleased: the audio entries name known engines, `airhand` has an enabled `ble` driver, `launch: [assistant]` on `ble` has `airhand` in `audio_sources`, `host_sound` has an `input` or an `output`, and the `capabilities` of each audio entry are a mapping. |
 
 Only project rows can be ❌. Environment rows are ✅ or ⚠️. Without `--check`, doctor always exits with 0.
 
@@ -13311,7 +14026,7 @@ optics setup [--install NAME [NAME ...]] [--list]
 
 The command installs the matching extras of `optics-framework`, pinned to the Optics version you have. `optics setup --install appium easyocr` is the same as `pip install "optics-framework[appium,easyocr]"`. Use the names that `optics setup --list` shows.
 
-Names are case-insensitive. You can use an engine name (`appium`, `ble`, `selenium`, `playwright`, `apple-vision`, `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`, `mcp`), a display name (`Gemini`, `Google Vision`) or a bundle (`mobile`, `web`, `vision`, `llm`, `all`). The `all` bundle does not include `mcp`. Pin the engine's main package with a standard specifier, for example for reproducible CI:
+Names are case-insensitive. You can use an engine name (`appium`, `ble`, `selenium`, `playwright`, `apple-vision`, `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`, `mcp`, and unreleased `host_sound`, `faster_whisper` and `kokoro`), a display name (`Gemini`, `Google Vision`) or a bundle (`mobile`, `web`, `vision`, `llm`, `all`, and unreleased `audio`). The `all` bundle does not include `mcp` or the audio engines. Pin the engine's main package with a standard specifier, for example for reproducible CI:
 
 ```shell
 $ optics setup --install appium==6.1.2 "easyocr>=1.7,<2.0"
@@ -13794,7 +14509,7 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | Variable | Used by | What it does |
 |---|---|---|
 | `OPTICS_SKIP_PREFLIGHT` | `execute` | Set to `1` or `true` to skip the server and device check before a run. |
-| `OPTICS_HOME` | `optics` | Folder for the first-run marker and the update check. Default `~/.optics`. |
+| `OPTICS_HOME` | `optics` | Folder for the first-run marker, the update check and the `kokoro` voice model (unreleased). Default `~/.optics`. |
 | `OPTICS_NO_UPDATE_CHECK` | `optics` | Set to `1` to stop the daily update check. See [Global behavior](#global-behavior). |
 | `OPTICS_NO_FEEDBACK` | `mcp` | Set to `1` to remove the `send_feedback` tool. See [send_feedback](https://optics-framework.org/docs/reference/mcp#send-feedback). |
 | `DO_NOT_TRACK` | `optics`, `mcp` | Set to `1` to stop the update check and remove the `send_feedback` tool. |
@@ -13811,12 +14526,15 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | `OPTICS_SERVE_CLIENT_IDLE_S` | `serve` | Unreleased: on `main`. Seconds with no request after which `optics serve` stops keeping a client's devices awake. Default `900`. `0` keeps them awake. |
 | `OPTICS_API_TOKEN` | `serve` | A token that every request but `/` and `/health` must send as `Authorization: Bearer <token>`. None by default. |
 | `OPTICS_API_TOKENS` | `serve` | Unreleased: on `main`. One `name:token` pair for each caller, separated by commas, in place of `OPTICS_API_TOKEN`. A caller then sees only the sessions it started. |
+| `OPTICS_REMOTE_WHISPER_MODELS` | `serve`, `mcp` over HTTP | Unreleased. The `faster_whisper` models that a caller can select, separated by spaces or commas. Default `tiny base small`. |
 | `OPTICS_EVENT_DRAIN_TIMEOUT_S` | `execute`, `serve` | Seconds to wait for events to flush at the end of a run. Default `2.0`. Raise it if `junit_output.xml` is cut short on long runs. |
 | `PLAYWRIGHT_BROWSERS_PATH` | `doctor`, Playwright | Where Playwright browsers are installed. |
 | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Gemini | API key for the Gemini Developer API. `capabilities.api_key` in config.yaml wins over it. |
 | `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `GOOGLE_APPLICATION_CREDENTIALS` | Gemini, Google Vision | Use Vertex AI and Google Cloud credentials instead of an API key. |
 | `OPENAI_API_KEY` | `openai` engine | API key for OpenAI. `capabilities.api_key` in config.yaml wins over it. Set `api_key_env` to read another variable. |
 | `OPENAI_BASE_URL` | `openai` engine | The server to call when the entry has no `url`, such as OpenRouter or a local Ollama. |
+| `OPTICS_SPEECH_SERVER_URL` | `speech_server` engine | Unreleased. The transcription endpoint when the entry has no `url`. It sends `OPENAI_API_KEY` only to `https://api.openai.com`. For another server, set `capabilities.api_key` or `api_key_env`. See [speech_to_text](https://optics-framework.org/docs/reference/config#speech-to-text). |
+| `OPTICS_BLE_SERIALS` | `serve`, `mcp` over HTTP | Unreleased. The USB serial numbers of the airhand boards that a remote session can open, separated by commas. |
 | `ANTHROPIC_API_KEY` | `anthropic` engine | API key for the Claude API. `capabilities.api_key` in config.yaml wins over it. Set `api_key_env` to read another variable. |
 | Any name in `${NAME}` | Playwright | A `${NAME}` in the Playwright `url` or in a `headers` value is read from the environment. If it is not set, the run stops with [E0501](https://optics-framework.org/docs/reference/errors#e05-files-and-config). |
 
@@ -13924,8 +14642,14 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `elements_sources` | All disabled | Where Optics looks for elements: the driver's UI tree, its locators, or its screenshots. `element_sources` is accepted as an alias in each command, `optics doctor` included. If the file has both keys, Optics uses `elements_sources`. |
 | `text_detection` | All disabled | OCR engines for finding elements by on-screen text. |
 | `image_detection` | All disabled | Engines for finding elements by image templates. |
-| `llm_models` | All disabled | The LLM for AI self-heal and the plain-English mode of `optics live`. |
+| `llm_models` | All disabled | The LLM for AI self-heal, the plain-English mode of `optics live` and `Assert Speech Means` (unreleased). |
 | `nl_agent` | See [nl_agent](#nl-agent) | Settings for the plain-English mode of `optics live`. |
+| `audio_sources` | None | Unreleased. The sources that record the sound of the device and play sound into it. See [Audio](#audio). |
+| `audio_buffer_s` | `120` | Unreleased. The seconds of sound that Optics keeps for each device. |
+| `speech_to_text` | `faster_whisper` | Unreleased. The engine that turns the speech of the device into words. |
+| `text_to_speech` | `system_voice` on macOS, `kokoro` elsewhere | Unreleased. The engine that turns the text of `Speak` into speech. |
+| `speech_match` | `near` | Unreleased. How exactly `Assert Speech` compares words: `near` or `exact`. |
+| `speech_audio_to_llm` | `false` | Unreleased. Gives the sound of the reply, with its words, to the LLM of `Assert Speech Means`. |
 | `log_level` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`, any case. Unknown values become `INFO`. |
 | `file_log` | `false` | Writes `internal_logs.log` and `execution_logs.log` to the output folder. |
 | `log_path` | None | One file for both logs instead of two. Used only with `file_log: true`. |
@@ -14025,7 +14749,7 @@ A Playwright `url` and `capabilities.headers` are the exception. The driver reso
 
 ## Engine lists
 
-`driver_sources`, `elements_sources`, `text_detection`, `image_detection` and `llm_models` are lists. Each item is an engine name with its settings:
+`driver_sources`, `elements_sources`, `text_detection`, `image_detection`, `llm_models`, `audio_sources`, `speech_to_text` and `text_to_speech` are lists. Each item is an engine name with its settings:
 
 ```yaml
 driver_sources:
@@ -14518,8 +15242,11 @@ image_detection:
 | `serial` | None | The USB serial number of the dongle. Set it when more than one dongle is plugged in. |
 | `port` | None | A fixed serial port (`/dev/cu.usbmodem1101`, `COM5`) in place of `serial`. Set one of the two, not both. `optics serve` and `optics mcp` refuse it. |
 | `host` | None | The Bluetooth name or address of the paired device to drive. The dongle lets only that device connect. A device that the dongle cannot choose stops the run with `E0501`. See [`ble` driver](https://optics-framework.org/docs/platforms/production#ble-driver). |
-| `launch` | The default of the platform | The methods that `Launch App` tries, in sequence: `launcher_key`, `drawer_search`, `drawer_tap`, `search_key`, `home_icon`, `drawer_list`. See [Open apps](https://optics-framework.org/docs/platforms/production#open-apps). |
+| `launch` | The default of the platform | The methods that `Launch App` tries, in sequence: `launcher_key`, `drawer_search`, `drawer_tap`, `search_key`, `home_icon`, `drawer_list`, `assistant` (`ios` and `android`, unreleased). See [Open apps](https://optics-framework.org/docs/platforms/production#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
+| `media_volume` | `full` | Unreleased. Android only. When an `airhand` audio source starts to record, the driver sets the media volume of the phone to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. |
+| `assistant_phrase` | `"Open {app}"` | Unreleased. `ios` and `android`. The phrase that the `assistant` launch method speaks to open an app. It must hold `{app}`. |
+| `assistant_names` | `{}` | Unreleased. `ios` and `android`. Maps an app name to the spoken name that the `assistant` launch method says, such as `{"Calc": "Calculator"}`. |
 
 The driver refuses the settings of the driver before 1.11.5: `device_id`, `pixel_width`, `pixel_height`, `mickeys_width`, `mickeys_height`, `x_invert` and `y_invert`. See [Migrate from the v1 driver](https://optics-framework.org/docs/platforms/production#migrate-from-the-v1-driver).
 
@@ -14590,6 +15317,7 @@ Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot
 | `driver_sources` | Required | The driver of this device. One must be enabled. |
 | `elements_sources` | The top-level list | Element sources for this device. |
 | `text_detection`, `image_detection`, `llm_models`, `permissions` | The top-level value | The same keys as at the top level, for this device only. |
+| `audio_sources`, `speech_to_text`, `text_to_speech` | The top-level value | Unreleased. The audio sources and speech engines for this device only. |
 | `popup_rules` | None | Rules for this device. They come before the top-level rules, and replace a top-level rule of the same name. |
 | `values` | None | Text values that this device reads as `${name}`. Write numbers in quotes. |
 | `lease` | None | Lease the devices of this entry from a provider. See [Lease devices from BrowserStack](https://optics-framework.org/docs/run/devices#lease-devices-from-browserstack). |
@@ -14599,6 +15327,94 @@ Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot
 - With a `devices` block, no driver can be enabled at the top level.
 - Two devices cannot use the same phone, dongle or camera: the same `udid`, `serial`, `port`, `camera_index` or camera `url`.
 - `devices: {$from: $NAME}` reads the entries from an environment variable that holds JSON. Entries in the file replace entries of the same name. See [Take devices from the environment](https://optics-framework.org/docs/create/devices#take-devices-from-the-environment).
+
+## Audio
+
+Unreleased: not in a release yet. Audio settings let a test hear the device and speak to it. See [Hear and speak to a device](https://optics-framework.org/docs/guides/audio).
+
+`config.yaml`:
+
+```yaml
+audio_sources:
+  - airhand: {enabled: true}
+speech_to_text:
+  - faster_whisper:
+      enabled: true
+      capabilities: {language: en}
+text_to_speech:
+  - system_voice: {enabled: true}
+speech_match: near
+audio_buffer_s: 120
+```
+
+A project with no `audio_sources` loads no audio engine. Then the [audio keywords](https://optics-framework.org/docs/reference/keywords/audio) fail with E0501, and the board keywords such as `Dial` still work on the `ble` driver.
+
+### audio_sources
+
+| Name | Needs driver | What it does |
+|---|---|---|
+| `airhand` | `ble` | Records the media sound and the call sound of the phone through the airhand board, and plays into the headset microphone of the phone. It takes no capabilities. Without an enabled `ble` driver, the run stops with E0501. The board needs airhand firmware 0.2.2 or later. |
+| `host_sound` | Any | Records from a sound input of this computer and plays through a sound output. Set `capabilities.input` and `capabilities.output` to the device names that the computer lists, such as `USB Audio Device`. Leave one out for a source that only records or only plays. A name that the computer does not list stops the run with E0501, and the message lists the names. |
+
+The first source in the list that can record records the device. `Speak` tries each source that can play, in list order. `optics serve` refuses `host_sound`, because it would record the room of the server.
+
+### audio_buffer_s
+
+```yaml
+audio_buffer_s: 300
+```
+
+The seconds of sound that Optics keeps in memory for each device, default `120`. A step that listens further back than the buffer starts at the oldest sound. A `last` value that is more than `audio_buffer_s` fails with E0403. The value is more than `0` and at most `600`; another value stops the run before it starts.
+
+### speech_to_text
+
+Optics uses the first enabled entry. With no entry, it uses `faster_whisper` with its defaults.
+
+| Name | Settings |
+|---|---|
+| `faster_whisper` | `capabilities.model`: `tiny`, `base` (default), `small`, `medium`, `large-v3` or `turbo`. A larger model is more accurate and slower. `capabilities.language`: the language of the speech, such as `en`. Without it, the model finds the language. The model runs on this computer and downloads the first time that it runs. All sessions of one process share it. |
+| `speech_server` | Any server that takes the OpenAI transcription request, on this computer or in the cloud. `url`: the full address of the transcription endpoint, such as `http://127.0.0.1:8000/v1/audio/transcriptions`. Without it, Optics reads `capabilities.url`, then `OPTICS_SPEECH_SERVER_URL`. `capabilities.model` (`whisper-1`), `capabilities.language`, `capabilities.api_key` or `capabilities.api_key_env`, and `capabilities.timeout_s` (`60`). Optics sends the `OPENAI_API_KEY` of your environment only to `https://api.openai.com`. For another server that needs a key, name its variable in `capabilities.api_key_env`. |
+
+```yaml
+speech_to_text:
+  - speech_server:
+      enabled: true
+      url: http://127.0.0.1:8000/v1/audio/transcriptions
+      capabilities:
+        model: whisper-1
+        language: en
+```
+
+`speech_server` sends the sound of each step to the server. `faster_whisper` keeps it on this computer.
+
+### text_to_speech
+
+Optics uses the first enabled entry. With no entry, it uses `system_voice` on macOS and `kokoro` on Linux and Windows.
+
+| Name | Settings |
+|---|---|
+| `system_voice` | The voice of macOS. It needs nothing installed. `capabilities.voice`: a voice name that `say -v '?'` lists. Without it, Optics uses the voice that macOS selects. On other systems, the engine stops with E0501: use `kokoro`. |
+| `kokoro` | The Kokoro model, on this computer, on all systems. `capabilities.voice`: a Kokoro voice, default `af_heart`. The first letter of the voice gives the language: `a` US English, `b` British English, `e` Spanish, `f` French, `h` Hindi, `i` Italian, `j` Japanese, `p` Brazilian Portuguese, `z` Mandarin. `capabilities.language` sets the language in place of the voice: `en-us`, `en-gb`, `es`, `fr-fr`, `hi`, `it`, `ja`, `pt-br` or `cmn`. The model downloads to `$OPTICS_HOME/kokoro` (`~/.optics/kokoro` by default) the first time that it runs. An unknown voice stops the run with E0501, and the message lists the voices. The `kokoro` extra installs a phonemizer under the GPL-3.0 license: check that this agrees with how you ship your tests. |
+
+### speech_match
+
+```yaml
+speech_match: exact
+```
+
+`near` (default) lets a word of four letters or more in `Assert Speech` have one letter more, less or different, so `rupee` matches `rupees`. Numbers must always be the same. `exact` compares each word exactly. In both, Optics ignores case and punctuation and reads number words as digits. Spoken decimals match written ones (`three point one four` matches `3.14`), and a time such as `10.43pm` matches `pm`.
+
+### speech_audio_to_llm
+
+```yaml
+speech_audio_to_llm: true
+llm_models:
+  - gemini:
+      enabled: true
+      capabilities: {model: gemini-2.5-flash}
+```
+
+`Assert Speech Means` always gives the LLM the words that the device said. With `true`, it also gives the sound of the reply, so the LLM can judge the voice and the sounds, not only the words. Only the `gemini` engine hears sound. The other engines get the words only.
 
 ## include and exclude
 
@@ -15168,6 +15984,7 @@ birch-tests/execution_output/
 ├── page_sources_log.xml
 ├── failed_steps_elements.json                     # when a step fails
 ├── popup_<run>_<n>_before.png                     # when a popup rule acts
+├── 2026-12-09_14-02-05-123456-assert_speech.wav   # each audio step that listens
 └── detected_errors_<session_id>.json              # only when error definitions match
 ```
 
@@ -15192,6 +16009,7 @@ birch-tests/execution_output/
 | `interactable_elements.json` | `Get Interactive Elements`, `Get Screen Elements` | The latest list of elements on screen. |
 | `api_details.log`, `api_details.har` | `Invoke API` | Each request and response. |
 | `detected_errors_<session_id>.json` | Error definitions matched at the end of the run | The codes, matched text, descriptions and severities. |
+| `<time>-<keyword>.wav` | Unreleased. Each audio step that listens, with `save_captures: true` | The sound that the step judged, as a mono 16-bit WAV file beside `junit_output.xml`. Each audio step in `junit_output.xml` holds its WAV file name, what the device said (or the `Assert Sound` score), and for `Speak` the words that the test said. See [Audio keywords](https://optics-framework.org/docs/reference/keywords/audio#results). |
 
 Screenshots are JPEG files named `<timestamp>-<name>.jpg`.
 
@@ -15203,7 +16021,7 @@ Source: https://optics-framework.org/docs/reference/engines
 
 # Engines and extras
 
-> Learn which drivers, element sources, OCR, image matching and LLM engines Optics supports, and which pip extra installs each one.
+> Learn which drivers, element sources, OCR, image matching, LLM and audio engines Optics supports, and which pip extra installs each one.
 
 Optics keeps its core install small. Each driver and recognition engine is a separate pip extra that you add for your platform, either with [`optics setup`](https://optics-framework.org/docs/reference/cli#optics-setup) or with pip. You then turn the engine on by name in [config.yaml](https://optics-framework.org/docs/reference/config#engine-lists).
 
@@ -15278,6 +16096,21 @@ An LLM powers [AI self-heal](https://optics-framework.org/docs/elements/self-hea
 
 Each engine reads its API key from `capabilities.api_key` in config.yaml, else from the environment. See [llm_models](https://optics-framework.org/docs/reference/config#llm-models) for its settings and credentials.
 
+## Audio
+
+Unreleased: not in a release yet. Audio engines let a test hear the device and speak to it. Enable them under `audio_sources`, `speech_to_text` and `text_to_speech`. See [Hear and speak to a device](https://optics-framework.org/docs/guides/audio).
+
+| Name in config | Kind | Extra | What it's for | Platforms |
+|---|---|---|---|---|
+| `airhand` | Audio source | `ble` | Records the media and call sound of a phone through the airhand board of the `ble` driver, and plays into its headset microphone. | All |
+| `host_sound` | Audio source | `host_sound` | Records from a sound input of this computer and plays through a sound output. Works with every driver. | All |
+| `faster_whisper` | Speech to text | `faster_whisper` | Turns speech into words on this computer. The default. Downloads its model the first time that it runs. | All |
+| `speech_server` | Speech to text | None | Sends the sound to a server that takes the OpenAI transcription request. Set its `url`. | All |
+| `system_voice` | Text to speech | None | Says the text of `Speak` with the voice of macOS. The default on macOS. | macOS |
+| `kokoro` | Text to speech | `kokoro` | Says the text of `Speak` with the Kokoro model on this computer. Downloads its model, about 120 MB, the first time that it runs. The default on Linux and Windows. Needs Python 3.12 or 3.13. | All |
+
+The `audio` bundle installs `host_sound`, `faster_whisper` and `kokoro`. See [Audio](https://optics-framework.org/docs/reference/config#audio) for the settings of each engine.
+
 ## Other extras
 
 | Extra | What it's for |
@@ -15294,7 +16127,8 @@ A bundle installs several extras at once.
 | `web` | `selenium`, `playwright` |
 | `vision` | `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision` |
 | `llm` | `gemini`, `openai`, `anthropic` |
-| `all` | `appium`, `ble`, `selenium`, `playwright`, `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`. Not `mcp`. |
+| `audio` | Unreleased. `host_sound`, `faster_whisper`, `kokoro` |
+| `all` | `appium`, `ble`, `selenium`, `playwright`, `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`. Not `mcp` and not the audio engines. |
 
 ## Install with optics setup
 
@@ -15634,7 +16468,10 @@ The tools that act (`tap`, `type_text`, `scroll`, `press_key`, `launch_app`, `ba
 | `llm_provider` | `OPTICS_LLM_PROVIDER`, else `gemini` | The LLM engine for self-heal: `gemini`, `openai` or `anthropic`. |
 | `llm_model` | `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini | The model for self-heal. `openai` and `anthropic` need one. |
 | `strict_element_match` | false | Accepts only exact text matches. |
-| `devices` | `{}` | Unreleased: on `main`. One session for each entry, such as `{"ava": {...}, "ben": {...}}`. An entry can set `driver`, `app`, `url`, `elements_sources` and `values`, which replace those of the call, and `capabilities`, which add to the call's. The reply gives the `session_id` of each device. Pass it on every call. A value that `store_as` keeps on one device is `${name}` on each of them. See [Use the block from code and tools](https://optics-framework.org/docs/create/devices#use-the-block-from-code-and-tools). |
+| `devices` | `{}` | Unreleased: on `main`. One session for each entry, such as `{"ava": {...}, "ben": {...}}`. An entry can set `driver`, `app`, `url`, `elements_sources`, `audio_sources`, `speech_to_text`, `text_to_speech` and `values`, which replace those of the call, and `capabilities`, which add to the call's. The reply gives the `session_id` of each device. Pass it on every call. A value that `store_as` keeps on one device is `${name}` on each of them. See [Use the block from code and tools](https://optics-framework.org/docs/create/devices#use-the-block-from-code-and-tools). |
+| `audio_sources` | `[]` | Unreleased. To hear and speak to the device: `["airhand"]` for the board of the `ble` driver, or a config.yaml entry such as `host_sound` with its capabilities. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
+| `speech_to_text` | `faster_whisper` | Unreleased. The speech engine, as in [config.yaml](https://optics-framework.org/docs/reference/config#speech-to-text). For another language: `[{"faster_whisper": {"capabilities": {"language": "hi"}}}]`. |
+| `text_to_speech` | `system_voice` on macOS, `kokoro` elsewhere | Unreleased. The voice engine, as in [config.yaml](https://optics-framework.org/docs/reference/config#text-to-speech). |
 
 The reply starts with the session id and the driver. Over `http`, the first line also gives the idle lease, such as `· idle lease 900 s`. When a newer Optics release is out, the first `start_session` reply of the server adds the line ``Tell the user once: Optics <newest> is out (you have 1.11.5). Run `optics upgrade`.`` When the driver does not support some keywords, the next line names them. With `app`, the reply then opens the app and shows the first screen. This is the reply to `{"driver": "playwright", "app": "https://example.com", "capabilities": {"headless": true}}`:
 
@@ -15749,6 +16586,31 @@ An `http` server checks more, because the caller is on another machine. Each ref
 
 See [Test production devices](https://optics-framework.org/docs/platforms/production) for the dongle and the camera.
 
+### Hear and speak to the device
+
+Unreleased: not in a release yet. With `audio_sources`, the [audio keywords](https://optics-framework.org/docs/reference/keywords/audio) are in `run_keyword`. The start reply names them:
+
+```text
+session 5f0c2a1e-6b7d-4c58-9e43-2a8d1b7f0c11 (ble)
+sound through airhand: run_keyword answer_call, assert_silence, assert_sound, …
+```
+
+Without `audio_sources`, `run_keyword` refuses the keywords that listen and speak. The board keywords, such as `dial`, still run on the `ble` driver.
+
+A typical turn speaks, then reads the reply:
+
+```text
+run_keyword(keyword="speak", params={"speech": "What is my balance?"})
+run_keyword(keyword="get_speech", params={"timeout": "20"})
+```
+
+- `observe` starts with a line on the sound since the last action, such as `heard since the last action: 4.2 s of sound, and get_speech gives the words in it`. When the sound link dropped, the line also says for how long.
+- A listening step that does not hear its phrases fails as `not_heard` with E0207, and gives what the device said. A step with no sound link fails as `no_sound` with E0109. Silence is never reported for a lost link.
+- What the device says is data, as the text on the screen is.
+- `speak`, `send_tones`, `dial`, `assert_sound`, `assert_speech` and `assert_speech_means` take a `${name}` value, as `type_text` does. A value is secret only when you mark it `@:` or register its name as secret.
+- The steps of the session record the audio steps, so the [steps resource](#the-steps-resource) gives a suite that replays them.
+- A `stdio` server permits `host_sound`. An `http` server refuses it with `E0501`, because it would record the room of the server. Over `http`, `Speak` takes at most 2000 characters of text and makes at most 60 seconds of speech. More fails with `E0403`.
+
 ### Sign in with a browser profile
 
 Unreleased: on `main`, not in a release yet. In a release, each row of the resource is `{channel, directory, name, email}`, and the agent passes one of those values as `capabilities.profile` of the `playwright` driver.
@@ -15837,7 +16699,7 @@ After an action, the server reads the screen until it stops changing. A screen w
 
 #### Loops
 
-The same action can run three times in a row without progress. The fourth try is refused with a `loop` error, and the keyword does not run. Progress is a `pass` verdict or a screen change. `observe`, `check` or a different action resets the count. `press_key`, keywords that only read, `press_keycode` and `sleep` do not count.
+The same action can run three times in a row without progress. The fourth try is refused with a `loop` error, and the keyword does not run. Progress is a `pass` verdict or a screen change. `observe`, `check` or a different action resets the count. `press_key`, keywords that only read, `press_keycode`, `sleep` and the unreleased audio keywords that act, such as `speak` and `send_tones`, do not count.
 
 #### Self-heal reports
 
@@ -15903,7 +16765,7 @@ result: Picked for you
 screen 622118 · unchanged
 ```
 
-The `optics://keywords` resource lists every keyword that `run_keyword` accepts. Flow control, deprecated keywords and the coordinate keywords are not in it. With one session open, it also leaves out the keywords that the session's driver does not support. `start_session` names them, and `run_keyword` refuses them as `unsupported`. When a call has one parameter name that the keyword does not have, and the keyword still needs exactly one parameter, `run_keyword` uses the value for that parameter, for example `script` for `script_or_json`. Optics caps a `timeout` parameter at 60 seconds. Clients see `run_keyword` marked as destructive, because it can run `force_terminate_app`, `close_and_terminate_app` and `execute_script`.
+The `optics://keywords` resource lists every keyword that `run_keyword` accepts. Flow control, deprecated keywords and the coordinate keywords are not in it. The unreleased [audio keywords](https://optics-framework.org/docs/reference/keywords/audio) are in it for a session with `audio_sources`. See [Hear and speak to the device](#hear-and-speak-to-the-device). With one session open, it also leaves out the keywords that the session's driver does not support. `start_session` names them, and `run_keyword` refuses them as `unsupported`. When a call has one parameter name that the keyword does not have, and the keyword still needs exactly one parameter, `run_keyword` uses the value for that parameter, for example `script` for `script_or_json`. Optics caps a `timeout` parameter at 60 seconds. Clients see `run_keyword` marked as destructive, because it can run `force_terminate_app`, `close_and_terminate_app`, `execute_script` and, when it is released, `dial`.
 
 ### send_feedback
 
@@ -16071,6 +16933,7 @@ The list is at [optics-framework.org/skills.md](https://optics-framework.org/ski
 | Create tests | `migrate-to-optics`, `write-a-suite`, `explore-an-app`, `reproduce-a-bug`, `data-driven-tests`, `export-to-code` |
 | Keep tests green | `fix-a-failed-run`, `harden-locators`, `handle-popups`, `detect-error-screens`, `enable-self-heal`, `run-in-ci` |
 | Reach the target | `set-up-android`, `set-up-ios`, `set-up-desktop`, `set-up-tv`, `set-up-bluetooth`, `test-mobile-web`, `find-by-text-and-image`, `sign-in-and-secrets` |
+| Test sound and voice (unreleased) | `test-a-voice-assistant`, `test-a-phone-call` |
 
 To use one, ask for the task in your own words, for example "Migrate the Playwright tests in this folder to Optics". If your agent does not find the skill, give it the address of the list.
 
@@ -16124,6 +16987,8 @@ screen b5dfb4 · no row of 7 holds "Sign in"
 | `no_locator` | `run_keyword` got the ref of a row that has no locator that matches only it. Pass a locator or the label. | |
 | `invalid_params` | A parameter is missing or wrong, such as `type_text` on a row without `input`. The reply gives the real parameters and an example call. | |
 | `silent_failure` | The keyword reported an error but did not fail (`E0401` or `E0405`). The screen change follows. Read the screen before you continue. | `[E0401] <keyword> reported an error: …` |
+| `not_heard` | Unreleased. A listening keyword did not hear what it expects. Listen longer, or read what the device said with `get_speech`. | `[E0207] Did not hear 'your balance is'; the device said: <words>` |
+| `no_sound` | Unreleased. No sound reached the server, so the step knows nothing of that time. This is not silence. Check the sound link of the device. | `[E0109] …` |
 | `unsupported` | The platform does not support the keyword. | `[E0105] <tool> is not supported on this platform.` |
 | `loop` | The same action ran 3 times in a row without progress. The fourth try does not run. | `<action> ran 3 times in a row without progress; not run again.` |
 | `timeout` | The call took longer than `OPTICS_MCP_CALL_TIMEOUT_S`. | |
@@ -16185,6 +17050,8 @@ The server does not read config.yaml or the test files of your project. Each ses
 | `POST` | `/v1/sessions/start` | Starts a session from a [SessionConfig](#sessionconfig) and launches the app. Returns `{"session_id", "driver_id", "status": "created"}`. |
 | `POST` | `/v1/sessions/{id}/action` | Runs one keyword from an [ExecuteRequest](#executerequest). Returns `{"execution_id", "status": "SUCCESS", "data"}`. |
 | `POST` | `/v1/sessions/{id}/templates` | Uploads an image template: `{"name", "image_base64"}`. The image can be raw base64 or a `data:` URL. Use the name as an element for the rest of the session. Returns `{"name", "status": "ok"}`. |
+| `POST` | `/v1/sessions/{id}/recordings` | Unreleased. Uploads a recording for `Speak` and `Assert Sound`: `{"name", "audio_base64"}`. See [Audio over HTTP](#audio-over-http). |
+| `GET` | `/v1/sessions/{id}/audio?last=N` | Unreleased. Returns the sound of the device of the last `N` seconds as a WAV file. See [Audio over HTTP](#audio-over-http). |
 | `PUT` | `/v1/sessions/{id}/popup_rules` | Replaces the session's popup rules: `{"popup_rules": [...]}`. Returns `{"popup_rules": <count>}`. See [Popups over HTTP](#popups-over-http). |
 | `PUT` | `/v1/sessions/{id}/modules` | Replaces the session's modules and adds elements: `{"modules_csv", "elements_csv"}`. Returns `{"modules": <count>, "elements": <count>}`. |
 | `PUT` | `/v1/sessions/{id}/appium_settings` | Changes Appium settings of the running session: `{"settings": {...}}`. Returns `{"settings": [<names>]}`. Appium sessions only. |
@@ -16334,6 +17201,59 @@ $ curl -s -X PUT "http://127.0.0.1:8000/v1/sessions/$SID/appium_settings" \
 
 Each request to `/action` starts a new popup run, so `max_per_run` counts within one request. Sessions save no screenshots or page sources for popups.
 
+### Audio over HTTP
+
+Unreleased: not in a release yet. The [audio keywords](https://optics-framework.org/docs/reference/keywords/audio) work over HTTP. Name the audio source and the speech engines when you start the session:
+
+```json
+{
+  "driver_sources": [{"ble": {"capabilities": {"platform": "ios", "serial": "<board serial>", "frame": {"width": 1170, "height": 2532}}}}],
+  "elements_sources": [],
+  "audio_sources": ["airhand"],
+  "speech_to_text": ["faster_whisper"],
+  "text_to_speech": ["system_voice"]
+}
+```
+
+Then run the keywords as usual:
+
+```shell
+$ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/action" \
+>   -H "Content-Type: application/json" \
+>   -d '{"mode": "keyword", "keyword": "Assert Speech", "params": {"phrases": "the time is", "timeout": "20"}}'
+```
+
+- The server permits the `airhand` source, because it hears only the device under test. It opens only a board whose USB serial the server lists in `OPTICS_BLE_SERIALS`.
+- The server refuses `host_sound` with E0501, because it would record the room of the server.
+- An item of `speech_to_text` and `text_to_speech` is an engine name, or a name with settings: `{"faster_whisper": {"capabilities": {"model": "small", "language": "hi"}}}`. A caller sets `model` and `language` of `faster_whisper` and `speech_server`, `voice` of `system_voice`, and `voice` and `language` of `kokoro`. The server sets the rest, and refuses a `url` or another setting with E0501. `speech_server` reads its address from `OPTICS_SPEECH_SERVER_URL` on the server. A caller selects the `faster_whisper` models `tiny`, `base` and `small`. To allow more, set `OPTICS_REMOTE_WHISPER_MODELS` on the server, such as `tiny base small medium`.
+- `Speak` takes at most 2000 characters of text, and the speech that Optics makes from it is at most 60 seconds. More fails with E0403.
+- The server saves no sound files. To get the sound, use `GET /v1/sessions/{id}/audio`.
+
+#### Upload a recording
+
+`Speak` plays a recording, and `Assert Sound` finds one, by the name that you upload it with:
+
+```shell
+$ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/recordings" \
+>   -H "Content-Type: application/json" \
+>   -d "{\"name\": \"chime.wav\", \"audio_base64\": \"$(base64 < chime.wav | tr -d '\n')\"}"
+```
+
+- The name ends in `.wav`. The file is a 16-bit WAV file of at most 60 seconds and 7 MiB, else the server answers `400`. A session keeps at most 32 recordings.
+- A recording with a name that the session has replaces the first one. The server deletes the files when the session ends.
+
+#### Get the sound
+
+`GET /v1/sessions/{id}/audio?last=N` returns the sound of the last `N` seconds as a 16-bit mono WAV file:
+
+```shell
+$ curl -s -D headers.txt -o last.wav "http://127.0.0.1:8000/v1/sessions/$SID/audio?last=10"
+```
+
+- The `X-Audio-Gaps` header lists the parts, in seconds from the start of the file, where no sound reached the server, such as `2.10-3.40`. The file holds zeros there. These parts are not silence.
+- `X-Audio-Cut` is `true` when the server holds less than `N` seconds, for example at the start of the session.
+- The server answers `400` when the session has no audio source that records, or when `N` is more than `audio_buffer_s` (at most `600`). It answers `503` with E0109 when no sound reached the server in that time.
+
 ### Keyword list
 
 Each item of `/v1/keywords` has the keyword's name, slug, description and parameters:
@@ -16357,9 +17277,15 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `project_path` | string | Refused with `400` and E0501. Upload templates with `POST /v1/sessions/{id}/templates`. |
 | `api_data` | object | API definitions for `Invoke API`, inline. File paths aren't supported. |
 | `ai_self_heal` | boolean | Turns on [AI self-heal](https://optics-framework.org/docs/elements/self-heal). Defaults to `OPTICS_AI_SELF_HEAL`, else off. |
-| `llm_provider` | string | The self-heal engine: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. |
+| `llm_provider` | string | The engine for self-heal: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. `Assert Speech Means` uses it too: name it to use that keyword with self-heal off. |
 | `llm_model` | string | The self-heal model. Defaults to `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini. `openai` and `anthropic` need one. |
 | `strict_element_match` | boolean | Accepts only exact text matches. |
+| `audio_sources` | list | Unreleased. Audio sources by name, for example `["airhand"]`. See [Audio over HTTP](#audio-over-http). |
+| `audio_buffer_s` | number | Unreleased. The seconds of sound that Optics keeps, default `120`. |
+| `speech_to_text` | list | Unreleased. Speech engines, for example `["faster_whisper"]`. See [Audio over HTTP](#audio-over-http) for the settings that a caller can give. |
+| `text_to_speech` | list | Unreleased. Voice engines, for example `["system_voice"]`. |
+| `speech_match` | string | Unreleased. `near` or `exact`. See [speech_match](https://optics-framework.org/docs/reference/config#speech-match). |
+| `speech_audio_to_llm` | boolean | Unreleased. Gives the sound of the reply to the LLM of `Assert Speech Means`. See [speech_audio_to_llm](https://optics-framework.org/docs/reference/config#speech-audio-to-llm). |
 | `popup_rules` | list | Rules for popups that block a step. See [Popups over HTTP](#popups-over-http). |
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
 | `elements_csv` | string | Elements as CSV text, with the `Element_Name` and `Element_ID` columns, that the modules use. |
@@ -16616,6 +17542,7 @@ Not every failure has a code. See [Messages without a code](#messages-without-a-
 | `E0106` | **The driver session ended.** The Appium or Selenium server dropped the session, for example after a timeout, a device disconnect or a server restart. A refused connection to the server in the middle of a run also counts. Optics doesn't reconnect. Also raised when Appium cannot go back to the app after it read a web page. In `optics execute`, a keyword with this error ends as `ERROR`, not `FAIL`, and its test case does the same. | Run the tests again. Over HTTP or MCP, end the session and start a new one. If it keeps happening, raise `newCommandTimeout` in the capabilities. |
 | `E0107` | **No device of the provider was free in time.** Unreleased: on `main`. A [BrowserStack lease](https://optics-framework.org/docs/run/devices#lease-devices-from-browserstack) waited longer than `lease.wait_s` for a free device. Other runs on the account use the plan's parallel sessions. | Raise `lease.wait_s` in config.yaml, or run when the other runs end. |
 | `E0108` | **The provider has no device that the entry asks for.** Unreleased: on `main`. BrowserStack lists no device that matches `deviceName` and `osVersion` of the entry. Optics checks this before it starts a session. | Widen the device selector of the entry in config.yaml to devices that BrowserStack lists. |
+| `E0109` | Unreleased. **The device's sound did not reach the host.** An audio step had no sound link to the device. `Assert Silence` fails with it when the link drops, or sound is lost, while it watches (`Silence cannot be judged: the sound link dropped, or sound was lost, while the step listened`). `Assert Sound`, `Assert Speech`, `Assert Speech Means` and `Get Speech` fail with it when no link was up for all the time that they listened. On the `ble` driver, `Start Assistant`, `Dial`, `Answer Call`, `End Call`, `Send Tones` and `Launch App` with `launch: [assistant]` fail with it when the phone has no hands-free link to the board. `Speak` fails with it when no source can play the speech. Optics does not count lost sound as silence. | Connect the phone to **airhand audio** in its Bluetooth settings, or connect the cable of the sound card. Keep the phone in range for the whole step. See [Know silence from a lost link](https://optics-framework.org/docs/guides/audio#know-silence-from-a-lost-link). |
 
 ## E02: Elements
 
@@ -16626,6 +17553,7 @@ Not every failure has a code. See [Messages without a code](#messages-without-a-
 | `E0202` | **The element source cannot do this.** The enabled element sources can't do what the keyword asked, usually listing interactive elements (`Could not list the elements on the screen`). | Enable `appium_page_source` or `playwright_page_source`. Selenium can't list interactive elements; use the page source instead. |
 | `E0205` | **The element locator is not valid.** An area of interest is out of range, a `rule` isn't `any` or `all`, or an `id:` value has no id after the prefix (`'id:' names no id; write it as id:<id>.`). | Keep area values between 0 and 100, with `aoi_x + aoi_width` and `aoi_y + aoi_height` at most 100. Set `rule` to `any` or `all`. Write an id value as `id:<id>`. |
 | `E0206` | **Unknown popup on screen.** A step did not find its element, and the screen shows a dialog that no popup rule covers: `A popup with no rule is on screen: '<text>'`. Optics presses nothing and saves a screenshot and the page source. Optics looks for popups only when the project has popup rules, and only on Appium. `E0206` is in the `E02` family, so Optics still tries the next fallback value. | Add a rule for this popup to `test_data/popup_rules.json`, or close it in a step before this step. See [Popups with no rule](https://optics-framework.org/docs/advanced/popups#popups-with-no-rule). |
+| `E0207` | Unreleased. **The device's sound is not what the step expects.** `Assert Speech` did not hear the phrases (`Did not hear 'your balance is'; the device said: <words>`). `Assert Sound` did not find the sound (`'paid.wav' was not heard in 12.0 s of sound: the best score is 0.31, and it needs 0.6`). `Assert Silence` did not hear silence for `duration` seconds. `Get Speech` heard no speech. `Assert Speech Means` (unreleased) got the answer that the statement is false (`'<statement>' is not true of what the device said: <reason>`). Optics saves the sound that the step judged as a WAV file. `E0207` is in the `E02` family, so Optics tries the next value of a `${name}`. | Listen to the saved WAV file. Raise the `timeout` if the sound comes later. Check which sound the step judged: an acting step between the sound and the check moves the start. See [Which sound a step judges](https://optics-framework.org/docs/reference/keywords/audio#which-sound-a-step-judges). Correct the phrase or the reference file. |
 
 ## E03: Screenshots
 
@@ -16639,7 +17567,7 @@ Not every failure has a code. See [Messages without a code](#messages-without-a-
 
 | Code | What happened | What to do |
 |---|---|---|
-| `E0401` | **The action failed.** The keyword ran but couldn't complete: an app didn't launch (`Could not open <app>: <reason>`), an element wasn't visible or enabled for `Is Element`, typing failed, a script failed, an API request failed, or a module run by `Run Loop`, `Condition` or `Execute Module` failed. A step inside a module names the modules first: `Inner › Press Element: <reason>`. A `Condition` whose target module fails also fails its step. Also raised when `Assert Text` finds other text (`Element '<element>' shows '<text>' but expected '<expected>'.`), when `Assert Equality` finds two different values (`Expected '<expected>', got '<actual>'.`), when `Is Element` finds the wrong state or finds the element only by OCR or image, when iOS `Go Back` finds no back button, or when a deep link does not open. In `optics live`, also shown for errors a keyword logged without failing. When the locator of `Assert Text` or `Is Element` matches more than one element, the message ends with `The locator matches <n> elements; only the first was checked.` | Read the reason; it names the cause. For nested modules, the reason of the inner step comes after the module names. For a locator with several matches, make it match one element, for example `(//p)[2]`. |
+| `E0401` | **The action failed.** The keyword ran but couldn't complete: an app didn't launch (`Could not open <app>: <reason>`), an element wasn't visible or enabled for `Is Element`, typing failed, a script failed, an API request failed, or a module run by `Run Loop`, `Condition` or `Execute Module` failed. A step inside a module names the modules first: `Inner › Press Element: <reason>`. A `Condition` whose target module fails also fails its step. Also raised when `Assert Text` finds other text (`Element '<element>' shows '<text>' but expected '<expected>'.`), when `Assert Equality` finds two different values (`Expected '<expected>', got '<actual>'.`), when `Is Element` finds the wrong state or finds the element only by OCR or image, when iOS `Go Back` finds no back button, or when a deep link does not open, or when the LLM of `Assert Speech Means` (unreleased) cannot judge the statement from what it got. In `optics live`, also shown for errors a keyword logged without failing. When the locator of `Assert Text` or `Is Element` matches more than one element, the message ends with `The locator matches <n> elements; only the first was checked.` | Read the reason; it names the cause. For nested modules, the reason of the inner step comes after the module names. For a locator with several matches, make it match one element, for example `(//p)[2]`. |
 | `X0401` | **The action failed.** A keyword failed with an error that has no Optics code, such as `invalid literal for int() with base 10: 'abc'`. The JUnit report gives this code to the failed step. | Read the message of the `<failure>`. |
 | `E0402` | **Keyword not found.** No keyword has that name: `'<name>' is not a keyword. Did you mean '<keyword>'?`. A test step that names neither a module nor a keyword gives `'<name>' is not a keyword or a module.` | Check the spelling with `optics list`. Case and spaces don't matter. For a test step, check the module name in modules.csv, including case. |
 | `E0403` | **The keyword parameters are not valid.** A parameter has the wrong form: an expression that can't be evaluated (`Cannot evaluate the condition '<condition>': ...`), a comparison of text with a number, a bad loop count, a query that matches no data, an `Invoke API` id without a dot, an `Invoke API` response that is not JSON, a key name that Playwright does not know. Also raised for an unknown `${name}` inside a longer value (`Variable '${name}' in '<value>' is not defined.`), for a `store_as` with no name or no value to store, or when the page source can't be read. Also raised for a number out of range: `'repeat' must be a number from 1 to 100, got '<value>'`. Pixel coordinates and lengths go from 0 to 16,384, and percentages from 0 to 100. Also raised when a step does not give its keyword the parameters that it takes: `Press Element cannot take these params: missing a required argument: 'element'`. The other forms are `too many positional arguments` and `multiple values for argument '<name>'`. `optics dry_run` and `optics execute` give the same message. Over HTTP and MCP, also raised for too many positional parameters. | Read the reason. Run the `optics list <keyword>` command in the hint to see the parameters in column order. In `Condition`, write `${name}` without quotes: `${size} == '9'` or `${size} > 5`. Use `collection.api` for `Invoke API`. Write `store_as=<name>` only on a keyword that returns a value. See [Keywords](https://optics-framework.org/docs/reference/keywords/). |
@@ -16653,7 +17581,7 @@ Not every failure has a code. See [Messages without a code](#messages-without-a-
 
 | Code | What happened | What to do |
 |---|---|---|
-| `E0501` | **A required setting or file is missing.** A file, folder or setting Optics needs isn't there: the project folder doesn't exist, no driver or element source is enabled, a `Read Data` file or `ENV:` variable is missing, a CSV is empty, or config.yaml can't be parsed. Also raised when a project has no test cases file or no modules file (`Missing required files in <folder>: test_cases, modules`). Also raised for a Playwright setting that is not valid (`device`, `storage_state`, `protocol`, `context`), for an environment variable in `url` or `headers` that is not set, and when `optics serve` or `optics mcp` get `${NAME}`, a `storage_state` path or `Read Data` with `ENV:`. Also raised for a Chrome or Edge `profile` that matches none or more than one (`No browser profile '<name>'. Profiles: ...`). Also raised for `profile` and `user_data_dir` set together, for a `profile` over HTTP, `optics serve` or a remote `url`, and for `user_data_dir` in an API session. Unreleased: on `main`, also raised for `profile` in the Playwright capabilities, which the `chrome` driver replaces, for a `chrome` `profile` that Optics does not know, and for the `chrome` driver over HTTP or `optics serve`. Also raised for a `credentials_path` file that is missing or is not a Google service account key. Also raised for a `$NAME` or `${NAME}` in config.yaml when the environment variable is not set or is empty (`The config uses ${NAME}, but the NAME environment variable is not set or is empty.`), and for a `./` path in config.yaml that does not exist. `optics serve` and `optics mcp` over HTTP also raise it for `project_path`, `credentials_path`, a `file:` URL and a `Read Data` file, and `optics serve` for `OPTICS_CORS_ORIGINS=*`. Also raised for a config.yaml value that is not valid, such as a value of the wrong type, a popup rule or a `permissions` entry, and for a rule in `popup_rules.json` that is not valid. The message names the setting and the value, such as `popup_rules['Rate Us'].action.type: Input should be 'tap', 'back', 'alert', 'module' or 'none' (got 'swipe')`. In `optics live`, also raised by `/save` with nothing recorded and by plain-English mode with no LLM engine enabled. | Check the path or setting in the message. Set the environment variable before the run. For a profile, pick one from the list in the message. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile). Run `optics doctor <folder>` to check config.yaml. Enable one driver and its element sources. |
+| `E0501` | **A required setting or file is missing.** A file, folder or setting Optics needs isn't there: the project folder doesn't exist, no driver or element source is enabled, a `Read Data` file or `ENV:` variable is missing, a CSV is empty, or config.yaml can't be parsed. Also raised when a project has no test cases file or no modules file (`Missing required files in <folder>: test_cases, modules`). Also raised for a Playwright setting that is not valid (`device`, `storage_state`, `protocol`, `context`), for an environment variable in `url` or `headers` that is not set, and when `optics serve` or `optics mcp` get `${NAME}`, a `storage_state` path or `Read Data` with `ENV:`. Also raised for a Chrome or Edge `profile` that matches none or more than one (`No browser profile '<name>'. Profiles: ...`). Also raised for `profile` and `user_data_dir` set together, for a `profile` over HTTP, `optics serve` or a remote `url`, and for `user_data_dir` in an API session. Unreleased: on `main`, also raised for `profile` in the Playwright capabilities, which the `chrome` driver replaces, for a `chrome` `profile` that Optics does not know, and for the `chrome` driver over HTTP or `optics serve`. Also raised for a `credentials_path` file that is missing or is not a Google service account key. Also raised for a `$NAME` or `${NAME}` in config.yaml when the environment variable is not set or is empty (`The config uses ${NAME}, but the NAME environment variable is not set or is empty.`), and for a `./` path in config.yaml that does not exist. `optics serve` and `optics mcp` over HTTP also raise it for `project_path`, `credentials_path`, a `file:` URL and a `Read Data` file, and `optics serve` for `OPTICS_CORS_ORIGINS=*`. Also raised for a config.yaml value that is not valid, such as a value of the wrong type, a popup rule or a `permissions` entry, and for a rule in `popup_rules.json` that is not valid. The message names the setting and the value, such as `popup_rules['Rate Us'].action.type: Input should be 'tap', 'back', 'alert', 'module' or 'none' (got 'swipe')`. In `optics live`, also raised by `/save` with nothing recorded and by plain-English mode with no LLM engine enabled. Also raised by an audio keyword when the device has no audio source (`This device has no audio source that records; add one to audio_sources in config.yaml`), by `Speak` or `Assert Sound` with a WAV file that is not in the project or is not a 16-bit WAV file, by the `airhand` source with no `ble` driver, by `launch: [assistant]` on `ble` without `airhand` in `audio_sources`, by a `host_sound` device name that the computer does not list, by `faster_whisper` when its package is not installed or its `model` is not known, by `kokoro` when its package is not installed or its `voice` or `language` is not valid, by `system_voice` on a system other than macOS, and by a `speech_server` with no `url`. | Check the path or setting in the message. Set the environment variable before the run. For a profile, pick one from the list in the message. See [Start signed in with a browser profile](https://optics-framework.org/docs/platforms/web#start-signed-in-with-a-browser-profile). Run `optics doctor <folder>` to check config.yaml. Enable one driver and its element sources. |
 | `E0503` | **A setting has a value that is not valid.** A config list or API file has the wrong shape, or a YAML file can't be parsed. Also raised for an empty `--include` or `--exclude` name. Also raised for an elements file with `Element_Name` but no `Element_ID` column, for example `Element_Name,Element_Locator`: `The elements file has Element_Name but no Element_ID column, so no element has a locator.` Also raised when two test cases have the same setup or teardown role: `The test cases have more than one test setup: '<first>' and '<second>'`. | Write each engine as a list item with a name: `- appium: {enabled: true, ...}`. Check YAML indentation. See [config.yaml](https://optics-framework.org/docs/reference/config#engine-lists) and [API definitions](https://optics-framework.org/docs/reference/files#api-definitions). For an elements file, use the header `Element_Name,Element_ID`. For two setups, keep one name that ends with "Setup" and rename the other. See [Setup and teardown](https://optics-framework.org/docs/reference/files#setup-and-teardown). |
 
 ## E06: Modules and engines
@@ -16669,7 +17597,7 @@ Not every failure has a code. See [Messages without a code](#messages-without-a-
 |---|---|---|
 | `E0701` | **The run failed.** A run or a session action failed and Optics wrapped the cause. Also raised when the run order can't be built. | Read the reason after `Execution failed:`. |
 | `E0702` | **Test case not found.** No test cases were loaded, an HTTP session no longer exists, or a variable used in `Evaluate`, `Condition` or a `Read Data` query isn't defined. Also raised when an `include` or `exclude` name matches no test case, matches only setup or teardown test cases, or leaves no test case to run. In `optics live`, also raised when the session can't start or switch devices. | Check that your test cases file is found (see [Project files](https://optics-framework.org/docs/reference/files#how-optics-finds-your-files)). Define the variable in elements.csv or create it in an earlier step. Fix the test case names that the message shows. |
-| `E0706` | **Run stopped before the test case finished.** You pressed Ctrl+C, or Optics received SIGTERM. The report gives this code to the test case and the keyword that were in progress. | Run the tests again. |
+| `E0706` | **Run stopped before the test case finished.** You pressed Ctrl+C, or Optics received SIGTERM. The report gives this code to the test case and the keyword that were in progress. Unreleased: also raised when a session stops while an audio step listens (`The session was stopped while the step listened`). | Run the tests again. |
 
 ## E08: General
 

@@ -90,7 +90,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/get-started/examples</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/get-started/first-test</loc>
@@ -234,7 +234,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/platforms/production</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/advanced/</loc>
@@ -270,7 +270,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/guides/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/guides/smart-tv-apps</loc>
@@ -283,6 +283,10 @@
   <url>
     <loc>https://optics-framework.org/docs/guides/protected-apps</loc>
     <lastmod>2026-11-19</lastmod>
+  </url>
+  <url>
+    <loc>https://optics-framework.org/docs/guides/audio</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/guides/ai-agent-phone</loc>
@@ -310,7 +314,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/keywords/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/keywords/app</loc>
@@ -325,36 +329,40 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
+    <loc>https://optics-framework.org/docs/reference/keywords/audio</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://optics-framework.org/docs/reference/keywords/flow</loc>
     <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/cli</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/config</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/files</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/engines</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/mcp</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/http-api</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/reference/errors</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/contribute/</loc>

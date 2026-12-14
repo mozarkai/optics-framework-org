@@ -44,6 +44,8 @@ The server does not read config.yaml or the test files of your project. Each ses
 | `POST` | `/v1/sessions/start` | Starts a session from a [SessionConfig](#sessionconfig) and launches the app. Returns `{"session_id", "driver_id", "status": "created"}`. |
 | `POST` | `/v1/sessions/{id}/action` | Runs one keyword from an [ExecuteRequest](#executerequest). Returns `{"execution_id", "status": "SUCCESS", "data"}`. |
 | `POST` | `/v1/sessions/{id}/templates` | Uploads an image template: `{"name", "image_base64"}`. The image can be raw base64 or a `data:` URL. Use the name as an element for the rest of the session. Returns `{"name", "status": "ok"}`. |
+| `POST` | `/v1/sessions/{id}/recordings` | Unreleased. Uploads a recording for `Speak` and `Assert Sound`: `{"name", "audio_base64"}`. See [Audio over HTTP](#audio-over-http). |
+| `GET` | `/v1/sessions/{id}/audio?last=N` | Unreleased. Returns the sound of the device of the last `N` seconds as a WAV file. See [Audio over HTTP](#audio-over-http). |
 | `PUT` | `/v1/sessions/{id}/popup_rules` | Replaces the session's popup rules: `{"popup_rules": [...]}`. Returns `{"popup_rules": <count>}`. See [Popups over HTTP](#popups-over-http). |
 | `PUT` | `/v1/sessions/{id}/modules` | Replaces the session's modules and adds elements: `{"modules_csv", "elements_csv"}`. Returns `{"modules": <count>, "elements": <count>}`. |
 | `PUT` | `/v1/sessions/{id}/appium_settings` | Changes Appium settings of the running session: `{"settings": {...}}`. Returns `{"settings": [<names>]}`. Appium sessions only. |
@@ -193,6 +195,59 @@ $ curl -s -X PUT "http://127.0.0.1:8000/v1/sessions/$SID/appium_settings" \
 
 Each request to `/action` starts a new popup run, so `max_per_run` counts within one request. Sessions save no screenshots or page sources for popups.
 
+### Audio over HTTP
+
+Unreleased: not in a release yet. The [audio keywords](https://optics-framework.org/docs/reference/keywords/audio) work over HTTP. Name the audio source and the speech engines when you start the session:
+
+```json
+{
+  "driver_sources": [{"ble": {"capabilities": {"platform": "ios", "serial": "<board serial>", "frame": {"width": 1170, "height": 2532}}}}],
+  "elements_sources": [],
+  "audio_sources": ["airhand"],
+  "speech_to_text": ["faster_whisper"],
+  "text_to_speech": ["system_voice"]
+}
+```
+
+Then run the keywords as usual:
+
+```shell
+$ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/action" \
+>   -H "Content-Type: application/json" \
+>   -d '{"mode": "keyword", "keyword": "Assert Speech", "params": {"phrases": "the time is", "timeout": "20"}}'
+```
+
+- The server permits the `airhand` source, because it hears only the device under test. It opens only a board whose USB serial the server lists in `OPTICS_BLE_SERIALS`.
+- The server refuses `host_sound` with E0501, because it would record the room of the server.
+- An item of `speech_to_text` and `text_to_speech` is an engine name, or a name with settings: `{"faster_whisper": {"capabilities": {"model": "small", "language": "hi"}}}`. A caller sets `model` and `language` of `faster_whisper` and `speech_server`, `voice` of `system_voice`, and `voice` and `language` of `kokoro`. The server sets the rest, and refuses a `url` or another setting with E0501. `speech_server` reads its address from `OPTICS_SPEECH_SERVER_URL` on the server. A caller selects the `faster_whisper` models `tiny`, `base` and `small`. To allow more, set `OPTICS_REMOTE_WHISPER_MODELS` on the server, such as `tiny base small medium`.
+- `Speak` takes at most 2000 characters of text, and the speech that Optics makes from it is at most 60 seconds. More fails with E0403.
+- The server saves no sound files. To get the sound, use `GET /v1/sessions/{id}/audio`.
+
+#### Upload a recording
+
+`Speak` plays a recording, and `Assert Sound` finds one, by the name that you upload it with:
+
+```shell
+$ curl -s -X POST "http://127.0.0.1:8000/v1/sessions/$SID/recordings" \
+>   -H "Content-Type: application/json" \
+>   -d "{\"name\": \"chime.wav\", \"audio_base64\": \"$(base64 < chime.wav | tr -d '\n')\"}"
+```
+
+- The name ends in `.wav`. The file is a 16-bit WAV file of at most 60 seconds and 7 MiB, else the server answers `400`. A session keeps at most 32 recordings.
+- A recording with a name that the session has replaces the first one. The server deletes the files when the session ends.
+
+#### Get the sound
+
+`GET /v1/sessions/{id}/audio?last=N` returns the sound of the last `N` seconds as a 16-bit mono WAV file:
+
+```shell
+$ curl -s -D headers.txt -o last.wav "http://127.0.0.1:8000/v1/sessions/$SID/audio?last=10"
+```
+
+- The `X-Audio-Gaps` header lists the parts, in seconds from the start of the file, where no sound reached the server, such as `2.10-3.40`. The file holds zeros there. These parts are not silence.
+- `X-Audio-Cut` is `true` when the server holds less than `N` seconds, for example at the start of the session.
+- The server answers `400` when the session has no audio source that records, or when `N` is more than `audio_buffer_s` (at most `600`). It answers `503` with E0109 when no sound reached the server in that time.
+
 ### Keyword list
 
 Each item of `/v1/keywords` has the keyword's name, slug, description and parameters:
@@ -216,9 +271,15 @@ The body of `POST /v1/sessions/start`. Every field is optional, but a session ne
 | `project_path` | string | Refused with `400` and E0501. Upload templates with `POST /v1/sessions/{id}/templates`. |
 | `api_data` | object | API definitions for `Invoke API`, inline. File paths aren't supported. |
 | `ai_self_heal` | boolean | Turns on [AI self-heal](https://optics-framework.org/docs/elements/self-heal). Defaults to `OPTICS_AI_SELF_HEAL`, else off. |
-| `llm_provider` | string | The self-heal engine: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. |
+| `llm_provider` | string | The engine for self-heal: `gemini`, `openai` or `anthropic`. Defaults to `OPTICS_LLM_PROVIDER`, else `gemini`. `Assert Speech Means` uses it too: name it to use that keyword with self-heal off. |
 | `llm_model` | string | The self-heal model. Defaults to `OPTICS_LLM_MODEL`, else `gemini-2.5-flash` for Gemini. `openai` and `anthropic` need one. |
 | `strict_element_match` | boolean | Accepts only exact text matches. |
+| `audio_sources` | list | Unreleased. Audio sources by name, for example `["airhand"]`. See [Audio over HTTP](#audio-over-http). |
+| `audio_buffer_s` | number | Unreleased. The seconds of sound that Optics keeps, default `120`. |
+| `speech_to_text` | list | Unreleased. Speech engines, for example `["faster_whisper"]`. See [Audio over HTTP](#audio-over-http) for the settings that a caller can give. |
+| `text_to_speech` | list | Unreleased. Voice engines, for example `["system_voice"]`. |
+| `speech_match` | string | Unreleased. `near` or `exact`. See [speech_match](https://optics-framework.org/docs/reference/config#speech-match). |
+| `speech_audio_to_llm` | boolean | Unreleased. Gives the sound of the reply to the LLM of `Assert Speech Means`. See [speech_audio_to_llm](https://optics-framework.org/docs/reference/config#speech-audio-to-llm). |
 | `popup_rules` | list | Rules for popups that block a step. See [Popups over HTTP](#popups-over-http). |
 | `modules_csv` | string | Modules as CSV text, with the `module_name` and `module_step` columns, for a popup rule that runs a module. |
 | `elements_csv` | string | Elements as CSV text, with the `Element_Name` and `Element_ID` columns, that the modules use. |

@@ -76,7 +76,7 @@
       "type": "skill-md",
       "description": "Drive Android, iOS, smart TV, desktop app and browser sessions with the Optics (optics-framework) MCP server, and write or fix Optics CSV/YAML test suites (test_cases, modules, elements, error_definitions). Use when automating or testing a real app UI with Optics, or when an Optics keyword name, parameter or default is uncertain.",
       "url": "/.well-known/agent-skills/optics-framework/SKILL.md",
-      "digest": "sha256:2673671df3e8cee691bb0fb10a69873319e02e61ff88bdff6b6a3778d1954fff"
+      "digest": "sha256:b1040fd1d1c0134ec70699a5f52b5db2d4eea07db3b6234a800adebf1ae896bc"
     },
     {
       "name": "reproduce-a-bug",
@@ -133,6 +133,20 @@
       "description": "Sign in to an app or a website in an Optics session or suite, and keep passwords, tokens and one-time codes out of files, logs and reports. Use when a flow needs a sign-in, when a suite types a credential, or when a secret shows in a log or a commit.",
       "url": "/.well-known/agent-skills/sign-in-and-secrets/SKILL.md",
       "digest": "sha256:41e76b0e77d83781e1303c9e9157f1a9de74739924e98443b5ed50e4e99dbd64"
+    },
+    {
+      "name": "test-a-phone-call",
+      "type": "skill-md",
+      "description": "Write and run an Optics suite that calls a number from a phone, checks each prompt of its voice menu and answers with keypad tones or speech, through the airhand board. Use when a person asks to test a phone line, a call menu (IVR) or an incoming call.",
+      "url": "/.well-known/agent-skills/test-a-phone-call/SKILL.md",
+      "digest": "sha256:7be5a896bcf70fbe6f647e6df3c595bcb30287789fe4cdb509d49b3cb5db0e2a"
+    },
+    {
+      "name": "test-a-voice-assistant",
+      "type": "skill-md",
+      "description": "Write and run an Optics suite that starts the voice assistant of a phone, asks it a question and checks the spoken answer, through the airhand board. Use when a person asks to test a voice assistant, a spoken reply, or the speech or sound of an app.",
+      "url": "/.well-known/agent-skills/test-a-voice-assistant/SKILL.md",
+      "digest": "sha256:9b193c21aaac07de11a1ba07f8e4e01c9dab75caa611432f2e6e6a485df46243"
     },
     {
       "name": "test-mobile-web",

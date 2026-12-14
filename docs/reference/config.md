@@ -31,8 +31,14 @@ If config.yaml has a wrong value type, `optics execute` logs the problem, skips 
 | `elements_sources` | All disabled | Where Optics looks for elements: the driver's UI tree, its locators, or its screenshots. `element_sources` is accepted as an alias in each command, `optics doctor` included. If the file has both keys, Optics uses `elements_sources`. |
 | `text_detection` | All disabled | OCR engines for finding elements by on-screen text. |
 | `image_detection` | All disabled | Engines for finding elements by image templates. |
-| `llm_models` | All disabled | The LLM for AI self-heal and the plain-English mode of `optics live`. |
+| `llm_models` | All disabled | The LLM for AI self-heal, the plain-English mode of `optics live` and `Assert Speech Means` (unreleased). |
 | `nl_agent` | See [nl_agent](#nl-agent) | Settings for the plain-English mode of `optics live`. |
+| `audio_sources` | None | Unreleased. The sources that record the sound of the device and play sound into it. See [Audio](#audio). |
+| `audio_buffer_s` | `120` | Unreleased. The seconds of sound that Optics keeps for each device. |
+| `speech_to_text` | `faster_whisper` | Unreleased. The engine that turns the speech of the device into words. |
+| `text_to_speech` | `system_voice` on macOS, `kokoro` elsewhere | Unreleased. The engine that turns the text of `Speak` into speech. |
+| `speech_match` | `near` | Unreleased. How exactly `Assert Speech` compares words: `near` or `exact`. |
+| `speech_audio_to_llm` | `false` | Unreleased. Gives the sound of the reply, with its words, to the LLM of `Assert Speech Means`. |
 | `log_level` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`, any case. Unknown values become `INFO`. |
 | `file_log` | `false` | Writes `internal_logs.log` and `execution_logs.log` to the output folder. |
 | `log_path` | None | One file for both logs instead of two. Used only with `file_log: true`. |
@@ -132,7 +138,7 @@ A Playwright `url` and `capabilities.headers` are the exception. The driver reso
 
 ## Engine lists
 
-`driver_sources`, `elements_sources`, `text_detection`, `image_detection` and `llm_models` are lists. Each item is an engine name with its settings:
+`driver_sources`, `elements_sources`, `text_detection`, `image_detection`, `llm_models`, `audio_sources`, `speech_to_text` and `text_to_speech` are lists. Each item is an engine name with its settings:
 
 ```yaml
 driver_sources:
@@ -625,8 +631,11 @@ image_detection:
 | `serial` | None | The USB serial number of the dongle. Set it when more than one dongle is plugged in. |
 | `port` | None | A fixed serial port (`/dev/cu.usbmodem1101`, `COM5`) in place of `serial`. Set one of the two, not both. `optics serve` and `optics mcp` refuse it. |
 | `host` | None | The Bluetooth name or address of the paired device to drive. The dongle lets only that device connect. A device that the dongle cannot choose stops the run with `E0501`. See [`ble` driver](https://optics-framework.org/docs/platforms/production#ble-driver). |
-| `launch` | The default of the platform | The methods that `Launch App` tries, in sequence: `launcher_key`, `drawer_search`, `drawer_tap`, `search_key`, `home_icon`, `drawer_list`. See [Open apps](https://optics-framework.org/docs/platforms/production#open-apps). |
+| `launch` | The default of the platform | The methods that `Launch App` tries, in sequence: `launcher_key`, `drawer_search`, `drawer_tap`, `search_key`, `home_icon`, `drawer_list`, `assistant` (`ios` and `android`, unreleased). See [Open apps](https://optics-framework.org/docs/platforms/production#open-apps). |
 | `app_search` | None | Android only. The position `{x, y}` of the search box in the app drawer, in `frame` pixels. With a camera, `drawer_search` finds the search box without it. |
+| `media_volume` | `full` | Unreleased. Android only. When an `airhand` audio source starts to record, the driver sets the media volume of the phone to full, because Android sends its sound to the board at that volume. Set `null` to keep the volume of the phone. |
+| `assistant_phrase` | `"Open {app}"` | Unreleased. `ios` and `android`. The phrase that the `assistant` launch method speaks to open an app. It must hold `{app}`. |
+| `assistant_names` | `{}` | Unreleased. `ios` and `android`. Maps an app name to the spoken name that the `assistant` launch method says, such as `{"Calc": "Calculator"}`. |
 
 The driver refuses the settings of the driver before 1.11.5: `device_id`, `pixel_width`, `pixel_height`, `mickeys_width`, `mickeys_height`, `x_invert` and `y_invert`. See [Migrate from the v1 driver](https://optics-framework.org/docs/platforms/production#migrate-from-the-v1-driver).
 
@@ -697,6 +706,7 @@ Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot
 | `driver_sources` | Required | The driver of this device. One must be enabled. |
 | `elements_sources` | The top-level list | Element sources for this device. |
 | `text_detection`, `image_detection`, `llm_models`, `permissions` | The top-level value | The same keys as at the top level, for this device only. |
+| `audio_sources`, `speech_to_text`, `text_to_speech` | The top-level value | Unreleased. The audio sources and speech engines for this device only. |
 | `popup_rules` | None | Rules for this device. They come before the top-level rules, and replace a top-level rule of the same name. |
 | `values` | None | Text values that this device reads as `${name}`. Write numbers in quotes. |
 | `lease` | None | Lease the devices of this entry from a provider. See [Lease devices from BrowserStack](https://optics-framework.org/docs/run/devices#lease-devices-from-browserstack). |
@@ -706,6 +716,94 @@ Each key is the name of a device: letters, digits, `-` and `_`. Two names cannot
 - With a `devices` block, no driver can be enabled at the top level.
 - Two devices cannot use the same phone, dongle or camera: the same `udid`, `serial`, `port`, `camera_index` or camera `url`.
 - `devices: {$from: $NAME}` reads the entries from an environment variable that holds JSON. Entries in the file replace entries of the same name. See [Take devices from the environment](https://optics-framework.org/docs/create/devices#take-devices-from-the-environment).
+
+## Audio
+
+Unreleased: not in a release yet. Audio settings let a test hear the device and speak to it. See [Hear and speak to a device](https://optics-framework.org/docs/guides/audio).
+
+`config.yaml`:
+
+```yaml
+audio_sources:
+  - airhand: {enabled: true}
+speech_to_text:
+  - faster_whisper:
+      enabled: true
+      capabilities: {language: en}
+text_to_speech:
+  - system_voice: {enabled: true}
+speech_match: near
+audio_buffer_s: 120
+```
+
+A project with no `audio_sources` loads no audio engine. Then the [audio keywords](https://optics-framework.org/docs/reference/keywords/audio) fail with E0501, and the board keywords such as `Dial` still work on the `ble` driver.
+
+### audio_sources
+
+| Name | Needs driver | What it does |
+|---|---|---|
+| `airhand` | `ble` | Records the media sound and the call sound of the phone through the airhand board, and plays into the headset microphone of the phone. It takes no capabilities. Without an enabled `ble` driver, the run stops with E0501. The board needs airhand firmware 0.2.2 or later. |
+| `host_sound` | Any | Records from a sound input of this computer and plays through a sound output. Set `capabilities.input` and `capabilities.output` to the device names that the computer lists, such as `USB Audio Device`. Leave one out for a source that only records or only plays. A name that the computer does not list stops the run with E0501, and the message lists the names. |
+
+The first source in the list that can record records the device. `Speak` tries each source that can play, in list order. `optics serve` refuses `host_sound`, because it would record the room of the server.
+
+### audio_buffer_s
+
+```yaml
+audio_buffer_s: 300
+```
+
+The seconds of sound that Optics keeps in memory for each device, default `120`. A step that listens further back than the buffer starts at the oldest sound. A `last` value that is more than `audio_buffer_s` fails with E0403. The value is more than `0` and at most `600`; another value stops the run before it starts.
+
+### speech_to_text
+
+Optics uses the first enabled entry. With no entry, it uses `faster_whisper` with its defaults.
+
+| Name | Settings |
+|---|---|
+| `faster_whisper` | `capabilities.model`: `tiny`, `base` (default), `small`, `medium`, `large-v3` or `turbo`. A larger model is more accurate and slower. `capabilities.language`: the language of the speech, such as `en`. Without it, the model finds the language. The model runs on this computer and downloads the first time that it runs. All sessions of one process share it. |
+| `speech_server` | Any server that takes the OpenAI transcription request, on this computer or in the cloud. `url`: the full address of the transcription endpoint, such as `http://127.0.0.1:8000/v1/audio/transcriptions`. Without it, Optics reads `capabilities.url`, then `OPTICS_SPEECH_SERVER_URL`. `capabilities.model` (`whisper-1`), `capabilities.language`, `capabilities.api_key` or `capabilities.api_key_env`, and `capabilities.timeout_s` (`60`). Optics sends the `OPENAI_API_KEY` of your environment only to `https://api.openai.com`. For another server that needs a key, name its variable in `capabilities.api_key_env`. |
+
+```yaml
+speech_to_text:
+  - speech_server:
+      enabled: true
+      url: http://127.0.0.1:8000/v1/audio/transcriptions
+      capabilities:
+        model: whisper-1
+        language: en
+```
+
+`speech_server` sends the sound of each step to the server. `faster_whisper` keeps it on this computer.
+
+### text_to_speech
+
+Optics uses the first enabled entry. With no entry, it uses `system_voice` on macOS and `kokoro` on Linux and Windows.
+
+| Name | Settings |
+|---|---|
+| `system_voice` | The voice of macOS. It needs nothing installed. `capabilities.voice`: a voice name that `say -v '?'` lists. Without it, Optics uses the voice that macOS selects. On other systems, the engine stops with E0501: use `kokoro`. |
+| `kokoro` | The Kokoro model, on this computer, on all systems. `capabilities.voice`: a Kokoro voice, default `af_heart`. The first letter of the voice gives the language: `a` US English, `b` British English, `e` Spanish, `f` French, `h` Hindi, `i` Italian, `j` Japanese, `p` Brazilian Portuguese, `z` Mandarin. `capabilities.language` sets the language in place of the voice: `en-us`, `en-gb`, `es`, `fr-fr`, `hi`, `it`, `ja`, `pt-br` or `cmn`. The model downloads to `$OPTICS_HOME/kokoro` (`~/.optics/kokoro` by default) the first time that it runs. An unknown voice stops the run with E0501, and the message lists the voices. The `kokoro` extra installs a phonemizer under the GPL-3.0 license: check that this agrees with how you ship your tests. |
+
+### speech_match
+
+```yaml
+speech_match: exact
+```
+
+`near` (default) lets a word of four letters or more in `Assert Speech` have one letter more, less or different, so `rupee` matches `rupees`. Numbers must always be the same. `exact` compares each word exactly. In both, Optics ignores case and punctuation and reads number words as digits. Spoken decimals match written ones (`three point one four` matches `3.14`), and a time such as `10.43pm` matches `pm`.
+
+### speech_audio_to_llm
+
+```yaml
+speech_audio_to_llm: true
+llm_models:
+  - gemini:
+      enabled: true
+      capabilities: {model: gemini-2.5-flash}
+```
+
+`Assert Speech Means` always gives the LLM the words that the device said. With `true`, it also gives the sound of the reply, so the LLM can judge the voice and the sounds, not only the words. Only the `gemini` engine hears sound. The other engines get the words only.
 
 ## include and exclude
 

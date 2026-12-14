@@ -52,7 +52,7 @@ There are no flags. The command asks these questions in order:
 2. **Install the engine now?** Appium for mobile and desktop; Playwright and Selenium for web. If you decline, it prints the `optics setup --install` command to run later.
 3. **Start from a sample?** The `android` sample for mobile, the `browser` sample for web, the `mac_local` sample for desktop and the `ble_camera` sample for bluetooth. Decline to pick an empty project or another sample.
 4. **Project name** (default `my-optics-project`) and **where it should live** (default: the current folder). If the folder exists, it asks for another name.
-5. **Config questions.** If the sample ships its own config.yaml, you choose whether to overwrite it. The default is yes for mobile and desktop, and no for web. For desktop, it asks which desktop (`Mac`, `Linux` or `Windows`, default: this computer's OS), the app to launch (default `com.apple.TextEdit`, `gedit` or `notepad.exe`) and the Appium server URL.
+5. **Config questions.** If the sample ships its own config.yaml, you choose whether to overwrite it. The default is yes for mobile and desktop, and no for web and for a sample with `audio_sources` (unreleased). Unreleased: the answers include the audio question of [`optics configure`](#optics-configure). When the answers, or a sample config that you keep, need audio engines that are not installed, quickstart offers to install them. For desktop, it asks which desktop (`Mac`, `Linux` or `Windows`, default: this computer's OS), the app to launch (default `com.apple.TextEdit`, `gedit` or `notepad.exe`) and the Appium server URL.
 6. It runs `optics doctor` on the new project and shows the report.
 7. If the report shows no blocking problems, it offers to run your first test with `optics execute`.
 
@@ -117,6 +117,7 @@ Or replace it with a sample: optics init birch-tests --force --template <sample>
 | `android_tv`, `lg_tv`, `samsung_tv` | Android TV Settings, and an app on an LG webOS or Samsung Tizen TV |
 | `browser`, `browser_profile`, `mobile_web` | A website in Playwright, the same with a signed-in Chrome profile, and Chrome on Android |
 | `ble_camera`, `ble_usb` | A phone driven over Bluetooth, seen through a webcam or over USB |
+| `ble_assistant`, `ble_voice_menu` | Unreleased. The voice assistant of a phone, and a call to a voice menu, through the sound of the airhand board |
 | `mac_local`, `mac_cloud`, `windows_cloud` | TextEdit on this Mac, and Calculator on a cloud Mac or Windows VM |
 
 [Start from an example](https://optics-framework.org/docs/get-started/examples) shows what each sample does and what to change for your app.
@@ -154,7 +155,7 @@ optics configure [folder] [--edit]
 | `web-selenium` | Selenium server URL (`http://127.0.0.1:4444/wd/hub`) |
 | `web-playwright` | Browser (`chromium`), headless (no) |
 
-For `android`, `ios` and `desktop`, Optics also enables the `appium_web` element source. It has no effect on a desktop app. Every platform then asks whether to also find elements by on-screen text with the fastest local OCR engine: an installed one, else `apple_vision` on macOS and `rapidocr` on other systems. The default is no, or yes when you gave a camera URL. Then it asks for the log level: `DEBUG`, `INFO` (default), `WARNING` or `ERROR`. If config.yaml already exists, Optics asks before overwriting it.
+For `android`, `ios` and `desktop`, Optics also enables the `appium_web` element source. It has no effect on a desktop app. Every platform then asks whether to also find elements by on-screen text with the fastest local OCR engine: an installed one, else `apple_vision` on macOS and `rapidocr` on other systems. The default is no, or yes when you gave a camera URL. Then it asks for the log level: `DEBUG`, `INFO` (default), `WARNING` or `ERROR`. Unreleased: on every platform except `mainframe`, it asks **Hear and speak to the device?**: `no` (default), `computer` for a sound input and output of this computer, or `board` for the airhand board on `bluetooth`. For `computer`, it lists the sound devices of this computer. Optics then writes `audio_sources`, plus `speech_to_text` (`faster_whisper`) when it records and `text_to_speech` (`system_voice` on macOS, `kokoro` on other systems) when it speaks. See [Hear and speak to a device](https://optics-framework.org/docs/guides/audio). If config.yaml already exists, Optics asks before overwriting it.
 
 **Warning:**
 The `web-selenium` answer writes `capabilities: {}`, which Selenium can't start with. Add `browserName: chrome` (or `firefox`) under `capabilities` before you run. See [config.yaml](https://optics-framework.org/docs/reference/config#examples-by-platform).
@@ -189,7 +190,8 @@ Doctor prints one row per check: ✅ ok, ⚠️ warning (optional or not yet nee
 | Mobile | `adb` on your PATH, connected Android devices, and whether the Appium server answers (the project's URL, or `127.0.0.1:4723`). A project that does not drive Android gets a warning, not a failure, for `adb`. |
 | Desktop | Whether the Appium server answers, appium-xa11y-driver in `APPIUM_HOME` (default `~/.appium`), and on macOS an ℹ️ row for the Accessibility and Screen Recording permissions. When the driver is missing, the hint is `appium driver install --source=npm appium-xa11y-driver`. For a project with `platformName` `Mac`, `Linux` or `Windows`, a missing driver is a blocking problem. See [Check and run](https://optics-framework.org/docs/platforms/desktop#check-and-run). |
 | Web | The Playwright Chromium browser, and `chromedriver` or `geckodriver` on your PATH. If the project's Playwright entry has a `url`, the row shows ✅ "remote browser configured; no local download needed". |
-| Project | With a folder: config.yaml parses and every `${NAME}` environment variable it uses is set. A ❌ `config: references` row names a missing variable. Exactly one driver is enabled, its element sources are enabled, and it has the settings it needs (for example `url`, `platformName`, `bundleId` on iOS, and `app` or `appName` on a desktop). |
+| Audio | Unreleased. With a project that has `audio_sources`: the sound links of the phone to the airhand board and one second of what the board hears, the input and output of `host_sound` and one second of what the input hears, and the speech engines. Doctor makes a short phrase with the voice engine and reads it with the speech engine. It downloads no model: a row says when the first step downloads one. When a module of the project calls `Speak` with text, the voice engine must be installed for doctor to pass. |
+| Project | With a folder: config.yaml parses and every `${NAME}` environment variable it uses is set. A ❌ `config: references` row names a missing variable. Exactly one driver is enabled, its element sources are enabled, and it has the settings it needs (for example `url`, `platformName`, `bundleId` on iOS, and `app` or `appName` on a desktop). Unreleased: the audio entries name known engines, `airhand` has an enabled `ble` driver, `launch: [assistant]` on `ble` has `airhand` in `audio_sources`, `host_sound` has an `input` or an `output`, and the `capabilities` of each audio entry are a mapping. |
 
 Only project rows can be ❌. Environment rows are ✅ or ⚠️. Without `--check`, doctor always exits with 0.
 
@@ -225,7 +227,7 @@ optics setup [--install NAME [NAME ...]] [--list]
 
 The command installs the matching extras of `optics-framework`, pinned to the Optics version you have. `optics setup --install appium easyocr` is the same as `pip install "optics-framework[appium,easyocr]"`. Use the names that `optics setup --list` shows.
 
-Names are case-insensitive. You can use an engine name (`appium`, `ble`, `selenium`, `playwright`, `apple-vision`, `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`, `mcp`), a display name (`Gemini`, `Google Vision`) or a bundle (`mobile`, `web`, `vision`, `llm`, `all`). The `all` bundle does not include `mcp`. Pin the engine's main package with a standard specifier, for example for reproducible CI:
+Names are case-insensitive. You can use an engine name (`appium`, `ble`, `selenium`, `playwright`, `apple-vision`, `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`, `mcp`, and unreleased `host_sound`, `faster_whisper` and `kokoro`), a display name (`Gemini`, `Google Vision`) or a bundle (`mobile`, `web`, `vision`, `llm`, `all`, and unreleased `audio`). The `all` bundle does not include `mcp` or the audio engines. Pin the engine's main package with a standard specifier, for example for reproducible CI:
 
 ```shell
 $ optics setup --install appium==6.1.2 "easyocr>=1.7,<2.0"
@@ -708,7 +710,7 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | Variable | Used by | What it does |
 |---|---|---|
 | `OPTICS_SKIP_PREFLIGHT` | `execute` | Set to `1` or `true` to skip the server and device check before a run. |
-| `OPTICS_HOME` | `optics` | Folder for the first-run marker and the update check. Default `~/.optics`. |
+| `OPTICS_HOME` | `optics` | Folder for the first-run marker, the update check and the `kokoro` voice model (unreleased). Default `~/.optics`. |
 | `OPTICS_NO_UPDATE_CHECK` | `optics` | Set to `1` to stop the daily update check. See [Global behavior](#global-behavior). |
 | `OPTICS_NO_FEEDBACK` | `mcp` | Set to `1` to remove the `send_feedback` tool. See [send_feedback](https://optics-framework.org/docs/reference/mcp#send-feedback). |
 | `DO_NOT_TRACK` | `optics`, `mcp` | Set to `1` to stop the update check and remove the `send_feedback` tool. |
@@ -725,12 +727,15 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | `OPTICS_SERVE_CLIENT_IDLE_S` | `serve` | Unreleased: on `main`. Seconds with no request after which `optics serve` stops keeping a client's devices awake. Default `900`. `0` keeps them awake. |
 | `OPTICS_API_TOKEN` | `serve` | A token that every request but `/` and `/health` must send as `Authorization: Bearer <token>`. None by default. |
 | `OPTICS_API_TOKENS` | `serve` | Unreleased: on `main`. One `name:token` pair for each caller, separated by commas, in place of `OPTICS_API_TOKEN`. A caller then sees only the sessions it started. |
+| `OPTICS_REMOTE_WHISPER_MODELS` | `serve`, `mcp` over HTTP | Unreleased. The `faster_whisper` models that a caller can select, separated by spaces or commas. Default `tiny base small`. |
 | `OPTICS_EVENT_DRAIN_TIMEOUT_S` | `execute`, `serve` | Seconds to wait for events to flush at the end of a run. Default `2.0`. Raise it if `junit_output.xml` is cut short on long runs. |
 | `PLAYWRIGHT_BROWSERS_PATH` | `doctor`, Playwright | Where Playwright browsers are installed. |
 | `GEMINI_API_KEY` or `GOOGLE_API_KEY` | Gemini | API key for the Gemini Developer API. `capabilities.api_key` in config.yaml wins over it. |
 | `GOOGLE_GENAI_USE_VERTEXAI`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `GOOGLE_APPLICATION_CREDENTIALS` | Gemini, Google Vision | Use Vertex AI and Google Cloud credentials instead of an API key. |
 | `OPENAI_API_KEY` | `openai` engine | API key for OpenAI. `capabilities.api_key` in config.yaml wins over it. Set `api_key_env` to read another variable. |
 | `OPENAI_BASE_URL` | `openai` engine | The server to call when the entry has no `url`, such as OpenRouter or a local Ollama. |
+| `OPTICS_SPEECH_SERVER_URL` | `speech_server` engine | Unreleased. The transcription endpoint when the entry has no `url`. It sends `OPENAI_API_KEY` only to `https://api.openai.com`. For another server, set `capabilities.api_key` or `api_key_env`. See [speech_to_text](https://optics-framework.org/docs/reference/config#speech-to-text). |
+| `OPTICS_BLE_SERIALS` | `serve`, `mcp` over HTTP | Unreleased. The USB serial numbers of the airhand boards that a remote session can open, separated by commas. |
 | `ANTHROPIC_API_KEY` | `anthropic` engine | API key for the Claude API. `capabilities.api_key` in config.yaml wins over it. Set `api_key_env` to read another variable. |
 | Any name in `${NAME}` | Playwright | A `${NAME}` in the Playwright `url` or in a `headers` value is read from the environment. If it is not set, the run stops with [E0501](https://optics-framework.org/docs/reference/errors#e05-files-and-config). |
 

@@ -1,6 +1,6 @@
 # Engines and extras
 
-> Learn which drivers, element sources, OCR, image matching and LLM engines Optics supports, and which pip extra installs each one.
+> Learn which drivers, element sources, OCR, image matching, LLM and audio engines Optics supports, and which pip extra installs each one.
 
 Optics keeps its core install small. Each driver and recognition engine is a separate pip extra that you add for your platform, either with [`optics setup`](https://optics-framework.org/docs/reference/cli#optics-setup) or with pip. You then turn the engine on by name in [config.yaml](https://optics-framework.org/docs/reference/config#engine-lists).
 
@@ -75,6 +75,21 @@ An LLM powers [AI self-heal](https://optics-framework.org/docs/elements/self-hea
 
 Each engine reads its API key from `capabilities.api_key` in config.yaml, else from the environment. See [llm_models](https://optics-framework.org/docs/reference/config#llm-models) for its settings and credentials.
 
+## Audio
+
+Unreleased: not in a release yet. Audio engines let a test hear the device and speak to it. Enable them under `audio_sources`, `speech_to_text` and `text_to_speech`. See [Hear and speak to a device](https://optics-framework.org/docs/guides/audio).
+
+| Name in config | Kind | Extra | What it's for | Platforms |
+|---|---|---|---|---|
+| `airhand` | Audio source | `ble` | Records the media and call sound of a phone through the airhand board of the `ble` driver, and plays into its headset microphone. | All |
+| `host_sound` | Audio source | `host_sound` | Records from a sound input of this computer and plays through a sound output. Works with every driver. | All |
+| `faster_whisper` | Speech to text | `faster_whisper` | Turns speech into words on this computer. The default. Downloads its model the first time that it runs. | All |
+| `speech_server` | Speech to text | None | Sends the sound to a server that takes the OpenAI transcription request. Set its `url`. | All |
+| `system_voice` | Text to speech | None | Says the text of `Speak` with the voice of macOS. The default on macOS. | macOS |
+| `kokoro` | Text to speech | `kokoro` | Says the text of `Speak` with the Kokoro model on this computer. Downloads its model, about 120 MB, the first time that it runs. The default on Linux and Windows. Needs Python 3.12 or 3.13. | All |
+
+The `audio` bundle installs `host_sound`, `faster_whisper` and `kokoro`. See [Audio](https://optics-framework.org/docs/reference/config#audio) for the settings of each engine.
+
 ## Other extras
 
 | Extra | What it's for |
@@ -91,7 +106,8 @@ A bundle installs several extras at once.
 | `web` | `selenium`, `playwright` |
 | `vision` | `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision` |
 | `llm` | `gemini`, `openai`, `anthropic` |
-| `all` | `appium`, `ble`, `selenium`, `playwright`, `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`. Not `mcp`. |
+| `audio` | Unreleased. `host_sound`, `faster_whisper`, `kokoro` |
+| `all` | `appium`, `ble`, `selenium`, `playwright`, `apple-vision` (macOS only), `rapidocr`, `easyocr`, `pytesseract`, `google-vision`, `gemini`, `openai`, `anthropic`. Not `mcp` and not the audio engines. |
 
 ## Install with optics setup
 
