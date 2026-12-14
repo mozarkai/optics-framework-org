@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07",
-  "window": "1–6 Dec 2026",
-  "developers": 275,
-  "raised": 562,
-  "openTotal": 303,
+  "updated": "2026-12-14",
+  "window": "1–14 Dec 2026",
+  "developers": 301,
+  "raised": 788,
+  "openTotal": 467,
   "pullRequests": [
     {
       "user": "anuj-kumary",
@@ -230,6 +230,14 @@
       "headSha": "f6d6a049053293bb09c8f1959b886963fa8f22bd"
     },
     {
+      "user": "Vedant817",
+      "pr": 1013,
+      "title": "feat(ble): handle popup rules from OCR rows",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-07",
+      "headSha": "8359ca4dd2bb208857a37202f80f2b262def60cf"
+    },
+    {
       "user": "darved2305",
       "pr": 1016,
       "title": "feat(execute): run one suite on several devices at once",
@@ -237,6 +245,14 @@
       "mergedAt": "2026-12-01",
       "headSha": "386aad6ff4d09d51dd70ed2507097318b0790d66",
       "landedIn": 811
+    },
+    {
+      "user": "Ayush277",
+      "pr": 1019,
+      "title": "fix(web): clip a positioned element only by the ancestors that contain it",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-07",
+      "headSha": "e92db731eadffc5d62f14d294585602f6677a265"
     },
     {
       "user": "vinay7376",
@@ -504,6 +520,14 @@
       "headSha": "7f982ba59d64738f25d64b050b3cec75a15e915f"
     },
     {
+      "user": "Purv-Kabaria",
+      "pr": 1225,
+      "title": "fix(elements): read a filter_config string as a list of filter types",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-07",
+      "headSha": "ed80e7c9484cc881d0c5210c10d859227a34d7bf"
+    },
+    {
       "user": "AnkitJhadev",
       "pr": 1238,
       "title": "fix(init): refuse --force on the folder optics init runs in",
@@ -528,6 +552,14 @@
       "headSha": "9094abe5b83bf84912a669d3962ceeb64579dae7"
     },
     {
+      "user": "anuj-kumary",
+      "pr": 1339,
+      "title": "fix(flow): read a stored value inside a Condition as it reads on its own",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-11",
+      "headSha": "a58c4564a12d702447c68730a4263f6cbe80aa95"
+    },
+    {
       "user": "Parthiban1805",
       "pr": 1345,
       "title": "fix(report): mask secrets in interactable_elements.json",
@@ -536,12 +568,44 @@
       "headSha": "2f4574dce5c95a3549269a760b70e307cc33d762"
     },
     {
+      "user": "umeshteja16",
+      "pr": 1357,
+      "title": "feat: benchmark element lookup through the Optics runner",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-10",
+      "headSha": "9dc53d85e0ee002df689e78b4bee8e2a4704a454"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 1407,
+      "title": "fix(playwright): find nothing visible through a frame= step to a hidden iframe",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-11",
+      "headSha": "79ee071cceeb305089dff717345e8207126fe602"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 1410,
+      "title": "fix(session): free a finished session's engines when the session ends",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-11",
+      "headSha": "079dc7cce99c26f923f6b2d060fcc40beac955a6"
+    },
+    {
       "user": "surendra902",
       "pr": 1412,
       "title": "fix(runner): record self-healed steps in pytest reports",
       "baseRefName": "main",
       "mergedAt": "2026-12-04",
       "headSha": "3387397a00140d3ff314995195c70da67a876cb0"
+    },
+    {
+      "user": "Srijan-Ratrey",
+      "pr": 1452,
+      "title": "test(claude): check the short line anchors in CLAUDE.md",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-10",
+      "headSha": "5c988cd7f50c60ebcb0687d070b0ba8b193b86bd"
     },
     {
       "user": "darved2305",
@@ -604,12 +668,36 @@
       "landedIn": 811
     },
     {
+      "user": "urvagandhi",
+      "pr": 1588,
+      "title": "fix(live): allow optics live to run API-only projects without a driver",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-07",
+      "headSha": "2170bb4c074265fa276c8efd9fe35e67adcb8f02"
+    },
+    {
       "user": "MJdevs2710",
       "pr": 1591,
       "title": "feat(appium): read logcat, syslog and crash logs through Get Logs",
       "baseRefName": "main",
       "mergedAt": "2026-12-04",
       "headSha": "ae66d064771a095f9bb8eb9d530cd580eb7ad435"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1613,
+      "title": "fix(actions): answer a prompt without the @: secret prefix",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-06",
+      "headSha": "306cacfd75ea86705dea17958adacbdf911cf6b2"
+    },
+    {
+      "user": "namishyadav",
+      "pr": 1629,
+      "title": "fix(flow-control): report Run Loop without an iteration argument as E0403",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-07",
+      "headSha": "d2e359b83e7edb164c89614667348c59591c6771"
     },
     {
       "user": "Margesh06",
@@ -636,45 +724,211 @@
       "mergedAt": "2026-12-05",
       "headSha": "20bf7a159228938e074b3e0ad3ca6ba0d72c1a29",
       "landedIn": 811
+    },
+    {
+      "user": "nikkkhil2935",
+      "pr": 1758,
+      "title": "fix(flow): refuse empty and duplicate loop variable names",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-07",
+      "headSha": "7c383402d97882c4f2fd710bad5807c0c2d62ce2"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 1805,
+      "title": "fix(text-match): keep a line whole beside a higher box in another column",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-11",
+      "headSha": "7e3d1ac01ef7a3f9951d7334261c98e521fbaa17"
+    },
+    {
+      "user": "anuj-kumary",
+      "pr": 1806,
+      "title": "fix(templatematch): count only copies of the template for an image index",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-11",
+      "headSha": "157bc9e547c56e90bbe6b1ec00e1234c558a2981"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1954,
+      "title": "fix(builder): keep an edit made while a failed save rolls back",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-10",
+      "headSha": "cd4e89d465fb116a59b92fed7ef5296dbec3933e"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1991,
+      "title": "test(pool): make the second device take a case before the first finishes",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-10",
+      "headSha": "6964c20e9918a44d5897bf8128b8f341302af59f"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 2108,
+      "title": "feat(api): fail an Invoke API answer slower than expected_result.max_ms",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-10",
+      "headSha": "75baa652b7203795d647450b1e668816fa20c03f"
     }
   ],
   "openCounts": {
-    "addu2612": 1,
-    "AnkitJhadev": 1,
-    "anuj-kumary": 4,
-    "athul-22": 1,
-    "Ayush277": 5,
-    "darved2305": 1,
+    "0xV0YD": 1,
+    "addu2612": 3,
+    "AnkitJhadev": 6,
+    "anuj-kumary": 1,
+    "anveshamittal": 1,
+    "athul-22": 3,
+    "Ayush277": 3,
+    "darved2305": 11,
     "devhimanshuhc": 1,
-    "haybraham360": 3,
-    "httpsyash": 2,
+    "haybraham360": 8,
+    "httpsyash": 1,
     "kunalgoesbyken": 1,
     "labishbardiya": 8,
-    "Margesh06": 8,
+    "Margesh06": 17,
     "Mayank21222": 2,
     "MJdevs2710": 12,
-    "moah0911": 1,
-    "Nisarg7823": 1,
-    "parthchilwerwar": 1,
+    "namishyadav": 4,
+    "nikkkhil2935": 11,
+    "Nisarg7823": 3,
+    "parthchilwerwar": 9,
     "Parthiban1805": 1,
     "Pr1ncePS2002": 1,
     "pranavkrishnadanda": 1,
-    "Prem790": 1,
-    "Purv-Kabaria": 1,
+    "Prem790": 2,
     "rajofearth": 8,
-    "sarcasticpanda": 3,
+    "sarcasticpanda": 1,
     "SaudSatopay": 3,
     "Shalini-190": 4,
     "SohanKsheersagar": 2,
-    "surajbhanjani": 2,
-    "SyedMoin-lab": 5,
-    "Vedant817": 2,
+    "surajbhanjani": 6,
+    "surendra902": 1,
+    "SyedMoin-lab": 24,
+    "urvagandhi": 1,
+    "Vedant817": 14,
     "yuvrajtiwary-bitmesraece": 4
   },
   "maintainers": [
     {
       "user": "chinmayajha",
       "pulls": [
+        {
+          "pr": 2170,
+          "title": "feat(audio): hear and speak to a device",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-14"
+        },
+        {
+          "pr": 2155,
+          "title": "refactor: remove dead code and duplicated paths across the package",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-13"
+        },
+        {
+          "pr": 2152,
+          "title": "fix: clear the post-merge review findings from #2148 and #2151",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-12"
+        },
+        {
+          "pr": 2151,
+          "title": "refactor(chrome): clear the Sonar findings from the browser bridge",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-12"
+        },
+        {
+          "pr": 2148,
+          "title": "docs: rewrite CLAUDE.md as a short agent manual",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-12"
+        },
+        {
+          "pr": 2138,
+          "title": "feat(chrome)!: drive the user's own browser with a chrome driver",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-12"
+        },
+        {
+          "pr": 2137,
+          "title": "feat(doctor): show what the desktop driver tells about its session",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-11"
+        },
+        {
+          "pr": 2130,
+          "title": "feat(appium): locators for screen elements that survive a changing reading",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-11"
+        },
+        {
+          "pr": 2123,
+          "title": "fix(runner): close three runner and keyword leaks",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-11"
+        },
+        {
+          "pr": 2113,
+          "title": "ci: speed up GitHub Actions with caching, pytest-xdist, and clubbed checks",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-14"
+        },
+        {
+          "pr": 2100,
+          "title": "fix(serve): block remote browser navigation to private and metadata targets",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-10"
+        },
+        {
+          "pr": 2090,
+          "title": "fix(mcp): isolate HTTP MCP session ownership and refuse unidentified HTTP callers",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-10"
+        },
+        {
+          "pr": 2089,
+          "title": "fix(serve): cap Run Loop iterations, cancel loops on stop, and limit HTTP request body size",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-10"
+        },
+        {
+          "pr": 2088,
+          "title": "fix(serve): block private driver and remote vision URLs for remote callers",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-09"
+        },
+        {
+          "pr": 2028,
+          "title": "fix(playwright): fall back to the headless shell when new headless never answers",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-09"
+        },
+        {
+          "pr": 1894,
+          "title": "test: delete low-value and duplicate tests",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-10"
+        },
+        {
+          "pr": 1863,
+          "title": "feat(ble): drive a stock ESP32 board through airhand 0.2",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-08"
+        },
+        {
+          "pr": 1818,
+          "title": "fix(appium): place web elements on a Chrome page Android does not list",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-07"
+        },
+        {
+          "pr": 1796,
+          "title": "fix: close the multi-device gaps and three mobile-web faults",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-07"
+        },
         {
           "pr": 1782,
           "title": "feat(tn3270): drive a mainframe over TN3270",
@@ -845,6 +1099,12 @@
           "title": "revert: keep a keyword's value through its own store_as param",
           "baseRefName": "main",
           "mergedAt": "2026-12-01"
+        },
+        {
+          "pr": 630,
+          "title": "fix: stop reading a project's own virtualenv as part of the suite, and warn when a project has several configs",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-07"
         }
       ]
     },
