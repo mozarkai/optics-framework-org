@@ -99,7 +99,7 @@ Acting steps are the steps that change what the device does: taps, typing, `Laun
 
 - **After `Speak`, the sound starts at the end of your speech.** Thus `Assert Speech` hears the reply, not your question.
 - **Two listening steps in a row judge the same sound.** `Assert Speech` and then `Get Speech` read the same reply.
-- **`last=N` listens to the last `N` seconds** in place of the rule. Use it when an acting step must come between the sound and the check.
+- **`last=N` listens to the last `N` seconds** in place of the rule. Use it when an acting step must come between the sound and the check. It stays in its test case, as each listening step does.
 - **`Assert Silence` does not look back.** It watches from the start of its own step.
 
 :::mistake

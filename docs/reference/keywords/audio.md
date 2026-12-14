@@ -22,7 +22,7 @@ A step that listens judges the sound from a start time until the step ends. It d
 
 | Rule | The sound starts |
 |---|---|
-| The step has `last=N` | `N` seconds before the step starts. |
+| The step has `last=N` | `N` seconds before the step starts, and not before the start of this test case. |
 | The last acting step is `Speak` to the same device | At the end of that speech. Thus the step does not hear your own prompt. |
 | There is an acting step since this test case started | At the start of the last acting step. |
 | There is no acting step since this test case started | At the start of this test case, so a step does not judge the sound of an earlier test case. Outside a test case, such as in an HTTP or MCP session, it starts at the start of the recording. |
