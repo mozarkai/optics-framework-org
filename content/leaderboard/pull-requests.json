@@ -2,8 +2,8 @@
   "updated": "2026-12-14",
   "window": "1–14 Dec 2026",
   "developers": 301,
-  "raised": 788,
-  "openTotal": 467,
+  "raised": 791,
+  "openTotal": 452,
   "pullRequests": [
     {
       "user": "anuj-kumary",
@@ -520,6 +520,14 @@
       "headSha": "7f982ba59d64738f25d64b050b3cec75a15e915f"
     },
     {
+      "user": "nishant-uxs",
+      "pr": 1213,
+      "title": "fix(live): refuse module names that sanitize would silently change",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "e1a076411e51f2a8c0899e3830d5729a25fab516"
+    },
+    {
       "user": "Purv-Kabaria",
       "pr": 1225,
       "title": "fix(elements): read a filter_config string as a list of filter types",
@@ -625,6 +633,14 @@
       "headSha": "4d491bc70894feb040b316b1b2a9fa42e8414c6c"
     },
     {
+      "user": "AshrafAhmed9",
+      "pr": 1504,
+      "title": "feat(mcp): apply the per-caller session limit to optics mcp over http",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "a1938aa98ed09d812b0014689a6e336633cc4101"
+    },
+    {
       "user": "labishbardiya",
       "pr": 1529,
       "title": "test(appium): stabilize the Android Messages-to-Chrome journey",
@@ -659,6 +675,14 @@
       "landedIn": 811
     },
     {
+      "user": "y2010-ops",
+      "pr": 1570,
+      "title": "feat(trajectory): export recorded sessions as ATIF agent trajectories from every surface",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "8d7aee920b5cb09a71c739d40fc14ce5a060f521"
+    },
+    {
       "user": "darved2305",
       "pr": 1578,
       "title": "feat(execute): find why a test is flaky by running it N times across the pool (--repeat)",
@@ -666,6 +690,14 @@
       "mergedAt": "2026-12-05",
       "headSha": "dc34d9c48b622e4bec1920f702ffc7fea3b0549a",
       "landedIn": 811
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1587,
+      "title": "feat(network): deliver server-sent events to Wait For Response",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "37994c2a363ac49f5a4299b3c1886e81ccd92bb4"
     },
     {
       "user": "urvagandhi",
@@ -708,6 +740,22 @@
       "headSha": "21e3e555c78757bc45b9148fe6006064ca675bbe"
     },
     {
+      "user": "MJdevs2710",
+      "pr": 1656,
+      "title": "feat(logs): show Get Logs on every surface",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "ab6bdf23b4663d46e0aea252a54a7c63ec946f30"
+    },
+    {
+      "user": "Nikhil22-03",
+      "pr": 1665,
+      "title": "perf(fallback): end a locator's wait once a later one is on the screen",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "cbdeea56789d1efc37887ad4ab0206646105418c"
+    },
+    {
       "user": "darved2305",
       "pr": 1680,
       "title": "feat(serve): measure which locators of one element keep finding it, in optics serve and MCP",
@@ -724,6 +772,22 @@
       "mergedAt": "2026-12-05",
       "headSha": "20bf7a159228938e074b3e0ad3ca6ba0d72c1a29",
       "landedIn": 811
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1708,
+      "title": "feat(keywords): add Set Network to go offline and back online mid-test",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "b7d263db35f619e844ef591b071909912ce872b3"
+    },
+    {
+      "user": "Nikhil22-03",
+      "pr": 1716,
+      "title": "test(playwright): keep the relaunch trace test off the runner's speed",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "0eaf2f0b02fdbab302010478933097e0c34be9c5"
     },
     {
       "user": "nikkkhil2935",
@@ -750,6 +814,22 @@
       "headSha": "157bc9e547c56e90bbe6b1ec00e1234c558a2981"
     },
     {
+      "user": "Abhishek-Sonje",
+      "pr": 1843,
+      "title": "perf(runner): reduce interactive tree redraws",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "1f02d7c10347e65174be69eb752fdc0148634c6d"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1851,
+      "title": "fix(captures): never repeat a capture stamp",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "9309052342fca18067f6134d08e26781c342d2f9"
+    },
+    {
       "user": "Vedant817",
       "pr": 1954,
       "title": "fix(builder): keep an edit made while a failed save rolls back",
@@ -766,12 +846,68 @@
       "headSha": "6964c20e9918a44d5897bf8128b8f341302af59f"
     },
     {
+      "user": "RAmPAtel007",
+      "pr": 1998,
+      "title": "fix(read-data): keep a secret Read Data reads out of its debug lines",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "2ae70952d9d3dce9db8e8e7f91f058e3d387e6c0"
+    },
+    {
+      "user": "surajbhanjani",
+      "pr": 2030,
+      "title": "fix(runner): refuse a YAML module step that YAML does not read as one step",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "e27d8e9db0c8a352095d7b86f1b54207f1b99d8b"
+    },
+    {
+      "user": "tirth932",
+      "pr": 2068,
+      "title": "feat(serve): limit each caller request rate and throttle failed sign-ins",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "bbc4df7dbcb2558794c78e2240a226ed166c9905"
+    },
+    {
+      "user": "darved2305",
+      "pr": 2077,
+      "title": "feat(runner): isolate browser state between independent cases",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "6ded3f0ff1643915cd7e7190db144024b116cb70"
+    },
+    {
+      "user": "darved2305",
+      "pr": 2085,
+      "title": "fix(runner): fail CI when a camera-only screen shows a configured error",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "72cac17193716cc803c1f840d00e58c844b1890e"
+    },
+    {
+      "user": "darved2305",
+      "pr": 2086,
+      "title": "feat(appium): support Wait For Response on Android Chrome and WebViews",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "aef5a659c0c5652989b0e65ad22c7708098ac187"
+    },
+    {
       "user": "Margesh06",
       "pr": 2108,
       "title": "feat(api): fail an Invoke API answer slower than expected_result.max_ms",
       "baseRefName": "main",
       "mergedAt": "2026-12-10",
       "headSha": "75baa652b7203795d647450b1e668816fa20c03f"
+    },
+    {
+      "user": "RAmPAtel007",
+      "pr": 2169,
+      "title": "fix(chrome): refuse a key Press Keycode cannot press instead of passing",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "4b4ade8a9bf175cf19638636a71587eb87504c40"
     }
   ],
   "openCounts": {
@@ -780,33 +916,36 @@
     "AnkitJhadev": 6,
     "anuj-kumary": 1,
     "anveshamittal": 1,
+    "AshrafAhmed9": 3,
     "athul-22": 3,
     "Ayush277": 3,
-    "darved2305": 11,
+    "darved2305": 8,
     "devhimanshuhc": 1,
     "haybraham360": 8,
     "httpsyash": 1,
     "kunalgoesbyken": 1,
     "labishbardiya": 8,
-    "Margesh06": 17,
+    "Margesh06": 16,
     "Mayank21222": 2,
-    "MJdevs2710": 12,
+    "MJdevs2710": 10,
     "namishyadav": 4,
     "nikkkhil2935": 11,
     "Nisarg7823": 3,
+    "nishant-uxs": 1,
     "parthchilwerwar": 9,
     "Parthiban1805": 1,
     "Pr1ncePS2002": 1,
     "pranavkrishnadanda": 1,
     "Prem790": 2,
     "rajofearth": 8,
+    "RAmPAtel007": 12,
     "sarcasticpanda": 1,
     "SaudSatopay": 3,
     "Shalini-190": 4,
     "SohanKsheersagar": 2,
-    "surajbhanjani": 6,
+    "surajbhanjani": 5,
     "surendra902": 1,
-    "SyedMoin-lab": 24,
+    "SyedMoin-lab": 23,
     "urvagandhi": 1,
     "Vedant817": 14,
     "yuvrajtiwary-bitmesraece": 4
@@ -815,6 +954,30 @@
     {
       "user": "chinmayajha",
       "pulls": [
+        {
+          "pr": 2198,
+          "title": "fix(pool): report a device lost between steps as ERROR and make the device-pool journeys deterministic",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-14"
+        },
+        {
+          "pr": 2192,
+          "title": "refactor(fallback): note a sent act where the heal check reads it",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-14"
+        },
+        {
+          "pr": 2189,
+          "title": "fix(drivers): end a repeated press that fails after a press went through",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-14"
+        },
+        {
+          "pr": 2176,
+          "title": "test: run a generated suite from its own project folder (Windows collection failure)",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-14"
+        },
         {
           "pr": 2170,
           "title": "feat(audio): hear and speak to a device",
