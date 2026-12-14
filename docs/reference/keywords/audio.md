@@ -306,6 +306,7 @@ Good to know:
 
 - On `airhand`, silence is a level at or below -50 dBFS in each block of 100 ms. On `host_sound`, Optics adjusts the threshold to 10 dB above the room's noise floor, and never below -50 dBFS. A quiet hum is silence. Speech and music are not.
 - It does not look back. It passes when the last `duration` seconds that it watched are silent.
+- Optics measures silence in blocks of 100 ms, so it rounds `duration` to a whole number of blocks.
 - When the timeout ends first, the step fails with E0207. The message says how long ago the last sound was.
 - When the link drops while it watches, it fails with E0109. Optics does not count lost sound as silence.
 - A `duration` below `0.2` seconds, longer than `timeout`, or longer than `audio_buffer_s` fails with E0403.
