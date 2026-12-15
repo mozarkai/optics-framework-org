@@ -104,7 +104,7 @@
       "type": "skill-md",
       "description": "Get a phone, tablet or computer ready for Optics with nothing installed on it, through an airhand Bluetooth dongle and a camera or a USB screen. Use when a `ble` session does not start, when an app blocks USB debugging or screenshots, or when a person asks to test a production device.",
       "url": "/.well-known/agent-skills/set-up-bluetooth/SKILL.md",
-      "digest": "sha256:bc9c4256beaf92374a9848c5f1b367c63d30df36bd83404ac8703b1172859225"
+      "digest": "sha256:9e01aac2daa02980b9385af807c4a4bb4f5e056c96a36332ba2ae28235b3b358"
     },
     {
       "name": "set-up-desktop",
