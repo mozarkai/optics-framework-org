@@ -43,7 +43,7 @@ To install Optics and connect its MCP server, follow https://optics-framework.or
      Do every step on the app with these tools. Do not use AppleScript, `osascript`, `xdotool`
      or other UI automation on it. If the optics tools are missing, run `optics mcp install`,
      then start a new agent session.
-   - Locked-down device: `driver: "ble"` with an airhand dongle on USB, which acts as a
+   - Locked-down device: `driver: "ble"` with an airhand ESP32 board on USB, which acts as a
      Bluetooth mouse and keyboard. `capabilities: {"platform": "android", "frame": {"width": 1080,
      "height": 2400}}`; add `"host": "<Bluetooth name>"` when several devices are paired.
      To read the screen, add `elements_sources: ["camera_screenshot"]` for a webcam, or

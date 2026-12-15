@@ -1,6 +1,6 @@
 ---
 name: set-up-bluetooth
-description: Get a phone, tablet or computer ready for Optics with nothing installed on it, through an airhand Bluetooth dongle and a camera or a USB screen. Use when a `ble` session does not start, when an app blocks USB debugging or screenshots, or when a person asks to test a production device.
+description: Get a phone, tablet or computer ready for Optics with nothing installed on it, through an airhand Bluetooth board and a camera or a USB screen. Use when a `ble` session does not start, when an app blocks USB debugging or screenshots, or when a person asks to test a production device.
 license: Apache-2.0
 ---
 
@@ -12,7 +12,7 @@ The setup is complete when these conditions are true:
 - A tap goes to the correct position.
 - `Assert Presence` finds a text on the screen.
 
-Use this setup when Appium cannot reach the device. The dongle acts as a Bluetooth keyboard and mouse, and a camera reads the screen. The person does each step on the device and on the hardware.
+Use this setup when Appium cannot reach the device. The airhand board is a stock ESP32. It is on the `main` branch of Optics, and no release has it yet. The board acts as a Bluetooth keyboard and mouse, and a camera reads the screen. The person does each step on the device and on the hardware.
 
 ## 1. Find what is missing
 
@@ -20,11 +20,11 @@ Run `optics doctor <folder>`. Read the Bluetooth section and correct the first r
 
 | Row or message | Correction |
 | --- | --- |
-| The output has no `ble dongle` row, or `start_session` gives `E0601` for `airhand` | `optics setup --install ble apple-vision` on a Mac, `optics setup --install ble rapidocr` on Linux and Windows. It keeps the extras that the install has, `mcp` too. Then the person reconnects the Optics MCP server, because a running server does not load new packages. |
-| "No airhand dongle is plugged in" | The person plugs in the dongle. A new dongle needs the [airhand firmware](https://github.com/chinmayajha/airhand/tree/v0.1.2#quick-start), version 0.1.2 or later. |
-| "No ESP32 board is plugged in" | Optics from `main` uses an ESP32 board in place of the dongle. The person plugs in the board. A new board needs `airhand setup` one time. `airhand list` shows the boards that are plugged in. |
-| "no device connected" | On the device, the person selects **airhand** in the Bluetooth settings. With Optics from `main`, the person selects **airhand HID**. |
-| "connected, but the link is not encrypted" | On the device, the person forgets **airhand** (with Optics from `main`, **airhand HID**) and pairs again |
+| The output has no `ble dongle` row, or `start_session` gives `E0601` for `airhand` | [Install Optics from main](https://optics-framework.org/docs/platforms/production#install-optics-from-main) with the `ble` extra and `apple-vision` on a Mac, `rapidocr` on Linux and Windows. Then the person reconnects the Optics MCP server, because a running server does not load new packages. |
+| "No ESP32 board is plugged in" | The person plugs in the board with a USB cable that carries data. `airhand list` shows the boards that are plugged in. |
+| The board has no airhand firmware, or firmware of another series (`E0501`) | The person runs `airhand setup` one time. |
+| "no device connected" | On the device, the person selects **airhand HID** in the Bluetooth settings. If it does not connect, the person runs `airhand pair`. |
+| "connected, but the link is not encrypted" | On the device, the person forgets **airhand HID** and pairs again |
 
 ## 2. Get the device ready
 
@@ -65,7 +65,7 @@ image_detection:
 
 ## 4. Start a session from the MCP server
 
-Use the Optics MCP server that the client started (stdio), on the computer that the camera and the dongle are plugged into. Give the camera settings in `start_session`:
+Use the Optics MCP server that the client started (stdio), on the computer that the camera and the board are plugged into. Give the camera settings in `start_session`:
 
 ```json
 {"driver": "ble",

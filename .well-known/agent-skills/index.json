@@ -76,7 +76,7 @@
       "type": "skill-md",
       "description": "Drive Android, iOS, smart TV, desktop app and browser sessions with the Optics (optics-framework) MCP server, and write or fix Optics CSV/YAML test suites (test_cases, modules, elements, error_definitions). Use when automating or testing a real app UI with Optics, or when an Optics keyword name, parameter or default is uncertain.",
       "url": "/.well-known/agent-skills/optics-framework/SKILL.md",
-      "digest": "sha256:b1040fd1d1c0134ec70699a5f52b5db2d4eea07db3b6234a800adebf1ae896bc"
+      "digest": "sha256:67f81efea4247d1cadfe257bc9a9a7d8c92c59a2e71da66ab647000da5124cad"
     },
     {
       "name": "reproduce-a-bug",
@@ -102,9 +102,9 @@
     {
       "name": "set-up-bluetooth",
       "type": "skill-md",
-      "description": "Get a phone, tablet or computer ready for Optics with nothing installed on it, through an airhand Bluetooth dongle and a camera or a USB screen. Use when a `ble` session does not start, when an app blocks USB debugging or screenshots, or when a person asks to test a production device.",
+      "description": "Get a phone, tablet or computer ready for Optics with nothing installed on it, through an airhand Bluetooth board and a camera or a USB screen. Use when a `ble` session does not start, when an app blocks USB debugging or screenshots, or when a person asks to test a production device.",
       "url": "/.well-known/agent-skills/set-up-bluetooth/SKILL.md",
-      "digest": "sha256:9e01aac2daa02980b9385af807c4a4bb4f5e056c96a36332ba2ae28235b3b358"
+      "digest": "sha256:3a7a9aea3802fecb7d5463d0de3c9bd135158e5029c21233f6a7283e4cc224d7"
     },
     {
       "name": "set-up-desktop",
