@@ -105,6 +105,25 @@ $ optics execute api-demo
 Every request and response is logged to `execution_output/api_details.log`, and to `api_details.har`, which you can open in a browser's developer tools.
 :::
 
+## Check response time
+
+Unreleased: on `main`. To use this check and set a request timeout, [install from `main`](/docs/create/devices#install-from-main).
+
+Add `max_ms` under `expected_result` for the endpoint you want to check. Give it a positive whole number in milliseconds, such as `800`.
+
+```yaml
+request:
+  method: GET
+  timeout: 5
+expected_result:
+  expected_status: 200
+  max_ms: 800
+```
+
+With this configuration, a response that meets the status check passes the timing check at 800 ms or less. Optics adds the time to receive the response headers for each hop, including redirects. A response over the limit fails with `E0410`. Read the measured time in the failure message in `junit_output.xml`, the `elapsed_ms` field in `api_details.log`, or the `time` field in `api_details.har`.
+
+The request timeout is in seconds. If the request times out, you get `E0401` before Optics can check the response time.
+
 ## Combine API and UI steps
 
 A common pattern is to set up data through the API, then check it in the app:
@@ -122,7 +141,7 @@ Creating the order through the API takes a second. Going through the checkout sc
 
 - **Responses must be JSON** when an endpoint has `expected_result`. Other responses fail the step.
 - **A different status fails the step.** With `expected_status` set, the failure reads, for example, `API 'Sign in' returned status 200, expected 401.` It has no error code. `json_schema` is accepted in the file but not checked yet. Check a field in the body instead.
-- **Every request times out after 30 seconds.** `request.timeout` isn't used yet.
+- **In Optics 1.11.7, the request timeout is fixed at 30 seconds.**
 - **Keep credentials out of the file.** Put them in variables and read them from the environment with `Read Data,ENV:BIRCH_API_PASSWORD,store_as=api_password`. See [Variables](/docs/advanced/variables#hide-sensitive-values).
 - **API logs are not masked.** `api_details.log` and `api_details.har` show requests and responses in clear text, secrets included. Values from `extract` are not hidden in other logs either.
 - **The top-level key must be `api:`.** A file starting with `apis:` is recognised but loads nothing.
