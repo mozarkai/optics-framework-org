@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-14",
-  "window": "1–14 Dec 2026",
-  "developers": 301,
-  "raised": 791,
-  "openTotal": 452,
+  "updated": "2026-12-15",
+  "window": "1–15 Dec 2026",
+  "developers": 303,
+  "raised": 797,
+  "openTotal": 418,
   "pullRequests": [
     {
       "user": "anuj-kumary",
@@ -277,6 +277,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-04",
       "headSha": "089f71231c163d5795e5217e694f40074b5b9c95"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1030,
+      "title": "fix(api): run extraction and JSONPath assertions on null responses",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "961e96e77f0da4219ee19babfca366f38e005b69"
     },
     {
       "user": "labishbardiya",
@@ -626,6 +634,54 @@
     },
     {
       "user": "MJdevs2710",
+      "pr": 1478,
+      "title": "fix(read-data): store several rows as a JSON list that Run Loop iterates",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "3644253813626665d3db06829158e0f7f9148942"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1480,
+      "title": "fix(execute): read project files in name order on every file system",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "0157f55d1d340928b8c8a89ccb39f52a4b45afff"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1482,
+      "title": "fix(selenium): find a text locator in any text node of an element",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "6f73213057db47843e0fce5bab10cf83a73e9f4c"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1485,
+      "title": "fix(serve): check the guard variables when a server starts, not on import",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "c5f1c3f6d3a06bcd7e218158dc78c5a447ada393"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1487,
+      "title": "fix(playwright): scroll one window per Scroll, as the Selenium driver does",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "30311489c6972adb5a0f9040cd3b578176c771bc"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1492,
+      "title": "fix(selenium): act on the visible match of an element, as Playwright does",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "b5fa7022c1861530a2eeef1c71519a4bed0845f7"
+    },
+    {
+      "user": "MJdevs2710",
       "pr": 1493,
       "title": "feat(keywords): read browser logs with Get Logs",
       "baseRefName": "main",
@@ -716,12 +772,44 @@
       "headSha": "ae66d064771a095f9bb8eb9d530cd580eb7ad435"
     },
     {
+      "user": "MJdevs2710",
+      "pr": 1595,
+      "title": "feat(ocr): read the screen with the OCR built into Windows",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "402e45f0bcdf27079b742b6ca4842c82af627f65"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1605,
+      "title": "fix(text-match): tap a word of a tilted detection where it is drawn",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "392ffaf8e823a4537fb29bd4709090dceb3d952e"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1608,
+      "title": "feat(mcp): add probes, graceful drain and metrics to HTTP MCP",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "9108af269c4b766018f96dd11e2df1d319f86e87"
+    },
+    {
       "user": "SyedMoin-lab",
       "pr": 1613,
       "title": "fix(actions): answer a prompt without the @: secret prefix",
       "baseRefName": "main",
       "mergedAt": "2026-12-06",
       "headSha": "306cacfd75ea86705dea17958adacbdf911cf6b2"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1615,
+      "title": "fix(web): go back from another site in a Playwright tab and in the Chrome driver",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "fa498b39589f1cc070f622e7b16082a98cbedf79"
     },
     {
       "user": "namishyadav",
@@ -746,6 +834,30 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-14",
       "headSha": "ab6bdf23b4663d46e0aea252a54a7c63ec946f30"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1662,
+      "title": "feat(sdk): retain Playwright traces on context failures",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "264b47e72062916dba9f813a8c486659048fec25"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1663,
+      "title": "feat(appium): retain Android recordings for failed runs",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "7a1ca72c42890554fb7a95c1e65da2d3dead86de"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1664,
+      "title": "feat(electron): include main-process output in Get Logs",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "9f699db114de819019f316c8a182c5b2e1654c16"
     },
     {
       "user": "Nikhil22-03",
@@ -775,11 +887,35 @@
     },
     {
       "user": "MJdevs2710",
+      "pr": 1699,
+      "title": "fix(serve): give a remote caller only its own app's or browser's log lines",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "26629077f1fd9732bb3b8a5ae597f2a33fba92fa"
+    },
+    {
+      "user": "MJdevs2710",
+      "pr": 1700,
+      "title": "fix(robot): keep a stored secret out of Robot's records",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "f90c015b74ed2c3b976800f3ce4745b94d8108fd"
+    },
+    {
+      "user": "MJdevs2710",
       "pr": 1708,
       "title": "feat(keywords): add Set Network to go offline and back online mid-test",
       "baseRefName": "main",
       "mergedAt": "2026-12-14",
       "headSha": "b7d263db35f619e844ef591b071909912ce872b3"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1709,
+      "title": "feat(selenium): wait for network responses over WebDriver BiDi",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "11f03b29f2d3f225b06433d12d2bd167fd73f843"
     },
     {
       "user": "Nikhil22-03",
@@ -814,6 +950,38 @@
       "headSha": "157bc9e547c56e90bbe6b1ec00e1234c558a2981"
     },
     {
+      "user": "SyedMoin-lab",
+      "pr": 1809,
+      "title": "fix(dry_run): resolve a name only a Condition branch defines to its placeholder",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "d3ade5cd9363021ad3314eb8fa69cadc17784921"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1812,
+      "title": "fix(web): clip every DOM visibility check only by the ancestors that contain an element",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "629721c4f742451a67236344f9a464326435d76b"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1815,
+      "title": "feat(secrets): record a Handle Dialogs prompt answer as a secret in MCP, live and the builder",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "f63ebdf3e65c4c8c2b51bd0dfcf2a97b6439b1a7"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1817,
+      "title": "feat(dry-run): check Run Loop's argument shape in optics dry_run",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "c7febca102da09f3cec6baba24b54b1299b32bcf"
+    },
+    {
       "user": "Abhishek-Sonje",
       "pr": 1843,
       "title": "perf(runner): reduce interactive tree redraws",
@@ -830,12 +998,76 @@
       "headSha": "9309052342fca18067f6134d08e26781c342d2f9"
     },
     {
+      "user": "SyedMoin-lab",
+      "pr": 1920,
+      "title": "fix(serve): make a workspace stream's snapshot wait for a running keyword",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "cae29e4993308406c69f1053da8a4604db754c3b"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1922,
+      "title": "feat(lease): lease Selenium sessions from a provider's WebDriver hub",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "aafbc01f2a9cc22e3156bc9a64efbf6a664df816"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1942,
+      "title": "test(tn3270): give the TLS test's certificates what Python 3.13 verifies",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "8484d2759aad1df0603f44e28b09c7c46088bf09"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1944,
+      "title": "build(docker): check the API containers' health at /readyz and document the probes",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "7a326c45b38fb2936ca3335ce08fb0beef978e99"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1947,
+      "title": "feat(serve): drain every worker and add up their metrics under --workers",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "586eb26741d8d9815c1788de5c4dff1e547a544b"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1951,
+      "title": "fix(serve): write each uvicorn line once in every --workers process",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "5bb0028086943ca0f0be34087d5be83f231f1dbf"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 1952,
+      "title": "fix(serve): end a clean drain without uvicorn's \"Cancel 0 running task(s)\" error",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "a0d3a48b6641c6bb128a5de1bc96f0e314863ac5"
+    },
+    {
       "user": "Vedant817",
       "pr": 1954,
       "title": "fix(builder): keep an edit made while a failed save rolls back",
       "baseRefName": "main",
       "mergedAt": "2026-12-10",
       "headSha": "cd4e89d465fb116a59b92fed7ef5296dbec3933e"
+    },
+    {
+      "user": "labishbardiya",
+      "pr": 1981,
+      "title": "fix(sdk): preserve coded errors when loading configuration files",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "0aa6dadac785cd0cf058f5ad3f9f800be606a542"
     },
     {
       "user": "Margesh06",
@@ -860,6 +1092,54 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-14",
       "headSha": "e27d8e9db0c8a352095d7b86f1b54207f1b99d8b"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 2047,
+      "title": "feat(models): add decision models, used first by recording cleanup",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "74bab49e79cea0faaff4bdb7bb772a114f2450bb"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 2049,
+      "title": "fix(dry_run): refuse store_as on a keyword that returns nothing",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "a052b270ca0204cbe244cda1fde1df9285847b3d"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 2050,
+      "title": "fix(dry_run): defer a name inside an element's value that a skipped step may define",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "9f35a8d7a966f67fe575106d9b16fb2e6cb808af"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 2051,
+      "title": "fix(dry_run): fail an undefined name in an expression, a query or a first condition",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "28fceb110208e93952c71aa2316921a32b192aa9"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 2052,
+      "title": "fix(dry_run): read the names an invoked API's request sends",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "be547fb7faca7795c336473c012746016e8810e1"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 2053,
+      "title": "fix(dry_run): fail a Condition every run fails, warn of a target only its branch reaches",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "08664cc4e3babc9ffcd736c9e6e770f25eba1096"
     },
     {
       "user": "tirth932",
@@ -902,6 +1182,14 @@
       "headSha": "75baa652b7203795d647450b1e668816fa20c03f"
     },
     {
+      "user": "SyedMoin-lab",
+      "pr": 2132,
+      "title": "feat(dry_run): warn when an API's max_ms is not below its request timeout",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-14",
+      "headSha": "5e1d6643bfe2e151346ccae21004e383d6038a06"
+    },
+    {
       "user": "RAmPAtel007",
       "pr": 2169,
       "title": "fix(chrome): refuse a key Press Keycode cannot press instead of passing",
@@ -924,10 +1212,9 @@
     "haybraham360": 8,
     "httpsyash": 1,
     "kunalgoesbyken": 1,
-    "labishbardiya": 8,
+    "labishbardiya": 1,
     "Margesh06": 16,
     "Mayank21222": 2,
-    "MJdevs2710": 10,
     "namishyadav": 4,
     "nikkkhil2935": 11,
     "Nisarg7823": 3,
@@ -945,7 +1232,6 @@
     "SohanKsheersagar": 2,
     "surajbhanjani": 5,
     "surendra902": 1,
-    "SyedMoin-lab": 23,
     "urvagandhi": 1,
     "Vedant817": 14,
     "yuvrajtiwary-bitmesraece": 4
@@ -954,6 +1240,24 @@
     {
       "user": "chinmayajha",
       "pulls": [
+        {
+          "pr": 2222,
+          "title": "fix: clear what the 2026-12-14 merges left on main",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-15"
+        },
+        {
+          "pr": 2207,
+          "title": "test(read-data): give the Run Loop rows pins no log line holds by chance",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-14"
+        },
+        {
+          "pr": 2201,
+          "title": "refactor(text-match): drop the band height the tap cancelled",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-14"
+        },
         {
           "pr": 2198,
           "title": "fix(pool): report a device lost between steps as ERROR and make the device-pool journeys deterministic",
