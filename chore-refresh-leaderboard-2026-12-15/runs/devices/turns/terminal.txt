@@ -1,0 +1,46 @@
+23:24:34 RUNNING  test case "Ava shares a shoe with Ben"
+23:24:34 RUNNING    module "Open Birch" on ava
+23:24:34 RUNNING      keyword "Launch App" on ava
+23:24:36 PASS         keyword "Launch App" on ava (2.1s)
+23:24:36 PASS       module "Open Birch" on ava (2.1s)
+23:24:36 RUNNING    module "Open Birch" on ben
+23:24:36 RUNNING      keyword "Launch App" on ben
+23:24:36 PASS         keyword "Launch App" on ben (0.8s)
+23:24:36 PASS       module "Open Birch" on ben (0.8s)
+23:24:36 RUNNING    module "Sign In" on ava
+23:24:36 RUNNING      keyword "Enter Text" on ava
+23:24:39 PASS         keyword "Enter Text" on ava (3.0s)
+23:24:39 RUNNING      keyword "Enter Text" on ava
+23:24:40 PASS         keyword "Enter Text" on ava (0.1s)
+23:24:40 RUNNING      keyword "Press Element" on ava
+23:24:40 PASS         keyword "Press Element" on ava (0.1s)
+23:24:40 RUNNING      keyword "Assert Presence" on ava
+23:24:40 PASS         keyword "Assert Presence" on ava (0.0s)
+23:24:40 PASS       module "Sign In" on ava (3.2s)
+23:24:40 RUNNING    module "Sign In" on ben
+23:24:40 RUNNING      keyword "Enter Text" on ben
+23:24:40 PASS         keyword "Enter Text" on ben (0.1s)
+23:24:40 RUNNING      keyword "Enter Text" on ben
+23:24:40 PASS         keyword "Enter Text" on ben (0.0s)
+23:24:40 RUNNING      keyword "Press Element" on ben
+23:24:40 PASS         keyword "Press Element" on ben (0.1s)
+23:24:40 RUNNING      keyword "Assert Presence" on ben
+23:24:40 PASS         keyword "Assert Presence" on ben (0.0s)
+23:24:40 PASS       module "Sign In" on ben (0.3s)
+23:24:40 RUNNING    module "Pick A Shoe" on ava
+23:24:40 RUNNING      keyword "Press Element" on ava
+23:24:40 PASS         keyword "Press Element" on ava (0.1s)
+23:24:40 RUNNING      keyword "Get Text" on ava
+23:24:40 PASS         keyword "Get Text" on ava (0.0s)
+23:24:40 PASS       module "Pick A Shoe" on ava (0.2s)
+23:24:40 RUNNING    module "Find The Same Shoe" on ben
+23:24:40 RUNNING      keyword "Enter Text" on ben
+23:24:40 PASS         keyword "Enter Text" on ben (0.0s)
+23:24:40 RUNNING      keyword "Press Element" on ben
+23:24:40 PASS         keyword "Press Element" on ben (0.1s)
+23:24:40 RUNNING      keyword "Press Element" on ben
+23:24:40 PASS         keyword "Press Element" on ben (0.1s)
+23:24:40 RUNNING      keyword "Assert Presence" on ben
+23:24:40 PASS         keyword "Assert Presence" on ben (0.0s)
+23:24:40 PASS       module "Find The Same Shoe" on ben (0.3s)
+23:24:40 PASS     test case "Ava shares a shoe with Ben" (6.9s)

@@ -1,0 +1,19 @@
+elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source: {enabled: true}
+  - playwright_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "Pixel 7"}
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: "iPhone 15"}
+    values:
+      email: ben@birch.shop
