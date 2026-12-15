@@ -1,0 +1,2133 @@
+[
+  {
+    "entity_type": "execution",
+    "entity_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+    "name": "Execution",
+    "status": "RUNNING",
+    "message": "Starting batch execution",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e"
+    },
+    "timestamp": 1796838887.6191459,
+    "args": null,
+    "start_time": null,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "39182c36-b9ef-460a-a972-134ead99076c",
+    "name": "Setup (Shopper can add trail runners)",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "setup"
+    },
+    "timestamp": 1796838887.6201758,
+    "args": null,
+    "start_time": 1796838887.620105,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "8a661395-ff44-4fe1-a416-c3f6c090fd6d",
+    "name": "Open Birch",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "39182c36-b9ef-460a-a972-134ead99076c",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838887.620398,
+    "args": null,
+    "start_time": 1796838887.620387,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "a4c9c457-612b-4010-85bb-0b9e8f159919",
+    "name": "Launch App",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "8a661395-ff44-4fe1-a416-c3f6c090fd6d",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838887.62054,
+    "args": null,
+    "start_time": 1796838887.6205282,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "a4c9c457-612b-4010-85bb-0b9e8f159919",
+    "name": "Launch App",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "8a661395-ff44-4fe1-a416-c3f6c090fd6d",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838891.312667,
+    "args": null,
+    "start_time": 1796838887.6205282,
+    "end_time": 1796838891.31264,
+    "elapsed": 3.692112684249878,
+    "logs": []
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "8a661395-ff44-4fe1-a416-c3f6c090fd6d",
+    "name": "Open Birch",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "39182c36-b9ef-460a-a972-134ead99076c",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838891.313011,
+    "args": null,
+    "start_time": 1796838887.620387,
+    "end_time": 1796838891.313001,
+    "elapsed": 3.6926138401031494,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "name": "Sign In",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "39182c36-b9ef-460a-a972-134ead99076c",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838891.3132539,
+    "args": null,
+    "start_time": 1796838891.3132448,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "ac91cd88-8b21-4fb0-b772-1f5d096f7b71",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838891.313575,
+    "args": null,
+    "start_time": 1796838891.3135612,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "ac91cd88-8b21-4fb0-b772-1f5d096f7b71",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"XPath\": 0.011553749907761812}"
+    },
+    "timestamp": 1796838892.771136,
+    "args": null,
+    "start_time": 1796838891.3135612,
+    "end_time": 1796838892.7711098,
+    "elapsed": 1.4575486183166504,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying XPathStrategy on '//input[@id='email']' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "f0c20ae6-76ce-4f15-86c3-f74fb6c8f5ba",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838892.771373,
+    "args": null,
+    "start_time": 1796838892.7713668,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "f0c20ae6-76ce-4f15-86c3-f74fb6c8f5ba",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"XPath\": 0.001973708043806255}"
+    },
+    "timestamp": 1796838892.834517,
+    "args": null,
+    "start_time": 1796838892.7713668,
+    "end_time": 1796838892.834493,
+    "elapsed": 0.0631260871887207,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying XPathStrategy on '//input[@id='password']' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "941d4398-221a-4ea0-aedd-1a675995903b",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838892.83474,
+    "args": null,
+    "start_time": 1796838892.8347352,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "941d4398-221a-4ea0-aedd-1a675995903b",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.002252417034469545}"
+    },
+    "timestamp": 1796838892.966045,
+    "args": null,
+    "start_time": 1796838892.8347352,
+    "end_time": 1796838892.966012,
+    "elapsed": 0.13127779960632324,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Sign in' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "5e7783af-2d86-48fe-9b55-0d6dec0d4bde",
+    "name": "Assert Presence",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838892.966333,
+    "args": null,
+    "start_time": 1796838892.966325,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "5e7783af-2d86-48fe-9b55-0d6dec0d4bde",
+    "name": "Assert Presence",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.001314000110141933}"
+    },
+    "timestamp": 1796838893.006251,
+    "args": null,
+    "start_time": 1796838892.966325,
+    "end_time": 1796838893.006227,
+    "elapsed": 0.0399019718170166,
+    "logs": [
+      "Asserting (assert_elements) elements: ['Picked for you'] with rule: any and timeout: 29.999997332924977s",
+      "Trying TextElementStrategy on '['Picked for you']' ... SUCCESS",
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "10652550-bbcc-4a28-acda-fe67973de161",
+    "name": "Sign In",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "39182c36-b9ef-460a-a972-134ead99076c",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.006478,
+    "args": null,
+    "start_time": 1796838891.3132448,
+    "end_time": 1796838893.006471,
+    "elapsed": 1.6932260990142822,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "39182c36-b9ef-460a-a972-134ead99076c",
+    "name": "Setup (Shopper can add trail runners)",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "setup"
+    },
+    "timestamp": 1796838893.006634,
+    "args": null,
+    "start_time": 1796838887.620105,
+    "end_time": 1796838893.00662,
+    "elapsed": 5.386514902114868,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "0ebf3caa-e1c3-4785-8744-4b1b90f14a49",
+    "name": "Shopper can add trail runners",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "test"
+    },
+    "timestamp": 1796838893.006836,
+    "args": null,
+    "start_time": 1796838893.006783,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "17661ed6-6c63-447f-bc50-948519b0c3a1",
+    "name": "Find A Shoe",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "0ebf3caa-e1c3-4785-8744-4b1b90f14a49",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.006989,
+    "args": null,
+    "start_time": 1796838893.0069828,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "326a3ffd-0d7f-474c-a36b-cf0f548cc6b2",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "17661ed6-6c63-447f-bc50-948519b0c3a1",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.007092,
+    "args": null,
+    "start_time": 1796838893.0070882,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "326a3ffd-0d7f-474c-a36b-cf0f548cc6b2",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "17661ed6-6c63-447f-bc50-948519b0c3a1",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0021857500541955233}"
+    },
+    "timestamp": 1796838893.051549,
+    "args": null,
+    "start_time": 1796838893.0070882,
+    "end_time": 1796838893.051527,
+    "elapsed": 0.044438838958740234,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'css=#search' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "865aaae0-c71d-4f58-be78-f5b6d48a86a9",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "17661ed6-6c63-447f-bc50-948519b0c3a1",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.051744,
+    "args": null,
+    "start_time": 1796838893.051738,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "865aaae0-c71d-4f58-be78-f5b6d48a86a9",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "17661ed6-6c63-447f-bc50-948519b0c3a1",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0014775829622521996}"
+    },
+    "timestamp": 1796838893.1759129,
+    "args": null,
+    "start_time": 1796838893.051738,
+    "end_time": 1796838893.1758778,
+    "elapsed": 0.12413978576660156,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Trail Runner 2' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "17661ed6-6c63-447f-bc50-948519b0c3a1",
+    "name": "Find A Shoe",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "0ebf3caa-e1c3-4785-8744-4b1b90f14a49",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.176182,
+    "args": null,
+    "start_time": 1796838893.0069828,
+    "end_time": 1796838893.176176,
+    "elapsed": 0.16919326782226562,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "4d6a7ba0-70ce-4892-8eb0-89c3342cdba7",
+    "name": "Add To Cart",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "0ebf3caa-e1c3-4785-8744-4b1b90f14a49",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.176317,
+    "args": null,
+    "start_time": 1796838893.176312,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "893dfeaa-3a97-4368-8241-85aa9d7d406a",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "4d6a7ba0-70ce-4892-8eb0-89c3342cdba7",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.176472,
+    "args": null,
+    "start_time": 1796838893.1764638,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "893dfeaa-3a97-4368-8241-85aa9d7d406a",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "4d6a7ba0-70ce-4892-8eb0-89c3342cdba7",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0014931249897927046}"
+    },
+    "timestamp": 1796838893.308269,
+    "args": null,
+    "start_time": 1796838893.1764638,
+    "end_time": 1796838893.308219,
+    "elapsed": 0.13175511360168457,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on '10' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "3926e43f-4bc1-49c1-bbe6-d2d340fd5b57",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "4d6a7ba0-70ce-4892-8eb0-89c3342cdba7",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.3087401,
+    "args": null,
+    "start_time": 1796838893.308715,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "3926e43f-4bc1-49c1-bbe6-d2d340fd5b57",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "4d6a7ba0-70ce-4892-8eb0-89c3342cdba7",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0025259590474888682}"
+    },
+    "timestamp": 1796838893.443199,
+    "args": null,
+    "start_time": 1796838893.308715,
+    "end_time": 1796838893.4431622,
+    "elapsed": 0.1344470977783203,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Add to cart' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "c180f33c-bf4a-4e78-a31f-3a4d60471c56",
+    "name": "Assert Presence",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "4d6a7ba0-70ce-4892-8eb0-89c3342cdba7",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.443514,
+    "args": null,
+    "start_time": 1796838893.4435048,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "c180f33c-bf4a-4e78-a31f-3a4d60471c56",
+    "name": "Assert Presence",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "4d6a7ba0-70ce-4892-8eb0-89c3342cdba7",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0010804999619722366}"
+    },
+    "timestamp": 1796838893.4853592,
+    "args": null,
+    "start_time": 1796838893.4435048,
+    "end_time": 1796838893.485335,
+    "elapsed": 0.04183030128479004,
+    "logs": [
+      "Asserting (assert_elements) elements: ['Added to cart'] with rule: any and timeout: 29.999997165985405s",
+      "Trying TextElementStrategy on '['Added to cart']' ... SUCCESS",
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "4d6a7ba0-70ce-4892-8eb0-89c3342cdba7",
+    "name": "Add To Cart",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "0ebf3caa-e1c3-4785-8744-4b1b90f14a49",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.485566,
+    "args": null,
+    "start_time": 1796838893.176312,
+    "end_time": 1796838893.4855602,
+    "elapsed": 0.3092482089996338,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "0ebf3caa-e1c3-4785-8744-4b1b90f14a49",
+    "name": "Shopper can add trail runners",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "test"
+    },
+    "timestamp": 1796838893.4856791,
+    "args": null,
+    "start_time": 1796838893.006783,
+    "end_time": 1796838893.485672,
+    "elapsed": 0.47888898849487305,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "06955f52-454e-447d-89f1-343db0b25a60",
+    "name": "Setup (Shoppers see one price)",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "setup"
+    },
+    "timestamp": 1796838893.487842,
+    "args": null,
+    "start_time": 1796838893.487805,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "9db36d39-add7-4c38-8eda-49b2d4bca66a",
+    "name": "Open Birch",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "06955f52-454e-447d-89f1-343db0b25a60",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.487982,
+    "args": null,
+    "start_time": 1796838893.487977,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "d81e531a-7eaa-4f61-8555-6a7edf39900b",
+    "name": "Launch App",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "9db36d39-add7-4c38-8eda-49b2d4bca66a",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.488079,
+    "args": null,
+    "start_time": 1796838893.488075,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "d81e531a-7eaa-4f61-8555-6a7edf39900b",
+    "name": "Launch App",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "9db36d39-add7-4c38-8eda-49b2d4bca66a",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.4997451,
+    "args": null,
+    "start_time": 1796838893.488075,
+    "end_time": 1796838893.499718,
+    "elapsed": 0.011642932891845703,
+    "logs": []
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "9db36d39-add7-4c38-8eda-49b2d4bca66a",
+    "name": "Open Birch",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "06955f52-454e-447d-89f1-343db0b25a60",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.5000288,
+    "args": null,
+    "start_time": 1796838893.487977,
+    "end_time": 1796838893.500021,
+    "elapsed": 0.012043952941894531,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "name": "Sign In",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "06955f52-454e-447d-89f1-343db0b25a60",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.500271,
+    "args": null,
+    "start_time": 1796838893.500264,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "1241c5fa-1e91-4c59-85b1-bbf90d18c1f4",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.500459,
+    "args": null,
+    "start_time": 1796838893.500437,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "1241c5fa-1e91-4c59-85b1-bbf90d18c1f4",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"XPath\": 0.008656915975734591}"
+    },
+    "timestamp": 1796838893.541331,
+    "args": null,
+    "start_time": 1796838893.500437,
+    "end_time": 1796838893.541307,
+    "elapsed": 0.040869951248168945,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying XPathStrategy on '//input[@id='email']' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "08d352ca-4bc1-4196-8672-91ccef06ce71",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.541541,
+    "args": null,
+    "start_time": 1796838893.541535,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "08d352ca-4bc1-4196-8672-91ccef06ce71",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"XPath\": 0.0012282079551368952}"
+    },
+    "timestamp": 1796838893.575362,
+    "args": null,
+    "start_time": 1796838893.541535,
+    "end_time": 1796838893.5753422,
+    "elapsed": 0.03380727767944336,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying XPathStrategy on '//input[@id='password']' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "cf010a49-2600-4caa-9d73-08f5809905b7",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.5755541,
+    "args": null,
+    "start_time": 1796838893.575548,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "cf010a49-2600-4caa-9d73-08f5809905b7",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0015316670760512352}"
+    },
+    "timestamp": 1796838893.712288,
+    "args": null,
+    "start_time": 1796838893.575548,
+    "end_time": 1796838893.712251,
+    "elapsed": 0.1367030143737793,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Sign in' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "cdb2322e-0eec-42f8-804a-8f0645ec3cf6",
+    "name": "Assert Presence",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.712592,
+    "args": null,
+    "start_time": 1796838893.712584,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "cdb2322e-0eec-42f8-804a-8f0645ec3cf6",
+    "name": "Assert Presence",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0012402499560266733}"
+    },
+    "timestamp": 1796838893.7509341,
+    "args": null,
+    "start_time": 1796838893.712584,
+    "end_time": 1796838893.7509089,
+    "elapsed": 0.038324832916259766,
+    "logs": [
+      "Asserting (assert_elements) elements: ['Picked for you'] with rule: any and timeout: 29.999997750041075s",
+      "Trying TextElementStrategy on '['Picked for you']' ... SUCCESS",
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "a19c7d8e-4f35-405a-b866-6d8724c98f52",
+    "name": "Sign In",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "06955f52-454e-447d-89f1-343db0b25a60",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.751164,
+    "args": null,
+    "start_time": 1796838893.500264,
+    "end_time": 1796838893.751159,
+    "elapsed": 0.25089502334594727,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "06955f52-454e-447d-89f1-343db0b25a60",
+    "name": "Setup (Shoppers see one price)",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "setup"
+    },
+    "timestamp": 1796838893.751277,
+    "args": null,
+    "start_time": 1796838893.487805,
+    "end_time": 1796838893.751271,
+    "elapsed": 0.26346611976623535,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "e94eaf0f-2b45-4c06-b1d7-5052ca9b8692",
+    "name": "Shoppers see one price",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "test"
+    },
+    "timestamp": 1796838893.751412,
+    "args": null,
+    "start_time": 1796838893.751376,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "9903756f-1dd8-41e5-9574-decd36af89c4",
+    "name": "Find A Shoe",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "e94eaf0f-2b45-4c06-b1d7-5052ca9b8692",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.751534,
+    "args": null,
+    "start_time": 1796838893.75153,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "c477e791-e5d7-4a37-b339-f7848dd5dcc8",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "9903756f-1dd8-41e5-9574-decd36af89c4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.751629,
+    "args": null,
+    "start_time": 1796838893.751626,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "c477e791-e5d7-4a37-b339-f7848dd5dcc8",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "9903756f-1dd8-41e5-9574-decd36af89c4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0016241250559687614}"
+    },
+    "timestamp": 1796838893.784705,
+    "args": null,
+    "start_time": 1796838893.751626,
+    "end_time": 1796838893.784686,
+    "elapsed": 0.03306007385253906,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'css=#search' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "0731083a-e815-407c-a871-93a93f5c27ee",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "9903756f-1dd8-41e5-9574-decd36af89c4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.7848918,
+    "args": null,
+    "start_time": 1796838893.784887,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "0731083a-e815-407c-a871-93a93f5c27ee",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "9903756f-1dd8-41e5-9574-decd36af89c4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0014170409413054585}"
+    },
+    "timestamp": 1796838893.9101498,
+    "args": null,
+    "start_time": 1796838893.784887,
+    "end_time": 1796838893.9101079,
+    "elapsed": 0.12522077560424805,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Trail Runner 2' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "9903756f-1dd8-41e5-9574-decd36af89c4",
+    "name": "Find A Shoe",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "e94eaf0f-2b45-4c06-b1d7-5052ca9b8692",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.910478,
+    "args": null,
+    "start_time": 1796838893.75153,
+    "end_time": 1796838893.910469,
+    "elapsed": 0.15893912315368652,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "367f9867-2999-4b88-b1b4-98dcc0295e6f",
+    "name": "Read The Price",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "e94eaf0f-2b45-4c06-b1d7-5052ca9b8692",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.91066,
+    "args": null,
+    "start_time": 1796838893.9106529,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "2398e2bc-6b1b-4aaf-98c8-18e935247283",
+    "name": "Get Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "367f9867-2999-4b88-b1b4-98dcc0295e6f",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.910801,
+    "args": null,
+    "start_time": 1796838893.910795,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "2398e2bc-6b1b-4aaf-98c8-18e935247283",
+    "name": "Get Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "367f9867-2999-4b88-b1b4-98dcc0295e6f",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "stored": "{\"price\": \"$128 \\u00b7 Ships in 2 days\"}",
+      "lookup_times": "{\"Text\": 0.0018135829595848918}"
+    },
+    "timestamp": 1796838893.946271,
+    "args": null,
+    "start_time": 1796838893.910795,
+    "end_time": 1796838893.946246,
+    "elapsed": 0.03545093536376953,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'css=.pinfo .meta' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "367f9867-2999-4b88-b1b4-98dcc0295e6f",
+    "name": "Read The Price",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "e94eaf0f-2b45-4c06-b1d7-5052ca9b8692",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.9464908,
+    "args": null,
+    "start_time": 1796838893.9106529,
+    "end_time": 1796838893.9464839,
+    "elapsed": 0.03583216667175293,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "e7a38929-b410-44b6-b220-6d2520bd43d1",
+    "name": "Agree On The Price",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "e94eaf0f-2b45-4c06-b1d7-5052ca9b8692",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.946623,
+    "args": null,
+    "start_time": 1796838893.946618,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "5258642b-1e35-4837-a5ab-514ea955dbf3",
+    "name": "Check Across Devices",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "e7a38929-b410-44b6-b220-6d2520bd43d1",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.9467258,
+    "args": null,
+    "start_time": 1796838893.946722,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "5258642b-1e35-4837-a5ab-514ea955dbf3",
+    "name": "Check Across Devices",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "e7a38929-b410-44b6-b220-6d2520bd43d1",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.9470851,
+    "args": null,
+    "start_time": 1796838893.946722,
+    "end_time": 1796838893.94708,
+    "elapsed": 0.0003578662872314453,
+    "logs": []
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "e7a38929-b410-44b6-b220-6d2520bd43d1",
+    "name": "Agree On The Price",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "e94eaf0f-2b45-4c06-b1d7-5052ca9b8692",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.9471948,
+    "args": null,
+    "start_time": 1796838893.946618,
+    "end_time": 1796838893.947191,
+    "elapsed": 0.0005729198455810547,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "e94eaf0f-2b45-4c06-b1d7-5052ca9b8692",
+    "name": "Shoppers see one price",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "test"
+    },
+    "timestamp": 1796838893.94734,
+    "args": null,
+    "start_time": 1796838893.751376,
+    "end_time": 1796838893.9473312,
+    "elapsed": 0.19595623016357422,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "7baa0cfb-6432-4d04-84a8-4a58eb567109",
+    "name": "Setup (Shopper can check out)",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "setup"
+    },
+    "timestamp": 1796838893.949611,
+    "args": null,
+    "start_time": 1796838893.949569,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "854ba558-9482-442d-9727-9579a9cff8a8",
+    "name": "Open Birch",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "7baa0cfb-6432-4d04-84a8-4a58eb567109",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.9497778,
+    "args": null,
+    "start_time": 1796838893.9497721,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "18d1de02-4f12-41d3-94e6-6795734f7083",
+    "name": "Launch App",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "854ba558-9482-442d-9727-9579a9cff8a8",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.9498858,
+    "args": null,
+    "start_time": 1796838893.949881,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "18d1de02-4f12-41d3-94e6-6795734f7083",
+    "name": "Launch App",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "854ba558-9482-442d-9727-9579a9cff8a8",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.968045,
+    "args": null,
+    "start_time": 1796838893.949881,
+    "end_time": 1796838893.9679968,
+    "elapsed": 0.018115758895874023,
+    "logs": []
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "854ba558-9482-442d-9727-9579a9cff8a8",
+    "name": "Open Birch",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "7baa0cfb-6432-4d04-84a8-4a58eb567109",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.968569,
+    "args": null,
+    "start_time": 1796838893.9497721,
+    "end_time": 1796838893.968555,
+    "elapsed": 0.018782854080200195,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "name": "Sign In",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "7baa0cfb-6432-4d04-84a8-4a58eb567109",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.9688509,
+    "args": null,
+    "start_time": 1796838893.968836,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "b69a728d-6995-44e1-81da-8783de394271",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838893.969134,
+    "args": null,
+    "start_time": 1796838893.969125,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "b69a728d-6995-44e1-81da-8783de394271",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"XPath\": 0.009097791975364089}"
+    },
+    "timestamp": 1796838894.024353,
+    "args": null,
+    "start_time": 1796838893.969125,
+    "end_time": 1796838894.02433,
+    "elapsed": 0.05520486831665039,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying XPathStrategy on '//input[@id='email']' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "59bef6eb-4cb4-4336-a8ff-e035fa1e77b3",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.024557,
+    "args": null,
+    "start_time": 1796838894.024551,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "59bef6eb-4cb4-4336-a8ff-e035fa1e77b3",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"XPath\": 0.0014995411038398743}"
+    },
+    "timestamp": 1796838894.057256,
+    "args": null,
+    "start_time": 1796838894.024551,
+    "end_time": 1796838894.05723,
+    "elapsed": 0.032679080963134766,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying XPathStrategy on '//input[@id='password']' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "dd34190b-7358-4a06-a2f5-5ec6b782060c",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.057485,
+    "args": null,
+    "start_time": 1796838894.0574772,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "dd34190b-7358-4a06-a2f5-5ec6b782060c",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.00195612502284348}"
+    },
+    "timestamp": 1796838894.1938229,
+    "args": null,
+    "start_time": 1796838894.0574772,
+    "end_time": 1796838894.1937768,
+    "elapsed": 0.13629961013793945,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Sign in' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "346dc355-e04e-4f7d-86f4-a79e2214f735",
+    "name": "Assert Presence",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.19408,
+    "args": null,
+    "start_time": 1796838894.194072,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "346dc355-e04e-4f7d-86f4-a79e2214f735",
+    "name": "Assert Presence",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.001202041981741786}"
+    },
+    "timestamp": 1796838894.229864,
+    "args": null,
+    "start_time": 1796838894.194072,
+    "end_time": 1796838894.2298439,
+    "elapsed": 0.035771846771240234,
+    "logs": [
+      "Asserting (assert_elements) elements: ['Picked for you'] with rule: any and timeout: 29.999998167040758s",
+      "Trying TextElementStrategy on '['Picked for you']' ... SUCCESS",
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "2bf9f991-0a78-47c0-a131-241175453dd4",
+    "name": "Sign In",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "7baa0cfb-6432-4d04-84a8-4a58eb567109",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.230059,
+    "args": null,
+    "start_time": 1796838893.968836,
+    "end_time": 1796838894.2300532,
+    "elapsed": 0.2612171173095703,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "7baa0cfb-6432-4d04-84a8-4a58eb567109",
+    "name": "Setup (Shopper can check out)",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "setup"
+    },
+    "timestamp": 1796838894.23019,
+    "args": null,
+    "start_time": 1796838893.949569,
+    "end_time": 1796838894.230182,
+    "elapsed": 0.2806129455566406,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "286eb5e4-2cce-40af-b6f5-37088fe61bd9",
+    "name": "Shopper can check out",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "test"
+    },
+    "timestamp": 1796838894.230324,
+    "args": null,
+    "start_time": 1796838894.230292,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "7f0ee932-b0fa-4953-8757-9649d0abb7eb",
+    "name": "Find A Shoe",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "286eb5e4-2cce-40af-b6f5-37088fe61bd9",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.230461,
+    "args": null,
+    "start_time": 1796838894.230455,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "a792cbb3-f9b5-4c50-b859-58951deb72c3",
+    "name": "Enter Text",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "7f0ee932-b0fa-4953-8757-9649d0abb7eb",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.230567,
+    "args": null,
+    "start_time": 1796838894.230562,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "a792cbb3-f9b5-4c50-b859-58951deb72c3",
+    "name": "Enter Text",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "7f0ee932-b0fa-4953-8757-9649d0abb7eb",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0016914160223677754}"
+    },
+    "timestamp": 1796838894.264896,
+    "args": null,
+    "start_time": 1796838894.230562,
+    "end_time": 1796838894.264875,
+    "elapsed": 0.03431296348571777,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'css=#search' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "cd9ddf30-2713-4e8c-8494-6b60cf2869f9",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "7f0ee932-b0fa-4953-8757-9649d0abb7eb",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.2650921,
+    "args": null,
+    "start_time": 1796838894.265087,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "cd9ddf30-2713-4e8c-8494-6b60cf2869f9",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "7f0ee932-b0fa-4953-8757-9649d0abb7eb",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0012447080807760358}"
+    },
+    "timestamp": 1796838894.393672,
+    "args": null,
+    "start_time": 1796838894.265087,
+    "end_time": 1796838894.393643,
+    "elapsed": 0.1285560131072998,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Trail Runner 2' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "7f0ee932-b0fa-4953-8757-9649d0abb7eb",
+    "name": "Find A Shoe",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "286eb5e4-2cce-40af-b6f5-37088fe61bd9",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.393923,
+    "args": null,
+    "start_time": 1796838894.230455,
+    "end_time": 1796838894.393916,
+    "elapsed": 0.16346096992492676,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "efaefde6-b975-4c5e-b0c1-7110ea9b8460",
+    "name": "Add To Cart",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "286eb5e4-2cce-40af-b6f5-37088fe61bd9",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.3940659,
+    "args": null,
+    "start_time": 1796838894.3940601,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "34e087af-8d9c-4aaf-8367-c0523f26f97b",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "efaefde6-b975-4c5e-b0c1-7110ea9b8460",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.3941782,
+    "args": null,
+    "start_time": 1796838894.394173,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "34e087af-8d9c-4aaf-8367-c0523f26f97b",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "efaefde6-b975-4c5e-b0c1-7110ea9b8460",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.001580375013872981}"
+    },
+    "timestamp": 1796838894.524183,
+    "args": null,
+    "start_time": 1796838894.394173,
+    "end_time": 1796838894.524153,
+    "elapsed": 0.12998127937316895,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on '10' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "1b209bda-2bea-494f-afd2-7f601c627c95",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "efaefde6-b975-4c5e-b0c1-7110ea9b8460",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.5244539,
+    "args": null,
+    "start_time": 1796838894.524446,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "1b209bda-2bea-494f-afd2-7f601c627c95",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "efaefde6-b975-4c5e-b0c1-7110ea9b8460",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.001474166987463832}"
+    },
+    "timestamp": 1796838894.6589959,
+    "args": null,
+    "start_time": 1796838894.524446,
+    "end_time": 1796838894.658923,
+    "elapsed": 0.134476900100708,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Add to cart' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "58cb6bb5-7755-49fc-b051-5cb3fdd8d4b6",
+    "name": "Assert Presence",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "efaefde6-b975-4c5e-b0c1-7110ea9b8460",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.659372,
+    "args": null,
+    "start_time": 1796838894.65936,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "58cb6bb5-7755-49fc-b051-5cb3fdd8d4b6",
+    "name": "Assert Presence",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "efaefde6-b975-4c5e-b0c1-7110ea9b8460",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0010977090569213033}"
+    },
+    "timestamp": 1796838894.693641,
+    "args": null,
+    "start_time": 1796838894.65936,
+    "end_time": 1796838894.6936178,
+    "elapsed": 0.03425788879394531,
+    "logs": [
+      "Asserting (assert_elements) elements: ['Added to cart'] with rule: any and timeout: 29.999997542006895s",
+      "Trying TextElementStrategy on '['Added to cart']' ... SUCCESS",
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "efaefde6-b975-4c5e-b0c1-7110ea9b8460",
+    "name": "Add To Cart",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "286eb5e4-2cce-40af-b6f5-37088fe61bd9",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.693869,
+    "args": null,
+    "start_time": 1796838894.3940601,
+    "end_time": 1796838894.693862,
+    "elapsed": 0.2998018264770508,
+    "logs": null
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "956fced5-534f-467b-83f0-99aa75e94e3b",
+    "name": "Check Out",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "286eb5e4-2cce-40af-b6f5-37088fe61bd9",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.694011,
+    "args": null,
+    "start_time": 1796838894.694005,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "d4b04e2a-dc05-4bd7-a48f-d34444781e59",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "956fced5-534f-467b-83f0-99aa75e94e3b",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.69412,
+    "args": null,
+    "start_time": 1796838894.694116,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "d4b04e2a-dc05-4bd7-a48f-d34444781e59",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "956fced5-534f-467b-83f0-99aa75e94e3b",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.003120000008493662}"
+    },
+    "timestamp": 1796838894.8266518,
+    "args": null,
+    "start_time": 1796838894.694116,
+    "end_time": 1796838894.8266199,
+    "elapsed": 0.13250470161437988,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Cart' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "2a5f23b6-2c89-4cd2-942e-55f8d12c3d60",
+    "name": "Press Element",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "956fced5-534f-467b-83f0-99aa75e94e3b",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.826941,
+    "args": null,
+    "start_time": 1796838894.826933,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "2a5f23b6-2c89-4cd2-942e-55f8d12c3d60",
+    "name": "Press Element",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "956fced5-534f-467b-83f0-99aa75e94e3b",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0013828749069944024}"
+    },
+    "timestamp": 1796838894.9602182,
+    "args": null,
+    "start_time": 1796838894.826933,
+    "end_time": 1796838894.960186,
+    "elapsed": 0.1332530975341797,
+    "logs": [
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS",
+      "Trying TextElementStrategy on 'Check out' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "d78b1db0-a885-496c-a664-9c66a8fa6f73",
+    "name": "Assert Presence",
+    "status": "RUNNING",
+    "message": "",
+    "code": null,
+    "parent_id": "956fced5-534f-467b-83f0-99aa75e94e3b",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.9605272,
+    "args": null,
+    "start_time": 1796838894.960518,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  },
+  {
+    "entity_type": "keyword",
+    "entity_id": "d78b1db0-a885-496c-a664-9c66a8fa6f73",
+    "name": "Assert Presence",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "956fced5-534f-467b-83f0-99aa75e94e3b",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava",
+      "lookup_times": "{\"Text\": 0.0010327500058338046}"
+    },
+    "timestamp": 1796838894.989307,
+    "args": null,
+    "start_time": 1796838894.960518,
+    "end_time": 1796838894.989284,
+    "elapsed": 0.02876734733581543,
+    "logs": [
+      "Asserting (assert_elements) elements: ['Order placed'] with rule: any and timeout: 4.999997832928784s",
+      "Trying TextElementStrategy on '['Order placed']' ... SUCCESS",
+      "Trying ScreenshotStrategy on 'screenshot' ... SUCCESS"
+    ]
+  },
+  {
+    "entity_type": "module",
+    "entity_id": "956fced5-534f-467b-83f0-99aa75e94e3b",
+    "name": "Check Out",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": "286eb5e4-2cce-40af-b6f5-37088fe61bd9",
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "device": "ava"
+    },
+    "timestamp": 1796838894.989606,
+    "args": null,
+    "start_time": 1796838894.694005,
+    "end_time": 1796838894.989598,
+    "elapsed": 0.2955930233001709,
+    "logs": null
+  },
+  {
+    "entity_type": "test_case",
+    "entity_id": "286eb5e4-2cce-40af-b6f5-37088fe61bd9",
+    "name": "Shopper can check out",
+    "status": "PASS",
+    "message": "",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+      "kind": "test"
+    },
+    "timestamp": 1796838894.989753,
+    "args": null,
+    "start_time": 1796838894.230292,
+    "end_time": 1796838894.989745,
+    "elapsed": 0.7594537734985352,
+    "logs": null
+  },
+  {
+    "entity_type": "execution",
+    "entity_id": "8936a31d-dc8b-4342-acaa-37089d985b0e",
+    "name": "Execution",
+    "status": "PASS",
+    "message": "All test cases completed",
+    "code": null,
+    "parent_id": null,
+    "extra": {
+      "session_id": "8936a31d-dc8b-4342-acaa-37089d985b0e"
+    },
+    "timestamp": 1796838895.5348082,
+    "args": null,
+    "start_time": null,
+    "end_time": null,
+    "elapsed": null,
+    "logs": null
+  }
+]
