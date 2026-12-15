@@ -16,6 +16,8 @@ camera_screenshot ──frame──> OCR or image match ──(x, y)──> ble 
 
 The `ble` driver works with iOS, iPadOS, Android, macOS, Windows and Linux. The camera is optional. Without it, Optics taps by position and presses keys.
 
+Unreleased: on `main`, the dongle is a stock ESP32 board. You install its firmware one time with `airhand setup`. The board also carries the sound of the device, so a test can [hear and speak to the device](#hear-and-speak-to-the-device).
+
 ## When to use it
 
 Use this setup when the usual drivers cannot reach the device:
@@ -37,6 +39,7 @@ If Appium can reach the device, use Appium. It has more to give:
 ## What you need
 
 - **An nRF52840 USB dongle** with the [airhand](https://github.com/chinmayajha/airhand/tree/v0.1.2#quick-start) firmware, version 0.1.2 or later.
+  - Unreleased: on `main`, use an original ESP32 board and the `airhand` package 0.2.2 or later in place of the nRF52840 dongle. The [airhand README](https://github.com/chinmayajha/airhand/tree/v0.2.5#hardware) names the boards. Do not use an ESP32-S3, C3, C6 or H2, because these chips have no Bluetooth Classic.
 - **A device** that accepts a Bluetooth keyboard and mouse. On an iPhone or iPad, you must turn on AssistiveTouch.
 - **A camera**, if the test must read the screen. Use one of these:
   - A webcam or capture card that your computer sees as a camera (`camera_index`).
@@ -66,9 +69,19 @@ Each step reads the screen one time: one capture and one OCR pass. Most of the t
 
 Press the RESET button on the dongle. Then install the airhand firmware zip over USB with `nrfutil`. The [airhand 0.1.2 README](https://github.com/chinmayajha/airhand/tree/v0.1.2#quick-start) gives the commands.
 
+Unreleased: on `main`, connect the ESP32 board with a USB cable that carries data. Then install the firmware:
+
+```shell
+$ airhand setup
+```
+
+You do not push a button on the board. Devices that you paired before stay paired. `airhand list` shows each board that is plugged in, with its USB serial number and its firmware.
+
 ### Pair the device
 
 On the device, open the Bluetooth settings and select **airhand**.
+
+Unreleased: on `main`, the board shows two names. Both names end with the last six characters of the board id that `airhand list` shows, such as **airhand HID 3C61A4** and **airhand audio 3C61A4**. Select **airhand HID** for taps and typing. If the test uses sound, also select **airhand audio**.
 
 On an iPhone or iPad, also do these steps:
 
@@ -90,6 +103,8 @@ Screen width in pixels (1080): 1170
 Screen height in pixels (1920): 2532
 Camera screenshot URL (empty: no camera) ():
 ```
+
+Unreleased: on `main`, the wizard asks for the `ESP32 USB serial number from airhand list`. Then it asks `How does Optics see the screen?`: `camera`, `usb` or `none`. An iPhone or an Android phone can use `usb`.
 
 For a project that you have, run `optics configure <folder>` to ask the same questions. The wizard writes the `ble` entry with `platform` and `frame`. If you give a camera URL, it also enables `camera_screenshot` at the same size.
 
@@ -137,6 +152,8 @@ Project
 ```
 
 This output is from a computer with no dongle. With the dongle plugged in, the `ble dongle` row shows the dongle, and a `ble paired device` row shows "connected and encrypted". Correct each ⚠️ row before you start a run.
+
+Unreleased: on `main`, the `ble dongle` row says "No ESP32 board is plugged in" when no board is plugged in. With `airhand` under `audio_sources`, an `audio: airhand` row shows the media link and the hands-free link of the phone.
 
 ### Aim the camera at the screen
 
@@ -322,7 +339,8 @@ A frame server receives the line `screenshot`. It replies with the size of the p
 | Press By Coordinates, Press By Percentage | Taps a position in `frame`. |
 | Press Keycode | A key (`enter`, `escape`, `tab`, `f1` to `f24`, the arrows), a combination (`cmd+space`, `ctrl+shift+t`) or a media key (`home`, `back`, `volumeup`, `volumedown`, `mute`, `playpause`, `next`, `previous`, `stop`, `brightnessup`, `brightnessdown`). `search` opens the system search. On a computer, `home` is the Home key. `power` and `camera` fail with `E0105`. |
 | Clear Text | Selects all text (Cmd+A on iOS and macOS, Ctrl+A on the others), then presses Backspace. |
-| Go Back | The Back key on Android, Cmd+[ on macOS, Alt+Left on Windows and Linux. iOS has no Back: the step fails with `E0105`. Tap the back button of the app. |
+| Go Back | The Back key on Android, Cmd+[ on macOS, Alt+Left on Windows and Linux. iOS has no Back: the step fails with `E0105`. Tap the back button of the app. Unreleased: on `main`, iOS tries Cmd+[, then a drag from the left edge, then a tap on the back control at the top left. With a camera, Optics reads the screen after each one. If no method goes back, the step fails with `E0405`. Without a camera, Optics sends only Cmd+[ and does not check the screen. |
+| Long Press Element, Drag Element | Unreleased: on `main`. Long Press Element holds the element for the time that you give. Drag Element moves one element onto another. On a phone, the drag holds the element first. |
 | Scroll | iOS turns the mouse wheel over the middle of the screen for up and down. This moves the content about half a screen, the same distance each time, where a drag moves it a different distance each time because iOS amplifies a pointer drag. Left and right are drags. Android drags slowly for 4 seconds, so the content moves about as far as the finger: a faster drag flings the content on, by up to a screen. A computer turns the wheel. There, `Scroll down` shows lower content only when natural scrolling is off, so turn it off for the mouse (macOS turns it on by default). |
 | Swipe, Swipe By Percentage | A drag. On a touch screen, a swipe or a drag scroll moves at least 0.75 screen heights per second, because iOS takes a slower drag for a tap. On a phone, the content can move farther than the drag. |
 | Launch App, Launch Other App | By the name on the device. See [Open apps](#open-apps). |
@@ -331,6 +349,7 @@ A frame server receives the line `screenshot`. It replies with the size of the p
 | Get Text | Not available. OCR and image matching give a position, not the text of an element. |
 | XPath, CSS and UI-tree text | There is no UI tree. Use visible text or images. |
 | [Error detection](/docs/run/error-detection) | It needs a page source. Add `Assert Presence` checks for the error messages that you know. |
+| [Popup rules](/docs/advanced/popups) | Unreleased: on `main`, with a camera. A rule matches the `text_contains` text that OCR reads, and its `tap` target is a text. A rule on a resource id or an XPath does not match. With no rule that matches, Optics finds only a banner at the top of the screen with a Dismiss, Close, Not now or Maybe later control. |
 | Start Assistant, Dial, Answer Call, End Call, Send Tones | Unreleased. Headset commands through the board. The phone must be connected to **airhand audio**. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 | Speak, Assert Speech, Assert Speech Means, Get Speech, Assert Sound, Assert Silence | Unreleased. With the `airhand` audio source. See [Hear and speak to the device](#hear-and-speak-to-the-device). |
 
@@ -383,7 +402,7 @@ Know these limits:
 
 ## Hear and speak to the device
 
-Unreleased: not in a release yet. The airhand board can also carry the sound of the phone. With the `airhand` audio source, a test checks what the phone says and plays, speaks to its voice assistant, and controls a call with no tap on the screen. Use a board with an original ESP32 module and airhand firmware 0.2.2 or later. On the phone, select **airhand audio** in the Bluetooth settings and turn on media audio and calls for it.
+Unreleased: on `main`. The airhand board can also carry the sound of the phone. With the `airhand` audio source, a test checks what the phone says and plays, speaks to its voice assistant, and controls a call with no tap on the screen. Use a board with an original ESP32 module and airhand firmware 0.2.2 or later. On the phone, select **airhand audio** in the Bluetooth settings and turn on media audio and calls for it.
 
 ```yaml title="config.yaml"
 audio_sources:
@@ -449,8 +468,9 @@ Optics refuses a config that has a v1 setting, and `optics doctor` names the set
 ## If it is not working
 
 - **"No airhand dongle is plugged in" (`E0106`).** Plug in the dongle, then run `optics doctor` again.
-- **"no device connected", or the device does not connect.** On the device, open the Bluetooth settings and select **airhand HID**. If it does not connect, forget the airhand rows there and run `airhand pair`.
-- **"connected, but the link is not encrypted".** On the device, forget **airhand HID** in the Bluetooth settings and pair again.
+- **"No ESP32 board is plugged in" (`E0106`).** Unreleased: on `main`. Plug in the ESP32 board. `airhand list` shows the boards that are plugged in. A board with no airhand firmware needs `airhand setup` one time.
+- **"no device connected", or the device does not connect.** On the device, open the Bluetooth settings and select **airhand**. Unreleased: on `main`, select **airhand HID**. If it does not connect, forget the airhand rows there and run `airhand pair`.
+- **"connected, but the link is not encrypted".** On the device, forget **airhand** (on `main`, **airhand HID**) in the Bluetooth settings and pair again.
 - **"set serial (the dongle's USB serial number) or port, not both".** Remove one of the two from config.yaml.
 - **"launch methods drawer_search need a key or an app_search that platform ios does not have".** Remove the method from `launch`, or use a method of the platform.
 - **"find_screen: pointer needs a driver that shows a pointer" (`E0501`).** On Android, the dongle has no pointer. Use `brightness`, `frame` or `deskew_corners`.

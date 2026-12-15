@@ -28,6 +28,7 @@ If Appium works and the app blocks screenshots only on some screens, keep Appium
 ## Get the hardware
 
 - **An nRF52840 USB dongle** with the [airhand](https://github.com/chinmayajha/airhand/tree/v0.1.2#quick-start) firmware, version 0.1.2 or later.
+  - Unreleased: on `main`, use an original ESP32 board and the `airhand` package 0.2.2 or later in place of the nRF52840 dongle. See [Test production devices](/docs/platforms/production#what-you-need).
 - **A camera.** A webcam or capture card, a URL that returns a screenshot, or a TCP frame server.
 - **A stand** that holds the camera and the phone in position.
 

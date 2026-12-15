@@ -20,6 +20,8 @@ Nothing changes until you write a rule. A step that finds its element reads noth
 
 :::important[Appium only]
 Popup rules work on Android and iOS apps through Appium. Playwright, Selenium and the other drivers see no popups. On those drivers, use [Detect And Press](/docs/reference/keywords/actions#detect-and-press) for a popup that shows only sometimes.
+
+Unreleased: on `main`, the `ble` driver with a camera also uses popup rules on the text that OCR reads. See [Test production devices](/docs/platforms/production#what-works-and-what-does-not).
 :::
 
 :::tip[Try it in your browser]

@@ -21,9 +21,10 @@ Run `optics doctor <folder>`. Read the Bluetooth section and correct the first r
 | Row or message | Correction |
 | --- | --- |
 | The output has no `ble dongle` row, or `start_session` gives `E0601` for `airhand` | `optics setup --install ble apple-vision` on a Mac, `optics setup --install ble rapidocr` on Linux and Windows. It keeps the extras that the install has, `mcp` too. Then the person reconnects the Optics MCP server, because a running server does not load new packages. |
-| "No airhand dongle is plugged in" | The person plugs in the dongle. A new dongle needs the [airhand firmware](https://github.com/chinmayajha/airhand), version 0.1.2 or later. |
-| "no device connected" | On the device, the person selects **airhand** in the Bluetooth settings |
-| "connected, but the link is not encrypted" | On the device, the person forgets **airhand** and pairs again |
+| "No airhand dongle is plugged in" | The person plugs in the dongle. A new dongle needs the [airhand firmware](https://github.com/chinmayajha/airhand/tree/v0.1.2#quick-start), version 0.1.2 or later. |
+| "No ESP32 board is plugged in" | Optics from `main` uses an ESP32 board in place of the dongle. The person plugs in the board. A new board needs `airhand setup` one time. `airhand list` shows the boards that are plugged in. |
+| "no device connected" | On the device, the person selects **airhand** in the Bluetooth settings. With Optics from `main`, the person selects **airhand HID**. |
+| "connected, but the link is not encrypted" | On the device, the person forgets **airhand** (with Optics from `main`, **airhand HID**) and pairs again |
 
 ## 2. Get the device ready
 
