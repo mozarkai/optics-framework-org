@@ -41,11 +41,30 @@
 })();
 
 (function () {
+  const root = document.querySelector(".lb");
   const table = document.querySelector(".lb-table");
   const pager = document.querySelector(".lb-pager");
   const search = document.querySelector(".lb-search");
   const empty = document.querySelector(".lb-empty");
   if (!table || !pager) return;
+
+  function setExtraOpen(button, open, { auto = false } = {}) {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    if (!panel) return;
+    panel.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+    button.textContent = `${open ? "−" : "+"} ${button.dataset.count} merged`;
+    if (auto) button.dataset.autoOpen = "true";
+    else delete button.dataset.autoOpen;
+  }
+
+  if (root) {
+    root.addEventListener("click", (event) => {
+      const btn = event.target.closest("button.lb-more-btn");
+      if (!btn) return;
+      setExtraOpen(btn, btn.getAttribute("aria-expanded") !== "true");
+    });
+  }
 
   const rows = [...table.tBodies[0].rows];
   const pageSize = Number(table.dataset.pageSize) || 10;
@@ -60,10 +79,34 @@
   const pageFromUrl = () => clamp(Math.trunc(Number(params().get("page"))) || 1);
 
   // A row matches on its username or any of its pull request numbers.
+  function syncMatchedChips(row, needle) {
+    const isPrSearch = /^\d+$/.test(needle);
+    let hiddenHit = false;
+    for (const chip of row.querySelectorAll(".lb-chip")) {
+      const matched = isPrSearch && chip.textContent.trim().startsWith(`#${needle}`);
+      if (matched) {
+        chip.dataset.match = "";
+        if (chip.closest(".lb-extra")) hiddenHit = true;
+      } else {
+        delete chip.dataset.match;
+      }
+    }
+    const moreBtn = row.querySelector("button.lb-more-btn");
+    if (!moreBtn) return;
+    if (hiddenHit && moreBtn.getAttribute("aria-expanded") !== "true") {
+      setExtraOpen(moreBtn, true, { auto: true });
+    } else if (!hiddenHit && moreBtn.dataset.autoOpen === "true") {
+      setExtraOpen(moreBtn, false);
+    }
+  }
+
   function filter(query) {
     const needle = normalize(query);
     shown = needle ? rows.filter((row) => row.dataset.search.includes(needle)) : rows;
-    for (const row of rows) row.hidden = true;
+    for (const row of rows) {
+      row.hidden = true;
+      syncMatchedChips(row, needle);
+    }
     if (empty) empty.hidden = shown.length > 0;
     table.dataset.matches = shown.length;
   }

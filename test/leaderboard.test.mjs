@@ -209,3 +209,31 @@ test("refresh script records baseRefName and stagedIn, excludes bots/team, and d
   const unjudged = findUnjudged(built.pullRequests, [{ number: 10, headSha: "old-sha" }]);
   assert.deepEqual(unjudged.map((p) => p.pr), [10, 11, 13]);
 });
+
+test("rows with more than 5 merged PRs show the 4 latest inline plus an expandable + N merged toggle", () => {
+  const html = read("leaderboard.html");
+  assert.match(html, /<noscript><style>\.lb-more-btn\{display:none\}\.lb-extra\[hidden\]\{display:flex\}<\/style><\/noscript>/);
+  const { people, maintainers } = loadLeaderboard();
+  for (const person of people) {
+    for (let i = 1; i < person.pulls.length; i++) {
+      const prev = person.pulls[i - 1];
+      const curr = person.pulls[i];
+      const order = (curr.mergedAt ?? "").localeCompare(prev.mergedAt ?? "") || curr.pr - prev.pr;
+      assert.ok(order <= 0, `@${person.user} pulls not ordered latest-first: #${prev.pr} (${prev.mergedAt}) before #${curr.pr} (${curr.mergedAt})`);
+    }
+    const extraId = `lb-more-${person.user}`;
+    if (person.pulls.length > 5) {
+      assert.ok(html.includes(`aria-controls="${extraId}"`), `missing + merged toggle for @${person.user}`);
+      assert.ok(html.includes(`+ ${person.pulls.length - 4} merged`), `missing + ${person.pulls.length - 4} merged count for @${person.user}`);
+      assert.ok(html.includes(`id="${extraId}" hidden`), `missing hidden tray for @${person.user}`);
+    } else {
+      assert.ok(!html.includes(`aria-controls="${extraId}"`), `unexpected + merged toggle for @${person.user} with ${person.pulls.length} PRs`);
+    }
+  }
+  for (const member of maintainers) {
+    const extraId = `lb-team-${member.user}`;
+    if (member.pulls.length > 5) {
+      assert.ok(html.includes(`aria-controls="${extraId}"`), `missing + merged toggle for Core team @${member.user}`);
+    }
+  }
+});
