@@ -170,7 +170,7 @@ Enable one driver. `optics live` refuses more than one, and `optics doctor` warn
 | `selenium` | `selenium` | Chrome or Firefox through a Selenium server or Grid. |
 | `playwright` | `playwright` | Chromium, Firefox or WebKit, on this computer or a remote browser. See [Playwright capabilities](#playwright-capabilities). |
 | `chrome` | None | Unreleased: on `main`. Your own Chrome, Brave or Edge on this computer, with its sign-ins, through the Optics extension. See [Chrome capabilities](#chrome-capabilities). |
-| `ble` | `ble` | An iOS, Android, macOS, Windows or Linux device, through an airhand dongle that it sees as a Bluetooth keyboard and mouse. For devices with no automation access. See [BLE and camera](#ble-and-camera). |
+| `ble` | `ble` | An iOS, Android, macOS, Windows or Linux device, through an airhand board that it sees as a Bluetooth keyboard and mouse. For devices with no automation access. See [BLE and camera](#ble-and-camera). |
 
 ### elements_sources
 
@@ -583,7 +583,7 @@ A desktop session needs `app` or `appName` when it starts. Without them, it fail
 
 ## BLE and camera
 
-The `ble` driver taps and types through an [airhand](https://github.com/chinmayajha/airhand/tree/v0.1.2#quick-start) dongle. The device sees a Bluetooth keyboard, mouse and media remote. A camera, a screenshot URL or a frame server gives the screen, and Optics finds elements with OCR or image templates. [Test production devices](/docs/platforms/production) gives the full procedure.
+The `ble` driver taps and types through an [airhand](https://github.com/chinmayajha/airhand/tree/v0.2.5#hardware) board, a stock ESP32. Unreleased: on `main`. The device sees a Bluetooth keyboard, mouse and media remote. A camera, a screenshot URL or a frame server gives the screen, and Optics finds elements with OCR or image templates. [Test production devices](/docs/platforms/production) gives the full procedure.
 
 ```yaml title="config.yaml"
 driver_sources:

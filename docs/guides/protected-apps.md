@@ -1,15 +1,18 @@
 ---
 title: Test apps that block screenshots or USB debugging
 nav: Apps that block screenshots
-summary: Automate a banking or streaming app on a locked phone, with a Bluetooth dongle for input and a camera for eyes.
-description: Automate testing of apps that block screenshots, or phones where USB debugging is off. Optics taps and types through a Bluetooth (BLE) dongle and reads the screen with a camera and OCR.
+summary: Automate a banking or streaming app on a locked phone, with a Bluetooth board for input and a camera for eyes.
+description: Automate testing of apps that block screenshots, or phones where USB debugging is off. Optics taps and types through a Bluetooth (BLE) board and reads the screen with a camera and OCR.
 level: Advanced
 time: 10 min
+status: Unreleased
 ---
 
 Some apps do not let a driver test them. Banking and streaming apps often block screenshots, so a driver sees a black screen. Company phones and retail devices often do not permit USB debugging or developer mode, so Appium cannot connect.
 
-Optics can test these apps with no automation software on the device. An **airhand dongle** pairs with the phone as a Bluetooth keyboard, mouse and media remote. A **camera** aimed at the screen shows Optics the screen. Optics reads text in the camera frame with OCR and finds icons with image matching. Then the dongle taps and types.
+Optics can test these apps with no automation software on the device. An **airhand board**, a stock ESP32, pairs with the phone as a Bluetooth keyboard, mouse and media remote. A **camera** aimed at the screen shows Optics the screen. Optics reads text in the camera frame with OCR and finds icons with image matching. Then the board taps and types.
+
+The airhand board is on the `main` branch of Optics. No release has it yet.
 
 This page helps you decide if you need this setup, and shows a sign-in test for it. [Test production devices](/docs/platforms/production) gives the full procedure and every setting.
 
@@ -27,8 +30,7 @@ If Appium works and the app blocks screenshots only on some screens, keep Appium
 
 ## Get the hardware
 
-- **An nRF52840 USB dongle** with the [airhand](https://github.com/chinmayajha/airhand/tree/v0.1.2#quick-start) firmware, version 0.1.2 or later.
-  - Unreleased: on `main`, use an original ESP32 board and the `airhand` package 0.2.2 or later in place of the nRF52840 dongle. See [Test production devices](/docs/platforms/production#what-you-need).
+- **An original ESP32 board**, such as the ESP32-DevKitC-VE. Do not use an ESP32-S3, C3, C6 or H2. See [Test production devices](/docs/platforms/production#what-you-need).
 - **A camera.** A webcam or capture card, a URL that returns a screenshot, or a TCP frame server.
 - **A stand** that holds the camera and the phone in position.
 
@@ -37,15 +39,13 @@ You also need an OCR engine: Apple Vision on a Mac, RapidOCR on Linux and Window
 ## Set up
 
 :::steps
-### Install the engines
+### Install Optics from main
 
-```shell
-$ optics setup --install ble apple-vision       # ble rapidocr on Linux and Windows
-```
+[Install Optics from main](/docs/platforms/production#install-optics-from-main) with the `ble` extra and an OCR engine.
 
 ### Pair the phone
 
-Install the airhand firmware on the dongle. Then select **airhand** in the Bluetooth settings of the phone. On an iPhone, also turn on AssistiveTouch. [Set up](/docs/platforms/production#set-up) gives each step.
+Run `airhand setup` to install the firmware on the board. Then select **airhand HID** in the Bluetooth settings of the phone. On an iPhone, also turn on AssistiveTouch. [Set up](/docs/platforms/production#set-up) gives each step.
 
 ### Write config.yaml
 

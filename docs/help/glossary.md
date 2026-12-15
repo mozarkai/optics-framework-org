@@ -27,7 +27,7 @@ appium-xa11y-driver is the Appium driver that Optics uses for desktop apps on ma
 
 ### BLE driver {#ble}
 
-The BLE driver drives a phone or computer through an airhand USB dongle that the device sees as a Bluetooth keyboard and pointer, or a touch screen on Android. It needs no app on the device, so it works where automation software is not allowed. A camera watches the screen, and Optics finds elements with OCR and image matching. See [Production devices](/docs/platforms/production).
+The BLE driver drives a phone or computer through an airhand ESP32 board on USB that the device sees as a Bluetooth keyboard and pointer, or a touch screen on Android. It needs no app on the device, so it works where automation software is not allowed. A camera watches the screen, and Optics finds elements with OCR and image matching. See [Production devices](/docs/platforms/production).
 
 ### Browser profile {#browser-profile}
 

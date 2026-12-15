@@ -17,7 +17,7 @@ A driver controls the device or browser. Enable one under `driver_sources`.
 | `appium` | `appium` | Native and hybrid apps through an Appium server. | Android, iOS, Android TV, Samsung Tizen TV, LG webOS TV, macOS, Linux and Windows desktop apps |
 | `selenium` | `selenium` | Websites through a Selenium server or Grid. Chrome and Firefox only. | Web |
 | `playwright` | `playwright` | Websites in Chromium, Firefox or WebKit, with no server to run. It can also connect to a remote browser, emulate a phone, and start signed in with a Chrome or Edge profile. | Web |
-| `ble` | `ble` | Taps, keys and typing through an airhand dongle that the device sees as a Bluetooth keyboard, mouse and media remote. For devices with no automation access. Add `camera_screenshot` to read the screen. See [Test production devices](/docs/platforms/production). | iOS, iPadOS, Android, macOS, Windows, Linux |
+| `ble` | `ble` | Taps, keys and typing through an airhand board that the device sees as a Bluetooth keyboard, mouse and media remote. For devices with no automation access. Add `camera_screenshot` to read the screen. See [Test production devices](/docs/platforms/production). | iOS, iPadOS, Android, macOS, Windows, Linux |
 
 The Appium server itself, and its UiAutomator2, XCUITest or Xa11y driver, aren't Python packages. Install and start them separately. See [Test Android apps](/docs/platforms/android), [Test iOS apps](/docs/platforms/ios) and [Test desktop apps](/docs/platforms/desktop#set-up-the-host).
 

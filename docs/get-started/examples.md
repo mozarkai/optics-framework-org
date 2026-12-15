@@ -51,8 +51,8 @@ flowchart LR
 | `browser` | Opens a page and checks its text. | Nothing more: Playwright starts Chromium |
 | `browser_profile` | Opens GitHub settings with your Chrome profile, signed in. | Chrome, signed in to GitHub |
 | `mobile_web` | Searches Wikipedia in Chrome on Android. | Appium, and an Android emulator or phone |
-| `ble_camera` | Opens Settings on an iPhone over Bluetooth, and reads the screen through a webcam. | An airhand dongle and a webcam |
-| `ble_usb` | Opens Settings on an Android phone over Bluetooth, and reads the screen over USB. | An airhand dongle, `adb` and USB debugging |
+| `ble_camera` | Opens Settings on an iPhone over Bluetooth, and reads the screen through a webcam. | An airhand board and a webcam |
+| `ble_usb` | Opens Settings on an Android phone over Bluetooth, and reads the screen over USB. | An airhand board, `adb` and USB debugging |
 | `ble_assistant` | Unreleased. Starts the voice assistant of an Android phone, asks what day it is today (needs no internet on the phone), and checks that the reply names a day of the week. | An airhand board with an original ESP32 and the audio engines |
 | `ble_voice_menu` | Unreleased. Calls a voice menu from an Android phone, answers it by tone and by voice, and checks each prompt. | An airhand board with an original ESP32, a phone that can call, and the audio engines |
 | `mac_local` | Types a note in TextEdit, checks it and clears it. | Appium and appium-xa11y-driver on your Mac |

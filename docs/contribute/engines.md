@@ -185,7 +185,7 @@ A text locator that matches more than one element logs `utils.warn_if_ambiguous`
 
 **Location:** `optics_framework/engines/drivers/ble.py` (class `BLEDriver`), on the [airhand](https://github.com/chinmayajha/airhand) client
 
-The driver drives a device that has nothing installed: a phone, a tablet, a computer or a TV. An airhand dongle pairs with the device over Bluetooth as a keyboard, mouse and media remote. The airhand client sends it one command per line over USB serial.
+The driver drives a device that has nothing installed: a phone, a tablet, a computer or a TV. An airhand board, a stock ESP32, pairs with the device over Bluetooth as a keyboard, mouse and media remote. The airhand client sends it one command per line over USB serial.
 
 - Positions go to the dongle as fractions of `frame`, so devices need no calibration.
 - The dongle times taps, swipes and typing. The driver does not sleep between reports.

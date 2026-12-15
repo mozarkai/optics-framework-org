@@ -2,7 +2,7 @@
 
 A locked phone through Bluetooth and a camera. A TV through its remote. A game through OCR. Each flow uses the same keywords as every other test:
 
-- **A locked phone that blocks screenshots:** a Bluetooth dongle taps and types, a camera shows the screen, and OCR reads it. `Sign in,Press Element,Sign in,aoi_y=50,aoi_height=50`. Guide: https://optics-framework.org/docs/guides/protected-apps
+- **A locked phone that blocks screenshots:** a Bluetooth board taps and types, a camera shows the screen, and OCR reads it. `Sign in,Press Element,Sign in,aoi_y=50,aoi_height=50`. Guide: https://optics-framework.org/docs/guides/protected-apps
 - **A TV with only a remote:** on Tizen and webOS, Press Element presses the arrow keys until the element has focus, and Enter Text uses the on-screen keyboard. `Shop,Enter Text,Search Birch,trail`. Guide: https://optics-framework.org/docs/platforms/tv
 - **A game with no UI tree:** OCR reads the words that the game draws. `Play,Press Element,text_only:PLAY`. Guide: https://optics-framework.org/docs/elements/text-and-images
 - **An icon with no text or id:** image matching finds a cropped picture of it. `Cart,Press Element,cart_icon.png`. Guide: https://optics-framework.org/docs/elements/text-and-images

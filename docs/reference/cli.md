@@ -50,7 +50,7 @@ optics quickstart
 
 There are no flags. The command asks these questions in order:
 
-1. **What do you want to automate?** `mobile` (default), `web`, `desktop` or `bluetooth`. Use `bluetooth` for any device that an airhand dongle drives: it offers to install the `ble` engine, then asks which device the dongle drives (default `ios`), the dongle serial, the screen size and a camera screenshot URL.
+1. **What do you want to automate?** `mobile` (default), `web`, `desktop` or `bluetooth`. Use `bluetooth` for any device that an airhand board drives: it offers to install the `ble` engine, then asks which device the dongle drives (default `ios`), the dongle serial, the screen size and a camera screenshot URL.
 2. **Install the engine now?** Appium for mobile and desktop; Playwright and Selenium for web. If you decline, it prints the `optics setup --install` command to run later.
 3. **Start from a sample?** The `android` sample for mobile, the `browser` sample for web, the `mac_local` sample for desktop and the `ble_camera` sample for bluetooth. Decline to pick an empty project or another sample.
 4. **Project name** (default `my-optics-project`) and **where it should live** (default: the current folder). If the folder exists, it asks for another name.

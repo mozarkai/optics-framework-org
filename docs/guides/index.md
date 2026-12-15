@@ -12,7 +12,7 @@ These pages start from a job, such as testing a TV app or letting an AI agent us
 :::cards{cols="2"}
 - [Test Android TV, Samsung Tizen and LG webOS apps with one framework](/docs/guides/smart-tv-apps): Test Android TV, Samsung Tizen and LG webOS apps with remote-control keys.
 - [Test macOS, Linux and Windows desktop apps with one framework](/docs/guides/desktop-apps): Test native desktop apps with the same CSV tests as phones and browsers. {New}
-- [Test apps that block screenshots](/docs/guides/protected-apps): Drive a locked phone through a Bluetooth dongle and read the screen with a camera. {Advanced}
+- [Test apps that block screenshots](/docs/guides/protected-apps): Drive a locked phone through a Bluetooth board and read the screen with a camera. {Advanced}
 - [Let your AI agent drive a phone](/docs/guides/ai-agent-phone): Give Claude Code, Cursor or Codex a real device over MCP.
 - [Hear and speak to a device](/docs/guides/audio): Check what a phone says and plays, talk to its voice assistant and test a call menu. {Unreleased}
 :::

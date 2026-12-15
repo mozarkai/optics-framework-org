@@ -340,11 +340,11 @@ When the rows come from OCR, each row is a text that the OCR engine reads, such 
 
 An `http` server checks more, because the caller is on another machine. Each refusal is `E0501`:
 
-- A `ble` session names the dongle by its `serial`, never by `port`.
-- The `serial` must be a plugged-in airhand dongle. Another serial fails with `ble: no plugged-in airhand dongle has the serial <serial>`. If airhand cannot list the dongles, the session does not start.
+- A `ble` session names the board by its `serial`, never by `port`.
+- Unreleased: on `main`. The `serial` must be one that the server lists in `OPTICS_BLE_SERIALS`. Another serial fails with `ble: a remote session names a board by a USB serial the server lists in OPTICS_BLE_SERIALS`.
 - A `camera_screenshot` reads only the camera that the server sets in `WEBCAM_SCREENSHOT_URL`. A `url` or a `camera_index` from the caller is refused.
 
-See [Test production devices](/docs/platforms/production) for the dongle and the camera.
+See [Test production devices](/docs/platforms/production) for the board and the camera.
 
 ### Hear and speak to the device
 

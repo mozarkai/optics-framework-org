@@ -484,6 +484,6 @@ Each candidate in the reply has `survived` (looks on which it found the same ele
 - There's no record or save endpoint. Write the steps you ran into [project files](/docs/reference/files) to replay them with `optics execute`. Unreleased: on `main`, `POST /v1/project/edits` adds steps to file text that you send.
 - Unreleased: on `main`, the requests of one session run one at a time, in the order they come.
 - Error detection doesn't run over HTTP.
-- A `ble` session names the dongle by its `serial`, never by `port`. The `serial` must be a plugged-in airhand dongle, or the session fails with E0501: `ble: no plugged-in airhand dongle has the serial <serial>`.
+- A `ble` session names the board by its `serial`, never by `port`. Unreleased: on `main`, the `serial` must be one that the server lists in `OPTICS_BLE_SERIALS`, or the session fails with E0501: `ble: a remote session names a board by a USB serial the server lists in OPTICS_BLE_SERIALS`.
 - A `camera_screenshot` source reads only the camera that the server sets in `WEBCAM_SCREENSHOT_URL`. A `url` or a `camera_index` in the request is refused with E0501. See [Test production devices](/docs/platforms/production).
 - With the `ble` driver, the automatic `launch_app` at session start has no app name, so it does nothing and the screen stays as it is. To open an app, send `Launch App` with the name the device shows, such as `Settings`. See [Open apps](/docs/platforms/production#open-apps).

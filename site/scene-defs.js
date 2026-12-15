@@ -654,7 +654,7 @@
       var wire = K.wire(w, 880, 500);
       var node = function (x, y, a, b) { return abs(w, x, y, '<div class="sc-node" style="height:58px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;width:210px"><span>' + a + '</span><span style="font:400 12px/1 var(--sans);color:var(--sc-ink2)">' + b + "</span></div>"); };
       var mac = node(30, 150, "optics execute", "on your machine");
-      var dongle = node(30, 330, "BLE dongle", "the ble driver: a Bluetooth mouse");
+      var dongle = node(30, 330, "BLE board", "the ble driver: a Bluetooth mouse");
       var P = K.phone(w, 340, 78, 0.74);
       P.start("home");
       var cam = abs(w, 380, 6, '<div style="width:120px;height:44px;border-radius:12px;background:#1b1d2b;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#4d67ff,#0b0e2a 70%);box-shadow:0 0 0 3px #2a2d40"></span><span style="width:7px;height:7px;border-radius:50%;background:#FF5577"></span></div>');
@@ -777,7 +777,7 @@
       var B = K.phone(bleV, 160, 48, 0.48);
       B.start("home");
       abs(bleV, 180, 0, '<div style="width:110px;height:40px;border-radius:12px;background:#1b1d2b;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#4d67ff,#0b0e2a 70%);box-shadow:0 0 0 3px #2a2d40"></span><span style="width:7px;height:7px;border-radius:50%;background:#FF5577"></span></div>');
-      var dongle = abs(bleV, 0, 210, '<div class="sc-node" style="width:126px;height:44px;justify-content:center">BLE dongle</div>');
+      var dongle = abs(bleV, 0, 210, '<div class="sc-node" style="width:126px;height:44px;justify-content:center">BLE board</div>');
       var bw = K.wire(bleV, 370, 360);
       label(bleV, 10, 334, "ble · camera_screenshot · OCR");
 
