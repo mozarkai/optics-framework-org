@@ -64,6 +64,14 @@ We recommend `stdio` for an agent on your own machine. Use `http` when the serve
 
 Over `http`, each session belongs to the client connection that started it. Another client cannot see the session or use its id. The server has no authentication, so keep it on `127.0.0.1` or behind a gateway that adds authentication. On another address, it logs a warning when it starts. Set `OPTICS_ALLOWED_HOSTS` to the host names that clients use, such as `localhost` in a container. A request with another `Host` is refused.
 
+Unreleased: on `main`. Set `OPTICS_API_TOKEN`, and every request but the probes `/livez` and `/readyz` needs `Authorization: Bearer <token>`. The client sends it from the `headers` of its server entry. To tell callers apart, set `OPTICS_API_TOKENS` instead, with one `name:token` pair for each caller. A session then belongs to the caller whose token started it, on any connection, so two connections with one token see the same sessions. With one shared token or none, a session belongs to the connection that started it. The server speaks plain HTTP, so the token travels in clear text. Beyond one machine, reach the server over TLS, such as a reverse proxy, or an encrypted tunnel.
+
+Unreleased: on `main`. `OPTICS_MAX_SESSIONS_PER_CALLER` limits how many sessions each caller runs at once, as on `optics serve`. With one shared token or none, it counts every session of the server. A `stdio` server has no limit. Over the limit, `start_session` fails and names the tool that frees a place:
+
+```text
+Caller 'alice' already runs 2 of the 2 sessions OPTICS_MAX_SESSIONS_PER_CALLER allows; stop one with terminate_session first
+```
+
 An `http` server also refuses what makes it read its own files: `project_path`, `credentials_path`, `file:` URLs and `Read Data` from a file.
 
 ## Connect your agent
@@ -654,6 +662,8 @@ Set these in the environment that starts `optics mcp`. In a JSON client config, 
 | `DO_NOT_TRACK` | off | `1` removes `send_feedback` and stops the update check. |
 | `OPTICS_MCP_CALL_TIMEOUT_S` | `100` | The longest time one call can take. After it, the call returns a `timeout` error, and the session stays `busy` until the driver call ends. |
 | `OPTICS_ALLOWED_HOSTS` | | `http` only. Host names that the server answers in addition to loopback names, separated by commas. |
+| `OPTICS_API_TOKENS` | | `http` only. Unreleased: on `main`. One `name:token` pair for each caller, separated by commas. A caller sees only the sessions it started. |
+| `OPTICS_MAX_SESSIONS_PER_CALLER` | no limit | `http` only. Unreleased: on `main`. How many sessions each caller runs at once, a whole number from `1`. A value that cannot be read stops the server when it starts. |
 | `OPTICS_MCP_ALLOW_COORDINATE_TAPS` | off | `1`, `true`, `yes` or `on` allows the coordinate keywords. See [Coordinate taps](#coordinate-taps). |
 | `OPTICS_AI_SELF_HEAL` | off | `1`, `true`, `yes` or `on` turns self-heal on for every session unless `start_session` says otherwise. |
 | `OPTICS_LLM_PROVIDER` | `gemini` | The default LLM engine: `gemini`, `openai` or `anthropic`. |
