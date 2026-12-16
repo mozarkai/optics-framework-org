@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-15",
-  "window": "1–15 Dec 2026",
-  "developers": 303,
-  "raised": 797,
-  "openTotal": 418,
+  "updated": "2026-12-16",
+  "window": "1–16 Dec 2026",
+  "developers": 309,
+  "raised": 868,
+  "openTotal": 447,
   "pullRequests": [
     {
       "user": "anuj-kumary",
@@ -440,6 +440,14 @@
       "headSha": "b4123abd35ff63b4e08e92bb8f11e64c0f1dfea6"
     },
     {
+      "user": "Vedant817",
+      "pr": 1133,
+      "title": "fix(ocr): bound Apple Vision text lookups",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "032b29638cb5be382a8d41fd7a97969a7ffe1fd9"
+    },
+    {
       "user": "Margesh06",
       "pr": 1137,
       "title": "fix(api): mask the secrets Invoke API learns in every log and report",
@@ -512,6 +520,14 @@
       "headSha": "a27f7bd548e591bf9b4e257ed69ce8736056dfa6"
     },
     {
+      "user": "Margesh06",
+      "pr": 1193,
+      "title": "fix(live): call a project's APIs in optics live",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "1191bbbd69addad7fef1049e083516cca52fea6d"
+    },
+    {
       "user": "Pr1ncePS2002",
       "pr": 1206,
       "title": "feat(serve): readiness probe, session limit and graceful drain",
@@ -560,6 +576,22 @@
       "headSha": "61a7e4d8283435ef372ea54913711ee902778b4e"
     },
     {
+      "user": "Margesh06",
+      "pr": 1284,
+      "title": "fix(api): let a JSONPath condition name JSON's true, false and null",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "bfc6ae12b6614da244048f3501b8779e3f7eb751"
+    },
+    {
+      "user": "pranshul30",
+      "pr": 1313,
+      "title": "test(mcp): isolate PATH when Claude is unavailable",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "b579aebab82a4232876d63d85a0b69baf8da17ee"
+    },
+    {
       "user": "athul-22",
       "pr": 1335,
       "title": "build(deps): bump opentelemetry-api to 1.45.3 (CVE-2026-126360)",
@@ -600,6 +632,14 @@
       "headSha": "79ee071cceeb305089dff717345e8207126fe602"
     },
     {
+      "user": "Margesh06",
+      "pr": 1409,
+      "title": "fix(api): send an API file's body and header values as the file writes them",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "1b387b32e3eb77766b27e78fcf3420c263a9664c"
+    },
+    {
       "user": "anuj-kumary",
       "pr": 1410,
       "title": "fix(session): free a finished session's engines when the session ends",
@@ -614,6 +654,22 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-04",
       "headSha": "3387397a00140d3ff314995195c70da67a876cb0"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1438,
+      "title": "fix(api): share the secret rules, mask every secret as logs escape it, and narrow a secret extract's object",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "6ecd4c024fe03f8d3038203c42b60d49bd960462"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 1444,
+      "title": "refactor(verifier): remove the assertion branch no lookup reaches",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "8c566b6c39e4db7ebba9a855841c82ab0d1548be"
     },
     {
       "user": "Srijan-Ratrey",
@@ -631,6 +687,14 @@
       "mergedAt": "2026-12-05",
       "headSha": "4dc3944d1f4b9f5f98692ff0c97e5928344a78df",
       "landedIn": 811
+    },
+    {
+      "user": "haybraham360",
+      "pr": 1468,
+      "title": "test(verifier): one table for trying every value of an element",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "e82708275b85b4c795005c1457fb741431d5e804"
     },
     {
       "user": "MJdevs2710",
@@ -697,6 +761,14 @@
       "headSha": "a1938aa98ed09d812b0014689a6e336633cc4101"
     },
     {
+      "user": "Margesh06",
+      "pr": 1516,
+      "title": "fix(project): read every YAML section under each key it is found by",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "81a31211ffa2cf8a647e0b1f48419f3139170bfe"
+    },
+    {
       "user": "labishbardiya",
       "pr": 1529,
       "title": "test(appium): stabilize the Android Messages-to-Chrome journey",
@@ -720,6 +792,14 @@
       "mergedAt": "2026-12-05",
       "headSha": "3180e1cc6a9c24c4283594dfa3dfa18b35ea394b",
       "landedIn": 811
+    },
+    {
+      "user": "haybraham360",
+      "pr": 1563,
+      "title": "fix(runner): stop the run when two files define the same test case",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "02a90343ea450682760e2e80d623c049df1d7ecc"
     },
     {
       "user": "darved2305",
@@ -821,6 +901,14 @@
     },
     {
       "user": "Margesh06",
+      "pr": 1633,
+      "title": "fix(api): report a response body that is not JSON with E0410",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "ad81b09ba85e88c811899f5163a2d94ad117f907"
+    },
+    {
+      "user": "Margesh06",
       "pr": 1648,
       "title": "fix(playwright): end the run when the browser never answers a close, and steady three flaky journeys",
       "baseRefName": "main",
@@ -866,6 +954,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-14",
       "headSha": "cbdeea56789d1efc37887ad4ab0206646105418c"
+    },
+    {
+      "user": "haybraham360",
+      "pr": 1678,
+      "title": "fix(errors): keep every error definition row of a code",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "bbf0f64aa10483209d4a92738181c6862707691b"
     },
     {
       "user": "darved2305",
@@ -958,6 +1054,14 @@
       "headSha": "d3ade5cd9363021ad3314eb8fa69cadc17784921"
     },
     {
+      "user": "haybraham360",
+      "pr": 1811,
+      "title": "fix(yaml): refuse a key written twice in one mapping of a project file",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "905b45fc4de590e6629867ad4415294b747f1b96"
+    },
+    {
       "user": "SyedMoin-lab",
       "pr": 1812,
       "title": "fix(web): clip every DOM visibility check only by the ancestors that contain an element",
@@ -982,6 +1086,30 @@
       "headSha": "c7febca102da09f3cec6baba24b54b1299b32bcf"
     },
     {
+      "user": "haybraham360",
+      "pr": 1820,
+      "title": "fix(yaml): stop the run when one file writes a test case, module or element twice",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "05a6f86a9d906838d50ada315155200ce5effeee"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1823,
+      "title": "fix(runner): raise when pytest exits abnormally after a failed case",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "46b0a306094c759c53ba1fe48c8f80e40eaed621"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1829,
+      "title": "fix(security): validate TN3270 target ports, allowlist patterns, multicast IPs, and trailing dots",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "6a3061c5d802144b4279a979649ac57e07f2dfa0"
+    },
+    {
       "user": "Abhishek-Sonje",
       "pr": 1843,
       "title": "perf(runner): reduce interactive tree redraws",
@@ -996,6 +1124,54 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-14",
       "headSha": "9309052342fca18067f6134d08e26781c342d2f9"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1893,
+      "title": "fix(runner): trace only the modules a step can run in pre-flight checks",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "151e5a5bb47dfe423f6443703ab0512f77bec7d5"
+    },
+    {
+      "user": "AdityaRathod10",
+      "pr": 1897,
+      "title": "feat(report): name the locator that missed when a step passes on a later one",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "6aba90dd2f97959e7e9a6ffcc0d0f8f30767dd1b"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1911,
+      "title": "fix(tn3270): resolve the locators and keys a screen advertises",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "64c82acaa3c11d610b66ec9e2ee17b4f7df0aeb1"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1915,
+      "title": "fix(api): send a request body as the effective Content-Type says",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "4c9db3212c2e47bcd379093190261bedc07afb3b"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1917,
+      "title": "fix(tn3270): keep a screen without fields field-less, and refuse a write the host's new screen moved",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "9d250f4c076c319050f7565491b7265156d0ac7e"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1919,
+      "title": "fix(tn3270): end a connect that waits on the host when the transport closes",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "b8ae192300cdb0e2b99242387e4def8928643ba7"
     },
     {
       "user": "SyedMoin-lab",
@@ -1062,6 +1238,22 @@
       "headSha": "cd4e89d465fb116a59b92fed7ef5296dbec3933e"
     },
     {
+      "user": "Vedant817",
+      "pr": 1956,
+      "title": "perf(runner): read a keyword's signature once and build debug dumps only when on",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "54015444f1f0560a926b732eb3d5422cfeb3ebf6"
+    },
+    {
+      "user": "Vedant817",
+      "pr": 1957,
+      "title": "perf(startup): import OpenCV, requests and pandas only when used, and list keywords without the HTTP app",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "91cb7ecccae8c8dbbc56011497b3f1b3b3ea668e"
+    },
+    {
       "user": "labishbardiya",
       "pr": 1981,
       "title": "fix(sdk): preserve coded errors when loading configuration files",
@@ -1084,6 +1276,14 @@
       "baseRefName": "main",
       "mergedAt": "2026-12-14",
       "headSha": "2ae70952d9d3dce9db8e8e7f91f058e3d387e6c0"
+    },
+    {
+      "user": "haybraham360",
+      "pr": 2020,
+      "title": "fix(json): refuse a key written twice in Execute Script's JSON form and TEST_SESSION_ENV_VARIABLES",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "65a0a654d62a897c7067ed33e8a59aaf92b2a2c7"
     },
     {
       "user": "surajbhanjani",
@@ -1150,6 +1350,22 @@
       "headSha": "bbc4df7dbcb2558794c78e2240a226ed166c9905"
     },
     {
+      "user": "Margesh06",
+      "pr": 2074,
+      "title": "fix(generate): redact URL secrets beside environment defaults in one read",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "846bddb5ba190027b77e8f6f39c008d90a2cc59f"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 2076,
+      "title": "fix(live): never /save a token an API call returned",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "c72a5d387de8cfe33a2fece18377914d4a7169d0"
+    },
+    {
       "user": "darved2305",
       "pr": 2077,
       "title": "feat(runner): isolate browser state between independent cases",
@@ -1182,6 +1398,30 @@
       "headSha": "75baa652b7203795d647450b1e668816fa20c03f"
     },
     {
+      "user": "Margesh06",
+      "pr": 2110,
+      "title": "fix(api): send an escaped $${name} in an API file as the literal ${name}",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "078b4a10b661eef54c2d8b51eced4bda97206c64"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 2112,
+      "title": "fix(project): stop the run when two API files disagree on a collection or API",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "dac91029772c7ad2b1a40d0bf8429a96fe1288cc"
+    },
+    {
+      "user": "Margesh06",
+      "pr": 2114,
+      "title": "fix(api): check an API response against its json_schema",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "3202059861cccde255e38bbcc78c9dfcd3b86e51"
+    },
+    {
       "user": "SyedMoin-lab",
       "pr": 2132,
       "title": "feat(dry_run): warn when an API's max_ms is not below its request timeout",
@@ -1190,56 +1430,109 @@
       "headSha": "5e1d6643bfe2e151346ccae21004e383d6038a06"
     },
     {
+      "user": "Margesh06",
+      "pr": 2142,
+      "title": "fix(read-data): split a query only between clauses and keep only the rows that pass every filter",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "066a3b2c88d5ebadf0459b131a5ad0dde33a62a7"
+    },
+    {
+      "user": "haybraham360",
+      "pr": 2149,
+      "title": "fix(generate): stop a suite whose TEST_SESSION_ENV_VARIABLES is not a JSON object",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "c0b2110358bb18a2d8d348cb3010dbea1ddf1638"
+    },
+    {
       "user": "RAmPAtel007",
       "pr": 2169,
       "title": "fix(chrome): refuse a key Press Keycode cannot press instead of passing",
       "baseRefName": "main",
       "mergedAt": "2026-12-14",
       "headSha": "4b4ade8a9bf175cf19638636a71587eb87504c40"
+    },
+    {
+      "user": "SyedMoin-lab",
+      "pr": 2244,
+      "title": "feat(chrome): read responses for Wait For Response on the chrome driver",
+      "baseRefName": "main",
+      "mergedAt": "2026-12-16",
+      "headSha": "ff672de7015ae299ebb670ee3b88e478478af8e4"
     }
   ],
   "openCounts": {
     "0xV0YD": 1,
     "addu2612": 3,
+    "AdityaRathod10": 1,
     "AnkitJhadev": 6,
     "anuj-kumary": 1,
     "anveshamittal": 1,
     "AshrafAhmed9": 3,
     "athul-22": 3,
-    "Ayush277": 3,
-    "darved2305": 8,
+    "Ayush277": 2,
+    "darved2305": 11,
     "devhimanshuhc": 1,
-    "haybraham360": 8,
+    "haybraham360": 4,
     "httpsyash": 1,
     "kunalgoesbyken": 1,
-    "labishbardiya": 1,
-    "Margesh06": 16,
+    "labishbardiya": 4,
+    "Margesh06": 20,
     "Mayank21222": 2,
     "namishyadav": 4,
+    "Nikhil22-03": 2,
     "nikkkhil2935": 11,
     "Nisarg7823": 3,
     "nishant-uxs": 1,
     "parthchilwerwar": 9,
     "Parthiban1805": 1,
-    "Pr1ncePS2002": 1,
+    "Pr1ncePS2002": 3,
     "pranavkrishnadanda": 1,
+    "pranshul30": 1,
     "Prem790": 2,
     "rajofearth": 8,
-    "RAmPAtel007": 12,
+    "RAmPAtel007": 13,
     "sarcasticpanda": 1,
     "SaudSatopay": 3,
     "Shalini-190": 4,
     "SohanKsheersagar": 2,
     "surajbhanjani": 5,
     "surendra902": 1,
+    "SyedMoin-lab": 9,
     "urvagandhi": 1,
     "Vedant817": 14,
+    "vinay7376": 3,
     "yuvrajtiwary-bitmesraece": 4
   },
   "maintainers": [
     {
       "user": "chinmayajha",
       "pulls": [
+        {
+          "pr": 2328,
+          "title": "test(selenium): give the filtered wait 3s to see the broken response",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-16"
+        },
+        {
+          "pr": 2277,
+          "title": "fix(appium): make a loose XPath need every word of the label",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-16"
+        },
+        {
+          "pr": 2230,
+          "title": "fix: clear what the 2026-12-14 merges left on main",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-15"
+        },
+        {
+          "pr": 2223,
+          "title": "feat(serve): let optics serve and MCP sessions name a decision model",
+          "baseRefName": "main",
+          "mergedAt": "2026-12-15"
+        },
         {
           "pr": 2222,
           "title": "fix: clear what the 2026-12-14 merges left on main",
