@@ -309,6 +309,8 @@ api:
 
 Call it from a module with `Invoke API,birch.get_product`. Only the top-level key `api` works; a file whose top key is `apis` is recognized but loads nothing. See [Call an API](/docs/advanced/api-calls).
 
+Header values are sent as text, as written. A `body` is sent as JSON; for how its unquoted values are read, see [How a YAML body is sent](/docs/advanced/api-calls#how-a-yaml-body-is-sent).
+
 ## Escaping and special values
 
 **CSV quoting.** Wrap a cell in double quotes when it contains a comma, and double any quotes inside it:
