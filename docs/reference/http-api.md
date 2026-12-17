@@ -37,6 +37,32 @@ In a container, publish the port on the host loopback and set `OPTICS_ALLOWED_HO
 $ docker run -p 127.0.0.1:8000:8000 -e OPTICS_ALLOWED_HOSTS=localhost <image>
 ```
 
+### Limit request rates
+
+Unreleased: on `main`, not in a release yet. Two variables limit how fast callers can send requests. Both are off by default.
+
+| Variable | Example | What it limits |
+|---|---|---|
+| `OPTICS_RATE_LIMIT` | `120/min` | The requests of one caller. Each named caller of `OPTICS_API_TOKENS` has its own count. With one shared `OPTICS_API_TOKEN`, or with no token, each client address has its own count. |
+| `OPTICS_AUTH_FAIL_LIMIT` | `10/min` | The requests with a wrong token from one client address. Each `401` counts. When the address has no tries left, it gets `429` before the server reads its token, also when the token is correct. |
+
+Write a limit as `N/unit`. The unit is `s`, `min` or `hour`:
+
+```shell
+$ OPTICS_RATE_LIMIT=120/min OPTICS_AUTH_FAIL_LIMIT=10/min optics serve
+```
+
+- `OPTICS_RATE_LIMIT` counts every request that gets past the token check. A request with a wrong token counts only toward `OPTICS_AUTH_FAIL_LIMIT`.
+- `/`, `/health`, `/livez` and `/readyz` are never limited, so health checks keep working.
+- Over a limit, the server answers `429 Too Many Requests`. The `Retry-After` header gives the seconds to wait.
+- A value that the server cannot read stops it at startup with [E0501](/docs/reference/errors#e05-files-and-config).
+- Each process keeps its own counts. With `--workers N`, each worker counts on its own.
+- `optics mcp --transport http` reads the same variables. See [MCP server](/docs/reference/mcp#environment-variables).
+
+:::warning
+Behind a reverse proxy, every request comes from the address of the proxy. All clients then share one count, and one client that sends wrong tokens locks out all the others. Set `FORWARDED_ALLOW_IPS` to the address of the proxy, so that the server reads the address of the client from `X-Forwarded-For`. Never set it to `*`: any client could then give its own address and skip both limits.
+:::
+
 The server does not read config.yaml or the test files of your project. Each session gets its engines from the request. Sessions do not save screenshots or page sources, and they log at `DEBUG`. Each session writes its other output, such as `junit_output.xml`, to its own temporary folder. The server deletes the folder when the session stops.
 
 ## Endpoints
@@ -348,6 +374,7 @@ Unlike `optics execute`, the HTTP API returns keyword results, so `Get Text`, `A
 | `400` | The request asks the server to read its own environment or files. See below. | A coded error with `E0501`. |
 | `404` | The session doesn't exist. | `{"detail": "Session not found"}` |
 | `404` | The keyword doesn't exist. | A coded error with `E0402`. |
+| `429` | Unreleased: on `main`. The caller or its address went over `OPTICS_RATE_LIMIT` or `OPTICS_AUTH_FAIL_LIMIT`. | The `Retry-After` header gives the seconds to wait. See [Limit request rates](#limit-request-rates). |
 | `4xx`/`5xx` | A keyword failed with an Optics error. The status comes from the code, for example `404` for `E0201`. | `{"detail": {"type", "code", "status", "message", "hint", "details", "meta", "cause"}}` |
 | `500` | A keyword failed with an error that has no Optics code. | `{"detail": "Execution failed: <message>"}` |
 | `500` | The session couldn't start. | `{"detail": "Session creation failed: ..."}` or a coded error. |
