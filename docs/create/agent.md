@@ -239,7 +239,13 @@ Then point your client at `http://127.0.0.1:8090/mcp`:
 { "mcpServers": { "optics": { "url": "http://127.0.0.1:8090/mcp" } } }
 ```
 
-The server has no authentication. Keep it on `127.0.0.1` or a trusted network.
+By default the server has no authentication. Keep it on `127.0.0.1` or a trusted network. To share it, set `OPTICS_API_TOKEN` on the server, and send the token from your client:
+
+```json
+{ "mcpServers": { "optics": { "url": "http://server:8090/mcp", "headers": { "Authorization": "Bearer <token>" } } } }
+```
+
+Without the right token, every request gets `401`.
 :::
 
 :::details[Let the agent recover failing steps with AI self-heal]
