@@ -543,6 +543,8 @@ The API has no authentication. Keep the default `127.0.0.1`, unless you are on a
 
 Web pages cannot read the server's replies or send preflighted requests, such as a JSON body, unless you list their origins in `OPTICS_CORS_ORIGINS`. CORS does not stop a simple cross-origin request from reaching the server. A request whose `Host` is not a loopback name gets `421`. Add other names in `OPTICS_ALLOWED_HOSTS`.
 
+Unreleased: on `main`, `OPTICS_RATE_LIMIT` and `OPTICS_AUTH_FAIL_LIMIT` limit how fast callers send requests. Over a limit, the server answers `429`. See [Limit request rates](/docs/reference/http-api#limit-request-rates).
+
 The server doesn't read config.yaml. Each session gets its settings from the request. Interactive API docs are at `http://127.0.0.1:8000/docs`. See [HTTP API](/docs/reference/http-api).
 
 ```shell
@@ -730,6 +732,9 @@ None of these override config.yaml. Settings for `optics execute`, `dry_run` and
 | `OPTICS_SERVE_CLIENT_IDLE_S` | `serve` | Unreleased: on `main`. Seconds with no request after which `optics serve` stops keeping a client's devices awake. Default `900`. `0` keeps them awake. |
 | `OPTICS_API_TOKEN` | `serve` | A token that every request but `/` and `/health` must send as `Authorization: Bearer <token>`. None by default. |
 | `OPTICS_API_TOKENS` | `serve` | Unreleased: on `main`. One `name:token` pair for each caller, separated by commas, in place of `OPTICS_API_TOKEN`. A caller then sees only the sessions it started. |
+| `OPTICS_RATE_LIMIT` | `serve`, `mcp` over HTTP | Unreleased: on `main`. The most requests one caller can send, as `N/unit` with the unit `s`, `min` or `hour`, such as `120/min`. Over it, the server answers `429` with `Retry-After`. Off by default. A value that cannot be read stops the server with E0501. See [Limit request rates](/docs/reference/http-api#limit-request-rates). |
+| `OPTICS_AUTH_FAIL_LIMIT` | `serve`, `mcp` over HTTP | Unreleased: on `main`. The most requests with a wrong token that one client address can send, as `N/unit`, such as `10/min`. Off by default. |
+| `FORWARDED_ALLOW_IPS` | `serve`, `mcp` over HTTP | The address of a reverse proxy in front of the server. The server then reads the address of the client from `X-Forwarded-For`, so the rate limits count each client. Never set it to `*`. |
 | `OPTICS_REMOTE_WHISPER_MODELS` | `serve`, `mcp` over HTTP | Unreleased. The `faster_whisper` models that a caller can select, separated by spaces or commas. Default `tiny base small`. |
 | `OPTICS_EVENT_DRAIN_TIMEOUT_S` | `execute`, `serve` | Seconds to wait for events to flush at the end of a run. Default `2.0`. Raise it if `junit_output.xml` is cut short on long runs. |
 | `PLAYWRIGHT_BROWSERS_PATH` | `doctor`, Playwright | Where Playwright browsers are installed. |
