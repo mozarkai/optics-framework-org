@@ -118,6 +118,37 @@ Order Shows In App,Assert Presence,${order_number}
 
 Creating the order through the API takes a second. Going through the checkout screens takes a minute and tests something you probably cover elsewhere.
 
+## How a YAML body is sent
+
+A `body` written as YAML, whether a mapping, a list or one value, is sent as JSON. Header values are sent as text, as written.
+
+Unreleased: on `main`, each unquoted value in a body is read by JSON's rules, not by YAML 1.1's:
+
+- **A JSON number** is a number: `2`, `-0`, `1.10`, `1e2`. A number is sent as its value, so `1.10` goes as `1.1`. A value in a mapping or list too large for a float, such as `1e400`, is sent as the text `"1e400"`.
+- **`true`, `false` and `null`** keep their type, also as `True`, `FALSE` or `Null`. `~` and an empty value are `null`.
+- **Anything else is text**, sent as written: `0123`, `12:30`, `NO`, a date such as `2026-12-24`.
+- **A key is always text**: `0123: a` sends `{"0123": "a"}`.
+
+This applies in nested mappings and lists, and to values that a `<<: *base` merge brings in. To send a value as YAML reads it, quote it or tag it: `'0123'` is text, `!!int 0123` is 83 and `!!str 12` is `"12"`.
+
+Some values are sent differently than before:
+
+| Written unquoted | Before | Now |
+|------|------|------|
+| `yes`, `no`, `on`, `off` (also `Yes`, `NO`, ...) | `true` / `false` | `"yes"`, `"no"`, `"on"`, `"off"` |
+| `0123` | `83` | `"0123"` |
+| `12:30` | `750` | `"12:30"` |
+| `1_000`, `.5`, `+1`, `0x1F`, `1.` | `1000`, `0.5`, `1`, `31`, `1.0` | the text as written |
+| `.nan`, `.inf`, `1.0e+400` | the step fails | the text as written |
+| `0123`, `1.10`, `yes` as a key | `"83"`, `"1.1"`, `"true"` | `"0123"`, `"1.10"`, `"yes"` |
+| `NaN`, `Infinity` as the whole body | `NaN`, `Infinity`, which is not JSON | `"NaN"`, `"Infinity"` |
+| `1e2`, `1E+2` | `"1e2"`, `"1E+2"` | `100.0` |
+| `2026-12-24 09:30:00` | `"2026-12-24T09:30:00"` | `"2026-12-24 09:30:00"` |
+
+A server that treats any non-empty string as true now gets true for `no`. Write `false` for a boolean.
+
+A body written as text, such as `'{"ratio": NaN}'`, is still sent as written; only a text body that is just `NaN`, `Infinity` or `-Infinity` goes as a JSON string.
+
 ## Good to know
 
 - **Responses must be JSON** when an endpoint has `expected_result`. Other responses fail the step.
