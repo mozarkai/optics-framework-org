@@ -60,7 +60,7 @@ $ OPTICS_RATE_LIMIT=120/min OPTICS_AUTH_FAIL_LIMIT=10/min optics serve
 - `optics mcp --transport http` reads the same variables. See [MCP server](/docs/reference/mcp#environment-variables).
 
 :::warning
-Behind a reverse proxy, every request comes from the address of the proxy. All clients then share one count, and one client that sends wrong tokens locks out all the others. Set `FORWARDED_ALLOW_IPS` to the address of the proxy, so that the server reads the address of the client from `X-Forwarded-For`. Never set it to `*`: any client could then give its own address and skip both limits.
+Behind a reverse proxy, every request comes from the address of the proxy. All clients then share one count, and one client that sends wrong tokens locks out all the others. Set `FORWARDED_ALLOW_IPS` to the address of the proxy, so that the server reads the address of the client from `X-Forwarded-For`. The proxy must write that header itself: it replaces an `X-Forwarded-For` that the client sends, or adds the address that it sees to the end, as nginx does with `$proxy_add_x_forwarded_for`. A proxy that passes the header of the client on unchanged lets any client give its own address and skip both limits. For the same reason, never set `FORWARDED_ALLOW_IPS` to `*`.
 :::
 
 The server does not read config.yaml or the test files of your project. Each session gets its engines from the request. Sessions do not save screenshots or page sources, and they log at `DEBUG`. Each session writes its other output, such as `junit_output.xml`, to its own temporary folder. The server deletes the folder when the session stops.
