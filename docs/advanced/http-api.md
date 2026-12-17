@@ -130,6 +130,7 @@ The server has **no authentication**. Anyone who can reach it can control the co
 - Run one worker (the default). Sessions live in the server's memory, so several workers would lose track of each other's sessions.
 - Web pages cannot call the server. To let your own web app call it, list the origin of the app in `OPTICS_CORS_ORIGINS`.
 - The server answers only requests whose `Host` is a loopback name, such as `localhost`. Add other names to `OPTICS_ALLOWED_HOSTS`.
+- Unreleased: on `main`, `OPTICS_RATE_LIMIT` limits how fast each caller sends requests, and `OPTICS_AUTH_FAIL_LIMIT` limits how often an address can send a wrong token. Over a limit, the server answers `429`. See [Limit request rates](/docs/reference/http-api#limit-request-rates).
 - The server does not read its own environment or files for a caller. It refuses `${NAME}` in a driver URL or header, a `storage_state` file path, `user_data_dir` and a browser `profile`. It also refuses `project_path`, `credentials_path`, `file:` URLs, and `Read Data` from a file or `ENV:`. Upload template images with `POST /v1/sessions/{id}/templates`.
 - Each session writes its output to its own temporary folder, and the server deletes it when the session stops.
 
