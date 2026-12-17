@@ -70,7 +70,7 @@ from optics_framework.helper.serve import run_uvicorn_server
 run_uvicorn_server(host="0.0.0.0", port=8000, workers=1)
 ```
 
-`run_uvicorn_server` runs Uvicorn on the app string `optics_framework.common.expose_api:app` with the Optics log format. On a host other than loopback, such as `0.0.0.0`, it logs a warning that the server has no authentication.
+`run_uvicorn_server` runs Uvicorn on the app string `optics_framework.common.expose_api:app` with the Optics log format. On a host other than loopback, such as `0.0.0.0`, it logs a warning that the server has no authentication, unless `OPTICS_API_TOKEN` is set.
 
 ## Request/response flow
 
@@ -742,6 +742,7 @@ CORS is off by default: no web page can call the server. To allow web origins, l
 
 ```python title="optics_framework/common/http_guard.py"
 def add_http_guards(app: Any) -> None:
+    app.add_middleware(TokenGuard)
     origins = cors_origins()
     if origins:
         app.add_middleware(
@@ -756,11 +757,9 @@ def add_http_guards(app: Any) -> None:
 
 ### Authentication
 
-The API has no authentication. On a host other than loopback, `optics serve` logs a warning. To expose it, put it behind a gateway that adds authentication, such as:
+By default the API has no authentication, and on a host other than loopback `optics serve` logs a warning. Setting `OPTICS_API_TOKEN` turns on `TokenGuard`: every request then needs `Authorization: Bearer <token>`, compared in constant time, or gets `401` with `WWW-Authenticate: Bearer`. `/` and `/health` stay open for health checks. The token is read on each request, so the guard is always installed and does nothing while the variable is unset.
 
-- API key authentication
-- Bearer token authentication
-- Session-based authentication
+`TokenGuard` is added before `CORSMiddleware`, so it runs inside it: a browser preflight is answered without a token, and a `401` still carries the CORS headers an allowed web app needs to read it.
 
 ### Refused server-side reads
 

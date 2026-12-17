@@ -241,7 +241,7 @@ optics serve --host 0.0.0.0 --port 8000 --workers 1
 - `--port` (optional): Port to bind (default: 8000)
 - `--workers` (optional): Number of worker processes (default: 1)
 
-**Behavior:** Starts a FastAPI server that exposes the framework through REST API endpoints. On a host other than loopback, it logs a warning that the server has no authentication. See the [REST API layer](/docs/contribute/api-layer).
+**Behavior:** Starts a FastAPI server that exposes the framework through REST API endpoints. On a host other than loopback, it logs a warning that the server has no authentication, unless `OPTICS_API_TOKEN` is set. See the [REST API layer](/docs/contribute/api-layer).
 
 ### List command
 
