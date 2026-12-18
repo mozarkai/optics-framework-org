@@ -41,10 +41,14 @@ Good to know:
 - On Appium, Launch App starts a session if none is running. If a session is already running and you give an identifier, it brings that app to the front.
 - On Appium, a value that contains `://` opens as a URL or deep link. A web address opens in the device browser. See [Mobile web](/docs/platforms/mobile-web).
 - With no parameters, Launch App uses the app, URL and browser from your [config](/docs/reference/config). On Playwright, it opens the browser and no page.
-- On Selenium, `app_identifier` and `app_activity` apply only when Launch App starts the session. Later calls reopen the configured URL.
+- On Selenium, `app_activity` applies only when Launch App starts the session.
 - On Playwright, a second Launch App opens the URL in the same browser. The `browser`, `headless`, `viewport` and `device` capabilities set the browser. See [Web](/docs/platforms/web#emulate-a-phone).
 - On a desktop, Launch App starts `app` from the config, or brings it to the front if it runs. A value starts that app, or brings it to the front: an app name, a bundle id or an `.app` path on macOS, an executable on Linux and Windows. See [Desktop](/docs/platforms/desktop#work-with-more-than-one-app).
 - On the BLE driver, give the name of the app as the device shows it, for example `Settings`. Optics opens it with the launch methods in config.yaml, such as Spotlight on iOS or the app drawer search on Android. When no method opens the app, the step fails with E0405. With no value, Launch App does nothing. See [Open apps](/docs/platforms/production#open-apps).
+
+:::mistake[A second Launch App on Selenium stays on the first page]
+In Optics 1.11.7 and earlier, Launch App on Selenium opens its URL only when it starts the browser. Once the browser is open, it reopens the first URL and ignores the one you give it. Until the fix ships, go to another page in the same browser with [Launch Other App](#launch-other-app). Issue [#1309](https://github.com/mozarkai/optics-framework/issues/1309) tracks the fix.
+:::
 
 ### Start Appium Session
 
