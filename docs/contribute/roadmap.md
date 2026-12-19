@@ -32,7 +32,7 @@ Start with [Set up for development](/docs/contribute/setup) and the steps in [Co
 | [Run one suite on many devices at once](#many-devices) | High | Advanced |
 | [Move a session to another server](#move-sessions) | High | Advanced |
 | [Drag, long press and pinch](#gestures) | High | Intermediate |
-| [Clipboard and biometrics](#device-features) | Medium | Intermediate |
+| [Simulate biometric prompts](#device-features) | Medium | Intermediate |
 | [Flutter apps](#flutter) | Medium | Advanced |
 | [Check what a web page asks the server](#network) | Medium | Intermediate |
 | [Locators that each platform knows best](#platform-locators) | High | Intermediate |
@@ -137,16 +137,16 @@ The maintainers' open questions:
 Do not write code and do not propose a design. Explain what you find, point me to the files that matter, and list the questions I should ask the maintainers when I open an issue.
 :::
 
-### Clipboard and biometrics {#device-features}
+### Simulate biometric prompts {#device-features}
 
-**Priority**: Medium · **Difficulty**: Intermediate
+**Priority**: Medium · **Difficulty**: Intermediate · **Issue**: [#852](https://github.com/mozarkai/optics-framework/issues/852)
 
-A test reads what the app copied, such as a referral code, and puts text on the clipboard before a paste. It passes or fails a fingerprint or face prompt on an emulator or a simulator, so a biometric sign-in runs end to end.
+A test passes or fails a fingerprint or face prompt on an emulator or a simulator, so a biometric sign-in runs end to end.
 
-**Today:** there is no keyword for either yet.
+**Today:** [clipboard keywords](/docs/reference/keywords/actions#clipboard) can read and write text on supported devices and browsers on `main`. Biometric prompts are tracked separately.
 
 :::prompt
-I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Clipboard and biometrics" (https://optics-framework.org/docs/contribute/roadmap#device-features).
+I want to contribute to Optics, an open-source test automation framework (https://github.com/mozarkai/optics-framework). I am looking at this idea from its Help wanted page: "Simulate biometric prompts" (https://optics-framework.org/docs/contribute/roadmap#device-features).
 
 Fetch https://optics-framework.org/llms.txt. It lists every Optics docs page in Markdown. Read the pages that apply to this idea.
 
@@ -154,12 +154,10 @@ Clone the repository and read CLAUDE.md first. Then read the section on optional
 
 Help me understand:
 - How Optics adds a capability that only some drivers or platforms have, and what a user sees on the others.
-- How Optics finds and hides secret values in recordings, logs and reports.
-- Which keywords today come close to these features.
+- Which device capabilities today come close to this feature.
 
 The maintainers' open questions:
-- Which platforms allow these features on emulators, on simulators and on real devices?
-- When is a clipboard value a secret, and how should a report show it?
+- Which platforms let a test pass or fail a biometric prompt on an emulator or simulator?
 - How should a platform that does not have the feature answer?
 
 Do not write code and do not propose a design. Explain what you find, point me to the files that matter, and list the questions I should ask the maintainers when I open an issue.

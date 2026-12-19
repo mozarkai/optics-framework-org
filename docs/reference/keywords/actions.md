@@ -296,6 +296,39 @@ Good to know:
 - On a desktop, Optics selects all the text with Cmd+A on macOS or Ctrl+A on Linux and Windows, then deletes it.
 - On Samsung Tizen and LG webOS TVs, Optics presses the backspace key of the on-screen keyboard until the field stops changing. If text stays in the field, the step fails with error E0405.
 
+## Clipboard
+
+**Unreleased: on `main`**. [Install from main](/docs/create/devices#install-from-main) to use these keywords.
+
+### Get Clipboard Text
+
+Reads plain text from the session's clipboard. Use `store_as` to save it for the next step.
+
+### Set Clipboard Text
+
+Replaces the clipboard contents with plain text. Press the app's Paste control after this step to paste the text.
+
+| Parameter | Default | What it does |
+|---|---|---|
+| `text` | Required | The text to place on the clipboard. |
+| `event_name` | Empty | Label for a timed event. |
+
+```csv title="modules/modules.csv"
+module_name,module_step,param_1,param_2
+Referral,Press Element,Copy code,
+Referral,Get Clipboard Text,store_as=copied,
+Referral,Assert Equality,${copied},REF-2026
+Referral,Set Clipboard Text,WELCOME2026,
+Referral,Press Element,Paste,
+Referral,Assert Text,css=#code,WELCOME2026
+```
+
+Replace the button labels and the field locator with the ones in your app.
+
+Use these keywords with Appium on Android or iOS, Playwright on Chromium or WebKit, Selenium on Chrome, or the Optics Chrome Bridge. Unsupported drivers and browsers return E0105. Remote sessions through `optics serve` or MCP over HTTP return E0501 if the browser uses the host clipboard. Use a supported headless browser for those sessions.
+
+To mask sensitive text in logs and reports, save a clipboard read to a secret-named variable such as `store_as=invite_token`. Prefix a literal secret with `@:` when writing it. A browser session that uses these keywords can empty its clipboard when it ends.
+
 ## Swipe and scroll
 
 Directions don't all mean the same thing. For the swipe keywords and Scroll From Element on Appium, the direction is the way your finger moves: `up` reveals content further down. Scroll, Scroll Until Element Appears and every Playwright gesture use the page's direction instead: `down` reveals content further down.
