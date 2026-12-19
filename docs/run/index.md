@@ -88,7 +88,7 @@ $ optics execute birch-tests --include "shopper can*" --exclude "Shopper can che
 
 | Option | What it does |
 |---|---|
-| `--output plain` | Print one line per step instead of the live tree. This is the default when the output is not a terminal, as in CI. `--output jsonl` prints one JSON event per line, and `--output none` prints no progress. |
+| `--output MODE` | Choose `auto` (default), `tree`, `plain`, `jsonl` or `none`. See [Choose the output](/docs/reference/cli#choose-the-output) for what each mode prints, where logs go, the legacy aliases and the JSONL event fields. |
 | `--include NAME ...` | Run only these test cases. |
 | `--exclude NAME ...` | Skip these test cases. |
 | `--on DEVICE ...` | Unreleased: on `main`. Run the suite on several devices at once. See [Run a suite on many devices](/docs/run/devices). |
