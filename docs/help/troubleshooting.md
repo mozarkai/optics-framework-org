@@ -422,6 +422,21 @@ Go Back and Get App Version work only on phones. On a desktop, press the app's k
 
 Run `optics setup --install playwright` again. It downloads the Chromium build Playwright needs.
 
+### Playwright cannot load `libatomic.so.1` in a slim Docker image {#playwright-libatomic}
+
+When you build from `python:3.12-slim-bookworm`, the Playwright browser installer can stop with `libatomic.so.1: cannot open shared object file`. Its bundled Node executable needs this library to start, even when you pass `--with-deps`.
+
+Install Debian's `libatomic1` package in the image before you run the browser installer. This example installs Chromium for headless tests.
+
+```dockerfile
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && python -m playwright install --with-deps --only-shell chromium \
+    && rm -rf /var/lib/apt/lists/*
+```
+
+Rebuild the image and run your headless Chromium test again.
+
 ## CI
 
 ### Every step passes, but the run fails with `on-screen-error-detection` {#ci-on-screen-error}
