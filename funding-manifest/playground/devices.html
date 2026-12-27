@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two devices, one Optics run</title>
+  <meta name="description" content="Optics from the main branch ran two Birch projects on two phone-sized browsers: two shoppers who share a shoe in one test case, and one suite on both devices at once. Step through what each device saw and the values they shared.">
+  <meta name="ai-summary" content="Optics from the main branch ran two Birch projects on two phone-sized browsers: two shoppers who share a shoe in one test case, and one suite on both devices at once. Step through what each device saw and the values they shared.">
+  <link rel="canonical" href="https://optics-framework.org/playground/devices">
+  <link rel="alternate" type="text/markdown" href="devices.md" title="Two devices, one Optics run, as Markdown">
+  <link rel="stylesheet" href="../replay.css?v=758933114e">
+  <link rel="stylesheet" href="../devices.css?v=e5f573c82e">
+  <meta property="og:title" content="Two devices, one Optics run">
+  <meta property="og:description" content="Optics from the main branch ran two Birch projects on two phone-sized browsers: two shoppers who share a shoe in one test case, and one suite on both devices at once. Step through what each device saw and the values they shared.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=b079e71ae1">
+</head>
+<body><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../#create">Create</a>
+        <a href="../#run">Run</a>
+        <a href="../playground">Playground</a>
+        <a href="../docs/">Docs</a>
+        <a href="../blog">Blog</a>
+        <a href="../leaderboard">Leaderboard</a>
+        <a href="https://github.com/mozarkai/optics-framework">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+        <a class="btn btn-solid btn-sm" href="../#install">Install</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap">
+<nav class="play-tabs" aria-label="Playground"><a href="../playground">Browser</a><a href="popups">Popups</a><a href="run">Real run</a><a href="devices" aria-current="page">Devices<span class="play-tab-status">Unreleased</span></a><a href="ship">Ship a release</a><a href="hard-targets">Hard targets</a><a href="explain">Explain a suite</a></nav>
+      <h1 class="h2">Two devices, one run <span class="play-status label">Unreleased</span></h1>
+      <p class="lede">Birch is a real web app. On 9 December 2026, Optics from the main branch ran two projects against it, in two phone-sized browsers: Ava’s and Ben’s. In the first, they share a shoe in one test case. In the second, one suite runs on both at once.</p>
+
+      <div class="pg rp dv" data-devices data-base="../">
+        <noscript><p class="rp-noscript body-text">The replay needs JavaScript. The files of the runs are listed below.</p></noscript>
+      </div>
+
+      <h2 class="h3">Run it yourself</h2>
+      <ol class="run-steps">
+        <li>
+          <p class="body-text">Install Optics from the main branch, with Playwright and Chromium. The release does not have the <code class="ic">devices</code> block yet.</p>
+          <div class="cmd" data-copy="pip install &quot;optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main&quot; &amp;&amp; python -m playwright install chromium"><code><span class="prompt">$</span> pip install &quot;optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main&quot; &amp;&amp; python -m playwright install chromium</code><button class="copy" type="button" aria-label="Copy install command">Copy</button></div>
+        </li>
+        <li>
+          <p class="body-text">Download the two projects. Each is four files.</p>
+          <div class="cmd" data-copy="for f in config.yaml test_cases/test_cases.csv modules/modules.csv test_data/elements.csv; do curl -fsSL --create-dirs -o &quot;birch-devices/$f&quot; &quot;https://optics-framework.org/birch-devices/$f&quot;; done"><code><span class="prompt">$</span> for f in config.yaml test_cases/test_cases.csv modules/modules.csv test_data/elements.csv; do curl -fsSL --create-dirs -o &quot;birch-devices/$f&quot; &quot;https://optics-framework.org/birch-devices/$f&quot;; done</code><button class="copy" type="button" aria-label="Copy the download command of birch-devices">Copy</button></div>
+          <div class="cmd" data-copy="for f in config.yaml test_cases/test_cases.csv modules/modules.csv test_data/elements.csv; do curl -fsSL --create-dirs -o &quot;birch-shoppers/$f&quot; &quot;https://optics-framework.org/birch-shoppers/$f&quot;; done"><code><span class="prompt">$</span> for f in config.yaml test_cases/test_cases.csv modules/modules.csv test_data/elements.csv; do curl -fsSL --create-dirs -o &quot;birch-shoppers/$f&quot; &quot;https://optics-framework.org/birch-shoppers/$f&quot;; done</code><button class="copy" type="button" aria-label="Copy the download command of birch-shoppers">Copy</button></div>
+        </li>
+        <li>
+          <p class="body-text">Run them against Birch on this site. The first exits with 0. The second exits with 1, because Ben’s checkout fails.</p>
+          <div class="cmd" data-copy="optics execute birch-devices"><code><span class="prompt">$</span> optics execute birch-devices</code><button class="copy" type="button" aria-label="Copy the run command of birch-devices">Copy</button></div>
+          <div class="cmd" data-copy="optics execute birch-shoppers --on ava ben"><code><span class="prompt">$</span> optics execute birch-shoppers --on ava ben</code><button class="copy" type="button" aria-label="Copy the run command of birch-shoppers">Copy</button></div>
+        </li>
+      </ol>
+      <p class="body-text">The runs above used commit <code class="ic">3723a7ca</code> of the main branch. Your timings will differ. See <a href="../docs/create/devices">Use several devices in one test</a> and <a href="../docs/run/devices">Run a suite on many devices</a>.</p>
+
+      <h2 class="h3">The projects</h2>
+      <p class="body-text">Both projects name their devices in a <code class="ic">devices</code> block in <code class="ic">config.yaml</code>, each with its own values. In <code class="ic">birch-devices</code>, the <code class="ic">device</code> column of <code class="ic">test_cases.csv</code> says where each module runs. <code class="ic">birch-shoppers</code> has no such column, so <code class="ic">--on</code> runs every test case on each device.</p>
+      <div class="run-files">
+        <figure class="code"><figcaption><a href="../birch-devices/config.yaml">birch-devices/config.yaml</a></figcaption><pre><code>elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source: {enabled: true}
+  - playwright_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;Pixel 7&quot;}
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;iPhone 15&quot;}
+    values:
+      email: ben@birch.shop</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-devices/test_cases/test_cases.csv">birch-devices/test_cases/test_cases.csv</a></figcaption><pre><code>test_case,test_step,device
+Ava shares a shoe with Ben,Open Birch,ava
+Ava shares a shoe with Ben,Open Birch,ben
+Ava shares a shoe with Ben,Sign In,ava
+Ava shares a shoe with Ben,Sign In,ben
+Ava shares a shoe with Ben,Pick A Shoe,ava
+Ava shares a shoe with Ben,Find The Same Shoe,ben</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-devices/modules/modules.csv">birch-devices/modules/modules.csv</a></figcaption><pre><code>module_name,module_step,param_1,param_2
+Open Birch,Launch App,https://optics-framework.org/birch/
+Sign In,Enter Text,${email_field},${email}
+Sign In,Enter Text,${password_field},birch-demo
+Sign In,Press Element,Sign in
+Sign In,Assert Presence,Picked for you
+Pick A Shoe,Press Element,Trail Runner 2
+Pick A Shoe,Get Text,${product_name},store_as=shoe
+Find The Same Shoe,Enter Text,${search_field},${shoe}
+Find The Same Shoe,Press Element,${shoe}
+Find The Same Shoe,Press Element,Add to cart
+Find The Same Shoe,Assert Presence,Added to cart</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-devices/test_data/elements.csv">birch-devices/test_data/elements.csv</a></figcaption><pre><code>Element_Name,Element_ID
+email_field,//input[@id='email']
+password_field,//input[@id='password']
+search_field,css=#search
+product_name,css=.pinfo h1</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-shoppers/config.yaml">birch-shoppers/config.yaml</a></figcaption><pre><code>elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source: {enabled: true}
+  - playwright_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;Pixel 7&quot;}
+    values:
+      email: ava@birch.shop
+      release: &quot;2.1&quot;
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;iPhone 15&quot;}
+    values:
+      email: ben@birch.shop
+      release: &quot;2.2&quot;</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-shoppers/test_cases/test_cases.csv">birch-shoppers/test_cases/test_cases.csv</a></figcaption><pre><code>test_case,test_step
+Setup,Open Birch
+Setup,Sign In
+Shopper can add trail runners,Find A Shoe
+Shopper can add trail runners,Add To Cart
+Shoppers see one price,Find A Shoe
+Shoppers see one price,Read The Price
+Shoppers see one price,Agree On The Price
+Shopper can check out,Find A Shoe
+Shopper can check out,Add To Cart
+Shopper can check out,Check Out</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-shoppers/modules/modules.csv">birch-shoppers/modules/modules.csv</a></figcaption><pre><code>module_name,module_step,param_1,param_2
+Open Birch,Launch App,https://optics-framework.org/birch/?release=${release}
+Sign In,Enter Text,${email_field},${email}
+Sign In,Enter Text,${password_field},birch-demo
+Sign In,Press Element,Sign in
+Sign In,Assert Presence,Picked for you
+Find A Shoe,Enter Text,${search_field},trail
+Find A Shoe,Press Element,Trail Runner 2
+Add To Cart,Press Element,10
+Add To Cart,Press Element,Add to cart
+Add To Cart,Assert Presence,Added to cart
+Check Out,Press Element,Cart
+Check Out,Press Element,Check out
+Check Out,Assert Presence,Order placed,5
+Read The Price,Get Text,${price},store_as=price
+Agree On The Price,Check Across Devices,${price},same</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-shoppers/test_data/elements.csv">birch-shoppers/test_data/elements.csv</a></figcaption><pre><code>Element_Name,Element_ID
+email_field,//input[@id='email']
+password_field,//input[@id='password']
+search_field,css=#search
+product_name,css=.pinfo h1
+price,css=.pinfo .meta</code></pre></figure>
+      </div>
+
+      <h2 class="h3">What is real</h2>
+      <ul class="run-real">
+        <li><b>The app.</b> Birch is the page at <a href="../birch/">birch/</a>. Ben’s release 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
+        <li><b>The screenshots.</b> Each one is a JPEG that Optics wrote, converted to WebP. The green box is the one Optics drew.</li>
+        <li><b>The numbers.</b> Devices, statuses, timings and stored values come from <code class="ic">logs.json</code>. The terminal is the <code class="ic">--output plain</code> output.</li>
+        <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/devices-run.py">scripts/devices-run.py</a> runs both projects and writes this page’s data.</li>
+      </ul>
+
+      <h2 class="h3">Every file the runs wrote</h2>
+      <div class="run-out">
+        <div><h3 class="label">birch-devices · exit 0</h3><ul><li><a href="../runs/devices/turns/junit_output.xml">junit_output.xml</a><span>7.0 KB</span></li><li><a href="../runs/devices/turns/logs.json">logs.json</a><span>26.7 KB</span></li><li><a href="../runs/devices/turns/terminal.txt">terminal.txt</a><span>2.4 KB</span></li></ul></div>
+        <div><h3 class="label">birch-shoppers · exit 1</h3><ul><li><a href="../runs/devices/pool/ava-junit_output.xml">ava-junit_output.xml</a><span>14.9 KB</span></li><li><a href="../runs/devices/pool/ava-logs.json">ava-logs.json</a><span>58.5 KB</span></li><li><a href="../runs/devices/pool/ben-junit_output.xml">ben-junit_output.xml</a><span>15.4 KB</span></li><li><a href="../runs/devices/pool/ben-logs.json">ben-logs.json</a><span>59.1 KB</span></li><li><a href="../runs/devices/pool/terminal.txt">terminal.txt</a><span>11.7 KB</span></li></ul></div>
+      </div>
+
+      <script src="../runs/devices-run.js?v=5e9b9e9c58" defer></script>
+      <script src="../devices.js?v=4f0038bdf4" defer></script>
+    </div>
+  </main>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../#install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li><li><a href="../feed.xml">RSS feed</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../llms.txt">llms.txt</a></li><li><a href="../agents.md">Agent setup</a></li><li><a href="../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../about">About</a><a href="../contact">Contact</a><a href="../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../app.js?v=aaa72e04a3" defer></script>
+  <script src="../track.js?v=213b98788c" defer></script>
+<!--/email_off--></body>
+</html>

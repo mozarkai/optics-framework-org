@@ -1,0 +1,63 @@
+{
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Chinmay Jha",
+    "email": "chinmayajha@gmail.com",
+    "description": "I maintain Optics Framework and I'm its biggest contributor, with more than 1,000 commits and 300 merged pull requests since April 2026. I also fix the tools that other developers use every day: my code is merged in NestJS, Jest, pnpm, Poetry, Slate, Yarn, Lottie, ImageMagick and Appium, with more than 80 pull requests in about 40 projects. And I build my own, such as airhand, which turns a small ESP32 board into a Bluetooth keyboard, mouse and touchscreen for any phone or TV. People have downloaded it more than 12,000 times since November. I study electronics and economics at BITS Pilani.",
+    "webpageUrl": {
+      "url": "https://chinmayjha.com",
+      "wellKnown": "https://chinmayjha.com/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "optics-framework",
+      "name": "Optics Framework",
+      "description": "Optics tests real apps the way a person uses them, on Android, iOS, web, desktop and TV. You can write a test in a spreadsheet, record it on the device, or describe it in plain English.\n\nTests usually break when an app changes, because they can't find a button any more. Optics knows several ways to find each button: by its name, by its text, or by how it looks. When one way breaks, the next one takes over and the test keeps running.\n\nGood app testing often means renting a closed service. Optics runs on your own computer, with your own phone. It works with a hosted AI model, with a local one, or with no AI at all, and someone who doesn't write code can use it. You can try it in your browser without installing anything: https://optics-framework.org/playground\n\nIt's growing fast. More than 70 people had work merged in the last 12 months. In the last 30 days alone, contributors other than me opened more than 900 pull requests, and we merged 189 from them. There have been 35 releases since April 2025, and the project has more than 600 stars on GitHub.",
+      "webpageUrl": {
+        "url": "https://optics-framework.org"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/mozarkai/optics-framework",
+        "wellKnown": "https://github.com/mozarkai/optics-framework/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:Apache-2.0"
+      ],
+      "tags": [
+        "testing",
+        "test-automation",
+        "mobile",
+        "accessibility",
+        "developer-tools"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank",
+        "type": "bank",
+        "address": "",
+        "description": "Transfer to an Indian bank account. I'll send the details by email."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "one-year",
+        "status": "active",
+        "name": "A year of review and releases",
+        "description": "People send Optics more work than I can review: about 460 pull requests are waiting for a first review. This pays for my time to read each one, merge what's ready and help people finish the rest. After that, every new pull request gets an answer within two weeks, for a full year. It also pays for test phones, so each release is tried on real Android and iOS devices before it goes out, with the results public.",
+        "amount": 10000,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "bank"
+        ]
+      }
+    ],
+    "history": []
+  }
+}
