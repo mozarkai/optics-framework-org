@@ -654,6 +654,8 @@ Set these in the environment that starts `optics mcp`. In a JSON client config, 
 | `DO_NOT_TRACK` | off | `1` removes `send_feedback` and stops the update check. |
 | `OPTICS_MCP_CALL_TIMEOUT_S` | `100` | The longest time one call can take. After it, the call returns a `timeout` error, and the session stays `busy` until the driver call ends. |
 | `OPTICS_ALLOWED_HOSTS` | | `http` only. Host names that the server answers in addition to loopback names, separated by commas. |
+| `OPTICS_RATE_LIMIT` | off | `http` only. Unreleased: on `main`. The most requests one caller can send, as `N/unit`, such as `120/min`. Every request past the token check counts, not only tool calls: the requests that open a connection, list the tools and keep a stream open count too. Over it, the server answers `429` with `Retry-After`. See [Limit request rates](/docs/reference/http-api#limit-request-rates). |
+| `OPTICS_AUTH_FAIL_LIMIT` | off | `http` only. Unreleased: on `main`. The most requests with a wrong token that one client address can send, as `N/unit`, such as `10/min`. |
 | `OPTICS_MCP_ALLOW_COORDINATE_TAPS` | off | `1`, `true`, `yes` or `on` allows the coordinate keywords. See [Coordinate taps](#coordinate-taps). |
 | `OPTICS_AI_SELF_HEAL` | off | `1`, `true`, `yes` or `on` turns self-heal on for every session unless `start_session` says otherwise. |
 | `OPTICS_LLM_PROVIDER` | `gemini` | The default LLM engine: `gemini`, `openai` or `anthropic`. |
