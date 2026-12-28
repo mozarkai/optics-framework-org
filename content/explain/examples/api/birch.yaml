@@ -1,0 +1,22 @@
+Test Cases:
+  - Suite Setup:
+      - Open Birch
+  - An order placed over the API shows in the app:
+      - Place Order Over The API
+      - Find The Order
+Modules:
+  - Open Birch:
+      - Launch App com.birch.shop
+  - Place Order Over The API:
+      - Invoke API birch.login
+      - Invoke API birch.create_order
+  - Find The Order:
+      - Press Element Orders
+      - Assert Presence ${order_number} 15
+      - Press Element ${order_number}
+      - Assert Presence "Trail Runner 2" 10
+Elements:
+  api_email: ava@birch.shop
+  api_password: "@:correct-horse"
+  auth_token: placeholder
+  order_number: placeholder

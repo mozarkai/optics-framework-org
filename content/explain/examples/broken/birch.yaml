@@ -1,0 +1,26 @@
+Test Cases:
+  - Suite Setup:
+      - Open Birch
+  - Sign up:
+      - Create Account
+  - Say hello:
+      - Greet Shopper
+  - Tap the banner:
+      - Open Promo
+  - Check out:
+      - Pay For Cart
+Modules:
+  - Open Birch:
+      - Launch App com.birch.shop
+  - Create Account:
+      - Pres Element "Sign up"
+      - Enter Text ${email_field} ava@birch.shop
+  - Greet Shopper:
+      - Enter Text ${note_field} "Hi ${first_name}!"
+  - Open Promo:
+      - Press By Percentage 50 90
+      - Press Element "Add to cart" aoi_y=80 aoi_height=30
+      - Assert Presence "(optional)" 5
+Elements:
+  email_field: "//*[@resource-id='com.birch.shop:id/email']"
+  note_field: "//*[@resource-id='com.birch.shop:id/note']"

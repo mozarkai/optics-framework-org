@@ -7,7 +7,7 @@
   var cat = data.catalogue, examples = data.examples;
   var $ = function (sel) { return root.querySelector(sel); };
   var ui = {
-    examples: $(".xp-examples"), tabs: $(".xp-tabs"), code: $(".xp-code"), hl: $(".xp-hl"), input: $(".xp-input"), gutter: $(".xp-gutter"),
+    plain: $(".xp-plain"), say: $(".eng-say"), more: $(".xp-more"), tabs: $(".xp-tabs"), code: $(".xp-code"), hl: $(".xp-hl"), input: $(".xp-input"), gutter: $(".xp-gutter"),
     band: $(".xp-band"), explain: $(".xp-explain"), run: $(".xp-run-out"), notes: $(".xp-notes"), where: $(".xp-where"), copy: $(".xp-copy"),
   };
   var state = { files: [], active: 0, example: null }, model, run, notes, lineH = 22;
@@ -49,7 +49,7 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function () {
       var ex = pristineExample();
-      ui.examples.querySelectorAll(".xp-ex").forEach(function (b) { b.setAttribute("aria-pressed", String(!!ex && b.dataset.ex === ex.slug)); });
+      root.querySelectorAll(".xp-ex").forEach(function (b) { b.setAttribute("aria-pressed", String(!!ex && b.dataset.ex === ex.slug)); });
       if (ex) return history.replaceState(null, "", "#" + ex.slug);
       encodeState().then(function (h) { history.replaceState(null, "", "#" + h); });
     }, 250);
@@ -67,7 +67,8 @@
     state.files = ex.files.map(function (f) { return { path: f.path, text: f.text }; });
     var focus = ex.focus.split(":"), active = Math.max(0, state.files.map(function (f) { return f.path; }).indexOf(focus[0]));
     if (push) history.pushState(null, "", "#" + ex.slug);
-    show(active, lineOffset(state.files[active].text, Number(focus[1]) || 1));
+    var text = state.files[active].text, at = lineOffset(text, Number(focus[1]) || 1);
+    show(active, at + /^[ -]*/.exec(text.slice(at))[0].length); // past a YAML step's indent, onto the step
     document.dispatchEvent(new CustomEvent("optics:play", { detail: "explain-" + ex.slug }));
   }
 
@@ -112,14 +113,80 @@
     renderTabs();
     renderCode();
     renderRun();
+    renderPlain();
     renderNotes();
     renderExplain();
   }
 
   function renderExamples() {
-    ui.examples.innerHTML = examples.map(function (e) {
-      return '<button type="button" class="xp-ex" data-ex="' + esc(e.slug) + '" aria-pressed="' + (e.slug === state.example) + '">' + esc(e.title) + "</button>";
-    }).join("");
+    root.querySelectorAll(".xp-examples").forEach(function (row, more) {
+      row.innerHTML = examples.filter(function (e) { return !!e.more === !!more; }).map(function (e) {
+        return '<button type="button" class="xp-ex" data-ex="' + esc(e.slug) + '" aria-pressed="' + (e.slug === state.example) + '">' + esc(e.title) + "</button>";
+      }).join("");
+    });
+  }
+
+  // The whole test in plain words, one line per step, with what a dry run would find wrong.
+  function renderPlain() {
+    var bad = (run.cases || []).filter(function (c) { return c.failure; }), seen = {}, html = "";
+    if (run.abort) {
+      announce("bad", "Optics cannot read this file", run.abort.message);
+      ui.plain.innerHTML = "";
+      return;
+    }
+    run.cases.forEach(function (c) {
+      var part = { suite_setup: "Before the test", setup: "Before each test", suite_teardown: "After the test", teardown: "After each test" }[c.kind] || c.name;
+      if (c.kind !== "test" && seen[part]) return;
+      seen[part] = true;
+      html += '<li class="eng-part">' + esc(part) + "</li>";
+      c.modules.forEach(function (m) {
+        if (!m.keywords.length) html += plainRow(m.name, m.status, m.step.at, c);
+        m.keywords.forEach(function (k) { html += plainRow(plainStep(k), k.status, k.step.at, c); });
+      });
+    });
+    ui.plain.innerHTML = html;
+    var steps = ui.plain.querySelectorAll("button").length;
+    if (!steps) announce("", "No steps yet", "Add a test to the file.");
+    else if (bad.length) announce("bad", bad.length === 1 ? "1 mistake found" : bad.length + " mistakes found", "Select a red step to see it in the file.");
+    else announce("ok", "Ready to run", "Every step makes sense to Optics.");
+  }
+
+  function announce(kind, head, text) {
+    ui.say.className = "eng-say" + (kind ? " " + kind : "");
+    ui.say.querySelector("b").textContent = head;
+    ui.say.querySelector("span").textContent = text;
+  }
+
+  function plainRow(text, status, at, c) {
+    var why = status === "FAIL" && c.failure ? '<span class="eng-why bad">' + esc(plainFailure(c.failure)) + "</span>" : "";
+    return '<li class="' + ({ PASS: "pass", FAIL: "fail" }[status] || "off") + '"><i class="eng-dot"></i><button type="button" class="xp-line"' + atAttr(at) + "><b>" + esc(text) + "</b>" + why + "</button></li>";
+  }
+
+  // The first value stays as written, because its name says what it is. The others show what they hold.
+  function plainStep(k) {
+    var raw = S.splitStoreAs(k.step.params).params.map(function (p) { return p.v; });
+    var args = raw.map(function (v, i) {
+      if (i && k.resolved && k.resolved[i] !== undefined) v = k.resolved[i];
+      return i ? String(v).replace(/^\$\{(\w+)\}$/, function (_, n) { return n.replace(/_/g, " "); }) : v;
+    });
+    var plain = window.OPTICS_PLAIN.step(k.step.keyword, args);
+    if (plain) return plain;
+    var kw = cat.keywords[S.slug(k.step.keyword)];
+    if (!kw) return k.step.keyword;
+    var el = document.createElement("i");
+    el.innerHTML = sentence(kw, X.bind(kw, S.splitStoreAs(k.step.params).params, false));
+    return el.textContent.replace(/\.$/, "");
+  }
+
+  function plainFailure(f) {
+    var name = /\$\{([^}]+)\}/.exec(f.message), hint = /'([^']+)' is not a/.exec(f.message);
+    if (f.code === "E0201" && name) return "The file never says what “" + name[1] + "” is.";
+    if (f.code === "E0403" && name) return "“" + name[1] + "” has no value.";
+    if (f.code === "E0402" && hint) {
+      var meant = /Did you mean '([^']+)'/.exec(f.message);
+      return "Optics does not know “" + hint[1] + "”." + (meant ? " Did you mean “" + meant[1] + "”?" : "");
+    }
+    return f.message;
   }
 
   function fileMarks(path) {
@@ -302,6 +369,10 @@
     var rec = X.recordAt(model, state.files[state.active].path, ui.input.selectionStart);
     var view = (EXPLAIN[rec.type] || EXPLAIN.file)(rec);
     ui.explain.innerHTML = view;
+    ui.plain.querySelectorAll("button").forEach(function (b) {
+      var at = readAt(b);
+      b.parentNode.classList.toggle("on", at.file === state.files[state.active].path && at.line === caretLine());
+    });
     wires();
   }
 
@@ -320,7 +391,7 @@
     var hits = (run.cases || []).filter(function (c) { return c.failure && c.failure.at && within(c.failure.at, row); });
     if (!hits.length) return "";
     var f = hits[0].failure;
-    return '<div class="xp-verdict"><span class="label">optics dry_run stops here</span><p><b class="xp-code-tag">' + esc(f.code) + "</b> " + esc(f.message) + "</p>" +
+    return '<div class="xp-verdict"><span class="label">The dry run stops here</span><p><b class="xp-code-tag">' + esc(f.code) + "</b> " + esc(f.message) + "</p>" +
       '<p class="xp-in">In ' + hits.map(function (c) { return esc(c.name); }).join(", ") + "</p></div>";
   }
 
@@ -665,6 +736,7 @@
   });
   root.addEventListener("mouseover", function (e) { hover(e.target.closest(".xp-box, .xp-tok, .xp-chip[data-i]")); });
   root.addEventListener("focusin", function (e) { hover(e.target.closest(".xp-box")); });
+  ui.more.addEventListener("toggle", function () { if (ui.more.open) wires(); });
   window.addEventListener("hashchange", fromHash);
   window.addEventListener("resize", function () { placeBand(); wires(); });
 

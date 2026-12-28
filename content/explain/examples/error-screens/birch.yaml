@@ -1,0 +1,18 @@
+Test Cases:
+  - Suite Setup:
+      - Open Birch
+  - Browse after a long break:
+      - Browse The Shop
+  - Suite Teardown:
+      - Close Birch
+Modules:
+  - Open Birch:
+      - Launch App com.birch.shop
+  - Browse The Shop:
+      - Press Element ${search_bar}
+      - Enter Text Direct ridge
+      - Assert Presence "Ridge GTX" 10
+  - Close Birch:
+      - Close And Terminate App
+Elements:
+  search_bar: ["//*[@resource-id='com.birch.shop:id/search']", "Search Birch"]

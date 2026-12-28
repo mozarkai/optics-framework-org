@@ -1,59 +1,57 @@
 ---
 title: Optics documentation
-summary: Guides and references for creating a test once and running it on every build, every device.
+nav: Optics documentation
+summary: Create a test once, then run it on every build and every device.
 description: Learn to install Optics, create your first test, find elements reliably, run suites in CI and look up every keyword, command and setting.
 ---
 
-<div class="dh-hero">
-<div>
-<h1>Optics documentation</h1>
-<p class="lede">Create a test once, the way that suits you, then run it on every build and every device. Start with a five-minute quickstart, or jump to the part you need.</p>
-<div class="btn-row"><a class="btn btn-solid" href="/docs/get-started/quickstart">Start the quickstart</a><a class="btn btn-ghost" href="/docs/get-started/">What is Optics?</a></div>
-</div>
-<figure class="code doc-code has-title"><figcaption><span>Your first run</span></figcaption><pre><code><span class="prompt">$</span> <b>curl</b> -fsSL https://optics-framework.org/install | sh
-<span class="prompt">$</span> <b>optics</b> quickstart
-<b>What do you want to automate?</b> <span class="c-dim">[mobile/web] (mobile):</span> web
-Project ready at: /Users/you/my-optics-project
-<span class="prompt">$</span> <b>optics</b> execute my-optics-project
-Total Test Cases: 3 | Passed: <span class="c-pass">3</span> | Failed: 0</code></pre></figure>
-</div>
+Optics is an open-source agentic testing framework for phones, browsers, TVs and desktops. Connect it to your coding agent and say what to check. The agent uses your app and writes the test, and Optics runs that test on every build.
 
-<section class="dh-band">
-<h2 id="choose-your-path">Choose your path</h2>
-<p class="dh-sub">Each path builds on the one before it. You don't need the advanced features to get value from Optics.</p>
-<div class="paths">
-<div class="path"><p class="path-tag">New to Optics</p><h3>Run your first test</h3><p>Install Optics, run a working sample, then write a test of your own against a real website.</p><ul><li><a href="/docs/get-started/quickstart">Quickstart</a></li><li><a href="/docs/get-started/first-test">Write your first test</a></li><li><a href="/docs/get-started/concepts">How Optics works</a></li></ul></div>
-<div class="path"><p class="path-tag">Building a suite</p><h3>Cover your app</h3><p>Pick how your team creates tests, make elements survive redesigns, and run the suite on every build.</p><ul><li><a href="/docs/create/">Choose how to create tests</a></li><li><a href="/docs/elements/">How Optics finds elements</a></li><li><a href="/docs/run/ci">Run tests in CI</a></li></ul></div>
-<div class="path"><p class="path-tag">Going further</p><h3>Automate more</h3><p>Drive tests from data, call APIs mid-test, and connect Optics to your AI agent or your own services.</p><ul><li><a href="/docs/advanced/data-driven">Data-driven tests</a></li><li><a href="/docs/create/agent">Let your AI agent build tests</a></li><li><a href="/docs/advanced/http-api">Run keywords over HTTP</a></li></ul></div>
-</div>
-</section>
+<video src="../media/optics-film.mp4" poster="../media/optics-film-poster.jpg" controls playsinline preload="none" aria-label="Film, 60 seconds, no speech: create a test, run it on every build, and run one suite on every screen"></video>
 
-<section class="dh-band">
-<h2 id="create-a-test-your-way">Create a test your way</h2>
-<p class="dh-sub">Every way ends in the same plain-text files, so you can mix them in one project.</p>
-<div class="cards cols-2">
-<a class="card" href="/docs/create/write"><span class="card-title">Write it in a spreadsheet</span><span class="card-text">No code needed. List the steps in CSV or YAML. Anyone on the team can read and review them.</span></a>
-<a class="card" href="/docs/create/record"><span class="card-title">Record it on the device</span><span class="card-text">No code needed. Run one step at a time in <code class="ic">optics live</code>. Every step that works is saved.</span></a>
-<a class="card" href="/docs/create/describe"><span class="card-title">Describe it in plain English</span><span class="card-text">Uses an AI model. Tell Optics what to do. An AI model drives the device and keeps the steps that mattered.</span></a>
-<a class="card" href="/docs/create/agent"><span class="card-title">Hand it to your AI agent</span><span class="card-text">Uses an AI model. Connect <code class="ic">optics mcp</code> to your agent. It explores the app and writes the suite.</span></a>
-</div>
-</section>
+:::cards{cols="2" covers="agent,play"}
+- [Install the MCP server](/docs/get-started/mcp): Connect Claude Code, Codex or Cursor and ask for your first test.
+- [Quickstart](/docs/get-started/quickstart): Install Optics and run a working test in about five minutes.
+:::
 
-<section class="dh-band">
-<h2 id="browse-the-docs">Browse the docs</h2>
-<div class="dh-cols">
-<div class="dh-col"><h3>Get started</h3><ul><li><a href="/docs/get-started/install">Install Optics</a></li><li><a href="/docs/get-started/quickstart">Quickstart</a></li><li><a href="/docs/get-started/first-test">Write your first test</a></li><li><a href="/docs/get-started/concepts">How Optics works</a></li></ul></div>
-<div class="dh-col"><h3>Create tests</h3><ul><li><a href="/docs/create/write">Write a test suite</a></li><li><a href="/docs/create/record">Record a test</a></li><li><a href="/docs/create/python">Use Optics from Python</a></li><li><a href="/docs/create/organise">Organise a suite</a></li></ul></div>
-<div class="dh-col"><h3>Find elements</h3><ul><li><a href="/docs/elements/">How Optics finds elements</a></li><li><a href="/docs/elements/define">Define elements</a></li><li><a href="/docs/elements/text-and-images">Find by text and image</a></li><li><a href="/docs/elements/self-heal">AI self-heal</a></li></ul></div>
-<div class="dh-col"><h3>Run and report</h3><ul><li><a href="/docs/run/">Run a suite</a></li><li><a href="/docs/run/results">Read the results</a></li><li><a href="/docs/run/error-detection">Catch error screens</a></li><li><a href="/docs/run/ci">Run tests in CI</a></li></ul></div>
-<div class="dh-col"><h3>Platforms</h3><ul><li><a href="/docs/platforms/android">Android</a></li><li><a href="/docs/platforms/ios">iOS</a></li><li><a href="/docs/platforms/web">Web</a></li><li><a href="/docs/platforms/tv">TV</a></li><li><a href="/docs/platforms/desktop">Desktop</a></li></ul></div>
-<div class="dh-col"><h3>Advanced</h3><ul><li><a href="/docs/advanced/variables">Variables</a></li><li><a href="/docs/advanced/conditions">Conditions and loops</a></li><li><a href="/docs/advanced/api-calls">Call APIs in a test</a></li><li><a href="/docs/advanced/generate">Generate pytest or Robot code</a></li></ul></div>
-<div class="dh-col"><h3>Reference</h3><ul><li><a href="/docs/reference/keywords/">Keywords</a></li><li><a href="/docs/reference/cli">CLI</a></li><li><a href="/docs/reference/config">config.yaml</a></li><li><a href="/docs/reference/errors">Error codes</a></li></ul></div>
-<div class="dh-col"><h3>Help</h3><ul><li><a href="/docs/help/troubleshooting">Troubleshooting</a></li><li><a href="/docs/help/faq">FAQ</a></li><li><a href="/docs/help/glossary">Glossary</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Ask on GitHub</a></li></ul></div>
-</div>
-</section>
+## Ways to use Optics
 
-<section class="dh-band">
-<h2 id="for-ai-agents">For AI agents</h2>
-<p class="dh-sub">Every page is also available as Markdown. Add <code class="ic">.md</code> to a docs URL, or start from <a href="/docs/llms.txt">the docs index for agents</a>.</p>
-</section>
+:::cards{cols="3" covers="mark,studio,terminal"}
+- [Optics MCP](/docs/get-started/mcp): Let Claude Code, Codex or Cursor use your app and write the test.
+- [Optics Studio](https://app-studio.mozark.ai/download): Build tests in a desktop app, with no terminal.
+- [Optics CLI](/docs/reference/cli): Record, check and run tests from your terminal and in CI.
+:::
+
+## Learn Optics step by step
+
+:::cards{cols="2" numbered="true"}
+- [Write your first test](/docs/get-started/first-test): Sign in to a store and add a product to the cart.
+- [Choose how to create tests](/docs/create/): Write, record, describe or delegate. Every way makes the same files.
+- [Find elements](/docs/elements/): Learn how Optics finds a button by its locator, its text or its picture.
+- [Run tests in CI](/docs/run/ci): Run the suite on every build and read the results.
+:::
+
+## Pick your platform
+
+:::cards{cols="3"}
+- [Android](/docs/platforms/android): Phones and emulators.
+- [iOS](/docs/platforms/ios): iPhones and simulators.
+- [Web](/docs/platforms/web): Chromium, Firefox and WebKit.
+- [TV](/docs/platforms/tv): Android TV, Tizen and webOS.
+- [Desktop](/docs/platforms/desktop): macOS, Linux and Windows.
+- [All platforms](/docs/platforms/): Compare what each one needs.
+:::
+
+## Reference and help
+
+:::cards{cols="3"}
+- [Keywords](/docs/reference/keywords/): Every step a test can take.
+- [config.yaml](/docs/reference/config): Every setting, with its default.
+- [Troubleshooting](/docs/help/troubleshooting): Fix the most common problems.
+:::
+
+Can't find an answer? [Ask on GitHub](https://github.com/mozarkai/optics-framework/issues).
+
+## For AI agents
+
+Every page is also available as Markdown. Add `.md` to a docs URL, or start from [the docs index for agents](/docs/llms.txt).

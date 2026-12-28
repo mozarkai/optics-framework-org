@@ -1,4 +1,4 @@
-// Reads the public numbers the homepage shows (PyPI downloads, GitHub stars, recent
+// Reads the public numbers the site shows (PyPI downloads, GitHub stars, recent
 // releases) and writes them to content/proof.json, which the build renders. The build
 // itself never goes online, so commit the file after a run.
 //

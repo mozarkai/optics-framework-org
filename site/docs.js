@@ -195,11 +195,16 @@
   if (tocLinks.length && "IntersectionObserver" in window) {
     var heads = tocLinks.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
     var visible = new Set();
+    // Sub-headings show only under the section being read, so a long page keeps a short list.
+    var part = 0, parts = tocLinks.map(function (a) { if (!a.parentNode.classList.contains("toc-l3")) part++; return part; });
+    document.querySelector(".toc").classList.add("fold");
     var mark = function () {
       var active = null;
       for (var i = 0; i < heads.length; i++) { if (heads[i].getBoundingClientRect().top < Math.max(160, innerHeight * .35)) active = heads[i]; }
       if (!active) active = heads[0];
       tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + active.id); });
+      var at = parts[tocLinks.findIndex(function (a) { return a.classList.contains("active"); })];
+      tocLinks.forEach(function (a, i) { a.parentNode.classList.toggle("near", parts[i] === at); });
     };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });

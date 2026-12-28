@@ -1,23 +1,46 @@
-      <h1>No flow too wild</h1>
-      <p class="lede">A locked phone through Bluetooth and a camera. A TV through its remote. A game through OCR. Each flow uses the same keywords as every other test.</p>
+      <section class="eng" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">One test. Any screen.</h1>
+          <p class="eng-lede">Write the steps once. Optics runs them on phones, websites and TVs. Pick one and watch.</p>
+        </header>
+        <div class="eng-try" role="group" aria-label="Where the test runs"></div>
+        <p class="eng-hint" aria-live="polite"></p>
+        <div class="eng-lab scr pg-scr" data-screens role="group" aria-label="A demo of one test on different screens"></div>
+        <noscript><p class="body-text">This demo needs JavaScript.</p></noscript>
+        <details class="eng-facts">
+          <summary>For developers: the test file</summary>
+          <figure class="code brk-yaml"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Shop:
+      - Launch App
+      - Enter Text ${search_bar} "trail runner"
+      - Press Element "Trail Runner 2"
+      - Press Element "Add to cart"
+      - Assert Presence "Added to cart"</code></pre></figure>
+          <p class="eng-hint">Only the driver in <code class="ic">config.yaml</code> changes. This one uses <code class="ic" data-scr-driver>appium</code>. See <a href="docs/platforms/">every platform</a>. The demo is a simulation and does not run Optics.</p>
+        </details>
+      </section>
+      <h2 class="h2 wild-title">It handles the hard parts too</h2>
+      <p class="body-text">Select a card to see how.</p>
       <div class="wild" data-hour="6">
         <div class="wild-grid">
           <article class="wild-t wild-hero" data-scene="ble">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/guides/protected-apps">A locked phone that blocks screenshots</a></h3><span class="label wild-how">Bluetooth + camera</span></div>
-            <pre class="wild-code"><code><span class="wl">Open Birch,Press Element,Birch</span>
-<span class="wl">Sign in,Enter Text,Password,@:trailrunner</span>
-<span class="wl">Sign in,Press Element,Sign in,aoi_y=50,aoi_height=50</span>
-<span class="wl">Sign in,Assert Presence,Trail Runner 2,20</span></code></pre>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/guides/protected-apps">A phone that blocks screenshots</a></h3><span class="wild-how">Optics looks through a camera instead.</span></div>
+            <pre class="wild-code"><code><span class="wl">Press Element Birch</span>
+<span class="wl">Enter Text Password @:trailrunner</span>
+<span class="wl">Press Element "Sign in" aoi_y=50 aoi_height=50</span>
+<span class="wl">Assert Presence "Trail Runner 2" 20</span></code></pre>
             <template>
               <p class="wild-why">The app blocks screenshots, and the phone allows no USB debugging. A Bluetooth board moves the pointer and types. A camera shows Optics the screen, and OCR reads it. “Sign in” shows twice on this screen, so the area of interest keeps the button and skips the subtitle.</p>
-              <figure class="code"><figcaption>modules/modules.csv</figcaption><pre><code>module_name,module_step,param_1,param_2,param_3
-Open Birch,Press Element,Birch
-Open Birch,Assert Presence,Sign in,20
-Sign in,Enter Text,Email,ava@birch.shop
-Sign in,Enter Text,Password,@:trailrunner
-Sign in,Press Element,Sign in,aoi_y=50,aoi_height=50
-Sign in,Assert Presence,Trail Runner 2,20</code></pre></figure>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Open Birch:
+      - Press Element Birch
+      - Assert Presence "Sign in" 20
+  - Sign in:
+      - Enter Text Email ava@birch.shop
+      - Enter Text Password @:trailrunner
+      - Press Element "Sign in" aoi_y=50 aoi_height=50
+      - Assert Presence "Trail Runner 2" 20</code></pre></figure>
               <figure class="code"><figcaption>config.yaml</figcaption><pre><code>driver_sources:
   - ble:
       enabled: true
@@ -40,18 +63,19 @@ text_detection:
 
           <article class="wild-t" data-scene="tv">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/platforms/tv">A TV with only a remote</a></h3><span class="label wild-how">Tizen + webOS</span></div>
-            <pre class="wild-code"><code><span class="wl">Shop,Enter Text,Search Birch,trail</span>
-<span class="wl">Shop,Press Element,Trail Runner 2</span>
-<span class="wl">Shop,Assert Presence,Add to cart,10</span></code></pre>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/platforms/tv">A TV with only a remote</a></h3><span class="wild-how">Optics presses the arrow keys, like you do.</span></div>
+            <pre class="wild-code"><code><span class="wl">Enter Text "Search Birch" trail</span>
+<span class="wl">Press Element "Trail Runner 2"</span>
+<span class="wl">Assert Presence "Add to cart" 10</span></code></pre>
             <template>
               <p class="wild-why">A Samsung Tizen or LG webOS TV has no touch screen. Optics presses the arrow keys until the element has focus, then ENTER. To type, it moves the focus over the on-screen keyboard and presses each key.</p>
-              <figure class="code"><figcaption>modules/modules.csv</figcaption><pre><code>module_name,module_step,param_1,param_2
-Shop,Launch App
-Shop,Assert Presence,Search Birch,30
-Shop,Enter Text,Search Birch,trail
-Shop,Press Element,Trail Runner 2
-Shop,Assert Presence,Add to cart,10</code></pre></figure>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Shop:
+      - Launch App
+      - Assert Presence "Search Birch" 30
+      - Enter Text "Search Birch" trail
+      - Press Element "Trail Runner 2"
+      - Assert Presence "Add to cart" 10</code></pre></figure>
               <figure class="code"><figcaption>config.yaml</figcaption><pre><code>driver_sources:
   - appium:
       enabled: true
@@ -68,15 +92,16 @@ elements_sources:
 
           <article class="wild-t" data-scene="game">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/elements/text-and-images">A game with no UI tree</a></h3><span class="label wild-how">OCR</span></div>
-            <pre class="wild-code"><code><span class="wl">Play,Press Element,text_only:PLAY</span>
-<span class="wl">Play,Assert Presence,text_only:GAME OVER,30</span></code></pre>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/elements/text-and-images">A game</a></h3><span class="wild-how">Optics reads the words on the screen.</span></div>
+            <pre class="wild-code"><code><span class="wl">Press Element text_only:PLAY</span>
+<span class="wl">Assert Presence "text_only:GAME OVER" 30</span></code></pre>
             <template>
               <p class="wild-why">A game draws everything on one canvas, so its UI tree has no buttons and no text. OCR reads the words in the screenshot. <code class="ic">text_only:</code> skips the UI tree and goes straight to OCR.</p>
-              <figure class="code"><figcaption>modules/modules.csv</figcaption><pre><code>module_name,module_step,param_1,param_2
-Play,Launch App
-Play,Press Element,text_only:PLAY
-Play,Assert Presence,text_only:GAME OVER,30</code></pre></figure>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Play:
+      - Launch App
+      - Press Element text_only:PLAY
+      - Assert Presence "text_only:GAME OVER" 30</code></pre></figure>
               <figure class="code"><figcaption>config.yaml</figcaption><pre><code>elements_sources:
   - appium_find_element: {enabled: true}
   - appium_screenshot: {enabled: true}
@@ -87,14 +112,15 @@ text_detection:
 
           <article class="wild-t" data-scene="icon">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/elements/text-and-images">An icon with no text or id</a></h3><span class="label wild-how">Image match</span></div>
-            <pre class="wild-code"><code><span class="wl">Cart,Press Element,cart_icon.png</span>
-<span class="wl">Cart,Assert Presence,Your cart,10</span></code></pre>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/elements/text-and-images">A button with no words</a></h3><span class="wild-how">Optics finds it by its picture.</span></div>
+            <pre class="wild-code"><code><span class="wl">Press Element cart_icon.png</span>
+<span class="wl">Assert Presence "Your cart" 10</span></code></pre>
             <template>
               <p class="wild-why">The cart icon has no label and no id. Optics finds a cropped picture of it on the screen and taps the match.</p>
-              <figure class="code"><figcaption>modules/modules.csv</figcaption><pre><code>module_name,module_step,param_1,param_2
-Cart,Press Element,cart_icon.png
-Cart,Assert Presence,Your cart,10</code></pre></figure>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Cart:
+      - Press Element cart_icon.png
+      - Assert Presence "Your cart" 10</code></pre></figure>
               <figure class="code"><figcaption>config.yaml</figcaption><pre><code>elements_sources:
   - appium_find_element: {enabled: true}
   - appium_screenshot: {enabled: true}
@@ -106,59 +132,67 @@ image_detection:
 
           <article class="wild-t" data-scene="popup">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/advanced/conditions">A popup that may not show</a></h3><span class="label wild-how">Detect And Press</span></div>
-            <pre class="wild-code"><code><span class="wl">Launch Birch,Launch App</span>
-<span class="wl">Launch Birch,Detect And Press,Not now,5</span>
-<span class="wl">Launch Birch,Assert Presence,Welcome back,10</span></code></pre>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/advanced/conditions">A popup that comes and goes</a></h3><span class="wild-how">Optics closes it when it shows.</span></div>
+            <pre class="wild-code"><code><span class="wl">Launch App</span>
+<span class="wl">Detect And Press "Not now" 5</span>
+<span class="wl">Assert Presence "Welcome back" 10</span></code></pre>
             <template>
               <p class="wild-why">The popup shows on the first launch only. Detect And Press taps “Not now” when the popup shows. When it does not show, the step waits 5 seconds and passes.</p>
-              <figure class="code"><figcaption>modules/modules.csv</figcaption><pre><code>module_name,module_step,param_1,param_2
-Launch Birch,Launch App
-Launch Birch,Detect And Press,Not now,5
-Launch Birch,Assert Presence,Welcome back,10</code></pre></figure>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Launch Birch:
+      - Launch App
+      - Detect And Press "Not now" 5
+      - Assert Presence "Welcome back" 10</code></pre></figure>
             </template>
           </article>
 
           <article class="wild-t" data-scene="branch">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/advanced/conditions">A new user or a returning user</a></h3><span class="label wild-how">Condition</span></div>
-            <pre class="wild-code"><code><span class="wl" data-pick="3 4">Start,Condition,Is Signed In,Go To Search,Sign In</span>
-<span class="wl">Is Signed In,Assert Presence,Search Birch,5</span></code></pre>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/advanced/conditions">New or returning customer</a></h3><span class="wild-how">Optics checks who it is, then picks the right steps.</span></div>
+            <pre class="wild-code"><code><span class="wl" data-pick="2 3">Condition "Is Signed In" "Go To Search" "Sign In"</span>
+<span class="wl">Assert Presence "Search Birch" 5</span></code></pre>
             <template>
               <p class="wild-why">A returning user opens on the shop. A new user opens on sign-in. Condition runs the check module and, from its result, runs the next module.</p>
-              <figure class="code"><figcaption>modules/modules.csv</figcaption><pre><code>module_name,module_step,param_1,param_2,param_3
-Start,Condition,Is Signed In,Go To Search,Sign In
-Is Signed In,Assert Presence,Search Birch,5
-Go To Search,Enter Text,Search Birch,ridge
-Sign In,Enter Text,Email,ava@birch.shop
-Sign In,Enter Text,Password,@:trailrunner
-Sign In,Press Element,Sign in</code></pre></figure>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Start:
+      - Condition "Is Signed In" "Go To Search" "Sign In"
+  - Is Signed In:
+      - Assert Presence "Search Birch" 5
+  - Go To Search:
+      - Enter Text "Search Birch" ridge
+  - Sign In:
+      - Enter Text Email ava@birch.shop
+      - Enter Text Password @:trailrunner
+      - Press Element "Sign in"</code></pre></figure>
             </template>
           </article>
 
           <article class="wild-t" data-scene="loop">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/advanced/data-driven">One module, many search terms</a></h3><span class="label wild-how">Run Loop</span></div>
-            <pre class="wild-code"><code><span class="wl">Every Search,Run Loop,Search And Check,${term},trail|pace|ridge,${expected},Trail Runner 2|Pace Knit|Ridge GTX</span>
-<span class="wl">Search And Check,Clear Element Text,${search_bar}</span>
-<span class="wl">Search And Check,Enter Text,${search_bar},${term}</span>
-<span class="wl">Search And Check,Assert Presence,${expected}</span></code></pre>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/advanced/data-driven">The same check, many times</a></h3><span class="wild-how">Optics repeats the steps with each word.</span></div>
+            <pre class="wild-code"><code><span class="wl">Run Loop "Search And Check" ${term} trail|pace|ridge ${expected} "Trail Runner 2|Pace Knit|Ridge GTX"</span>
+<span class="wl">Clear Element Text ${search_bar}</span>
+<span class="wl">Enter Text ${search_bar} ${term}</span>
+<span class="wl">Assert Presence ${expected}</span></code></pre>
             <template>
               <p class="wild-why">Run Loop runs one module once for each value in the lists. Each pass sets <code class="ic">${term}</code> and <code class="ic">${expected}</code> from the same position in their lists.</p>
-              <figure class="code"><figcaption>test_data/elements.csv</figcaption><pre><code>Element_Name,Element_ID
-search_bar,//*[@resource-id='com.birch.shop:id/search']</code></pre></figure>
-              <figure class="code"><figcaption>modules/modules.csv</figcaption><pre><code>module_name,module_step,param_1,param_2,param_3,param_4,param_5
-Every Search,Run Loop,Search And Check,${term},trail|pace|ridge,${expected},Trail Runner 2|Pace Knit|Ridge GTX
-Search And Check,Clear Element Text,${search_bar}
-Search And Check,Enter Text,${search_bar},${term}
-Search And Check,Assert Presence,${expected}</code></pre></figure>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Every Search:
+      - Run Loop "Search And Check" ${term} trail|pace|ridge ${expected} "Trail Runner 2|Pace Knit|Ridge GTX"
+  - Search And Check:
+      - Clear Element Text ${search_bar}
+      - Enter Text ${search_bar} ${term}
+      - Assert Presence ${expected}
+
+Elements:
+  search_bar: "//*[@resource-id='com.birch.shop:id/search']"</code></pre></figure>
             </template>
           </article>
 
           <article class="wild-t" data-scene="crash">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/run/error-detection">A crash that no step checks</a></h3><span class="label wild-how">Error detection</span></div>
-            <pre class="wild-code"><code><span class="wl">ERR_CRASH,has stopped,The app crashed with a system dialog,critical</span>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/run/error-detection">A crash nobody was looking for</a></h3><span class="wild-how">Optics spots the error on the screen.</span></div>
+            <pre class="wild-code"><code><span class="wl" data-csv>ERR_CRASH,has stopped,The app crashed with a system dialog,critical</span>
 <span class="wl wl-cmd">$ optics execute birch-tests</span>
 <span class="wl" data-end="PASS">├── Buy Trail Runners</span>
 <span class="wl" data-end="FAIL">└── on-screen-error-detection</span></code></pre>
@@ -173,14 +207,15 @@ ERR_SESSION,Session expired,The user was signed out,high</code></pre></figure>
 
           <article class="wild-t" data-scene="aoi">
             <div class="wild-stage" aria-hidden="true"></div>
-            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/elements/area-of-interest">The same words twice</a></h3><span class="label wild-how">Area of interest</span></div>
-            <pre class="wild-code"><code><span class="wl">Add To Cart,Press Element,Add to cart,aoi_y=75,aoi_height=25</span>
-<span class="wl">Add To Cart,Assert Presence,Added to cart,10</span></code></pre>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="docs/elements/area-of-interest">The same words twice</a></h3><span class="wild-how">Optics looks only in the part you choose.</span></div>
+            <pre class="wild-code"><code><span class="wl">Press Element "Add to cart" aoi_y=75 aoi_height=25</span>
+<span class="wl">Assert Presence "Added to cart" 10</span></code></pre>
             <template>
               <p class="wild-why">The banner and the button both say “Add to cart”. The area of interest covers the bottom quarter of the screen, so Optics skips the banner and presses the button.</p>
-              <figure class="code"><figcaption>modules/modules.csv</figcaption><pre><code>module_name,module_step,param_1,param_2,param_3
-Add To Cart,Press Element,Add to cart,aoi_y=75,aoi_height=25
-Add To Cart,Assert Presence,Added to cart,10</code></pre></figure>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Add To Cart:
+      - Press Element "Add to cart" aoi_y=75 aoi_height=25
+      - Assert Presence "Added to cart" 10</code></pre></figure>
             </template>
           </article>
         </div>
@@ -188,3 +223,4 @@ Add To Cart,Assert Presence,Added to cart,10</code></pre></figure>
       </div>
       <script src="birch.js" defer></script>
       <script src="wild.js" defer></script>
+      <script src="playground.js" defer></script>

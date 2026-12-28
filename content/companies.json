@@ -1,0 +1,15 @@
+{
+  "source": "https://appx.mozark.ai/",
+  "lead": "Trusted by leaders in",
+  "label": "streaming, payments, banking, telecom and retail",
+  "companies": [
+    { "name": "Google Pay", "logo": "google-pay.webp", "size": [75, 30] },
+    { "name": "PhonePe", "logo": "phonepe.webp", "size": [53, 46] },
+    { "name": "JioHotstar", "logo": "jiohotstar.webp", "size": [123, 32] },
+    { "name": "Sony LIV", "logo": "sony-liv.webp", "size": [44, 44] },
+    { "name": "Vodafone", "logo": "vodafone.webp", "size": [67, 46] },
+    { "name": "Orange", "logo": "orange.webp", "size": [90, 22] },
+    { "name": "Carrefour", "logo": "carrefour.webp", "size": [55, 46] },
+    { "name": "UOB", "logo": "uob.webp", "size": [45, 44] }
+  ]
+}

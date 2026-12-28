@@ -1,0 +1,25 @@
+Test Cases:
+  - Suite Setup:
+      - Open Birch
+  - Every search finds its shoe:
+      - Search Every Term
+  - Gold shoppers see their badge:
+      - Sign In As Gold Shopper
+Modules:
+  - Open Birch:
+      - Launch App com.birch.shop
+  - Search Every Term:
+      - Run Loop "Search And Check" ${term} "trail|pace|ridge" ${expected} "Trail Runner 2|Pace Knit|Ridge GTX"
+  - Search And Check:
+      - Press Element ${search_bar}
+      - Enter Text Direct ${term}
+      - Assert Presence ${expected} 10
+  - Sign In As Gold Shopper:
+      - Read Data test_data/users.csv "tier == 'gold';select=email" store_as=gold_email
+      - Enter Text ${email_field} ${gold_email}
+      - Press Element ${sign_in}
+      - Assert Presence "Gold member" 10
+Elements:
+  search_bar: ["//*[@resource-id='com.birch.shop:id/search']", "Search Birch"]
+  email_field: "//*[@resource-id='com.birch.shop:id/email']"
+  sign_in: ["//*[@resource-id='com.birch.shop:id/login']", "Sign in"]

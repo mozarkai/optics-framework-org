@@ -116,58 +116,7 @@ The `absent` check has no keyword, so `notes` says `absent checks are not record
 :::steps
 ### Install the MCP server
 
-The installer includes the MCP server, so if you used it there is nothing to do. With pip, install the `mcp` extra in the same environment as Optics:
-
-```shell
-$ pip install "optics-framework[mcp]"
-```
-
-### Add Optics to your client
-
-:::tabs{group="client"}
-::tab[Claude Code]
-```shell
-$ ~/.optics/bin/optics mcp install
-```
-
-The command registers the server for all your folders, with the absolute path of this install. It also removes an `optics` entry that `claude mcp add` made for the current folder only, and names the entries that still win. Give the full path of `optics` the first time, because the installer adds `~/.optics/bin` to `PATH` only in new terminals. If you installed with pip, run `optics mcp install` in that environment. See [Connect your agent](/docs/reference/mcp#connect-your-agent).
-::tab[Claude Desktop]
-Add this to `claude_desktop_config.json` (**Settings → Developer → Edit config**), then restart Claude Desktop:
-
-```json title="claude_desktop_config.json"
-{
-  "mcpServers": {
-    "optics": { "command": "optics", "args": ["mcp"] }
-  }
-}
-```
-::tab[Cursor]
-Add this to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project:
-
-```json title=".cursor/mcp.json"
-{
-  "mcpServers": {
-    "optics": { "command": "optics", "args": ["mcp"] }
-  }
-}
-```
-::tab[VS Code]
-Add this to `.vscode/mcp.json`:
-
-```json title=".vscode/mcp.json"
-{
-  "servers": {
-    "optics": { "type": "stdio", "command": "optics", "args": ["mcp"] }
-  }
-}
-```
-:::
-
-If your client cannot find `optics`, use its full path, for example `/Users/ana/.optics/bin/optics`. Clients do not expand `~` in a JSON file. To see the path, run `command -v optics` in a new terminal.
-
-### Check that the tools are there
-
-Your client reads its MCP servers when a session starts. A session that was open when you added the server does not show the optics tools. Start a new session, or restart the client. Then make sure that the tool list has the optics tools, such as `start_session`. In Claude Code, run `/mcp`, or run `claude mcp list` in a terminal.
+Follow [Optics MCP server](/docs/get-started/mcp). It installs Optics, connects it to Claude Code, Codex, Cursor, VS Code or Claude Desktop, and checks that the tools are there.
 
 ### Ask for a test
 

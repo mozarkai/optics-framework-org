@@ -1,4 +1,4 @@
-// Theme toggle, copy buttons, the create-it selector, install tabs and the demo film.
+// Theme toggle, copy buttons, and tabs.
 
 // WebMCP: read-only tools for an agent working in this tab, on every page that loads app.js.
 (function () {
@@ -131,9 +131,6 @@
     if (wanted && buttons.some(function (b) { return b.dataset.filter === wanted; })) show(wanted, false);
   }
 
-  // The text pages share this script for the theme toggle only.
-  if (!document.querySelector(".selector-mark")) return;
-
   // ---- accessible tabs (roving tabindex, arrow keys) ----------------------
   function tabs(list, onSelect) {
     var items = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
@@ -162,50 +159,7 @@
     return { select: select, items: items };
   }
 
-  // the four ways: the logo's brackets and the tab list drive the same state
-  var mark = document.querySelector(".selector-mark");
-  var star = document.querySelector(".sel-star");
-  var ways = tabs(document.querySelector(".ways"), function (tab) {
-    mark.dataset.active = tab.dataset.way;
-    star.classList.remove("pulse");
-    void star.getBBox();
-    star.classList.add("pulse");
-  });
-  mark.dataset.active = "write";
-  mark.querySelectorAll(".hit").forEach(function (hit) {
-    hit.addEventListener("click", function () {
-      var tab = ways.items.filter(function (t) { return t.dataset.way === hit.dataset.way; })[0];
-      ways.select(tab, false);
-    });
-  });
-
-  tabs(document.querySelector(".os:not(.fmt)"));
-  tabs(document.querySelector(".fmt"));
-  tabs(document.querySelector(".ho-tasks"));
-
-  // ---- full demo dialog ------------------------------------------------------
-  var dialog = document.querySelector(".film-dialog");
-  var film = document.getElementById("film-video");
-  document.querySelector(".film-open").addEventListener("click", function () {
-    dialog.showModal();
-    var p = film.play(); if (p && p.catch) p.catch(function () {});
-  });
-  // Click on the backdrop closes it.
-  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("close", function () { film.pause(); });
-  var chapters = Array.prototype.slice.call(dialog.querySelectorAll(".film-chapters button"));
-  chapters.forEach(function (b) {
-    b.addEventListener("click", function () {
-      var seek = function () { film.currentTime = +b.dataset.t; };
-      if (film.readyState) seek(); else film.addEventListener("loadedmetadata", seek, { once: true });
-      var p = film.play(); if (p && p.catch) p.catch(function () {});
-    });
-  });
-  film.addEventListener("timeupdate", function () {
-    var now = null;
-    chapters.forEach(function (b) { if (+b.dataset.t <= film.currentTime + .05) now = b; });
-    chapters.forEach(function (b) { b.toggleAttribute("aria-current", b === now); });
-  });
+  document.querySelectorAll('.os[role="tablist"]').forEach(function (list) { tabs(list); });
 })();
 
 (function () {

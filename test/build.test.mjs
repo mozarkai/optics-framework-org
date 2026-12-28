@@ -108,7 +108,7 @@ test("every page shares one footer that names the latest release and links the r
   for (const page of pages) {
     const footer = read(page).match(/<footer class="foot"[\s\S]*<\/footer>/)[0];
     assert.match(footer, new RegExp(`<a class="foot-rel" href="[^"]*releases">[\\s\\S]*?${latest.replaceAll(".", "\\.")}`), `${page} footer does not name ${latest}`);
-    assert.equal(sitemap(read(page)).replace(/\s*<div class="wrap foot-night">[\s\S]*?<\/div>/, ""), sitemap(read("about.html")), `${page} footer differs from the others`);
+    assert.equal(sitemap(read(page)), sitemap(read("about.html")), `${page} footer differs from the others`);
   }
 });
 
@@ -159,7 +159,7 @@ test("sitemap.xml lists every indexable page with a lastmod date", () => {
   const urls = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
   const locs = urls.map(([, loc]) => loc);
   const articles = loadBlog().items.filter((i) => i.slug).map((i) => itemUrl(i, ORIGIN));
-  const head = [`${ORIGIN}/`, ...TRUST_PAGES.map((p) => `${ORIGIN}/${p}`), `${ORIGIN}/playground`, ...["popups", "ship", "hard-targets"].map((p) => `${ORIGIN}/playground/${p}`), `${ORIGIN}/blog`, ...articles, `${ORIGIN}/playground/run`, `${ORIGIN}/playground/devices`, `${ORIGIN}/playground/explain`, `${ORIGIN}/releases`, `${ORIGIN}/leaderboard`];
+  const head = [`${ORIGIN}/`, ...TRUST_PAGES.map((p) => `${ORIGIN}/${p}`), `${ORIGIN}/playground`, ...["popups", "live", "ship", "hard-targets"].map((p) => `${ORIGIN}/playground/${p}`), `${ORIGIN}/blog`, ...articles, `${ORIGIN}/playground/run`, `${ORIGIN}/playground/devices`, `${ORIGIN}/playground/explain`, `${ORIGIN}/releases`, `${ORIGIN}/leaderboard`];
   assert.deepEqual(locs.slice(0, head.length), head);
   assert.deepEqual(locs.slice(head.length), docsPages().map((p) => `${ORIGIN}/${p.url}`));
   for (const [, loc, lastmod] of urls) {
@@ -382,11 +382,13 @@ test("the wild flows show real keywords, and each tile's lines come from the fil
   assert.ok(tiles.length >= 7);
   for (const [, scene, body] of tiles) {
     const files = [...body.matchAll(/<figcaption>([^<]+)<\/figcaption><pre><code>([\s\S]*?)<\/code>/g)].map(([, name, code]) => ({ name, rows: unescape(code).split("\n") }));
-    for (const { rows } of files.filter((f) => f.name === "modules/modules.csv")) {
-      for (const row of rows.slice(1)) assert.ok(keywords.has(row.split(",")[1]), `${scene}: ${row}`);
+    for (const { rows } of files.filter((f) => f.name === "birch.yaml")) {
+      const steps = rows.filter((row) => row.startsWith("      - ")).map((row) => row.slice(8));
+      assert.ok(steps.length, `${scene} has no steps`);
+      for (const step of steps) assert.ok([...keywords].some((k) => step === k || step.startsWith(`${k} `)), `${scene}: ${step}`);
     }
-    for (const [, line] of body.matchAll(/<span class="wl"(?: data-pick="[\d ]+")?>([^<]+)<\/span>/g)) {
-      assert.ok(files.some((f) => f.rows.includes(unescape(line))), `${scene}: "${line}" is in none of its files`);
+    for (const [, line] of body.matchAll(/<span class="wl"(?: data-pick="[\d ]+"| data-csv)?>([^<]+)<\/span>/g)) {
+      assert.ok(files.some((f) => f.rows.some((row) => row.replace(/^ +- /, "") === unescape(line))), `${scene}: "${line}" is in none of its files`);
     }
   }
 });
@@ -428,16 +430,18 @@ test("blog filters appear only when there is more than one type", () => {
   assert.equal(/class="os blog-filters"/.test(read("blog.html")), types.size > 1);
 });
 
-test("the homepage shows the latest blog items in HTML and Markdown", () => {
-  const { items } = blog();
+test("the homepage links the blog but leaves its posts to /blog", () => {
+  const html = read("index.html");
+  assert.doesNotMatch(html + read("index.md"), /blog:latest|From the blog/);
+  assert.match(html, /href="blog"/);
+});
+
+test("the homepage says the same requests and answers in HTML and Markdown", () => {
   const html = read("index.html");
   const md = read("index.md");
-  assert.doesNotMatch(html + md, /<!-- blog:latest -->/);
-  for (const item of items.slice(0, 4)) {
-    assert.ok(html.includes(`href="${cardHref(item)}"`), `homepage lacks ${cardHref(item)}`);
-    assert.ok(md.includes(`(${item.slug ? `${itemUrl(item, ORIGIN)}.md` : item.url})`), `index.md lacks ${item.title}`);
-  }
-  assert.match(html, /href="blog"/);
+  const said = [...html.matchAll(/<li class="ask-card"><h3><a[^>]*>(.*?)<\/a><\/h3><p>(.*?)<\/p>|<summary>(.*?)<\/summary><p>(.*?)<\/p>/g)].flatMap((m) => m.slice(1).filter(Boolean));
+  assert.equal(said.length, 24);
+  for (const text of said) assert.ok(md.includes(text), `index.md lacks: ${text}`);
 });
 
 test("the blog has an RSS feed and a Markdown twin", () => {
@@ -532,17 +536,17 @@ test("every HTML page has a Markdown twin for agents", () => {
   assert.match(read("about.md"), /^# About Optics\n/);
 });
 
-test("every playground page opens on the same tab row, with its own tab current", () => {
-  const pages = ["playground", "popups", "run", "devices", "ship", "hard-targets", "explain"];
+test("the playground's tab row shows the four core demos on every playground page", () => {
+  const tabs = ["playground", "ship", "popups", "run"];
   assert.match(read("index.html"), /<nav class="nav-links"[^>]*>[\s\S]*?href="playground">Playground<\/a>/);
   const at = (page) => (page === "playground" ? "playground" : `playground/${page}`);
-  for (const page of pages) {
+  for (const page of [...tabs, "live", "devices", "hard-targets", "explain"]) {
     const file = `${at(page)}.html`;
     const rows = [...read(file).matchAll(/<nav class="play-tabs"[^>]*>([\s\S]*?)<\/nav>/g)];
     assert.equal(rows.length, 1, `${page} has ${rows.length} tab rows`);
     const links = [...rows[0][1].matchAll(/<a href="([^"]+)"( aria-current="page")?>/g)].map(([, href, current]) => [new URL(href, `https://x/${file}`).pathname, current]);
-    assert.deepEqual(links.map(([path]) => path), pages.map((p) => `/${at(p)}`), page);
-    assert.deepEqual(links.filter(([, current]) => current).map(([path]) => path), [`/${at(page)}`]);
+    assert.deepEqual(links.map(([path]) => path), tabs.map((p) => `/${at(p)}`), page);
+    assert.deepEqual(links.filter(([, current]) => current).map(([path]) => path), tabs.includes(page) ? [`/${at(page)}`] : []);
   }
 });
 
@@ -553,18 +557,6 @@ test("each old playground address forwards to its page under /playground, keepin
     assert.match(html, /<meta name="robots" content="noindex">/, page);
     assert.ok(html.includes(`location.replace("playground/${page}" + location.search + location.hash)`), page);
     assert.match(read(`${page}.md`), new RegExp(`${ORIGIN}/playground/${page}\\.md`), page);
-  }
-});
-
-test("the homepage shows how each release of the real run ended", () => {
-  const html = read("index.html");
-  const run = loadRun("out/runs/birch-run.js");
-  for (const r of run.runs) {
-    const card = html.match(new RegExp(`<figure class="rc" data-exit="${r.exit}">[\\s\\S]*?<figcaption>([\\s\\S]*?)</figcaption>`))?.[1];
-    assert.ok(card, `no card for Birch ${r.release}`);
-    assert.ok(card.includes(`Birch ${r.release}`) && card.includes(`exit ${r.exit}`), r.release);
-    assert.ok(existsSync(`out/${r.end.split("?")[0]}`), r.end);
-    for (const e of r.errors) assert.ok(card.includes(e.match_string), `${r.release} hides ${e.match_string}`);
   }
 });
 

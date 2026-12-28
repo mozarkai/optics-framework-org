@@ -6,15 +6,17 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFi
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { buildDocs } from "./lib/docs.mjs";
-import { loadProof, proofBand, proofMarkdown } from "./lib/proof.mjs";
+import { loadProof, starLink } from "./lib/proof.mjs";
 import { releasesBody, releasesMarkdown } from "./lib/releases.mjs";
 import { leaderboardBody, leaderboardMarkdown, loadLeaderboard } from "./lib/leaderboard.mjs";
-import { loadRun, runBody, runCard, runMarkdown } from "./lib/run.mjs";
+import { loadRun, heroStage, whyPictures, runBody, runMarkdown } from "./lib/run.mjs";
 import { devicesBody, devicesMarkdown, loadDevicesRun } from "./lib/devices-run.mjs";
 import { nested, playTabs, playUrl } from "./lib/play.mjs";
 import { STAR_NOTE, siteFooter } from "./lib/footer.mjs";
+import { companyStrip } from "./lib/companies.mjs";
+import { platformLogos } from "./lib/platforms.mjs";
 import { buildEngine } from "./lib/engine.mjs";
-import { blogArticle, blogBand, blogFeed, blogJsonLd, blogLlmsLines, blogMarkdown, blogMarkdownBand, blogPage, loadBlog } from "./lib/blog.mjs";
+import { blogArticle, blogFeed, blogJsonLd, blogLlmsLines, blogMarkdown, blogPage, loadBlog } from "./lib/blog.mjs";
 import { explainBody, explainMarkdown, loadCatalogue, loadExamples } from "./lib/explain.mjs";
 
 const ORIGIN = "https://optics-framework.org";
@@ -31,7 +33,7 @@ const PAGES = [
 const NOT_FOUND = { src: "pages/404.html", title: "Page not found · Optics", description: "This page does not exist on optics-framework.org." };
 
 function render(page, { root, home, canonical }) {
-  const layout = readFileSync("pages/_layout.html", "utf8");
+  const layout = readFileSync("pages/_layout.html", "utf8").replace("{{stars}}", () => starLink(proof));
   const values = {
     title: page.title,
     description: page.description,
@@ -79,7 +81,7 @@ function pageMarkdown(html) {
 
 const base = process.env.PAGES_BASE_PATH ?? "";
 const proof = loadProof();
-const footer = (root, home, night) => siteFooter({ root, home, night, latest: proof.github.releases[0] });
+const footer = (root, home) => siteFooter({ root, home, latest: proof.github.releases[0] });
 
 rmSync("out", { recursive: true, force: true });
 cpSync("site", "out", { recursive: true });
@@ -116,18 +118,18 @@ function forward(page) {
 const run = loadRun();
 const RUN_PAGE = {
   path: "run",
-  title: "A real Optics run against Birch",
-  description: "Optics ran the Birch suite against two releases of the Birch web app. Step through what it saw, how it found each element, how long each step took and why one run failed, then run it yourself.",
-  styles: ["replay.css"],
+  title: "One Optics test, two versions of an app",
+  description: "Watch a real Optics run: the same test on two versions of a shop. The first passes. In the second, Optics finds that shoppers are signed out at checkout.",
+  styles: ["engine.css", "replay.css"],
 };
 writePlay(RUN_PAGE, runBody(readFileSync("pages/run.html", "utf8"), run, ORIGIN), runMarkdown(run, ORIGIN));
 // Real runs of the two Birch device projects on two devices, replayed from the files Optics wrote.
 const devicesRun = loadDevicesRun();
 const DEVICES_PAGE = {
   path: "devices",
-  title: "Two devices, one Optics run",
-  description: "Optics from the main branch ran two Birch projects on two phone-sized browsers: two shoppers who share a shoe in one test case, and one suite on both devices at once. Step through what each device saw and the values they shared.",
-  styles: ["replay.css", "devices.css"],
+  title: "Test on two phones at once with Optics",
+  description: "Watch two real Optics runs on two phones: two people who share a shoe in one test, and the same tests on both phones at once. Not in a release yet.",
+  styles: ["engine.css", "replay.css"],
 };
 writePlay(DEVICES_PAGE, devicesBody(readFileSync("pages/devices.html", "utf8"), devicesRun, ORIGIN), devicesMarkdown(devicesRun, ORIGIN));
 // The playground runs the real engine in the page, loaded from out/engine/ when asked.
@@ -162,18 +164,25 @@ writePlay(POPUPS_PAGE, readFileSync(POPUPS_PAGE.src, "utf8").replace("{{engine}}
 // The playgrounds that left the homepage, each a tab beside the engine, the run and /explain.
 const PLAY_PAGES = [
   {
+    src: "pages/live.html",
+    path: "live",
+    title: "Record a test by using the app",
+    description: "Tap a demo shop phone and watch each tap become a test step, then run the test again.",
+    styles: ["playground.css", "engine.css", "doors.css"],
+  },
+  {
     src: "pages/ship.html",
     path: "ship",
-    title: "Ship a release: break an Optics test, then ship a hundred",
-    description: "Change the sign-in button of a demo shop app and watch Optics climb its locator ladder, then simulate release after release and count the false failures.",
-    styles: ["playground.css", "sim.css"],
+    title: "What if the button changes?",
+    description: "Change the sign-in button of a demo shop app and watch how Optics still finds it, or tells you what broke.",
+    styles: ["playground.css", "engine.css", "sim.css"],
   },
   {
     src: "pages/hard-targets.html",
     path: "hard-targets",
-    title: "Hard targets: locked phones, TVs, games and more with Optics",
-    description: "A locked phone through Bluetooth and a camera, a TV through its remote, a game through OCR: each hard flow, with the suite lines that drive it.",
-    styles: ["playground.css", "wild.css"],
+    title: "One test for phones, websites and TVs",
+    description: "Watch one test run on Android, iPhone, a website, a TV and a locked phone, then see how Optics handles games, popups and maps.",
+    styles: ["playground.css", "engine.css", "wild.css"],
   },
 ];
 for (const page of PLAY_PAGES) writePlay(page, readFileSync(page.src, "utf8"), readFileSync(page.src.replace(/\.html$/, ".md"), "utf8"));
@@ -199,9 +208,9 @@ const explainExamples = loadExamples();
 const EXPLAIN_PAGE = {
   src: "pages/explain.html",
   path: "explain",
-  title: "Explain an Optics suite, row by row",
-  description: "Edit an Optics test suite in CSV or YAML and see what each row does, how each element is found and what optics dry_run reports, live in your browser.",
-  styles: ["explain.css"],
+  title: "Read a test in plain words",
+  description: "Open an Optics test file, or paste your own, and read what each step does in plain words. Mistakes show up before you run it.",
+  styles: ["engine.css", "explain.css"],
 };
 writePlay(EXPLAIN_PAGE, explainBody(catalogue, explainExamples), explainMarkdown(catalogue, explainExamples, ORIGIN));
 for (const page of [RUN_PAGE, ...PLAY_PAGES, EXPLAIN_PAGE]) forward(page);
@@ -233,10 +242,8 @@ const fill = (file, marker, text) => {
   if (!page.includes(marker)) throw new Error(`${file} lost its ${marker} marker`);
   writeFileSync(file, page.replace(marker, () => text));
 };
-fill("out/index.html", "<!-- blog:latest -->", blogBand(blog));
-fill("out/index.md", "<!-- blog:latest -->", blogMarkdownBand(blog, ORIGIN));
 const headlines = JSON.parse(readFileSync("site/release.json", "utf8")).releases;
-fill("out/index.html", "<!-- proof -->", proofBand(proof, headlines));
+fill("out/index.html", "{{stars}}", starLink(proof));
 // The release history. Old links to the simulator, which used to live here, carry ?sim= or #simulator.
 const RELEASES_PAGE = {
   path: "releases",
@@ -258,20 +265,12 @@ const LEADERBOARD_PAGE = {
 };
 writeFileSync("out/leaderboard.html", render(LEADERBOARD_PAGE, { root: "", home: "./", canonical: `${ORIGIN}/leaderboard` }));
 writeFileSync("out/leaderboard.md", leaderboardMarkdown(leaderboard));
-fill("out/index.html", "<!-- footer -->", footer("", "", true));
-fill("out/index.html", "<!-- run:card -->", `<div class="run-card">${runCard(run)}</div>`);
-const filmChapters = readFileSync("site/media/optics-film-chapters.vtt", "utf8")
-  .split(/\n\n+/)
-  .map((cue) => cue.match(/(\d+):(\d+):([\d.]+) --> [^\n]+\n(.+)/))
-  .filter(Boolean)
-  .map(([, h, m, s, title]) => {
-    const t = +h * 3600 + +m * 60 + +s;
-    const stamp = `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
-    return `<li><button type="button" data-t="${t}"><span>${stamp}</span>${title.trim()}</button></li>`;
-  });
-fill("out/index.html", "<!-- film:chapters -->", `<ol aria-label="Chapters">${filmChapters.join("")}</ol>`);
+fill("out/index.html", "<!-- footer -->", footer("", ""));
+fill("out/index.html", "<!-- companies -->", companyStrip());
+fill("out/index.html", "<!-- platforms -->", platformLogos());
+fill("out/index.html", "<!-- stage -->", heroStage(run));
+for (const [name, html] of Object.entries(whyPictures(run))) fill("out/index.html", `<!-- why:${name} -->`, html);
 
-fill("out/index.md", "<!-- proof -->", proofMarkdown(proof, headlines, ORIGIN));
 fill("out/llms.txt", "<!-- blog:articles -->", blogLlmsLines(blog, ORIGIN));
 fill("out/ai.txt", "{{lastmod}}", lastModified("site/ai.txt"));
 

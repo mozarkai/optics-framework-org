@@ -1,11 +1,24 @@
-      <h1 class="h2">A real run</h1>
-      <p class="lede">Birch is a real web app. On {{run:date}}, Optics {{run:optics}} ran the Birch suite against two releases of it. Every step passed both times. Only release 2.1 passed the run.</p>
+      <section class="eng" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">Same test, two versions of an app</h1>
+          <p class="eng-lede">On {{run:date}}, Optics tested two versions of a shop. It passed the first and caught a problem in the second.</p>
+        </header>
 
-      <div class="pg rp" data-replay data-base="../">
-        <noscript><p class="rp-noscript body-text">The replay needs JavaScript. The files of the run are listed below.</p></noscript>
-      </div>
+        <div data-replay data-base="../">
+          <noscript><p class="body-text">This needs JavaScript. The files of the run are listed below.</p></noscript>
+        </div>
 
-      <h2 class="h3">Run it yourself</h2>
+        <details class="eng-facts">
+          <summary>Is this real? Yes</summary>
+        <ul class="run-real">
+          <li><b>The app.</b> Birch is a small shop made for this, at <a href="birch/">birch/</a>. Version 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
+          <li><b>The screenshots.</b> Optics took each one. The box marks what it found.</li>
+          <li><b>The steps.</b> They come from the run’s <code class="ic">logs.json</code>, in plain words. The page plays them slower than Optics ran them.</li>
+          <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/birch-run.py">scripts/birch-run.py</a> ran the tests and wrote this page’s data.</li>
+        </ul>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: run it yourself</summary>
       <ol class="run-steps">
         <li>
           <p class="body-text">Install Optics {{run:optics}} with Playwright and EasyOCR.</p>
@@ -34,26 +47,26 @@
         </li>
       </ol>
       <p class="body-text">The run above used a copy of Birch served on <code class="ic">127.0.0.1:4180</code>, from the same files as <a href="birch/">optics-framework.org/birch/</a>. Your timings will differ. We ran each release three times on macOS, and the steps, the boxes and the exit codes did not change.</p>
-
-      <h2 class="h3">The suite</h2>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: the test files and everything Optics wrote</summary>
       <p class="body-text">The suite finds elements in four ways. XPath finds the two fields. Text finds the buttons and the search field. OCR reads “Free returns”, which Birch draws on a canvas. Image matching finds the cart button from <code class="ic">cart.png</code>. The last test case presses Check out and asserts nothing.</p>
       <div class="run-files">
 {{run:suite}}
       </div>
 
-      <h2 class="h3">What is real</h2>
-      <ul class="run-real">
-        <li><b>The app.</b> Birch is the page at <a href="birch/">birch/</a>. Release 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
-        <li><b>The screenshots.</b> Each one is a JPEG that Optics wrote, converted to WebP. Nothing else changed. The yellow corners mark the green box that Optics drew.</li>
-        <li><b>The numbers.</b> Statuses, timings and log lines come from <code class="ic">logs.json</code>. The tree is the terminal output.</li>
-        <li><b>The pace.</b> The replay slows each step down so that you can read it. Real speed plays the steps at the timings of the run.</li>
-        <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/birch-run.py">scripts/birch-run.py</a> runs the suite and writes this page’s data.</li>
-      </ul>
+          <h2 class="h3">What the terminal showed</h2>
+          <div class="run-files">
+{{run:trees}}
+          </div>
 
-      <h2 class="h3">Every file the run wrote</h2>
+          <h2 class="h3">Every file from the run</h2>
       <div class="run-out">
 {{run:outputs}}
       </div>
+        </details>
+      </section>
 
       <script src="runs/birch-run.js" defer></script>
+      <script src="plain.js" defer></script>
       <script src="replay.js" defer></script>

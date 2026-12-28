@@ -1,11 +1,24 @@
-      <h1 class="h2">Two devices, one run <span class="play-status label">Unreleased</span></h1>
-      <p class="lede">Birch is a real web app. On {{dev:date}}, Optics from the main branch ran two projects against it, in two phone-sized browsers: Ava’s and Ben’s. In the first, they share a shoe in one test case. In the second, one suite runs on both at once.</p>
+      <section class="eng" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">Test on two phones at once <span class="play-status">Unreleased</span></h1>
+          <p class="eng-lede">On {{dev:date}}, Optics ran a shop on two phones: Ava’s and Ben’s. This is not in a release yet.</p>
+        </header>
 
-      <div class="pg rp dv" data-devices data-base="../">
-        <noscript><p class="rp-noscript body-text">The replay needs JavaScript. The files of the runs are listed below.</p></noscript>
-      </div>
+        <div data-devices data-base="../">
+          <noscript><p class="body-text">This needs JavaScript. The files of the run are listed below.</p></noscript>
+        </div>
 
-      <h2 class="h3">Run it yourself</h2>
+        <details class="eng-facts">
+          <summary>Is this real? Yes</summary>
+        <ul class="run-real">
+          <li><b>The app.</b> Birch is a small shop made for this, at <a href="birch/">birch/</a>. Ben’s version 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
+          <li><b>The screenshots.</b> Optics took each one, in two phone-sized browsers. The box marks what it found.</li>
+          <li><b>The steps.</b> They come from the run’s <code class="ic">logs.json</code>, in plain words. The page plays them slower than Optics ran them.</li>
+          <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/devices-run.py">scripts/devices-run.py</a> ran the tests and wrote this page’s data.</li>
+        </ul>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: run it yourself</summary>
       <ol class="run-steps">
         <li>
           <p class="body-text">Install Optics from the main branch, with Playwright and Chromium. The release does not have the <code class="ic">devices</code> block yet.</p>
@@ -21,25 +34,27 @@
         </li>
       </ol>
       <p class="body-text">The runs above used commit <code class="ic">{{dev:commit}}</code> of the main branch. Your timings will differ. See <a href="docs/create/devices">Use several devices in one test</a> and <a href="docs/run/devices">Run a suite on many devices</a>.</p>
-
-      <h2 class="h3">The projects</h2>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: the test files and everything Optics wrote</summary>
       <p class="body-text">Both projects name their devices in a <code class="ic">devices</code> block in <code class="ic">config.yaml</code>, each with its own values. In <code class="ic">birch-devices</code>, the <code class="ic">device</code> column of <code class="ic">test_cases.csv</code> says where each module runs. <code class="ic">birch-shoppers</code> has no such column, so <code class="ic">--on</code> runs every test case on each device.</p>
       <div class="run-files">
 {{dev:suite}}
       </div>
 
-      <h2 class="h3">What is real</h2>
-      <ul class="run-real">
-        <li><b>The app.</b> Birch is the page at <a href="birch/">birch/</a>. Ben’s release 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
-        <li><b>The screenshots.</b> Each one is a JPEG that Optics wrote, converted to WebP. The green box is the one Optics drew.</li>
-        <li><b>The numbers.</b> Devices, statuses, timings and stored values come from <code class="ic">logs.json</code>. The terminal is the <code class="ic">--output plain</code> output.</li>
-        <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/devices-run.py">scripts/devices-run.py</a> runs both projects and writes this page’s data.</li>
-      </ul>
+          <h2 class="h3">What the terminal showed</h2>
+          <div class="run-files">
+{{dev:trees}}
+          </div>
 
-      <h2 class="h3">Every file the runs wrote</h2>
+          <h2 class="h3">Every file from the run</h2>
       <div class="run-out">
 {{dev:outputs}}
       </div>
+        </details>
+      </section>
 
       <script src="runs/devices-run.js" defer></script>
+      <script src="plain.js" defer></script>
+      <script src="replay.js" defer></script>
       <script src="devices.js" defer></script>

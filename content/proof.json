@@ -1,16 +1,16 @@
 {
   "pypi": {
-    "retrieved": "2026-11-20",
+    "retrieved": "2026-12-28",
     "from": "2025-04-18",
-    "to": "2026-11-19",
+    "to": "2026-12-27",
     "installers": {
-      "bandersnatch": 36883,
-      "unknown": 18114,
-      "Browser": 10663,
-      "requests": 5342,
-      "pip": 3737,
-      "uv": 332,
-      "Nexus": 82,
+      "bandersnatch": 40164,
+      "unknown": 22912,
+      "Browser": 11570,
+      "requests": 5549,
+      "pip": 3903,
+      "uv": 472,
+      "Nexus": 90,
       "devpi": 63,
       "Artifactory": 2
     },
@@ -93,15 +93,85 @@
       ],
       [
         "2026-11",
-        314
+        498
+      ],
+      [
+        "2026-12",
+        329
       ]
     ]
   },
   "github": {
-    "retrieved": "2026-11-20",
-    "stars": 100,
-    "forks": 31,
+    "retrieved": "2026-12-28",
+    "stars": 609,
+    "forks": 479,
     "releases": [
+      {
+        "tag": "1.11.7",
+        "date": "2026-12-01",
+        "url": "https://github.com/mozarkai/optics-framework/releases/tag/1.11.7",
+        "added": [
+          {
+            "scope": "mcp",
+            "text": "Link the reference docs an agent needs when it is stuck",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/821"
+          },
+          {
+            "scope": "",
+            "text": "Electron apps, window keywords, dialogs, uploads and downloads",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/826"
+          },
+          {
+            "scope": "serve",
+            "text": "Require a bearer token when OPTICS_API_TOKEN is set",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/831"
+          }
+        ],
+        "fixes": 2
+      },
+      {
+        "tag": "1.11.6",
+        "date": "2026-11-30",
+        "url": "https://github.com/mozarkai/optics-framework/releases/tag/1.11.6",
+        "added": [
+          {
+            "scope": "ble",
+            "text": "Drive the paired device that capabilities.host names",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/772"
+          },
+          {
+            "scope": "camera",
+            "text": "Find_screen auto tries brightness, then the pointer",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/773"
+          },
+          {
+            "scope": "ble",
+            "text": "Read the screen over USB with usb_screenshot",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/775"
+          },
+          {
+            "scope": "mcp",
+            "text": "Send agents to the site's skills for whole tasks",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/784"
+          },
+          {
+            "scope": "samples",
+            "text": "One sample suite per platform",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/785"
+          },
+          {
+            "scope": "ble",
+            "text": "Set a phone to 25% screen brightness",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/789"
+          },
+          {
+            "scope": "keywords",
+            "text": "Keep a keyword's value through its own store_as param",
+            "pr": "https://github.com/mozarkai/optics-framework/pull/806"
+          }
+        ],
+        "fixes": 21
+      },
       {
         "tag": "1.11.5",
         "date": "2026-11-20",
