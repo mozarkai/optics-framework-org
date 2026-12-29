@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test on two phones at once with Optics</title>
+  <meta name="description" content="Watch two real Optics runs on two phones: two people who share a shoe in one test, and the same tests on both phones at once. Not in a release yet.">
+  <meta name="ai-summary" content="Watch two real Optics runs on two phones: two people who share a shoe in one test, and the same tests on both phones at once. Not in a release yet.">
+  <link rel="canonical" href="https://optics-framework.org/playground/devices">
+  <link rel="alternate" type="text/markdown" href="devices.md" title="Test on two phones at once with Optics, as Markdown">
+  <link rel="stylesheet" href="../engine.css?v=01dec7d1b6">
+  <link rel="stylesheet" href="../replay.css?v=e2bf3ebaf4">
+  <meta property="og:title" content="Test on two phones at once with Optics">
+  <meta property="og:description" content="Watch two real Optics runs on two phones: two people who share a shoe in one test, and the same tests on both phones at once. Not in a release yet.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=2fd8cfcf4e">
+</head>
+<body><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../playground">Playground</a>
+        <a href="../docs/">Docs</a>
+        <a href="../blog">Blog</a>
+        <a href="../leaderboard">Leaderboard</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-stars" href="https://github.com/mozarkai/optics-framework" aria-label="Optics on GitHub, 609 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>609</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+        <a class="btn btn-solid btn-sm" href="../docs/get-started/mcp">Install MCP</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap">
+<nav class="play-tabs" aria-label="Playground"><a href="../playground">Run a test</a><a href="ship">App changes</a><a href="popups">Popups</a><a href="run">A real run</a></nav>
+      <section class="eng" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">Test on two phones at once <span class="play-status">Unreleased</span></h1>
+          <p class="eng-lede">On 9 December 2026, Optics ran a shop on two phones: Ava’s and Ben’s. This is not in a release yet.</p>
+        </header>
+
+        <div data-devices data-base="../">
+          <noscript><p class="body-text">This needs JavaScript. The files of the run are listed below.</p></noscript>
+        </div>
+
+        <details class="eng-facts">
+          <summary>Is this real? Yes</summary>
+        <ul class="run-real">
+          <li><b>The app.</b> Birch is a small shop made for this, at <a href="../birch/">birch/</a>. Ben’s version 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
+          <li><b>The screenshots.</b> Optics took each one, in two phone-sized browsers. The box marks what it found.</li>
+          <li><b>The steps.</b> They come from the run’s <code class="ic">logs.json</code>, in plain words. The page plays them slower than Optics ran them.</li>
+          <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/devices-run.py">scripts/devices-run.py</a> ran the tests and wrote this page’s data.</li>
+        </ul>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: run it yourself</summary>
+      <ol class="run-steps">
+        <li>
+          <p class="body-text">Install Optics from the main branch, with Playwright and Chromium. The release does not have the <code class="ic">devices</code> block yet.</p>
+          <div class="cmd" data-copy="pip install &quot;optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main&quot; &amp;&amp; python -m playwright install chromium"><code><span class="prompt">$</span> pip install &quot;optics-framework[playwright] @ git+https://github.com/mozarkai/optics-framework.git@main&quot; &amp;&amp; python -m playwright install chromium</code><button class="copy" type="button" aria-label="Copy install command">Copy</button></div>
+        </li>
+        <li>
+          <p class="body-text">Download the two projects. Each is four files.</p>
+          <div class="cmd" data-copy="for f in config.yaml test_cases/test_cases.csv modules/modules.csv test_data/elements.csv; do curl -fsSL --create-dirs -o &quot;birch-devices/$f&quot; &quot;https://optics-framework.org/birch-devices/$f&quot;; done"><code><span class="prompt">$</span> for f in config.yaml test_cases/test_cases.csv modules/modules.csv test_data/elements.csv; do curl -fsSL --create-dirs -o &quot;birch-devices/$f&quot; &quot;https://optics-framework.org/birch-devices/$f&quot;; done</code><button class="copy" type="button" aria-label="Copy the download command of birch-devices">Copy</button></div>
+          <div class="cmd" data-copy="for f in config.yaml test_cases/test_cases.csv modules/modules.csv test_data/elements.csv; do curl -fsSL --create-dirs -o &quot;birch-shoppers/$f&quot; &quot;https://optics-framework.org/birch-shoppers/$f&quot;; done"><code><span class="prompt">$</span> for f in config.yaml test_cases/test_cases.csv modules/modules.csv test_data/elements.csv; do curl -fsSL --create-dirs -o &quot;birch-shoppers/$f&quot; &quot;https://optics-framework.org/birch-shoppers/$f&quot;; done</code><button class="copy" type="button" aria-label="Copy the download command of birch-shoppers">Copy</button></div>
+        </li>
+        <li>
+          <p class="body-text">Run them against Birch on this site. The first exits with 0. The second exits with 1, because Ben’s checkout fails.</p>
+          <div class="cmd" data-copy="optics execute birch-devices"><code><span class="prompt">$</span> optics execute birch-devices</code><button class="copy" type="button" aria-label="Copy the run command of birch-devices">Copy</button></div>
+          <div class="cmd" data-copy="optics execute birch-shoppers --on ava ben"><code><span class="prompt">$</span> optics execute birch-shoppers --on ava ben</code><button class="copy" type="button" aria-label="Copy the run command of birch-shoppers">Copy</button></div>
+        </li>
+      </ol>
+      <p class="body-text">The runs above used commit <code class="ic">3723a7ca</code> of the main branch. Your timings will differ. See <a href="../docs/create/devices">Use several devices in one test</a> and <a href="../docs/run/devices">Run a suite on many devices</a>.</p>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: the test files and everything Optics wrote</summary>
+      <p class="body-text">Both projects name their devices in a <code class="ic">devices</code> block in <code class="ic">config.yaml</code>, each with its own values. In <code class="ic">birch-devices</code>, the <code class="ic">device</code> column of <code class="ic">test_cases.csv</code> says where each module runs. <code class="ic">birch-shoppers</code> has no such column, so <code class="ic">--on</code> runs every test case on each device.</p>
+      <div class="run-files">
+        <figure class="code"><figcaption><a href="../birch-devices/config.yaml">birch-devices/config.yaml</a></figcaption><pre><code>elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source: {enabled: true}
+  - playwright_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;Pixel 7&quot;}
+    values:
+      email: ava@birch.shop
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;iPhone 15&quot;}
+    values:
+      email: ben@birch.shop</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-devices/test_cases/test_cases.csv">birch-devices/test_cases/test_cases.csv</a></figcaption><pre><code>test_case,test_step,device
+Ava shares a shoe with Ben,Open Birch,ava
+Ava shares a shoe with Ben,Open Birch,ben
+Ava shares a shoe with Ben,Sign In,ava
+Ava shares a shoe with Ben,Sign In,ben
+Ava shares a shoe with Ben,Pick A Shoe,ava
+Ava shares a shoe with Ben,Find The Same Shoe,ben</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-devices/modules/modules.csv">birch-devices/modules/modules.csv</a></figcaption><pre><code>module_name,module_step,param_1,param_2
+Open Birch,Launch App,https://optics-framework.org/birch/
+Sign In,Enter Text,${email_field},${email}
+Sign In,Enter Text,${password_field},birch-demo
+Sign In,Press Element,Sign in
+Sign In,Assert Presence,Picked for you
+Pick A Shoe,Press Element,Trail Runner 2
+Pick A Shoe,Get Text,${product_name},store_as=shoe
+Find The Same Shoe,Enter Text,${search_field},${shoe}
+Find The Same Shoe,Press Element,${shoe}
+Find The Same Shoe,Press Element,Add to cart
+Find The Same Shoe,Assert Presence,Added to cart</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-devices/test_data/elements.csv">birch-devices/test_data/elements.csv</a></figcaption><pre><code>Element_Name,Element_ID
+email_field,//input[@id='email']
+password_field,//input[@id='password']
+search_field,css=#search
+product_name,css=.pinfo h1</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-shoppers/config.yaml">birch-shoppers/config.yaml</a></figcaption><pre><code>elements_sources:
+  - playwright_find_element: {enabled: true}
+  - playwright_page_source: {enabled: true}
+  - playwright_screenshot: {enabled: true}
+devices:
+  ava:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;Pixel 7&quot;}
+    values:
+      email: ava@birch.shop
+      release: &quot;2.1&quot;
+  ben:
+    driver_sources:
+      - playwright:
+          enabled: true
+          capabilities: {browser: chromium, headless: true, device: &quot;iPhone 15&quot;}
+    values:
+      email: ben@birch.shop
+      release: &quot;2.2&quot;</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-shoppers/test_cases/test_cases.csv">birch-shoppers/test_cases/test_cases.csv</a></figcaption><pre><code>test_case,test_step
+Setup,Open Birch
+Setup,Sign In
+Shopper can add trail runners,Find A Shoe
+Shopper can add trail runners,Add To Cart
+Shoppers see one price,Find A Shoe
+Shoppers see one price,Read The Price
+Shoppers see one price,Agree On The Price
+Shopper can check out,Find A Shoe
+Shopper can check out,Add To Cart
+Shopper can check out,Check Out</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-shoppers/modules/modules.csv">birch-shoppers/modules/modules.csv</a></figcaption><pre><code>module_name,module_step,param_1,param_2
+Open Birch,Launch App,https://optics-framework.org/birch/?release=${release}
+Sign In,Enter Text,${email_field},${email}
+Sign In,Enter Text,${password_field},birch-demo
+Sign In,Press Element,Sign in
+Sign In,Assert Presence,Picked for you
+Find A Shoe,Enter Text,${search_field},trail
+Find A Shoe,Press Element,Trail Runner 2
+Add To Cart,Press Element,10
+Add To Cart,Press Element,Add to cart
+Add To Cart,Assert Presence,Added to cart
+Check Out,Press Element,Cart
+Check Out,Press Element,Check out
+Check Out,Assert Presence,Order placed,5
+Read The Price,Get Text,${price},store_as=price
+Agree On The Price,Check Across Devices,${price},same</code></pre></figure>
+        <figure class="code"><figcaption><a href="../birch-shoppers/test_data/elements.csv">birch-shoppers/test_data/elements.csv</a></figcaption><pre><code>Element_Name,Element_ID
+email_field,//input[@id='email']
+password_field,//input[@id='password']
+search_field,css=#search
+product_name,css=.pinfo h1
+price,css=.pinfo .meta</code></pre></figure>
+      </div>
+
+          <h2 class="h3">What the terminal showed</h2>
+          <div class="run-files">
+            <figure class="code"><figcaption>birch-devices</figcaption><pre><code>$ optics execute birch-devices --output plain
+23:24:34 RUNNING  test case &quot;Ava shares a shoe with Ben&quot;
+23:24:34 RUNNING    module &quot;Open Birch&quot; on ava
+23:24:34 RUNNING      keyword &quot;Launch App&quot; on ava
+23:24:36 PASS         keyword &quot;Launch App&quot; on ava (2.1s)
+23:24:36 PASS       module &quot;Open Birch&quot; on ava (2.1s)
+23:24:36 RUNNING    module &quot;Open Birch&quot; on ben
+23:24:36 RUNNING      keyword &quot;Launch App&quot; on ben
+23:24:36 PASS         keyword &quot;Launch App&quot; on ben (0.8s)
+23:24:36 PASS       module &quot;Open Birch&quot; on ben (0.8s)
+23:24:36 RUNNING    module &quot;Sign In&quot; on ava
+23:24:36 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:39 PASS         keyword &quot;Enter Text&quot; on ava (3.0s)
+23:24:39 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:40 PASS         keyword &quot;Enter Text&quot; on ava (0.1s)
+23:24:40 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:40 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:40 RUNNING      keyword &quot;Assert Presence&quot; on ava
+23:24:40 PASS         keyword &quot;Assert Presence&quot; on ava (0.0s)
+23:24:40 PASS       module &quot;Sign In&quot; on ava (3.2s)
+23:24:40 RUNNING    module &quot;Sign In&quot; on ben
+23:24:40 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:40 PASS         keyword &quot;Enter Text&quot; on ben (0.1s)
+23:24:40 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:40 PASS         keyword &quot;Enter Text&quot; on ben (0.0s)
+23:24:40 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:40 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:40 RUNNING      keyword &quot;Assert Presence&quot; on ben
+23:24:40 PASS         keyword &quot;Assert Presence&quot; on ben (0.0s)
+23:24:40 PASS       module &quot;Sign In&quot; on ben (0.3s)
+23:24:40 RUNNING    module &quot;Pick A Shoe&quot; on ava
+23:24:40 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:40 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:40 RUNNING      keyword &quot;Get Text&quot; on ava
+23:24:40 PASS         keyword &quot;Get Text&quot; on ava (0.0s)
+23:24:40 PASS       module &quot;Pick A Shoe&quot; on ava (0.2s)
+23:24:40 RUNNING    module &quot;Find The Same Shoe&quot; on ben
+23:24:40 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:40 PASS         keyword &quot;Enter Text&quot; on ben (0.0s)
+23:24:40 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:40 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:40 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:40 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:40 RUNNING      keyword &quot;Assert Presence&quot; on ben
+23:24:40 PASS         keyword &quot;Assert Presence&quot; on ben (0.0s)
+23:24:40 PASS       module &quot;Find The Same Shoe&quot; on ben (0.3s)
+23:24:40 PASS     test case &quot;Ava shares a shoe with Ben&quot; (6.9s)</code></pre></figure>
+            <figure class="code"><figcaption>birch-shoppers</figcaption><pre><code>$ optics execute birch-shoppers --on ava ben --output plain
+23:24:47 RUNNING  test case &quot;Setup (Shopper can add trail runners)&quot; on ben
+23:24:47 RUNNING    module &quot;Open Birch&quot; on ben
+23:24:47 RUNNING      keyword &quot;Launch App&quot; on ben
+23:24:47 RUNNING  test case &quot;Setup (Shopper can add trail runners)&quot; on ava
+23:24:47 RUNNING    module &quot;Open Birch&quot; on ava
+23:24:47 RUNNING      keyword &quot;Launch App&quot; on ava
+23:24:48 PASS         keyword &quot;Launch App&quot; on ben (0.6s)
+23:24:48 PASS       module &quot;Open Birch&quot; on ben (0.6s)
+23:24:48 RUNNING    module &quot;Sign In&quot; on ben
+23:24:48 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:48 PASS         keyword &quot;Enter Text&quot; on ben (0.3s)
+23:24:48 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:48 PASS         keyword &quot;Enter Text&quot; on ben (0.1s)
+23:24:48 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:48 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:48 RUNNING      keyword &quot;Assert Presence&quot; on ben
+23:24:48 PASS         keyword &quot;Assert Presence&quot; on ben (0.0s)
+23:24:48 PASS       module &quot;Sign In&quot; on ben (0.5s)
+23:24:48 PASS     test case &quot;Setup (Shopper can add trail runners)&quot; on ben (1.1s)
+23:24:48 RUNNING  test case &quot;Shopper can add trail runners&quot; on ben
+23:24:48 RUNNING    module &quot;Find A Shoe&quot; on ben
+23:24:48 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:48 PASS         keyword &quot;Enter Text&quot; on ben (0.0s)
+23:24:48 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:48 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:48 PASS       module &quot;Find A Shoe&quot; on ben (0.2s)
+23:24:48 RUNNING    module &quot;Add To Cart&quot; on ben
+23:24:48 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:48 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:48 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:49 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:49 RUNNING      keyword &quot;Assert Presence&quot; on ben
+23:24:49 PASS         keyword &quot;Assert Presence&quot; on ben (0.0s)
+23:24:49 PASS       module &quot;Add To Cart&quot; on ben (0.3s)
+23:24:49 PASS     test case &quot;Shopper can add trail runners&quot; on ben (0.5s)
+23:24:49 RUNNING  test case &quot;Setup (Shoppers see one price)&quot; on ben
+23:24:49 RUNNING    module &quot;Open Birch&quot; on ben
+23:24:49 RUNNING      keyword &quot;Launch App&quot; on ben
+23:24:49 PASS         keyword &quot;Launch App&quot; on ben (0.0s)
+23:24:49 PASS       module &quot;Open Birch&quot; on ben (0.0s)
+23:24:49 RUNNING    module &quot;Sign In&quot; on ben
+23:24:49 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:49 PASS         keyword &quot;Enter Text&quot; on ben (0.1s)
+23:24:49 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:49 PASS         keyword &quot;Enter Text&quot; on ben (0.0s)
+23:24:49 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:49 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:49 RUNNING      keyword &quot;Assert Presence&quot; on ben
+23:24:49 PASS         keyword &quot;Assert Presence&quot; on ben (0.0s)
+23:24:49 PASS       module &quot;Sign In&quot; on ben (0.2s)
+23:24:49 PASS     test case &quot;Setup (Shoppers see one price)&quot; on ben (0.3s)
+23:24:49 RUNNING  test case &quot;Shoppers see one price&quot; on ben
+23:24:49 RUNNING    module &quot;Find A Shoe&quot; on ben
+23:24:49 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:49 PASS         keyword &quot;Enter Text&quot; on ben (0.0s)
+23:24:49 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:49 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:49 PASS       module &quot;Find A Shoe&quot; on ben (0.2s)
+23:24:49 RUNNING    module &quot;Read The Price&quot; on ben
+23:24:49 RUNNING      keyword &quot;Get Text&quot; on ben
+23:24:49 PASS         keyword &quot;Get Text&quot; on ben (0.0s)
+23:24:49 PASS       module &quot;Read The Price&quot; on ben (0.0s)
+23:24:49 RUNNING    module &quot;Agree On The Price&quot; on ben
+23:24:49 RUNNING      keyword &quot;Check Across Devices&quot; on ben
+23:24:51 PASS         keyword &quot;Launch App&quot; on ava (3.7s)
+23:24:51 PASS       module &quot;Open Birch&quot; on ava (3.7s)
+23:24:51 RUNNING    module &quot;Sign In&quot; on ava
+23:24:51 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:52 PASS         keyword &quot;Enter Text&quot; on ava (1.5s)
+23:24:52 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:52 PASS         keyword &quot;Enter Text&quot; on ava (0.1s)
+23:24:52 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:52 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:52 RUNNING      keyword &quot;Assert Presence&quot; on ava
+23:24:53 PASS         keyword &quot;Assert Presence&quot; on ava (0.0s)
+23:24:53 PASS       module &quot;Sign In&quot; on ava (1.7s)
+23:24:53 PASS     test case &quot;Setup (Shopper can add trail runners)&quot; on ava (5.4s)
+23:24:53 RUNNING  test case &quot;Shopper can add trail runners&quot; on ava
+23:24:53 RUNNING    module &quot;Find A Shoe&quot; on ava
+23:24:53 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:53 PASS         keyword &quot;Enter Text&quot; on ava (0.0s)
+23:24:53 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:53 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:53 PASS       module &quot;Find A Shoe&quot; on ava (0.2s)
+23:24:53 RUNNING    module &quot;Add To Cart&quot; on ava
+23:24:53 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:53 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:53 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:53 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:53 RUNNING      keyword &quot;Assert Presence&quot; on ava
+23:24:53 PASS         keyword &quot;Assert Presence&quot; on ava (0.0s)
+23:24:53 PASS       module &quot;Add To Cart&quot; on ava (0.3s)
+23:24:53 PASS     test case &quot;Shopper can add trail runners&quot; on ava (0.5s)
+23:24:53 RUNNING  test case &quot;Setup (Shoppers see one price)&quot; on ava
+23:24:53 RUNNING    module &quot;Open Birch&quot; on ava
+23:24:53 RUNNING      keyword &quot;Launch App&quot; on ava
+23:24:53 PASS         keyword &quot;Launch App&quot; on ava (0.0s)
+23:24:53 PASS       module &quot;Open Birch&quot; on ava (0.0s)
+23:24:53 RUNNING    module &quot;Sign In&quot; on ava
+23:24:53 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:53 PASS         keyword &quot;Enter Text&quot; on ava (0.0s)
+23:24:53 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:53 PASS         keyword &quot;Enter Text&quot; on ava (0.0s)
+23:24:53 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:53 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:53 RUNNING      keyword &quot;Assert Presence&quot; on ava
+23:24:53 PASS         keyword &quot;Assert Presence&quot; on ava (0.0s)
+23:24:53 PASS       module &quot;Sign In&quot; on ava (0.3s)
+23:24:53 PASS     test case &quot;Setup (Shoppers see one price)&quot; on ava (0.3s)
+23:24:53 RUNNING  test case &quot;Shoppers see one price&quot; on ava
+23:24:53 RUNNING    module &quot;Find A Shoe&quot; on ava
+23:24:53 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:53 PASS         keyword &quot;Enter Text&quot; on ava (0.0s)
+23:24:53 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:53 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:53 PASS       module &quot;Find A Shoe&quot; on ava (0.2s)
+23:24:53 RUNNING    module &quot;Read The Price&quot; on ava
+23:24:53 RUNNING      keyword &quot;Get Text&quot; on ava
+23:24:53 PASS         keyword &quot;Get Text&quot; on ava (0.0s)
+23:24:53 PASS       module &quot;Read The Price&quot; on ava (0.0s)
+23:24:53 RUNNING    module &quot;Agree On The Price&quot; on ava
+23:24:53 RUNNING      keyword &quot;Check Across Devices&quot; on ava
+23:24:53 PASS         keyword &quot;Check Across Devices&quot; on ava (0.0s)
+23:24:53 PASS       module &quot;Agree On The Price&quot; on ava (0.0s)
+23:24:53 PASS     test case &quot;Shoppers see one price&quot; on ava (0.2s)
+23:24:53 PASS         keyword &quot;Check Across Devices&quot; on ben (4.3s)
+23:24:53 PASS       module &quot;Agree On The Price&quot; on ben (4.3s)
+23:24:53 PASS     test case &quot;Shoppers see one price&quot; on ben (4.5s)
+23:24:53 RUNNING  test case &quot;Setup (Shopper can check out)&quot; on ava
+23:24:53 RUNNING    module &quot;Open Birch&quot; on ava
+23:24:53 RUNNING      keyword &quot;Launch App&quot; on ava
+23:24:53 RUNNING  test case &quot;Setup (Shopper can check out)&quot; on ben
+23:24:53 RUNNING    module &quot;Open Birch&quot; on ben
+23:24:53 RUNNING      keyword &quot;Launch App&quot; on ben
+23:24:53 PASS         keyword &quot;Launch App&quot; on ava (0.0s)
+23:24:53 PASS       module &quot;Open Birch&quot; on ava (0.0s)
+23:24:53 RUNNING    module &quot;Sign In&quot; on ava
+23:24:53 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:53 PASS         keyword &quot;Launch App&quot; on ben (0.0s)
+23:24:53 PASS       module &quot;Open Birch&quot; on ben (0.0s)
+23:24:53 RUNNING    module &quot;Sign In&quot; on ben
+23:24:53 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:54 PASS         keyword &quot;Enter Text&quot; on ben (0.0s)
+23:24:54 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:54 PASS         keyword &quot;Enter Text&quot; on ava (0.1s)
+23:24:54 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:54 PASS         keyword &quot;Enter Text&quot; on ava (0.0s)
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:54 PASS         keyword &quot;Enter Text&quot; on ben (0.0s)
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:54 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:54 RUNNING      keyword &quot;Assert Presence&quot; on ben
+23:24:54 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:54 RUNNING      keyword &quot;Assert Presence&quot; on ava
+23:24:54 PASS         keyword &quot;Assert Presence&quot; on ben (0.0s)
+23:24:54 PASS       module &quot;Sign In&quot; on ben (0.2s)
+23:24:54 PASS     test case &quot;Setup (Shopper can check out)&quot; on ben (0.3s)
+23:24:54 RUNNING  test case &quot;Shopper can check out&quot; on ben
+23:24:54 RUNNING    module &quot;Find A Shoe&quot; on ben
+23:24:54 RUNNING      keyword &quot;Enter Text&quot; on ben
+23:24:54 PASS         keyword &quot;Assert Presence&quot; on ava (0.0s)
+23:24:54 PASS       module &quot;Sign In&quot; on ava (0.3s)
+23:24:54 PASS     test case &quot;Setup (Shopper can check out)&quot; on ava (0.3s)
+23:24:54 RUNNING  test case &quot;Shopper can check out&quot; on ava
+23:24:54 RUNNING    module &quot;Find A Shoe&quot; on ava
+23:24:54 RUNNING      keyword &quot;Enter Text&quot; on ava
+23:24:54 PASS         keyword &quot;Enter Text&quot; on ben (0.0s)
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:54 PASS         keyword &quot;Enter Text&quot; on ava (0.0s)
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:54 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:54 PASS       module &quot;Find A Shoe&quot; on ben (0.2s)
+23:24:54 RUNNING    module &quot;Add To Cart&quot; on ben
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:54 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:54 PASS       module &quot;Find A Shoe&quot; on ava (0.2s)
+23:24:54 RUNNING    module &quot;Add To Cart&quot; on ava
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:54 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:54 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:54 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:54 RUNNING      keyword &quot;Assert Presence&quot; on ben
+23:24:54 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:54 RUNNING      keyword &quot;Assert Presence&quot; on ava
+23:24:54 PASS         keyword &quot;Assert Presence&quot; on ben (0.0s)
+23:24:54 PASS       module &quot;Add To Cart&quot; on ben (0.3s)
+23:24:54 RUNNING    module &quot;Check Out&quot; on ben
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:54 PASS         keyword &quot;Assert Presence&quot; on ava (0.0s)
+23:24:54 PASS       module &quot;Add To Cart&quot; on ava (0.3s)
+23:24:54 RUNNING    module &quot;Check Out&quot; on ava
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:54 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ben
+23:24:54 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:54 RUNNING      keyword &quot;Press Element&quot; on ava
+23:24:54 PASS         keyword &quot;Press Element&quot; on ben (0.1s)
+23:24:54 RUNNING      keyword &quot;Assert Presence&quot; on ben
+23:24:54 PASS         keyword &quot;Press Element&quot; on ava (0.1s)
+23:24:54 RUNNING      keyword &quot;Assert Presence&quot; on ava
+23:24:54 PASS         keyword &quot;Assert Presence&quot; on ava (0.0s)
+23:24:54 PASS       module &quot;Check Out&quot; on ava (0.3s)
+23:24:54 PASS     test case &quot;Shopper can check out&quot; on ava (0.8s)
+23:24:59 FAIL         keyword &quot;Assert Presence&quot; on ben (5.0s): 'Order placed' is not on the screen. [E0201]
+23:25:00 FAIL       module &quot;Check Out&quot; on ben (5.9s) [E0201]
+23:25:00 FAIL     test case &quot;Shopper can check out&quot; on ben (6.4s) [E0201]
+6 test case runs on 2 devices in 16.3s
+
+Differs by device:
+  &quot;Shopper can check out&quot;: PASS on ava; FAIL on ben: 'Order placed' is not on the screen. [E0201]
+
+Report: birch-shoppers/execution_output/report.html</code></pre></figure>
+          </div>
+
+          <h2 class="h3">Every file from the run</h2>
+      <div class="run-out">
+        <div><h3 class="label">birch-devices · exit 0</h3><ul><li><a href="../runs/devices/turns/junit_output.xml">junit_output.xml</a><span>7.0 KB</span></li><li><a href="../runs/devices/turns/logs.json">logs.json</a><span>26.7 KB</span></li><li><a href="../runs/devices/turns/terminal.txt">terminal.txt</a><span>2.4 KB</span></li></ul></div>
+        <div><h3 class="label">birch-shoppers · exit 1</h3><ul><li><a href="../runs/devices/pool/ava-junit_output.xml">ava-junit_output.xml</a><span>14.9 KB</span></li><li><a href="../runs/devices/pool/ava-logs.json">ava-logs.json</a><span>58.5 KB</span></li><li><a href="../runs/devices/pool/ben-junit_output.xml">ben-junit_output.xml</a><span>15.4 KB</span></li><li><a href="../runs/devices/pool/ben-logs.json">ben-logs.json</a><span>59.1 KB</span></li><li><a href="../runs/devices/pool/terminal.txt">terminal.txt</a><span>11.7 KB</span></li></ul></div>
+      </div>
+        </details>
+      </section>
+
+      <script src="../runs/devices-run.js?v=5e9b9e9c58" defer></script>
+      <script src="../plain.js?v=48dd2dc598" defer></script>
+      <script src="../replay.js?v=758743b3cc" defer></script>
+      <script src="../devices.js?v=efd0cf5e52" defer></script>
+    </div>
+  </main>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../releases"><b>1.11.7</b><span class="label">Latest, <time datetime="2026-12-01">1 Dec 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../docs/get-started/install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../docs/get-started/mcp">MCP server</a></li><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../llms.txt">llms.txt</a></li><li><a href="../agents.md">Agent setup</a></li><li><a href="../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../about">About</a><a href="../contact">Contact</a><a href="../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../app.js?v=6fedaf872f" defer></script>
+  <script src="../track.js?v=666f5bf8c1" defer></script>
+<!--/email_off--></body>
+</html>

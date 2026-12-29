@@ -1,0 +1,5 @@
+Element_Name,Element_ID
+email_field,//input[@id='email']
+password_field,//input[@id='password']
+search_field,css=#search
+product_name,css=.pinfo h1

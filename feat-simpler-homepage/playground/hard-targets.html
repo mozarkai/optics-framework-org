@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One test for phones, websites and TVs</title>
+  <meta name="description" content="Watch one test run on Android, iPhone, a website, a TV and a locked phone, then see how Optics handles games, popups and maps.">
+  <meta name="ai-summary" content="Watch one test run on Android, iPhone, a website, a TV and a locked phone, then see how Optics handles games, popups and maps.">
+  <link rel="canonical" href="https://optics-framework.org/playground/hard-targets">
+  <link rel="alternate" type="text/markdown" href="hard-targets.md" title="One test for phones, websites and TVs, as Markdown">
+  <link rel="stylesheet" href="../playground.css?v=7edca92fb5">
+  <link rel="stylesheet" href="../engine.css?v=01dec7d1b6">
+  <link rel="stylesheet" href="../wild.css?v=92db4f1c2a">
+  <meta property="og:title" content="One test for phones, websites and TVs">
+  <meta property="og:description" content="Watch one test run on Android, iPhone, a website, a TV and a locked phone, then see how Optics handles games, popups and maps.">
+  <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("optics-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css?v=2fd8cfcf4e">
+</head>
+<body><!--email_off-->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="brand" href="../" aria-label="Optics home">
+        <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+        <span>Optics</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../playground">Playground</a>
+        <a href="../docs/">Docs</a>
+        <a href="../blog">Blog</a>
+        <a href="../leaderboard">Leaderboard</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-stars" href="https://github.com/mozarkai/optics-framework" aria-label="Optics on GitHub, 609 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>609</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+        </button>
+        <a class="btn btn-solid btn-sm" href="../docs/get-started/mcp">Install MCP</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap">
+<nav class="play-tabs" aria-label="Playground"><a href="../playground">Run a test</a><a href="ship">App changes</a><a href="popups">Popups</a><a href="run">A real run</a></nav>
+      <section class="eng" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">One test. Any screen.</h1>
+          <p class="eng-lede">Write the steps once. Optics runs them on phones, websites and TVs. Pick one and watch.</p>
+        </header>
+        <div class="eng-try" role="group" aria-label="Where the test runs"></div>
+        <p class="eng-hint" aria-live="polite"></p>
+        <div class="eng-lab scr pg-scr" data-screens role="group" aria-label="A demo of one test on different screens"></div>
+        <noscript><p class="body-text">This demo needs JavaScript.</p></noscript>
+        <details class="eng-facts">
+          <summary>For developers: the test file</summary>
+          <figure class="code brk-yaml"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Shop:
+      - Launch App
+      - Enter Text ${search_bar} "trail runner"
+      - Press Element "Trail Runner 2"
+      - Press Element "Add to cart"
+      - Assert Presence "Added to cart"</code></pre></figure>
+          <p class="eng-hint">Only the driver in <code class="ic">config.yaml</code> changes. This one uses <code class="ic" data-scr-driver>appium</code>. See <a href="../docs/platforms/">every platform</a>. The demo is a simulation and does not run Optics.</p>
+        </details>
+      </section>
+      <h2 class="h2 wild-title">It handles the hard parts too</h2>
+      <p class="body-text">Select a card to see how.</p>
+      <div class="wild" data-hour="6">
+        <div class="wild-grid">
+          <article class="wild-t wild-hero" data-scene="ble">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/guides/protected-apps">A phone that blocks screenshots</a></h3><span class="wild-how">Optics looks through a camera instead.</span></div>
+            <pre class="wild-code"><code><span class="wl">Press Element Birch</span>
+<span class="wl">Enter Text Password @:trailrunner</span>
+<span class="wl">Press Element "Sign in" aoi_y=50 aoi_height=50</span>
+<span class="wl">Assert Presence "Trail Runner 2" 20</span></code></pre>
+            <template>
+              <p class="wild-why">The app blocks screenshots, and the phone allows no USB debugging. A Bluetooth board moves the pointer and types. A camera shows Optics the screen, and OCR reads it. “Sign in” shows twice on this screen, so the area of interest keeps the button and skips the subtitle.</p>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Open Birch:
+      - Press Element Birch
+      - Assert Presence "Sign in" 20
+  - Sign in:
+      - Enter Text Email ava@birch.shop
+      - Enter Text Password @:trailrunner
+      - Press Element "Sign in" aoi_y=50 aoi_height=50
+      - Assert Presence "Trail Runner 2" 20</code></pre></figure>
+              <figure class="code"><figcaption>config.yaml</figcaption><pre><code>driver_sources:
+  - ble:
+      enabled: true
+      capabilities:
+        device_id: "Birch test phone"
+        port: /dev/ttyACM0
+        pixel_width: 1080
+        pixel_height: 2336
+        mickeys_width: 1080
+        mickeys_height: 2336
+elements_sources:
+  - camera_screenshot:
+      enabled: true
+      capabilities:
+        camera_index: 0
+text_detection:
+  - easyocr: {enabled: true}</code></pre></figure>
+            </template>
+          </article>
+
+          <article class="wild-t" data-scene="tv">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/platforms/tv">A TV with only a remote</a></h3><span class="wild-how">Optics presses the arrow keys, like you do.</span></div>
+            <pre class="wild-code"><code><span class="wl">Enter Text "Search Birch" trail</span>
+<span class="wl">Press Element "Trail Runner 2"</span>
+<span class="wl">Assert Presence "Add to cart" 10</span></code></pre>
+            <template>
+              <p class="wild-why">A Samsung Tizen or LG webOS TV has no touch screen. Optics presses the arrow keys until the element has focus, then ENTER. To type, it moves the focus over the on-screen keyboard and presses each key.</p>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Shop:
+      - Launch App
+      - Assert Presence "Search Birch" 30
+      - Enter Text "Search Birch" trail
+      - Press Element "Trail Runner 2"
+      - Assert Presence "Add to cart" 10</code></pre></figure>
+              <figure class="code"><figcaption>config.yaml</figcaption><pre><code>driver_sources:
+  - appium:
+      enabled: true
+      url: "http://localhost:4723"
+      capabilities:
+        platformName: TizenTV
+        appium:automationName: TizenTV
+        appium:deviceAddress: 192.168.1.50
+        appium:appPackage: com.birch.tv
+elements_sources:
+  - appium_find_element: {enabled: true}</code></pre></figure>
+            </template>
+          </article>
+
+          <article class="wild-t" data-scene="game">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/elements/text-and-images">A game</a></h3><span class="wild-how">Optics reads the words on the screen.</span></div>
+            <pre class="wild-code"><code><span class="wl">Press Element text_only:PLAY</span>
+<span class="wl">Assert Presence "text_only:GAME OVER" 30</span></code></pre>
+            <template>
+              <p class="wild-why">A game draws everything on one canvas, so its UI tree has no buttons and no text. OCR reads the words in the screenshot. <code class="ic">text_only:</code> skips the UI tree and goes straight to OCR.</p>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Play:
+      - Launch App
+      - Press Element text_only:PLAY
+      - Assert Presence "text_only:GAME OVER" 30</code></pre></figure>
+              <figure class="code"><figcaption>config.yaml</figcaption><pre><code>elements_sources:
+  - appium_find_element: {enabled: true}
+  - appium_screenshot: {enabled: true}
+text_detection:
+  - easyocr: {enabled: true}</code></pre></figure>
+            </template>
+          </article>
+
+          <article class="wild-t" data-scene="icon">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/elements/text-and-images">A button with no words</a></h3><span class="wild-how">Optics finds it by its picture.</span></div>
+            <pre class="wild-code"><code><span class="wl">Press Element cart_icon.png</span>
+<span class="wl">Assert Presence "Your cart" 10</span></code></pre>
+            <template>
+              <p class="wild-why">The cart icon has no label and no id. Optics finds a cropped picture of it on the screen and taps the match.</p>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Cart:
+      - Press Element cart_icon.png
+      - Assert Presence "Your cart" 10</code></pre></figure>
+              <figure class="code"><figcaption>config.yaml</figcaption><pre><code>elements_sources:
+  - appium_find_element: {enabled: true}
+  - appium_screenshot: {enabled: true}
+image_detection:
+  - templatematch: {enabled: true}</code></pre></figure>
+              <figure class="code wild-png"><figcaption>test_data/input_templates/cart_icon.png</figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></figure>
+            </template>
+          </article>
+
+          <article class="wild-t" data-scene="popup">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/advanced/conditions">A popup that comes and goes</a></h3><span class="wild-how">Optics closes it when it shows.</span></div>
+            <pre class="wild-code"><code><span class="wl">Launch App</span>
+<span class="wl">Detect And Press "Not now" 5</span>
+<span class="wl">Assert Presence "Welcome back" 10</span></code></pre>
+            <template>
+              <p class="wild-why">The popup shows on the first launch only. Detect And Press taps “Not now” when the popup shows. When it does not show, the step waits 5 seconds and passes.</p>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Launch Birch:
+      - Launch App
+      - Detect And Press "Not now" 5
+      - Assert Presence "Welcome back" 10</code></pre></figure>
+            </template>
+          </article>
+
+          <article class="wild-t" data-scene="branch">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/advanced/conditions">New or returning customer</a></h3><span class="wild-how">Optics checks who it is, then picks the right steps.</span></div>
+            <pre class="wild-code"><code><span class="wl" data-pick="2 3">Condition "Is Signed In" "Go To Search" "Sign In"</span>
+<span class="wl">Assert Presence "Search Birch" 5</span></code></pre>
+            <template>
+              <p class="wild-why">A returning user opens on the shop. A new user opens on sign-in. Condition runs the check module and, from its result, runs the next module.</p>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Start:
+      - Condition "Is Signed In" "Go To Search" "Sign In"
+  - Is Signed In:
+      - Assert Presence "Search Birch" 5
+  - Go To Search:
+      - Enter Text "Search Birch" ridge
+  - Sign In:
+      - Enter Text Email ava@birch.shop
+      - Enter Text Password @:trailrunner
+      - Press Element "Sign in"</code></pre></figure>
+            </template>
+          </article>
+
+          <article class="wild-t" data-scene="loop">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/advanced/data-driven">The same check, many times</a></h3><span class="wild-how">Optics repeats the steps with each word.</span></div>
+            <pre class="wild-code"><code><span class="wl">Run Loop "Search And Check" ${term} trail|pace|ridge ${expected} "Trail Runner 2|Pace Knit|Ridge GTX"</span>
+<span class="wl">Clear Element Text ${search_bar}</span>
+<span class="wl">Enter Text ${search_bar} ${term}</span>
+<span class="wl">Assert Presence ${expected}</span></code></pre>
+            <template>
+              <p class="wild-why">Run Loop runs one module once for each value in the lists. Each pass sets <code class="ic">${term}</code> and <code class="ic">${expected}</code> from the same position in their lists.</p>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Every Search:
+      - Run Loop "Search And Check" ${term} trail|pace|ridge ${expected} "Trail Runner 2|Pace Knit|Ridge GTX"
+  - Search And Check:
+      - Clear Element Text ${search_bar}
+      - Enter Text ${search_bar} ${term}
+      - Assert Presence ${expected}
+
+Elements:
+  search_bar: "//*[@resource-id='com.birch.shop:id/search']"</code></pre></figure>
+            </template>
+          </article>
+
+          <article class="wild-t" data-scene="crash">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/run/error-detection">A crash nobody was looking for</a></h3><span class="wild-how">Optics spots the error on the screen.</span></div>
+            <pre class="wild-code"><code><span class="wl" data-csv>ERR_CRASH,has stopped,The app crashed with a system dialog,critical</span>
+<span class="wl wl-cmd">$ optics execute birch-tests</span>
+<span class="wl" data-end="PASS">├── Buy Trail Runners</span>
+<span class="wl" data-end="FAIL">└── on-screen-error-detection</span></code></pre>
+            <template>
+              <p class="wild-why">Every step passes, then the app crashes. At the end of the run, Optics reads the last screen, finds “has stopped” and adds a failed test case. <code class="ic">optics execute</code> exits with 1.</p>
+              <figure class="code"><figcaption>test_data/error_definitions.csv</figcaption><pre><code>error_code,match_string,description,severity
+ERR_CRASH,has stopped,The app crashed with a system dialog,critical
+ERR_NOT_RESPONDING,isn't responding,Android shows an ANR dialog,critical
+ERR_SESSION,Session expired,The user was signed out,high</code></pre></figure>
+            </template>
+          </article>
+
+          <article class="wild-t" data-scene="aoi">
+            <div class="wild-stage" aria-hidden="true"></div>
+            <div class="wild-cap"><h3 class="wild-h"><a class="wild-a" href="../docs/elements/area-of-interest">The same words twice</a></h3><span class="wild-how">Optics looks only in the part you choose.</span></div>
+            <pre class="wild-code"><code><span class="wl">Press Element "Add to cart" aoi_y=75 aoi_height=25</span>
+<span class="wl">Assert Presence "Added to cart" 10</span></code></pre>
+            <template>
+              <p class="wild-why">The banner and the button both say “Add to cart”. The area of interest covers the bottom quarter of the screen, so Optics skips the banner and presses the button.</p>
+              <figure class="code"><figcaption>birch.yaml</figcaption><pre><code>Modules:
+  - Add To Cart:
+      - Press Element "Add to cart" aoi_y=75 aoi_height=25
+      - Assert Presence "Added to cart" 10</code></pre></figure>
+            </template>
+          </article>
+        </div>
+        <dialog class="wild-dlg" aria-labelledby="wild-dlg-h"></dialog>
+      </div>
+      <script src="../birch.js?v=239c605768" defer></script>
+      <script src="../wild.js?v=8f37cce4ed" defer></script>
+      <script src="../playground.js?v=1b9b7168bd" defer></script>
+    </div>
+  </main>
+
+  <footer class="foot" data-hour="9">
+    <div class="wrap">
+      <div class="foot-cols">
+        <div class="foot-lead">
+          <a class="brand" href="../" aria-label="Optics home">
+            <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
+            <span>Optics</span>
+          </a>
+          <a class="foot-rel" href="../releases"><b>1.11.7</b><span class="label">Latest, <time datetime="2026-12-01">1 Dec 2026</time></span></a>
+        </div>
+        <nav class="foot-col" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul><li><a href="../docs/get-started/install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Docs">
+          <h2 class="label">Docs</h2>
+          <ul><li><a href="../docs/get-started/mcp">MCP server</a></li><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="Project">
+          <h2 class="label">Project</h2>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li></ul>
+        </nav>
+        <nav class="foot-col" aria-label="For agents">
+          <h2 class="label">For agents</h2>
+          <ul><li><a href="../llms.txt">llms.txt</a></li><li><a href="../agents.md">Agent setup</a></li><li><a href="../.well-known/mcp/server-card.json">MCP server card</a></li><li><a href="../openapi.json">OpenAPI</a></li></ul>
+        </nav>
+      </div>
+      <div class="foot-base label">
+        <p>Open source under the Apache 2.0 licence</p>
+        <p class="foot-trust"><a href="../about">About</a><a href="../contact">Contact</a><a href="../privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 600 600">
+      <g fill="none" stroke-width="83" stroke-linecap="round">
+        <path stroke="#9672F8" d="M216.5 49.5V172Q216.5 216.5 172 216.5H49.5"/>
+        <path stroke="#24C3AB" d="M383.5 49.5V172Q383.5 216.5 428 216.5H550.5"/>
+        <path stroke="#F3BE00" d="M550.5 383.5H428Q383.5 383.5 383.5 428V550.5"/>
+        <path stroke="#F56FA1" d="M49.5 383.5H172Q216.5 383.5 216.5 428V550.5"/>
+      </g>
+      <path style="fill:var(--star);stroke:var(--star)" stroke-width="18" stroke-linejoin="round" d="M300 232C302 280 320 298 368 300C320 302 302 320 300 368C298 320 280 302 232 300C280 298 298 280 300 232Z"/>
+    </symbol>
+  </svg>
+
+  <script src="../app.js?v=6fedaf872f" defer></script>
+  <script src="../track.js?v=666f5bf8c1" defer></script>
+<!--/email_off--></body>
+</html>
