@@ -28,6 +28,7 @@ class BirchPageSource(ElementSourceInterface):
 
     def __init__(self, driver=None):
         self.driver = driver
+        self._seen = None
 
     def _strict(self) -> bool:
         try:
@@ -36,17 +37,18 @@ class BirchPageSource(ElementSourceInterface):
             return False
 
     def _tree(self):
-        return etree.fromstring(birch.read_screen().encode("utf-8"))
+        self._seen = etree.fromstring(birch.read_screen().encode("utf-8"))
+        return self._seen
 
     def capture(self):
-        raise NotImplementedError("The Birch page source has no screenshots.")
+        raise NotImplementedError("birch_screenshot takes the screenshots.")
 
     def get_page_source(self):
         return birch.read_screen(), str(utils.get_timestamp())
 
-    def _matches(self, element: str) -> list:
+    def _matches(self, element: str, tree=None) -> list:
         kind = utils.determine_element_type(element)
-        tree = self._tree()
+        tree = self._tree() if tree is None else tree
         if kind == "XPath":
             try:
                 found = tree.xpath(utils.without_prefix(element, utils.XPATH_PREFIX))
@@ -98,12 +100,14 @@ class BirchPageSource(ElementSourceInterface):
         return self.assert_elements(elements, timeout, rule)
 
     def get_bbox_for_element(self, element):
-        node = self._tree().find(f".//*[@node-id='{element.id}']")
+        # A box describes the element just found, so it comes from that read: a new one would move the page on.
+        tree = self._tree() if self._seen is None else self._seen
+        node = tree.find(f".//*[@node-id='{element.id}']")
         return _bounds(node) if node is not None else None
 
     def get_element_bboxes(self, elements: list):
-        trees = [self._matches(e) for e in elements]
-        return [_bounds(found[0]) if found else None for found in trees]
+        matches = [self._matches(e, self._seen) for e in elements]
+        return [_bounds(found[0]) if found else None for found in matches]
 
     def get_interactive_elements(self, filter_config: Optional[List[str]] = None, compact: bool = False) -> list:
         return [

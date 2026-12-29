@@ -7,7 +7,7 @@
   <meta name="description" content="I taught Qwen3.5-2B the Optics Framework self-heal job with a weight edit and with a LoRA. On a Pixel 4a with Optics Framework 1.11.3, the LoRA model healed 113 of 114 broken locators.">
   <meta name="ai-summary" content="I taught Qwen3.5-2B the Optics Framework self-heal job with a weight edit and with a LoRA. On a Pixel 4a with Optics Framework 1.11.3, the LoRA model healed 113 of 114 broken locators.">
   <link rel="canonical" href="https://optics-framework.org/blog/small-model-self-heal">
-  <link rel="stylesheet" href="../docs.css?v=0239e8697c">
+  <link rel="stylesheet" href="../docs.css?v=a773fb026d">
   <link rel="alternate" type="text/markdown" href="small-model-self-heal.md" title="Self-heal broken locators with a 2B model on your own GPU, as Markdown">
   <link rel="alternate" type="application/rss+xml" href="../feed.xml" title="Optics blog">
   <script type="application/ld+json">
@@ -50,7 +50,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=b079e71ae1">
+  <link rel="stylesheet" href="../styles.css?v=2fd8cfcf4e">
 </head>
 <body><!--email_off-->
   <a class="skip" href="#main">Skip to content</a>
@@ -62,20 +62,18 @@
         <span>Optics</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="../#create">Create</a>
-        <a href="../#run">Run</a>
         <a href="../playground">Playground</a>
         <a href="../docs/">Docs</a>
         <a href="../blog">Blog</a>
         <a href="../leaderboard">Leaderboard</a>
-        <a href="https://github.com/mozarkai/optics-framework">GitHub</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-stars" href="https://github.com/mozarkai/optics-framework" aria-label="Optics on GitHub, 609 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>609</a>
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
         </button>
-        <a class="btn btn-solid btn-sm" href="../#install">Install</a>
+        <a class="btn btn-solid btn-sm" href="../docs/get-started/mcp">Install MCP</a>
       </div>
     </div>
   </header>
@@ -164,19 +162,19 @@ llm_models:
             <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
             <span>Optics</span>
           </a>
-          <a class="foot-rel" href="../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+          <a class="foot-rel" href="../releases"><b>1.11.7</b><span class="label">Latest, <time datetime="2026-12-01">1 Dec 2026</time></span></a>
         </div>
         <nav class="foot-col" aria-label="Product">
           <h2 class="label">Product</h2>
-          <ul><li><a href="../#install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
+          <ul><li><a href="../docs/get-started/install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="Docs">
           <h2 class="label">Docs</h2>
-          <ul><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
+          <ul><li><a href="../docs/get-started/mcp">MCP server</a></li><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="Project">
           <h2 class="label">Project</h2>
-          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li><li><a href="../feed.xml">RSS feed</a></li></ul>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="For agents">
           <h2 class="label">For agents</h2>
@@ -202,7 +200,7 @@ llm_models:
     </symbol>
   </svg>
 
-  <script src="../app.js?v=aaa72e04a3" defer></script>
-  <script src="../track.js?v=213b98788c" defer></script>
+  <script src="../app.js?v=6fedaf872f" defer></script>
+  <script src="../track.js?v=666f5bf8c1" defer></script>
 <!--/email_off--></body>
 </html>

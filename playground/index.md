@@ -1,12 +1,13 @@
-# Run Optics in your browser
+# Watch Optics test an app
 
-The playground at https://optics-framework.org/playground runs the optics-framework 1.11.5 wheel from PyPI on Python, compiled to WebAssembly. You edit a YAML suite, then run `dry_run` or `execute` on Birch, a demo shop app drawn in the page.
+The playground at https://optics-framework.org/playground runs the optics-framework 1.11.5 wheel from PyPI on Python, compiled to WebAssembly. The test is in YAML and the app is Birch, a demo shop. Press Run and watch a shopper sign in and add a shoe to the cart, one plain step at a time. Then try a button that changes, an app that gets it wrong or a typo in the test. There is nothing to install.
 
 ## What runs there
 
-- **Optics:** the optics-framework 1.11.5 wheel from PyPI, unchanged: suite loading, `dry_run`, keywords, element fallbacks, events and the JUnit report.
+- **Optics:** the optics-framework 1.11.5 wheel from PyPI, unchanged: suite loading, `dry_run`, keywords, element fallbacks, events, logs, screenshots and the JUnit report.
 - **Python:** CPython 3.14 in WebAssembly, from Pyodide 314.0.8, with numpy, pandas, lxml, pydantic and the other libraries Optics imports. The site serves every file.
 - **Driver:** on your machine, Optics drives apps through Appium, Playwright or Selenium. In the page, a small driver written for the page drives Birch, and an element source reads Birch as an Android-style UI tree.
+- **Files:** after each run, the page shows what Optics wrote to its `output` folder: a screenshot before each step, the element it found, the screen where a test failed, the logs, the page source and the JUnit report. The screenshots are pictures of the drawn phone, and need a browser with JSPI.
 - **Left out:** image and OCR matching (OpenCV), screenshot comparison (scikit-image) and the pytest runner. Text matching uses difflib, not python-Levenshtein, so a near match can score differently.
 - **Pace:** the page waits after each step so you can watch the phone. The times in the run are the times Optics measured. In a browser without JSPI, the page cannot change while Python runs, so Optics skips its waits and moves its clock on instead.
 
@@ -39,7 +40,7 @@ Elements:
   password: correct-horse
 ```
 
-To run the same suite on your own device, install Optics (https://optics-framework.org/#install) and read the YAML format (https://optics-framework.org/docs/create/yaml).
+To run the same suite on your own device, install Optics (https://optics-framework.org/docs/get-started/install) and read the YAML format (https://optics-framework.org/docs/create/yaml).
 
 ---
 

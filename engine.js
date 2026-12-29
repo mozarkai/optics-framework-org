@@ -2,14 +2,15 @@
 (function () {
   var B = window.BIRCH, lab = document.querySelector(".eng-lab"), P = window.OPTICS_LAB || {}, assets = new URL(".", document.currentScript.src);
   if (!B || !lab) return;
+  var T = window.OPTICS_PLAIN, all = lab.closest(".eng");
   var M = JSON.parse(document.getElementById("engine-manifest").textContent);
   var esc = B.esc, el = B.el;
-  function $(s, r) { return (r || lab).querySelector(s); }
-  function $$(s, r) { return Array.prototype.slice.call((r || lab).querySelectorAll(s)); }
-  function mb(bytes) { return (bytes / 1e6).toFixed(1) + " MB"; }
+  function $(s, r) { return (r || all).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || all).querySelectorAll(s)); }
+  function mb(bytes) { return Math.round(bytes / 1e6) + " MB"; }
   function track(name) { document.dispatchEvent(new CustomEvent("optics:play", { detail: name })); }
 
-  var CONFIG = "driver_sources:\n  - birch:\n      enabled: true\nelements_sources:\n  - birch_page_source:\n      enabled: true\nexecution_output_path: ./output\n";
+  var CONFIG = "driver_sources:\n  - birch:\n      enabled: true\nelements_sources:\n  - birch_page_source:\n      enabled: true\n  - birch_screenshot:\n      enabled: true\nfile_log: true\njson_log: true\nexecution_output_path: ./output\n";
   var SUITE = [
     "Test Cases:",
     "  - Shopper can add trail runners:",
@@ -42,7 +43,6 @@
     "as-written": { mode: "execute", edits: [] },
     typo: { mode: "dry_run", edits: [['- Press Element "Add to cart"', '- Pres Element "Add to cart"']] },
     moved: { mode: "execute", edits: [STALE] },
-    "no-fallback": { mode: "execute", edits: [[STALE[0], "id/sign_in']\""]] },
     never: { mode: "execute", edits: [['"Added to cart" timeout_str=5', '"Sold out" timeout_str=3']] },
   };
 
@@ -75,10 +75,14 @@
     paintEl.scrollLeft = edit.scrollLeft;
   }
   $(".eng-config").innerHTML = CONFIG.split("\n").map(paintLine).join("\n");
-  function pressTry(name) { $$(".eng-try button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.try === name)); }); }
+  var hint = $(".eng-hint"), mode = "execute", plan = [];
+  function pressTry(name) {
+    $$(".eng-try button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.try === name)); if (hint && b.dataset.try === name) hint.textContent = b.dataset.hint; });
+    if (hint && !name) hint.textContent = "Your own test. Press Run to see what happens.";
+  }
   if (edit) {
     edit.value = SUITE;
-    edit.addEventListener("input", function () { repaint(); pressTry(null); });
+    edit.addEventListener("input", function () { repaint(); pressTry(null); mode = "execute"; draw(); });
     edit.addEventListener("scroll", function () { paintEl.scrollTop = edit.scrollTop; paintEl.scrollLeft = edit.scrollLeft; });
     repaint();
     $(".eng-try").addEventListener("click", function (e) {
@@ -88,7 +92,9 @@
       edit.value = t.edits.reduce(function (s, r) { return s.replace(r[0], r[1]); }, SUITE);
       repaint();
       pressTry(b.dataset.try);
-      if (page) run(t.mode);
+      mode = t.mode;
+      show("eng-run");
+      if (page) run(mode); else draw();
     });
   }
 
@@ -102,6 +108,7 @@
         document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
       });
     }
+    list.pick = pick;
     list.addEventListener("click", function (e) { var t = e.target.closest('[role="tab"]'); if (t) pick(t); });
     list.addEventListener("keydown", function (e) {
       var i = tabs.indexOf(document.activeElement), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -112,6 +119,8 @@
       e.preventDefault();
     });
   });
+
+  function show(id) { var t = $('[aria-controls="' + id + '"]'); t.closest(".eng-tabs").pick(t); }
 
   // ---------------------------------------------------------------- the device
   var stage = $(".eng-dev .pg-stage"), world = $(".eng-dev .pg-world");
@@ -127,6 +136,8 @@
   var GROUPS = { "bz-top": "toolbar", "bz-chips": "categories", "bz-grid": "products", "bz-sizes": "sizes", "bz-pinfo": "details" };
   var FIELDS = { email: "email", password: "password", search: "search" };
   var HINT = { email: "Email", password: "Password", search: "Search Birch" };
+  // The phone has two pixels to a point, and Android gives every position in pixels.
+  var DENSITY = 2;
   var ids = new WeakMap(), byId = {}, boxes = {}, nextId = 0, lastSource = "";
 
   function idOf(n) {
@@ -155,11 +166,12 @@
     if (ownText(n)) return { tag: "android.widget.TextView", text: n.textContent.trim(), leaf: true };
     return null;
   }
+  function pixels(b) { return { x: b.x * DENSITY, y: b.y * DENSITY, w: b.w * DENSITY, h: b.h * DENSITY }; }
   function xml(n, depth) {
     if (n.nodeType !== 1 || n.getAttribute("aria-hidden") === "true" || n.tagName.toLowerCase() === "svg" || !B.visible(n)) return "";
     var r = role(n);
     if (!r) return Array.prototype.map.call(n.children, function (c) { return xml(c, depth); }).join("");
-    var id = idOf(n), b = X.box(n), pad = "  ".repeat(depth);
+    var id = idOf(n), b = pixels(X.box(n)), pad = "  ".repeat(depth);
     var rid = r.rid || RID[n.dataset.el], full = r.id || (rid ? "com.birch.shop:id/" + rid : "");
     boxes[id] = { x: b.x, y: b.y, w: b.w, h: b.h, click: !!r.click };
     var open = pad + "<" + r.tag + attr("node-id", id) + attr("class", r.tag) + attr("text", r.text || "") + attr("resource-id", full) + attr("package", n.dataset.pkg) +
@@ -172,7 +184,7 @@
     settle();
     byId = {};
     boxes = {};
-    var W = dev.scr.offsetWidth, H = dev.scr.offsetHeight, size = attr("bounds", "[0,0][" + W + "," + H + "]");
+    var W = dev.scr.offsetWidth * DENSITY, H = dev.scr.offsetHeight * DENSITY, size = attr("bounds", "[0,0][" + W + "," + H + "]");
     var top = layer ? layer.screen() : { modal: null, over: [] };
     // A dialog takes the focus, so the tree holds its window alone, as UiAutomator2 dumps it.
     if (top.modal) {
@@ -203,21 +215,23 @@
 
   window.opticsBirch = {
     version: "1.0.0",
-    get width() { return dev.scr.offsetWidth; },
-    get height() { return dev.scr.offsetHeight; },
+    get width() { return dev.scr.offsetWidth * DENSITY; },
+    get height() { return dev.scr.offsetHeight * DENSITY; },
     source: source,
+    // The app as a phone would capture it: without the marks this page draws on top, or the camera hole.
+    photograph: function () { return play().then(function () { return window.OPTICS_PHOTO.take(dev.scr, DENSITY, ".act, .dv-cut, .pp-stamp"); }); },
     launch: function () { effect(function () { return wait(120); }, function () { X.clear(); A.reset("login"); did("launch"); }); },
     found: function (id, element, kind) {
       var t = byId[id];
-      effect(function () { X.lock(t, kind + " · " + short(element), "find"); return wait(420); });
+      effect(function () { X.lock(t, "Found " + T.HOW[kind], "find"); if (missed) say2("Found it " + T.HOW[kind] + " instead."); missed = false; return wait(420); });
     },
     missed: function (element, kind) {
-      effect(function () { X.scan(); X.unlock(); note("miss", kind + " · " + short(element)); return wait(520); });
+      effect(function () { X.scan(); X.unlock(); note("miss", kind + " · " + short(element)); say2("Can’t find it " + T.HOW[kind] + ". Trying another way."); missed = true; return wait(900); });
     },
     tap: function (id) {
       // A press on a label lands on the control that holds it, as a touch does.
       var t = byId[id], target = t.closest("[data-el]") || t;
-      effect(function () { X.lock(t, "Press", "yes"); X.tap(t); return wait(260); }, function () {
+      effect(function () { X.lock(t, "Tap", "yes"); X.tap(t); return wait(260); }, function () {
         X.unlock();
         if (layer && layer.press(t)) return;
         A.press(target);
@@ -251,12 +265,87 @@
   };
 
   // ---------------------------------------------------------------- the run
-  var log = $(".eng-log"), xmlPanes = $$(".eng-xml"), runBtns = $$(".eng-btn"), page = null, running = false;
+  var log = $(".eng-log"), xmlPanes = $$(".eng-xml"), runBtns = $$(".eng-btn"), page = null, running = false, ran = "execute";
   var steps = {}, rows = {}, cases = [], summed = false;
 
   function note(kind, text) {
     var active = log.querySelector(".e-kw.run .e-notes");
     if (active) el(active, "div", "e-note " + kind, esc(text));
+  }
+
+  // ---------------------------------------------------------------- the steps, in plain words
+  var stepsEl = $(".eng-steps"), sayEl = $(".eng-say"), at = null, last = 0, missed = false, closed = 0;
+  function suiteText() { return edit ? edit.value : P.files()["checkout.yaml"]; }
+  function say(kind, title, text) {
+    sayEl.className = "eng-say " + kind;
+    sayEl.innerHTML = "<b>" + esc(title) + "</b><span>" + esc(text || "") + "</span>";
+  }
+  function line(s, before) {
+    var text = T.step(s.keyword, s.args), li = document.createElement("li");
+    li.innerHTML = '<i class="eng-dot"></i><div><b>' + esc(text || [s.keyword].concat(s.args).join(" ")) + "</b></div>";
+    stepsEl.insertBefore(li, before || null);
+    return { key: s.keyword, node: li, status: "", raw: !text };
+  }
+  function draw() {
+    stepsEl.innerHTML = "";
+    at = null; last = 0; missed = false; closed = 0;
+    plan = [];
+    var cases = T.suite(suiteText());
+    cases.forEach(function (c) {
+      if (cases.length > 1) el(stepsEl, "li", "eng-part", esc(c.name));
+      c.steps.forEach(function (s) { plan.push(line(s)); });
+    });
+    if (!running) say("", "Ready to test", page ? "" : "Nothing to install.");
+  }
+  // Optics reports the steps in order, so each one takes the next line. A popup rule can add its own.
+  function plainRow(id, name) {
+    var s = steps[id] || { name: name, params: [] }, next = plan[last];
+    if (next && s.name.indexOf(next.key) === 0) { last++; return next; }
+    var extra = line({ keyword: s.name, args: s.params }, at ? at.node.nextSibling : null);
+    extra.node.classList.add("extra");
+    return extra;
+  }
+  function say2(text, cls) {
+    if (!at) return;
+    var box = at.node.lastElementChild, old = box.querySelector(".eng-why:not(.keep)");
+    if (old) old.remove();
+    el(box, "span", "eng-why " + (cls || ""), esc(text));
+  }
+  // One line a person can act on, in place of the error code and the message, which stay in the log.
+  function why(e, title, raw) {
+    var text = String(e.message || "").replace(/^Code\.E\d+: /, "");
+    var popup = layer && layer.blocking && layer.blocking(text + " " + e.code);
+    if (popup) return popup;
+    if (raw && (ran === "dry_run" || /keyword/i.test(text))) return "Optics doesn’t know this step. Check the spelling.";
+    if (/^Check that/.test(title)) return "Optics waited, but it never showed.";
+    if (/not found|locate|E020/i.test(text + e.code)) return "Optics couldn’t find it on the screen.";
+    return text;
+  }
+  function plainStep(e) {
+    var r = rows[e.entity_id];
+    if (!r.plain) r.plain = plainRow(e.entity_id, e.name);
+    var status = e.status === "RUNNING" ? "run" : e.status === "PASS" ? "pass" : /FAIL|ERROR/.test(e.status) ? "fail" : "off";
+    var li = r.plain.node, title = li.querySelector("b").textContent;
+    r.plain.status = status;
+    li.classList.remove("run", "pass", "fail", "off");
+    li.classList.add(status);
+    if (status === "run") {
+      at = r.plain; missed = false;
+      if (mode === "execute") say("run", "Testing…", title);
+    } else if (status === "fail") {
+      at = r.plain;
+      say2(why(e, title, r.plain.raw), "keep bad");
+    }
+    if (status === "run" || status === "fail") stepsEl.scrollTop = Math.max(0, li.offsetTop - stepsEl.clientHeight * .55);
+  }
+  function verdict(stopped, broke) {
+    var bad = plan.filter(function (r) { return r.status === "fail"; })[0], good = plan.filter(function (r) { return r.status === "pass"; }).length;
+    var title = bad && bad.node.querySelector("b").textContent;
+    if (broke) say("bad", "It didn’t run", "Open the full log to see why.");
+    else if (stopped) say("", "Stopped", good + " of " + plan.length + " steps done. ");
+    else if (bad) say("bad", ran === "dry_run" ? "Mistake found" : "Problem found", title + ".");
+    else if (plan.length && good === plan.length) say("ok", "Passed", "All " + good + " steps worked." + (closed ? " " + closed + " popups handled." : ""));
+    else say("bad", "Not finished", good + " of " + plan.length + " steps worked.");
   }
 
   // The tree that `optics execute` prints, built from the events Optics publishes.
@@ -284,6 +373,7 @@
       var k = rows[e.entity_id];
       k.node.className = "e-kw " + (e.status === "RUNNING" ? "run" : e.status.toLowerCase());
       k.head.innerHTML = glyph(e.status) + label(e.entity_id, e.name) + time(e.elapsed);
+      plainStep(e);
       (e.logs || []).filter(function (l) { return l !== e.message; }).forEach(function (l) { el(k.notes, "div", "e-note", esc(l)); });
       if (e.message && e.status !== "RUNNING") el(k.notes, "div", "e-note why", (e.code ? "<b>" + esc(e.code) + "</b> " : "") + esc(e.message.replace(/^Code\.E\d+: /, "")));
     } else if (e.entity_type === "popup") {
@@ -299,7 +389,8 @@
     var what = [p.action, p.dismissed_in_ms != null ? p.dismissed_in_ms + " ms" : ""].filter(Boolean).join(" · ");
     el(k.notes, "div", "e-note pop " + (p.verdict === "handled" ? "ok" : "bad"),
       '<span class="k-mod">popup</span> ' + esc(p.rule ? '"' + p.rule + '"' : "no rule") + " <b>" + esc(p.verdict) + "</b>" + (what ? " · " + esc(what) : "") + (p.code ? " <b>" + esc(p.code) + "</b>" : ""));
-    if (layer && layer.event) layer.event(p);
+    var known = layer && layer.event ? layer.event(p) : null;
+    if (p.verdict === "handled") { closed++; say2(known ? T.quote(known) + " popup handled." : "Popup handled.", "keep pop"); }
   }
   function keywordRow(id, parentId, name) {
     if (rows[id]) return;
@@ -323,6 +414,42 @@
     function count(status) { return cases.filter(function (c) { return c.status === status; }).length; }
     var pass = count("PASS"), notRun = count("NOT_RUN") + count("SKIPPED");
     el(log, "div", "e-sum " + (cases.length && pass === cases.length ? "ok" : "bad"), pass + " passed · " + (cases.length - pass - notRun) + " failed" + (notRun ? " · " + notRun + " not run" : ""));
+  }
+
+  // ---------------------------------------------------------------- what the run wrote
+  var shots = $(".eng-shots"), names = $(".eng-names"), text = $(".eng-text"), urls = [];
+  function caption(name) {
+    var key = name.replace(/^[\dT:.+-]*-/, "").replace(/\.\w+$/, ""), before = /^pre_(.+)$/.exec(key), found = /^(.+?)_(?:element|image)_detection_result$/.exec(key);
+    function words(s) { return s.replace(/_/g, " ").replace(/^./, function (c) { return c.toUpperCase(); }); }
+    if (/^failure_/.test(key)) return "Where it failed";
+    if (key === "end_of_run") return "End of the run";
+    if (key === "assert_elements_image_detection_result") return "Checked the screen";
+    var popup = /^popup_.*_(before|after)$/.exec(key);
+    if (popup) return "Popup: " + popup[1];
+    return before ? "Before: " + words(before[1]) : found ? "Found: " + words(found[1]) : words(key);
+  }
+  function showFiles(files) {
+    urls.forEach(URL.revokeObjectURL);
+    urls = [];
+    shots.innerHTML = names.innerHTML = text.textContent = "";
+    var logs = files.filter(function (f) { return f.text != null && f.name !== "junit_output.xml"; });
+    files.filter(function (f) { return f.image; }).forEach(function (f) {
+      var bytes = Uint8Array.from(atob(f.image), function (c) { return c.charCodeAt(0); });
+      var url = URL.createObjectURL(new Blob([bytes], { type: /png$/.test(f.name) ? "image/png" : "image/jpeg" }));
+      urls.push(url);
+      el(shots, "li", "", '<a href="' + url + '" target="_blank" title="' + esc(f.name) + '"><img src="' + url + '" alt=""><span>' + esc(caption(f.name)) + "</span></a>");
+    });
+    logs.sort(function (a, b) { return /^execution/.test(b.name) - /^execution/.test(a.name); }).forEach(function (f, i) {
+      var b = el(names, "button", "", esc(f.name));
+      b.type = "button";
+      function open() {
+        Array.prototype.forEach.call(names.children, function (n) { n.setAttribute("aria-pressed", String(n === b)); });
+        text.textContent = f.text || "This file is empty.";
+        text.scrollTop = 0;
+      }
+      b.addEventListener("click", open);
+      if (!i) open();
+    });
   }
 
   window.opticsPage = {
@@ -356,41 +483,47 @@
 
   function run(mode) {
     if (running || !page) return;
+    ran = mode;
     busy(true);
+    show("eng-run");
+    draw();
+    say("run", mode === "dry_run" ? "Checking the test…" : "Testing…");
     track("engine-" + mode);
     gen = clock.begin();
     steps = {}; rows = {}; cases = []; summed = false;
     log.innerHTML = '<div class="e-cmd"><span class="k-dim">~/birch-shop $</span> optics ' + mode + " .</div>";
     xmlPanes[1].textContent = "";
+    showFiles([]);
     if (layer) layer.reset();
-    var files = JSON.stringify(P.files ? P.files() : { "config.yaml": CONFIG, "checkout.yaml": edit.value });
+    X.clear();
+    A.reset("login");
+    var files = JSON.stringify(P.files ? P.files(CONFIG) : { "config.yaml": CONFIG, "checkout.yaml": edit.value });
     Promise.resolve(page.run(mode, files)).then(function (raw) {
       var out = JSON.parse(raw);
+      verdict(out.stopped, out.error);
       if (out.stopped) el(log, "div", "e-sum bad", "Stopped");
       if (out.error) el(log, "pre", "e-panic", esc(out.error));
       if (out.junit) xmlPanes[1].textContent = out.junit;
       if (lastSource) xmlPanes[0].textContent = lastSource;
     }).catch(function (err) {
+      verdict(false, true);
       el(log, "pre", "e-panic", esc(String(err && err.message || err)));
     }).then(function () {
       settle();
       X.unlock();
+      showFiles(JSON.parse(page.files()));
+    }).catch(function (err) {
+      el(log, "pre", "e-panic", esc(String(err && err.message || err)));
+    }).then(function () {
       busy(false);
       log.scrollTop = log.scrollHeight;
     });
   }
-  runBtns.forEach(function (b) { b.addEventListener("click", function () { run(b.dataset.mode); }); });
+  runBtns.forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.mode) run(mode); }); });
 
   // ---------------------------------------------------------------- loading Optics
   var wheelBytes = M.wheels.reduce(function (s, w) { return s + w.size; }, 0);
-  var optics = M.wheels.filter(function (w) { return w.file === M.optics; })[0];
-  var libs = M.wheels.length - 1;
-  $(".eng-parts").innerHTML = [
-    ["Python 3.14", "Pyodide " + M.core.match(/pyodide-([^/]+)/)[1], M.coreSize],
-    ["optics-framework", M.optics.split("-")[1], optics.size],
-    ["Libraries", libs + " wheels", wheelBytes - optics.size],
-  ].map(function (p) { return '<li><b>' + p[0] + "</b><span>" + esc(p[1]) + "</span><em>" + mb(p[2]) + "</em></li>"; }).join("");
-  $(".eng-size").textContent = mb(M.coreSize + wheelBytes);
+  say("", "Ready to test", "Nothing to install.");
 
   // Count the bytes Pyodide fetches from engine/, so the meter shows real progress.
   function counting(realFetch, onBytes) {
@@ -415,8 +548,9 @@
   function bootLine(html) { return el(log, "div", "e-row", html); }
 
   function boot() {
-    var load = $(".eng-load"), meter = $(".eng-meter"), bar = meter.firstChild, total = M.coreSize + wheelBytes, got = 0, t0 = performance.now();
+    var load = $(".eng-load"), meter = $(".eng-meter"), bar = meter.firstChild, total = M.coreSize + wheelBytes, got = 0;
     load.disabled = true;
+    say("run", "Getting ready…", "Only the first time.");
     meter.hidden = false;
     lab.dataset.state = "loading";
     track("engine-load");
@@ -424,11 +558,10 @@
     window.fetch = counting(realFetch, function (n) {
       got += n;
       bar.style.width = Math.min(100, got / total * 100) + "%";
-      load.querySelector("span").textContent = mb(got) + " of " + mb(total);
+      say("run", "Getting ready…", mb(Math.min(got, total)) + " of " + mb(total) + ". Only the first time.");
     });
     var base = new URL(M.core, assets).href, py;
     log.innerHTML = "";
-    var importing;
     import(base + "pyodide.mjs").then(function (mod) {
       return mod.loadPyodide({ indexURL: base, stdout: function () {}, stderr: function () {} });
     }).then(function (p) {
@@ -445,22 +578,24 @@
         });
       }));
     }).then(function () {
-      load.querySelector("span").textContent = "Importing optics_framework";
-      importing = bootLine('<span class="k-dim">&gt;&gt;&gt;</span> import optics_framework');
+      say("run", "Starting Optics…");
       return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 30); }); });
     }).then(function () {
       page = py.pyimport("optics_page");
-      var about = JSON.parse(page.about());
-      importing.innerHTML += ' <span class="k-ok">ok</span>';
-      bootLine('<span class="k-dim">Python ' + esc(about.python) + " · optics-framework " + esc(about.optics) + " · ready in " + ((performance.now() - t0) / 1000).toFixed(1) + "s</span>");
+      meter.hidden = true;
       busy(false);
+      run(mode);
     }).catch(function (err) {
       window.fetch = realFetch;
       load.disabled = false;
       lab.dataset.state = "off";
       load.querySelector("span").textContent = "Try again";
+      meter.hidden = true;
+      say("bad", "Couldn’t load Optics", "Check your connection and try again.");
       bootLine('<span class="k-bad">' + esc(String(err && err.message || err)) + "</span>");
     });
   }
   $(".eng-load").addEventListener("click", boot);
+  document.addEventListener("optics:suite", draw);
+  draw();
 })();

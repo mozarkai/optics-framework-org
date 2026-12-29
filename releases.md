@@ -1,7 +1,19 @@
 # Releases
 
-What each Optics release added, newest first. Source: https://github.com/mozarkai/optics-framework/releases, read 20 Nov 2026.
+What each Optics release added, newest first. Source: https://github.com/mozarkai/optics-framework/releases, read 28 Dec 2026.
 
+- [1.11.7](https://github.com/mozarkai/optics-framework/releases/tag/1.11.7), 1 Dec 2026. 2 fixes.
+  - mcp: Link the reference docs an agent needs when it is stuck (https://github.com/mozarkai/optics-framework/pull/821)
+  - Electron apps, window keywords, dialogs, uploads and downloads (https://github.com/mozarkai/optics-framework/pull/826)
+  - serve: Require a bearer token when OPTICS_API_TOKEN is set (https://github.com/mozarkai/optics-framework/pull/831)
+- [1.11.6](https://github.com/mozarkai/optics-framework/releases/tag/1.11.6), 30 Nov 2026. 21 fixes.
+  - ble: Drive the paired device that capabilities.host names (https://github.com/mozarkai/optics-framework/pull/772)
+  - camera: Find_screen auto tries brightness, then the pointer (https://github.com/mozarkai/optics-framework/pull/773)
+  - ble: Read the screen over USB with usb_screenshot (https://github.com/mozarkai/optics-framework/pull/775)
+  - mcp: Send agents to the site's skills for whole tasks (https://github.com/mozarkai/optics-framework/pull/784)
+  - samples: One sample suite per platform (https://github.com/mozarkai/optics-framework/pull/785)
+  - ble: Set a phone to 25% screen brightness (https://github.com/mozarkai/optics-framework/pull/789)
+  - keywords: Keep a keyword's value through its own store_as param (https://github.com/mozarkai/optics-framework/pull/806)
 - [1.11.5](https://github.com/mozarkai/optics-framework/releases/tag/1.11.5), 20 Nov 2026. Popups: write rules that close the popups that block a step. 8 fixes.
   - doctor: Add a Desktop section (https://github.com/mozarkai/optics-framework/pull/728)
   - ble: Drive devices over Bluetooth through the airhand dongle (https://github.com/mozarkai/optics-framework/pull/726)
@@ -101,6 +113,12 @@ What each Optics release added, newest first. Source: https://github.com/mozarka
 - [1.1.0](https://github.com/mozarkai/optics-framework/releases/tag/v1.1.0), 12 May 2025.
 - [1.0.0](https://github.com/mozarkai/optics-framework/releases/tag/v1.0.0), 19 Apr 2025. 2 fixes.
   - Suite/case setup and teardown, include/exclude test case from c… (https://github.com/mozarkai/optics-framework/pull/23)
+
+## Built in the open
+
+- 9,924 downloads from PyPI by pip, uv and requests, 18 Apr 2025 to 27 Dec 2026, out of 84,725 downloads in all (the rest are mirrors, browsers and unnamed clients). Source: PyPI public download logs via ClickPy, https://clickpy.clickhouse.com/dashboard/optics-framework.
+- 609 stars and 479 forks on GitHub, read 28 Dec 2026. Source: https://github.com/mozarkai/optics-framework.
+- 10 releases in the 90 days to 28 Dec 2026. Source: https://github.com/mozarkai/optics-framework/releases.
 
 ---
 

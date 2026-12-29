@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A real Optics run against Birch</title>
-  <meta name="description" content="Optics ran the Birch suite against two releases of the Birch web app. Step through what it saw, how it found each element, how long each step took and why one run failed, then run it yourself.">
-  <meta name="ai-summary" content="Optics ran the Birch suite against two releases of the Birch web app. Step through what it saw, how it found each element, how long each step took and why one run failed, then run it yourself.">
+  <title>One Optics test, two versions of an app</title>
+  <meta name="description" content="Watch a real Optics run: the same test on two versions of a shop. The first passes. In the second, Optics finds that shoppers are signed out at checkout.">
+  <meta name="ai-summary" content="Watch a real Optics run: the same test on two versions of a shop. The first passes. In the second, Optics finds that shoppers are signed out at checkout.">
   <link rel="canonical" href="https://optics-framework.org/playground/run">
-  <link rel="alternate" type="text/markdown" href="run.md" title="A real Optics run against Birch, as Markdown">
-  <link rel="stylesheet" href="../replay.css?v=758933114e">
-  <meta property="og:title" content="A real Optics run against Birch">
-  <meta property="og:description" content="Optics ran the Birch suite against two releases of the Birch web app. Step through what it saw, how it found each element, how long each step took and why one run failed, then run it yourself.">
+  <link rel="alternate" type="text/markdown" href="run.md" title="One Optics test, two versions of an app, as Markdown">
+  <link rel="stylesheet" href="../engine.css?v=01dec7d1b6">
+  <link rel="stylesheet" href="../replay.css?v=e2bf3ebaf4">
+  <meta property="og:title" content="One Optics test, two versions of an app">
+  <meta property="og:description" content="Watch a real Optics run: the same test on two versions of a shop. The first passes. In the second, Optics finds that shoppers are signed out at checkout.">
   <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
@@ -24,7 +25,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=b079e71ae1">
+  <link rel="stylesheet" href="../styles.css?v=2fd8cfcf4e">
 </head>
 <body><!--email_off-->
   <a class="skip" href="#main">Skip to content</a>
@@ -36,35 +37,46 @@
         <span>Optics</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="../#create">Create</a>
-        <a href="../#run">Run</a>
         <a href="../playground">Playground</a>
         <a href="../docs/">Docs</a>
         <a href="../blog">Blog</a>
         <a href="../leaderboard">Leaderboard</a>
-        <a href="https://github.com/mozarkai/optics-framework">GitHub</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-stars" href="https://github.com/mozarkai/optics-framework" aria-label="Optics on GitHub, 609 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>609</a>
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
         </button>
-        <a class="btn btn-solid btn-sm" href="../#install">Install</a>
+        <a class="btn btn-solid btn-sm" href="../docs/get-started/mcp">Install MCP</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="page">
     <div class="wrap">
-<nav class="play-tabs" aria-label="Playground"><a href="../playground">Browser</a><a href="popups">Popups</a><a href="run" aria-current="page">Real run</a><a href="devices">Devices<span class="play-tab-status">Unreleased</span></a><a href="ship">Ship a release</a><a href="hard-targets">Hard targets</a><a href="explain">Explain a suite</a></nav>
-      <h1 class="h2">A real run</h1>
-      <p class="lede">Birch is a real web app. On 20 November 2026, Optics 1.11.5 ran the Birch suite against two releases of it. Every step passed both times. Only release 2.1 passed the run.</p>
+<nav class="play-tabs" aria-label="Playground"><a href="../playground">Run a test</a><a href="ship">App changes</a><a href="popups">Popups</a><a href="run" aria-current="page">A real run</a></nav>
+      <section class="eng" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">Same test, two versions of an app</h1>
+          <p class="eng-lede">On 20 November 2026, Optics tested two versions of a shop. It passed the first and caught a problem in the second.</p>
+        </header>
 
-      <div class="pg rp" data-replay data-base="../">
-        <noscript><p class="rp-noscript body-text">The replay needs JavaScript. The files of the run are listed below.</p></noscript>
-      </div>
+        <div data-replay data-base="../">
+          <noscript><p class="body-text">This needs JavaScript. The files of the run are listed below.</p></noscript>
+        </div>
 
-      <h2 class="h3">Run it yourself</h2>
+        <details class="eng-facts">
+          <summary>Is this real? Yes</summary>
+        <ul class="run-real">
+          <li><b>The app.</b> Birch is a small shop made for this, at <a href="../birch/">birch/</a>. Version 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
+          <li><b>The screenshots.</b> Optics took each one. The box marks what it found.</li>
+          <li><b>The steps.</b> They come from the run’s <code class="ic">logs.json</code>, in plain words. The page plays them slower than Optics ran them.</li>
+          <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/birch-run.py">scripts/birch-run.py</a> ran the tests and wrote this page’s data.</li>
+        </ul>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: run it yourself</summary>
       <ol class="run-steps">
         <li>
           <p class="body-text">Install Optics 1.11.5 with Playwright and EasyOCR.</p>
@@ -93,8 +105,9 @@
         </li>
       </ol>
       <p class="body-text">The run above used a copy of Birch served on <code class="ic">127.0.0.1:4180</code>, from the same files as <a href="../birch/">optics-framework.org/birch/</a>. Your timings will differ. We ran each release three times on macOS, and the steps, the boxes and the exit codes did not change.</p>
-
-      <h2 class="h3">The suite</h2>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: the test files and everything Optics wrote</summary>
       <p class="body-text">The suite finds elements in four ways. XPath finds the two fields. Text finds the buttons and the search field. OCR reads “Free returns”, which Birch draws on a canvas. Image matching finds the cart button from <code class="ic">cart.png</code>. The last test case presses Check out and asserts nothing.</p>
       <div class="run-files">
         <figure class="code"><figcaption><a href="../birch-tests/config.yaml">config.yaml</a></figcaption><pre><code>driver_sources:
@@ -146,23 +159,80 @@ ERR_SERVER,Something went wrong,The server returned an error page,high</code></p
         <figure class="code run-tpl"><figcaption><a href="../birch-tests/test_data/cart.png">test_data/cart.png</a></figcaption><img src="../birch-tests/test_data/cart.png" alt="The cart icon that the suite finds by image" width="28" height="26"></figure>
       </div>
 
-      <h2 class="h3">What is real</h2>
-      <ul class="run-real">
-        <li><b>The app.</b> Birch is the page at <a href="../birch/">birch/</a>. Release 2.2 is the same page with <code class="ic">?release=2.2</code>.</li>
-        <li><b>The screenshots.</b> Each one is a JPEG that Optics wrote, converted to WebP. Nothing else changed. The yellow corners mark the green box that Optics drew.</li>
-        <li><b>The numbers.</b> Statuses, timings and log lines come from <code class="ic">logs.json</code>. The tree is the terminal output.</li>
-        <li><b>The pace.</b> The replay slows each step down so that you can read it. Real speed plays the steps at the timings of the run.</li>
-        <li><b>The script.</b> <a href="https://github.com/mozarkai/optics-framework-org/blob/main/scripts/birch-run.py">scripts/birch-run.py</a> runs the suite and writes this page’s data.</li>
-      </ul>
+          <h2 class="h3">What the terminal showed</h2>
+          <div class="run-files">
+            <figure class="code"><figcaption>Birch 2.1</figcaption><pre><code>$ BIRCH_URL='http://127.0.0.1:4180/birch/' optics execute birch-tests
+Test Suite
+├── Suite Setup                                          |      0.71s |    PASS
+│   └── Open Birch                                       |      0.71s |    PASS
+│       ├── Read Data (${birch_url}, ENV:BIRCH_URL)      |      0.01s |    PASS
+│       └── Launch App (${birch_url})                    |      0.70s |    PASS
+├── Shopper can sign in                                  |      0.33s |    PASS
+│   └── Sign In                                          |      0.33s |    PASS
+│       ├── Enter Text (//input[@id='email'], ava@bir... |      0.12s |    PASS
+│       ├── Enter Text (//input[@id='password'], birc... |      0.05s |    PASS
+│       ├── Press Element (Sign in)                      |      0.10s |    PASS
+│       └── Assert Presence (Picked for you)             |      0.05s |    PASS
+├── Shopper can find a shoe                              |      0.94s |    PASS
+│   └── Find A Shoe                                      |      0.94s |    PASS
+│       ├── Assert Presence (Free returns)               |      0.82s |    PASS
+│       ├── Enter Text (css=#search, trail)              |      0.03s |    PASS
+│       └── Press Element (Trail Runner 2)               |      0.08s |    PASS
+├── Shopper can add it to the cart                       |      0.20s |    PASS
+│   └── Add To Cart                                      |      0.20s |    PASS
+│       ├── Press Element (10)                           |      0.08s |    PASS
+│       ├── Press Element (Add to cart)                  |      0.08s |    PASS
+│       └── Assert Presence (Added to cart)              |      0.03s |    PASS
+└── Shopper can check out                                |      0.12s |    PASS
+    └── Check Out                                        |      0.12s |    PASS
+        ├── Press Element (cart.png)                     |      0.05s |    PASS
+        └── Press Element (Check out)                    |      0.06s |    PASS
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Total Test Cases: 5 | Passed: 5 | Failed: 0                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯</code></pre></figure>
+            <figure class="code"><figcaption>Birch 2.2</figcaption><pre><code>$ BIRCH_URL='http://127.0.0.1:4180/birch/?release=2.2' optics execute birch-tests
+Test Suite
+├── Suite Setup                                          |      0.69s |    PASS
+│   └── Open Birch                                       |      0.69s |    PASS
+│       ├── Read Data (${birch_url}, ENV:BIRCH_URL)      |      0.03s |    PASS
+│       └── Launch App (${birch_url})                    |      0.66s |    PASS
+├── Shopper can sign in                                  |      0.29s |    PASS
+│   └── Sign In                                          |      0.29s |    PASS
+│       ├── Enter Text (//input[@id='email'], ava@bir... |      0.10s |    PASS
+│       ├── Enter Text (//input[@id='password'], birc... |      0.05s |    PASS
+│       ├── Press Element (Sign in)                      |      0.10s |    PASS
+│       └── Assert Presence (Picked for you)             |      0.04s |    PASS
+├── Shopper can find a shoe                              |      0.83s |    PASS
+│   └── Find A Shoe                                      |      0.83s |    PASS
+│       ├── Assert Presence (Free returns)               |      0.71s |    PASS
+│       ├── Enter Text (css=#search, trail)              |      0.04s |    PASS
+│       └── Press Element (Trail Runner 2)               |      0.08s |    PASS
+├── Shopper can add it to the cart                       |      0.16s |    PASS
+│   └── Add To Cart                                      |      0.16s |    PASS
+│       ├── Press Element (10)                           |      0.06s |    PASS
+│       ├── Press Element (Add to cart)                  |      0.07s |    PASS
+│       └── Assert Presence (Added to cart)              |      0.03s |    PASS
+├── Shopper can check out                                |      0.14s |    PASS
+│   └── Check Out                                        |      0.14s |    PASS
+│       ├── Press Element (cart.png)                     |      0.06s |    PASS
+│       └── Press Element (Check out)                    |      0.08s |    PASS
+└── on-screen-error-detection                            |      0.00s |    FAIL
+╭──────────────────────────────────────────────────────────────────────────────╮
+│ Total Test Cases: 6 | Passed: 5 | Failed: 1                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯</code></pre></figure>
+          </div>
 
-      <h2 class="h3">Every file the run wrote</h2>
+          <h2 class="h3">Every file from the run</h2>
       <div class="run-out">
         <div><h3 class="label">Birch 2.1 · exit 0</h3><ul><li><a href="../runs/birch-2.1/execution_logs.log">execution_logs.log</a><span>2.6 KB</span></li><li><a href="../runs/birch-2.1/internal_logs.log">internal_logs.log</a><span>1.5 KB</span></li><li><a href="../runs/birch-2.1/junit_output.xml">junit_output.xml</a><span>6.0 KB</span></li><li><a href="../runs/birch-2.1/logs.json">logs.json</a><span>25.5 KB</span></li><li><a href="../runs/birch-2.1/terminal.txt">terminal.txt</a><span>4.8 KB</span></li></ul></div>
         <div><h3 class="label">Birch 2.2 · exit 1</h3><ul><li><a href="../runs/birch-2.2/detected_errors.json">detected_errors.json</a><span>309 B</span></li><li><a href="../runs/birch-2.2/execution_logs.log">execution_logs.log</a><span>2.8 KB</span></li><li><a href="../runs/birch-2.2/internal_logs.log">internal_logs.log</a><span>1.5 KB</span></li><li><a href="../runs/birch-2.2/junit_output.xml">junit_output.xml</a><span>6.3 KB</span></li><li><a href="../runs/birch-2.2/logs.json">logs.json</a><span>25.6 KB</span></li><li><a href="../runs/birch-2.2/terminal.txt">terminal.txt</a><span>4.8 KB</span></li></ul></div>
       </div>
+        </details>
+      </section>
 
       <script src="../runs/birch-run.js?v=4bc968b183" defer></script>
-      <script src="../replay.js?v=e79d7338b8" defer></script>
+      <script src="../plain.js?v=48dd2dc598" defer></script>
+      <script src="../replay.js?v=758743b3cc" defer></script>
     </div>
   </main>
 
@@ -174,19 +244,19 @@ ERR_SERVER,Something went wrong,The server returned an error page,high</code></p
             <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
             <span>Optics</span>
           </a>
-          <a class="foot-rel" href="../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+          <a class="foot-rel" href="../releases"><b>1.11.7</b><span class="label">Latest, <time datetime="2026-12-01">1 Dec 2026</time></span></a>
         </div>
         <nav class="foot-col" aria-label="Product">
           <h2 class="label">Product</h2>
-          <ul><li><a href="../#install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
+          <ul><li><a href="../docs/get-started/install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="Docs">
           <h2 class="label">Docs</h2>
-          <ul><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
+          <ul><li><a href="../docs/get-started/mcp">MCP server</a></li><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="Project">
           <h2 class="label">Project</h2>
-          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li><li><a href="../feed.xml">RSS feed</a></li></ul>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="For agents">
           <h2 class="label">For agents</h2>
@@ -212,7 +282,7 @@ ERR_SERVER,Something went wrong,The server returned an error page,high</code></p
     </symbol>
   </svg>
 
-  <script src="../app.js?v=aaa72e04a3" defer></script>
-  <script src="../track.js?v=213b98788c" defer></script>
+  <script src="../app.js?v=6fedaf872f" defer></script>
+  <script src="../track.js?v=666f5bf8c1" defer></script>
 <!--/email_off--></body>
 </html>

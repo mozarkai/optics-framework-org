@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://optics-framework.org/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/about</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/contact</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/privacy</loc>
@@ -18,19 +18,23 @@
   </url>
   <url>
     <loc>https://optics-framework.org/playground</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/playground/popups</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://optics-framework.org/playground/live</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/playground/ship</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/playground/hard-targets</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/blog</loc>
@@ -62,11 +66,11 @@
   </url>
   <url>
     <loc>https://optics-framework.org/playground/explain</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/releases</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/leaderboard</loc>
@@ -74,11 +78,15 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/get-started/</loc>
     <lastmod>2026-11-11</lastmod>
+  </url>
+  <url>
+    <loc>https://optics-framework.org/docs/get-started/mcp</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/get-started/quickstart</loc>
@@ -126,7 +134,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/agent</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/create/python</loc>
@@ -222,7 +230,7 @@
   </url>
   <url>
     <loc>https://optics-framework.org/docs/platforms/desktop</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://optics-framework.org/docs/platforms/electron</loc>

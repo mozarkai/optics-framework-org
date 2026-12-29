@@ -1,6 +1,10 @@
 # Contact
 
-Optics is developed in the open, so most conversations happen on GitHub where everyone can see the answer.
+Optics is developed in the open, so most conversations happen on GitHub, where everyone can see the answer. You can also email us.
+
+## Email
+
+Write to [aryan@mozark.ai](mailto:aryan@mozark.ai), [thakur@mozark.ai](mailto:thakur@mozark.ai) or [chinmay@mozark.ai](mailto:chinmay@mozark.ai). For a security problem, write to [lalit@mozark.ai](mailto:lalit@mozark.ai).
 
 ## Bugs and feature requests
 

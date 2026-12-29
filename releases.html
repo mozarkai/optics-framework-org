@@ -8,7 +8,7 @@
   <meta name="ai-summary" content="Every published release of optics-framework, newest first, with the features each one added and how many fixes it shipped.">
   <link rel="canonical" href="https://optics-framework.org/releases">
   <link rel="alternate" type="text/markdown" href="releases.md" title="Optics releases, as Markdown">
-  <link rel="stylesheet" href="proof.css?v=c9003286f0">
+  <link rel="stylesheet" href="proof.css?v=4a09213ec6">
   <script>if (/[?&]sim=/.test(location.search) || location.hash === "#simulator") location.replace("playground/ship" + location.search + location.hash);</script>
   <meta property="og:title" content="Optics releases: what each version added">
   <meta property="og:description" content="Every published release of optics-framework, newest first, with the features each one added and how many fixes it shipped.">
@@ -25,7 +25,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=b079e71ae1">
+  <link rel="stylesheet" href="styles.css?v=2fd8cfcf4e">
 </head>
 <body><!--email_off-->
   <a class="skip" href="#main">Skip to content</a>
@@ -37,20 +37,18 @@
         <span>Optics</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="./#create">Create</a>
-        <a href="./#run">Run</a>
         <a href="playground">Playground</a>
         <a href="docs/">Docs</a>
         <a href="blog">Blog</a>
         <a href="leaderboard">Leaderboard</a>
-        <a href="https://github.com/mozarkai/optics-framework">GitHub</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-stars" href="https://github.com/mozarkai/optics-framework" aria-label="Optics on GitHub, 609 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>609</a>
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
         </button>
-        <a class="btn btn-solid btn-sm" href="./#install">Install</a>
+        <a class="btn btn-solid btn-sm" href="docs/get-started/mcp">Install MCP</a>
       </div>
     </div>
   </header>
@@ -61,17 +59,27 @@
       <p class="lede">What each Optics release added, newest first.</p>
       <article class="rl-latest" aria-label="Latest release">
         <div>
-          <a class="rel-tag" href="https://github.com/mozarkai/optics-framework/releases/tag/1.11.5">1.11.5</a>
-          <p class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></p>
+          <a class="rel-tag" href="https://github.com/mozarkai/optics-framework/releases/tag/1.11.7">1.11.7</a>
+          <p class="label">Latest, <time datetime="2026-12-01">1 Dec 2026</time></p>
         </div>
         <div class="rl-body">
-          <p class="rl-lead"><a href="docs/advanced/popups">Popups: write rules that close the popups that block a step.</a></p>
-          <ul class="rel-added"><li><span class="rel-scope">doctor</span><a href="https://github.com/mozarkai/optics-framework/pull/728">Add a Desktop section</a></li><li><span class="rel-scope">ble</span><a href="https://github.com/mozarkai/optics-framework/pull/726">Drive devices over Bluetooth through the airhand dongle</a></li><li><span class="rel-scope">ocr</span><a href="https://github.com/mozarkai/optics-framework/pull/735">Add RapidOCR and Apple Vision, one capture and one OCR pass per lookup</a></li><li><span class="rel-scope">runner</span><a href="https://github.com/mozarkai/optics-framework/pull/742">Record AI self-heals of a batch run in its events and junit_output.xml</a></li><li><a href="https://github.com/mozarkai/optics-framework/pull/739">Update notice, optics upgrade and an MCP send_feedback tool</a></li><li><span class="rel-scope">execute</span><a href="https://github.com/mozarkai/optics-framework/pull/748">Show progress as plain or JSON lines when stdout is not a terminal</a></li><li><span class="rel-scope">ble</span><a href="https://github.com/mozarkai/optics-framework/pull/751">Hold webcam focus, find dark screens by the pointer, open apps on any launcher</a></li><li><span class="rel-scope">popup</span><a href="https://github.com/mozarkai/optics-framework/pull/721">Handle popups that block a step, with rules, evidence and permissions at launch</a></li><li><a href="https://github.com/mozarkai/optics-framework/pull/756">Popup module action</a></li><li class="rel-more">8 fixes</li></ul>
+          <p class="rl-lead">Link the reference docs an agent needs when it is stuck</p>
+          <ul class="rel-added"><li><span class="rel-scope">mcp</span><a href="https://github.com/mozarkai/optics-framework/pull/821">Link the reference docs an agent needs when it is stuck</a></li><li><a href="https://github.com/mozarkai/optics-framework/pull/826">Electron apps, window keywords, dialogs, uploads and downloads</a></li><li><span class="rel-scope">serve</span><a href="https://github.com/mozarkai/optics-framework/pull/831">Require a bearer token when OPTICS_API_TOKEN is set</a></li><li class="rel-more">2 fixes</li></ul>
         </div>
       </article>
       <section class="rl-group" aria-labelledby="rl-1.11">
       <h2 class="rl-minor label" id="rl-1.11">1.11</h2>
       <ol class="rl-list">
+        <li class="rl-row">
+          <a class="rel-tag" href="https://github.com/mozarkai/optics-framework/releases/tag/1.11.6">1.11.6</a>
+          <span class="label"><time datetime="2026-11-30">30 Nov 2026</time></span>
+          <ul class="rel-added"><li><span class="rel-scope">ble</span><a href="https://github.com/mozarkai/optics-framework/pull/772">Drive the paired device that capabilities.host names</a></li><li><span class="rel-scope">camera</span><a href="https://github.com/mozarkai/optics-framework/pull/773">Find_screen auto tries brightness, then the pointer</a></li><li><span class="rel-scope">ble</span><a href="https://github.com/mozarkai/optics-framework/pull/775">Read the screen over USB with usb_screenshot</a></li><li><span class="rel-scope">mcp</span><a href="https://github.com/mozarkai/optics-framework/pull/784">Send agents to the site's skills for whole tasks</a></li><li><span class="rel-scope">samples</span><a href="https://github.com/mozarkai/optics-framework/pull/785">One sample suite per platform</a></li><li><span class="rel-scope">ble</span><a href="https://github.com/mozarkai/optics-framework/pull/789">Set a phone to 25% screen brightness</a></li><li><span class="rel-scope">keywords</span><a href="https://github.com/mozarkai/optics-framework/pull/806">Keep a keyword's value through its own store_as param</a></li><li class="rel-more">21 fixes</li></ul>
+        </li>
+        <li class="rl-row">
+          <a class="rel-tag" href="https://github.com/mozarkai/optics-framework/releases/tag/1.11.5">1.11.5</a>
+          <span class="label"><time datetime="2026-11-20">20 Nov 2026</time></span>
+          <ul class="rel-added"><li><span class="rel-scope">doctor</span><a href="https://github.com/mozarkai/optics-framework/pull/728">Add a Desktop section</a></li><li><span class="rel-scope">ble</span><a href="https://github.com/mozarkai/optics-framework/pull/726">Drive devices over Bluetooth through the airhand dongle</a></li><li><span class="rel-scope">ocr</span><a href="https://github.com/mozarkai/optics-framework/pull/735">Add RapidOCR and Apple Vision, one capture and one OCR pass per lookup</a></li><li><span class="rel-scope">runner</span><a href="https://github.com/mozarkai/optics-framework/pull/742">Record AI self-heals of a batch run in its events and junit_output.xml</a></li><li><a href="https://github.com/mozarkai/optics-framework/pull/739">Update notice, optics upgrade and an MCP send_feedback tool</a></li><li><span class="rel-scope">execute</span><a href="https://github.com/mozarkai/optics-framework/pull/748">Show progress as plain or JSON lines when stdout is not a terminal</a></li><li><span class="rel-scope">ble</span><a href="https://github.com/mozarkai/optics-framework/pull/751">Hold webcam focus, find dark screens by the pointer, open apps on any launcher</a></li><li><span class="rel-scope">popup</span><a href="https://github.com/mozarkai/optics-framework/pull/721">Handle popups that block a step, with rules, evidence and permissions at launch</a></li><li><a href="https://github.com/mozarkai/optics-framework/pull/756">Popup module action</a></li><li class="rel-more">8 fixes</li></ul>
+        </li>
         <li class="rl-row">
           <a class="rel-tag" href="https://github.com/mozarkai/optics-framework/releases/tag/1.11.4">1.11.4</a>
           <span class="label"><time datetime="2026-11-17">17 Nov 2026</time></span>
@@ -274,7 +282,36 @@
         </li>
       </ol>
     </section>
-      <p class="rl-src label"><a href="https://github.com/mozarkai/optics-framework/releases">GitHub releases</a> read <time datetime="2026-11-20">20 Nov 2026</time></p>
+      <p class="rl-src label"><a href="https://github.com/mozarkai/optics-framework/releases">GitHub releases</a> read <time datetime="2026-12-28">28 Dec 2026</time></p>
+      <section class="proof" id="proof" aria-labelledby="proof-h">
+        <h2 class="h2" id="proof-h">Built in the open</h2>
+        <dl class="figs">
+          <div><dt>PyPI downloads since April 2025</dt><dd>9,924</dd></div>
+          <div><dt>GitHub stars</dt><dd>609</dd></div>
+          <div><dt>GitHub forks</dt><dd>479</dd></div>
+          <div><dt>Releases in 90 days</dt><dd>10</dd></div>
+        </dl>
+        <details class="sources">
+          <summary class="label">Sources and method</summary>
+          <div class="sources-body">
+            <div class="mix" role="img" aria-label="pip, uv and requests 12%, Mirrors 48%, Browsers 14%, No name 27% of 84,725 PyPI downloads">
+              <i class="mix-installers" style="flex-grow:9924"></i><i class="mix-mirrors" style="flex-grow:40319"></i><i class="mix-browsers" style="flex-grow:11570"></i><i class="mix-unnamed" style="flex-grow:22912"></i>
+            </div>
+            <ul class="mix-key label">
+              <li><i class="mix-installers"></i>pip, uv and requests 9,924 <span>12%</span></li>
+              <li><i class="mix-mirrors"></i>Mirrors 40,319 <span>48%</span></li>
+              <li><i class="mix-browsers"></i>Browsers 11,570 <span>14%</span></li>
+              <li><i class="mix-unnamed"></i>No name 22,912 <span>27%</span></li>
+            </ul>
+            <dl class="method">
+              <div><dt>Downloads</dt><dd>Daily download counts for the <a href="https://pypi.org/project/optics-framework/">optics-framework</a> package from PyPI's <a href="https://docs.pypi.org/api/bigquery/">public download logs</a>, read through <a href="https://clickpy.clickhouse.com/dashboard/optics-framework">ClickPy</a>. We count downloads by pip, uv, poetry, pdm, pipenv, pipx and requests, the tools that fetch a package to use it. We leave out mirrors (bandersnatch, Nexus, devpi, Artifactory), browsers and clients that send no name. One person can download many times, for example in CI, so downloads are not people.</dd></div>
+              <div><dt>Stars and forks</dt><dd>The counts on the <a href="https://github.com/mozarkai/optics-framework">GitHub repository</a> on the day we read them.</dd></div>
+              <div><dt>Releases</dt><dd>Published <a href="https://github.com/mozarkai/optics-framework/releases">GitHub releases</a>.</dd></div>
+              <div><dt>Updates</dt><dd>PyPI read <time datetime="2026-12-28">28 Dec 2026</time>, with downloads up to <time datetime="2026-12-27">27 Dec 2026</time>. GitHub read <time datetime="2026-12-28">28 Dec 2026</time>. This page makes no requests to these sources. A script reads them and the result is committed with the site, so the numbers change only when the site is rebuilt.</dd></div>
+            </dl>
+          </div>
+        </details>
+      </section>
     </div>
   </main>
 
@@ -286,19 +323,19 @@
             <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
             <span>Optics</span>
           </a>
-          <a class="foot-rel" href="releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+          <a class="foot-rel" href="releases"><b>1.11.7</b><span class="label">Latest, <time datetime="2026-12-01">1 Dec 2026</time></span></a>
         </div>
         <nav class="foot-col" aria-label="Product">
           <h2 class="label">Product</h2>
-          <ul><li><a href="./#install">Install</a></li><li><a href="playground">Playground</a></li><li><a href="releases">Releases</a></li><li><a href="birch/">Birch demo app</a></li></ul>
+          <ul><li><a href="docs/get-started/install">Install</a></li><li><a href="playground">Playground</a></li><li><a href="releases">Releases</a></li><li><a href="birch/">Birch demo app</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="Docs">
           <h2 class="label">Docs</h2>
-          <ul><li><a href="docs/get-started/">Get started</a></li><li><a href="docs/guides/">Guides</a></li><li><a href="docs/reference/keywords/">Keyword reference</a></li><li><a href="docs/contribute/">Contribute</a></li></ul>
+          <ul><li><a href="docs/get-started/mcp">MCP server</a></li><li><a href="docs/get-started/">Get started</a></li><li><a href="docs/guides/">Guides</a></li><li><a href="docs/reference/keywords/">Keyword reference</a></li><li><a href="docs/contribute/">Contribute</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="Project">
           <h2 class="label">Project</h2>
-          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="blog">Blog</a></li><li><a href="leaderboard">Leaderboard</a></li><li><a href="feed.xml">RSS feed</a></li></ul>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="blog">Blog</a></li><li><a href="leaderboard">Leaderboard</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="For agents">
           <h2 class="label">For agents</h2>
@@ -324,7 +361,7 @@
     </symbol>
   </svg>
 
-  <script src="app.js?v=aaa72e04a3" defer></script>
-  <script src="track.js?v=213b98788c" defer></script>
+  <script src="app.js?v=6fedaf872f" defer></script>
+  <script src="track.js?v=666f5bf8c1" defer></script>
 <!--/email_off--></body>
 </html>

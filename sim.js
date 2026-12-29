@@ -233,13 +233,15 @@
     var params = new URLSearchParams(location.search);
     var cfg = params.has("sim") ? S.decode(params.get("sim")) : S.defaults();
     var result = null, shown = 0, sel = -1, gen = 0;
+    // The board sits in a closed <details>. A shared link opens it.
+    var fold = rootEl.closest("details");
+    if (fold && (params.has("sim") || location.hash === "#simulator")) { fold.open = true; requestAnimationFrame(function () { fold.scrollIntoView(); }); }
 
     rootEl.innerHTML =
-      '<p class="play-tag label" aria-hidden="true"><span>Simulation, not a measurement.</span> <em>Ship release after release.</em></p>' +
       '<form class="sim-ctl" id="sim-form" aria-label="Simulation settings">' +
         '<fieldset class="sim-set"><legend class="label">Changes · odds per release</legend>' + S.FAULTS.filter(function (f) { return !f.bug; }).map(slider).join("") + "</fieldset>" +
         '<fieldset class="sim-set"><legend class="label">Bugs · odds per release</legend>' + S.FAULTS.filter(function (f) { return f.bug; }).map(slider).join("") + "</fieldset>" +
-        '<label class="play-switch sim-defs"><input type="checkbox" name="defs"><code>error_definitions.csv</code></label>' +
+        '<label class="play-switch sim-defs"><input type="checkbox" name="defs"><span>Check the last screen for errors</span></label>' +
         '<div class="sim-row"><label class="sim-seed"><span class="label">Seed</span><input name="seed" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" pattern="[a-z0-9]{1,12}"></label>' +
           '<button type="button" class="btn btn-ghost btn-sm sim-dice">New seed</button></div>' +
         '<div class="sim-row sim-n" role="radiogroup" aria-label="Releases"><span class="label" aria-hidden="true">Releases</span>' + S.SIZES.map(function (n) { return '<label><input type="radio" name="releases" value="' + n + '"><span>' + n + "</span></label>"; }).join("") + "</div>" +
@@ -358,7 +360,7 @@
     function afterText(x) {
       var out = x.fixes.map(function (i) {
         var e = S.ELEMENTS[i];
-        return e.literal ? "Team updates the step text in modules.csv." : "Team updates " + e.name + " in elements.csv.";
+        return e.literal ? "Team updates the step text in the test." : "Team updates " + e.name + " in the test.";
       });
       x.caught.forEach(function (b) { out.push(b.key === "gone" ? "Developers restore " + S.ELEMENTS[b.el].gone + " in the next release." : "Developers fix the sign-out bug in the next release."); });
       return out;

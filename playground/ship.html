@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ship a release: break an Optics test, then ship a hundred</title>
-  <meta name="description" content="Change the sign-in button of a demo shop app and watch Optics climb its locator ladder, then simulate release after release and count the false failures.">
-  <meta name="ai-summary" content="Change the sign-in button of a demo shop app and watch Optics climb its locator ladder, then simulate release after release and count the false failures.">
+  <title>What if the button changes?</title>
+  <meta name="description" content="Change the sign-in button of a demo shop app and watch how Optics still finds it, or tells you what broke.">
+  <meta name="ai-summary" content="Change the sign-in button of a demo shop app and watch how Optics still finds it, or tells you what broke.">
   <link rel="canonical" href="https://optics-framework.org/playground/ship">
-  <link rel="alternate" type="text/markdown" href="ship.md" title="Ship a release: break an Optics test, then ship a hundred, as Markdown">
-  <link rel="stylesheet" href="../playground.css?v=57a201b36b">
-  <link rel="stylesheet" href="../sim.css?v=aad2d11780">
-  <meta property="og:title" content="Ship a release: break an Optics test, then ship a hundred">
-  <meta property="og:description" content="Change the sign-in button of a demo shop app and watch Optics climb its locator ladder, then simulate release after release and count the false failures.">
+  <link rel="alternate" type="text/markdown" href="ship.md" title="What if the button changes?, as Markdown">
+  <link rel="stylesheet" href="../playground.css?v=7edca92fb5">
+  <link rel="stylesheet" href="../engine.css?v=01dec7d1b6">
+  <link rel="stylesheet" href="../sim.css?v=f43ef34f65">
+  <meta property="og:title" content="What if the button changes?">
+  <meta property="og:description" content="Change the sign-in button of a demo shop app and watch how Optics still finds it, or tells you what broke.">
   <meta property="og:image" content="https://optics-framework.org/media/optics-og.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
@@ -25,7 +26,7 @@
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <link rel="stylesheet" href="../styles.css?v=b079e71ae1">
+  <link rel="stylesheet" href="../styles.css?v=2fd8cfcf4e">
 </head>
 <body><!--email_off-->
   <a class="skip" href="#main">Skip to content</a>
@@ -37,44 +38,53 @@
         <span>Optics</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="../#create">Create</a>
-        <a href="../#run">Run</a>
         <a href="../playground">Playground</a>
         <a href="../docs/">Docs</a>
         <a href="../blog">Blog</a>
         <a href="../leaderboard">Leaderboard</a>
-        <a href="https://github.com/mozarkai/optics-framework">GitHub</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-stars" href="https://github.com/mozarkai/optics-framework" aria-label="Optics on GitHub, 609 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>609</a>
         <button class="theme-toggle" type="button" aria-label="Switch to dark theme">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
         </button>
-        <a class="btn btn-solid btn-sm" href="../#install">Install</a>
+        <a class="btn btn-solid btn-sm" href="../docs/get-started/mcp">Install MCP</a>
       </div>
     </div>
   </header>
 
   <main id="main" class="page">
     <div class="wrap">
-<nav class="play-tabs" aria-label="Playground"><a href="../playground">Browser</a><a href="popups">Popups</a><a href="run">Real run</a><a href="devices">Devices<span class="play-tab-status">Unreleased</span></a><a href="ship" aria-current="page">Ship a release</a><a href="hard-targets">Hard targets</a><a href="explain">Explain a suite</a></nav>
-      <h1>Ship a release</h1>
-      <p class="lede">Change the sign-in button and ship it. Optics climbs the ladder until it finds the button, or the test fails.</p>
-      <p class="vh" id="pg-brk-desc">A simulation of a new release of Birch, a demo shop app. It does not run Optics. Select the changes to make to the sign-in button, then select Ship. Each step of the ladder shows if it found the button. The result tells you if the test passes, fails on a real bug, or fails when the app still works.</p>
-      <div class="pg brk" role="group" aria-label="Playground: break the test" aria-describedby="pg-brk-desc">
-        <p class="play-tag label" aria-hidden="true"><span>Your release.</span> <em>Try to break the test.</em></p>
-      <ol class="rungs">
-        <li><span class="rung-n">1</span><div><b>XPath</b><span>A native query through the accessibility tree.</span></div></li>
-        <li><span class="rung-n">2</span><div><b>Text</b><span>The visible text, CSS or class in the page source.</span></div></li>
-        <li><span class="rung-n">3</span><div><b>OCR</b><span>Reads the screenshot with Apple Vision, RapidOCR, EasyOCR, Tesseract or Google Vision.</span></div></li>
-        <li><span class="rung-n">4</span><div><b>Image</b><span>Matches a reference picture of the element on screen.</span></div></li>
-        <li class="rung-opt"><span class="rung-n">5</span><div><b>AI self-heal, if you switch it on</b><span>An LLM reads the screen and recovers with the same keywords, in <code class="ic">optics live</code> and <code class="ic">optics execute</code>.</span></div></li>
-      </ol>
-      </div>
-      <div class="pg sim" id="simulator"></div>
+<nav class="play-tabs" aria-label="Playground"><a href="../playground">Run a test</a><a href="ship" aria-current="page">App changes</a><a href="popups">Popups</a><a href="run">A real run</a></nav>
+      <section class="eng" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">What if the button changes?</h1>
+          <p class="eng-lede">Apps change all the time, and most tests break when they do. Pick a change and see if Optics still finds the button.</p>
+        </header>
+        <div class="eng-try" role="group" aria-label="What changed in the app"></div>
+        <p class="eng-hint" aria-live="polite"></p>
+        <div class="eng-lab brk" data-break role="group" aria-label="A demo of Optics looking for a button that changed"></div>
+        <noscript><p class="body-text">This demo needs JavaScript.</p></noscript>
+
+        <details class="eng-facts" id="hundred">
+          <summary>What about a hundred releases?</summary>
+          <p class="eng-hint">Ship release after release and count how often each test fails for no good reason.</p>
+          <div class="pg sim" id="simulator"></div>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: how it works</summary>
+          <dl>
+            <div><dt>One element, many values</dt><dd>Optics tries the values in order: XPath, text in the page source, text on the screenshot (OCR), then an image match. The first match wins.</dd></div>
+            <div><dt>AI self-heal</dt><dd>With <code class="ic">ai_self_heal: true</code>, a model reads the screen when every value fails. It is off by default. <a href="../docs/elements/self-heal">Read about self-heal</a>.</dd></div>
+            <div><dt>This is a simulation</dt><dd>It does not run Optics. <a href="../playground">The Browser playground</a> does.</dd></div>
+          </dl>
+          <figure class="code brk-yaml"><figcaption>birch.yaml</figcaption><pre><code data-brk-yaml></code></pre></figure>
+        </details>
+      </section>
       <script src="../birch.js?v=239c605768" defer></script>
-      <script src="../playground.js?v=a8b5994904" defer></script>
-      <script src="../sim.js?v=e2abe9b155" defer></script>
+      <script src="../playground.js?v=1b9b7168bd" defer></script>
+      <script src="../sim.js?v=8c3db27d06" defer></script>
     </div>
   </main>
 
@@ -86,19 +96,19 @@
             <svg class="mark" viewBox="0 0 600 600" aria-hidden="true"><use href="#logo"/></svg>
             <span>Optics</span>
           </a>
-          <a class="foot-rel" href="../releases"><b>1.11.5</b><span class="label">Latest, <time datetime="2026-11-20">20 Nov 2026</time></span></a>
+          <a class="foot-rel" href="../releases"><b>1.11.7</b><span class="label">Latest, <time datetime="2026-12-01">1 Dec 2026</time></span></a>
         </div>
         <nav class="foot-col" aria-label="Product">
           <h2 class="label">Product</h2>
-          <ul><li><a href="../#install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
+          <ul><li><a href="../docs/get-started/install">Install</a></li><li><a href="../playground">Playground</a></li><li><a href="../releases">Releases</a></li><li><a href="../birch/">Birch demo app</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="Docs">
           <h2 class="label">Docs</h2>
-          <ul><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
+          <ul><li><a href="../docs/get-started/mcp">MCP server</a></li><li><a href="../docs/get-started/">Get started</a></li><li><a href="../docs/guides/">Guides</a></li><li><a href="../docs/reference/keywords/">Keyword reference</a></li><li><a href="../docs/contribute/">Contribute</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="Project">
           <h2 class="label">Project</h2>
-          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li><li><a href="../feed.xml">RSS feed</a></li></ul>
+          <ul><li><a href="https://github.com/mozarkai/optics-framework">GitHub</a></li><li><a href="https://pypi.org/project/optics-framework/">PyPI</a></li><li><a href="https://github.com/mozarkai/optics-framework/issues">Report an issue</a></li><li><a href="../blog">Blog</a></li><li><a href="../leaderboard">Leaderboard</a></li></ul>
         </nav>
         <nav class="foot-col" aria-label="For agents">
           <h2 class="label">For agents</h2>
@@ -124,7 +134,7 @@
     </symbol>
   </svg>
 
-  <script src="../app.js?v=aaa72e04a3" defer></script>
-  <script src="../track.js?v=213b98788c" defer></script>
+  <script src="../app.js?v=6fedaf872f" defer></script>
+  <script src="../track.js?v=666f5bf8c1" defer></script>
 <!--/email_off--></body>
 </html>

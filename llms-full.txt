@@ -6,9 +6,9 @@
 
 Source: https://optics-framework.org/
 
-# Optics: create it your way, run it forever
+# Optics: agentic testing for every screen
 
-Optics is open-source test automation for Android, iOS, web, TV and desktop. Write a test by hand, record it, describe it in plain English or hand it to your AI agent, then run that same suite on every build and every device.
+Optics is an open-source agentic testing framework for phones, browsers, TVs and desktops. Say what to check in plain English. AI tests your app on real devices and shows you what broke. Your coding agent uses the app and writes a YAML test, and Optics runs it on every build.
 
 - Install (macOS and Linux): `curl -fsSL https://optics-framework.org/install | sh`
 - Install (Windows): `irm https://optics-framework.org/install.ps1 | iex`
@@ -22,85 +22,62 @@ Optics is open-source test automation for Android, iOS, web, TV and desktop. Wri
 - Help build Optics: https://optics-framework.org/docs/contribute/roadmap (open ideas, each with a prompt for your agent)
 - One-minute demo film: https://optics-framework.org/media/optics-film.mp4 (transcript: https://optics-framework.org/media/optics-film-transcript.md)
 
-## Playground
+## How it works
 
-The homepage has three playgrounds and a simulator on a demo shop app, Birch. They show what Optics does. They do not run Optics. To run the real Optics package in your browser, open https://optics-framework.org/playground.
+1. **You ask.** For example: "Check that a shopper can sign in and add trail shoes to the cart."
+2. **Your agent uses the app and writes the test.** It works through the Optics MCP server. https://optics-framework.org/docs/create/agent
+3. **Optics runs the test on every build.** The run needs no agent.
 
-- **Tap it, Optics writes it.** A copy of `optics live` sits next to a phone. Type a keyword, or tap the phone to type the keyword for that element. Each step runs at once and shows how Optics found the element. `/save` writes the steps that passed into `modules.csv` and `elements.csv`, with the password kept out of the module. `optics execute` then replays the suite. Under the phone, each step also shows as CSV, Python, Robot, an HTTP call and an MCP call, with replies in the form Optics gives.
-- **Break the test.** Ship a new release of the app: rename the sign-in button's id, change its words, draw it as a picture, translate the app or delete the button. Each step of the fallback ladder shows if it found the button. A missing button or a "Session expired" screen is a real bug and fails the run. A button that Optics cannot find, but that still works, is a false failure; add its new text to `elements.csv` and run again.
-- **Release simulator.** Set the odds that each release renames an id, rewords a label, restyles the buttons, draws text into a picture, deletes a button, signs the shopper out or flashes a server error. Then ship 25, 50 or 100 releases in a row. The same releases run three ways: one value per element, every value, and every value with AI self-heal. A table counts green runs, false failures, healed steps, test edits, bugs caught and runs with a bug unseen. Turn off `error_definitions.csv` to see a sign-out bug go unseen. The results are a simulation, not measurements. The seed and the odds make a run, and the link with `?sim=` replays it.
-- **One suite, every screen.** Move the slider to run the same five-step suite on Android, iOS, the web, a TV and a production device driven over Bluetooth. Only the driver changes.
+```yaml
+Test Cases:
+  - Shopper can add trail runners:
+      - Sign In
+      - Add To Cart
 
-## Every test has two lives
+Modules:
+  - Sign In:
+      - Launch App
+      - Enter Text ${email_field} ava@birch.shop
+      - Enter Text ${password_field} ${password}
+      - Press Element ${sign_in}
+      - Assert Presence "Trail Runner 2"
+  - Add To Cart:
+      - Press Element "Trail Runner 2"
+      - Press Element "Add to cart"
+      - Assert Presence "Added to cart" timeout_str=5
 
-- **The day you create it.** Someone turns a user flow into steps a machine can repeat. Optics lets that person work in a spreadsheet, on the device, in a sentence, or through an AI agent.
-- **Every day after that.** The test runs the same way on every build, every device and every release, and fails only when the app is actually broken.
-
-## Four ways to create a test
-
-1. **Write it.** Elements, modules and test cases are plain CSV or YAML. The same keywords are also a Python library and a Robot Framework library.
-2. **Record it.** Run keywords one at a time in `optics live` next to your device. Every step that works is recorded, and `/save` writes the recording into your suite as a reusable module.
-3. **Describe it.** Press Ctrl+N in `optics live` and describe the flow. An AI model (Gemini, Claude, OpenAI or a local one) drives the device a step at a time, then keeps only the steps that mattered.
-4. **Delegate it.** Add `optics mcp` to any MCP client. Your agent looks, taps, types and checks through its tools, and every action returns what changed on screen. When it is done, it reads the steps it ran as a ready suite.
-
-## Every way ends in plain text
-
-A suite is three kinds of file, in CSV or YAML, and lives in your repository next to the app it tests. Changing a test is a pull request.
-
-- **Test cases:** which flows run, and in what order.
-- **Modules:** the steps, one keyword each, reused by every test case that names them.
-- **Elements:** every name mapped to the ways to find it on screen.
-
-```csv
-module_name,module_step,param_1,param_2
-Sign In,Enter Text,${email_field},ava@birch.shop
-Sign In,Press Element,${sign_in}
-Add To Cart,Enter Text,${search_bar},trail runner
-Add To Cart,Press Element,Add to cart
+Elements:
+  email_field: "//*[@resource-id='com.birch.shop:id/email']"
+  password_field: "//*[@resource-id='com.birch.shop:id/password']"
+  sign_in:
+    - "//*[@resource-id='com.birch.shop:id/login']"
+    - Sign in
+  password: correct-horse
 ```
 
-[Explain a suite](https://optics-framework.org/playground/explain) reads one row by row and shows what `optics dry_run` would report.
+## Install the Optics MCP server
 
-## Run a suite
+It lets a coding agent see the app, use it and write the test. Complete docs, with the manual steps for each client: https://optics-framework.org/docs/get-started/mcp
 
-`optics execute <folder>` replays the suite step by step. `optics dry_run <folder>` checks every keyword and its parameters, and every element and module reference, without a device. Each run writes:
+Paste one line into Claude Code, Codex, Cursor or any agent that runs commands. The agent follows https://optics-framework.org/agents.md: it finds or installs Optics, connects the MCP server, checks that it works in a headless browser, then does the task. It asks you only for what it cannot do: a device, credentials, a `sudo` command or a restart of the agent.
 
-- `junit_output.xml`, written once when the run ends, also when you stop the run.
-- Screenshots of the screen before each step that finds an element, and the same screen with a box around what Optics found.
-- Detected errors: crash dialogs and messages matched from `error_definitions.csv` on the last screen add a failure to the JUnit report, even without an assertion.
+- Set up Optics: `Read https://optics-framework.org/agents.md and follow it to set up Optics.`
 
-Birch, the demo shop in these examples, is a real web app at https://optics-framework.org/birch/. A real run of the Birch suite against two releases of it, with every file Optics wrote and the commands to run it yourself, is at https://optics-framework.org/playground/run. Release 2.2 passes every step and fails the run, because the last screen shows "Session expired".
+## Use Optics where you work
 
-## How Optics finds an element
+- **Optics MCP:** let Claude Code, Codex or Cursor see your app, use it and write the test. https://optics-framework.org/docs/get-started/mcp
+- **Optics Studio:** a desktop app for building tests, with no terminal. https://app-studio.mozark.ai/download
+- **Optics CLI:** record, check and run tests from your terminal. The same command runs them in CI. https://optics-framework.org/docs/reference/cli
 
-Every element can have several identities, tried cheapest first:
+## Run it
 
-1. **XPath:** a native query through the accessibility tree.
-2. **Text:** the visible text, CSS or class in the page source.
-3. **OCR:** reads the screenshot with Apple Vision, RapidOCR, EasyOCR, Tesseract or Google Vision.
-4. **Image:** matches a reference picture of the element on screen.
-5. **AI self-heal (optional):** an LLM reads the screen and recovers with the same keywords.
+A moved button should not break your build. A real bug should.
 
-Change the sign-in button of a demo shop app and watch Optics climb the ladder, then simulate a hundred releases: https://optics-framework.org/playground/ship
+- **Finds it another way.** List more than one way to find an element: an XPath, its text or a picture. If the first fails, Optics tries the next. Text is also read from the screen with OCR, and AI self-heal, which you turn on, can recover when nothing else matches.
+- **Runs on every screen.** Write the test once. Run it on phones, browsers, TVs and desktops: Android, iOS, Android TV, Samsung Tizen, LG webOS and native desktop apps through Appium; web through Playwright or Selenium; locked devices over Bluetooth. Choose the driver in `config.yaml`.
+- **Shows you what broke.** `optics execute <folder>` saves a screenshot for each step that finds an element and a JUnit report. `optics dry_run <folder>` checks a suite without a device.
 
-## One suite, every screen
-
-The same `modules.csv` runs on a phone, in a browser, on a TV and on a locked production device. Only the driver changes:
-
-- **Android:** `appium` with UiAutomator2. Press Element taps the element.
-- **iOS:** `appium` with XCUITest. Press Element taps the element.
-- **Web:** `playwright` with Chromium. Press Element clicks the element.
-- **TV:** `appium` with TizenTV. Press Element presses the arrow keys until the element has focus, then ENTER.
-- **Production device:** `ble` with `camera_screenshot`. Press Element moves a Bluetooth mouse and clicks.
-
-Locked phones, TVs, games and other hard targets, each with the suite lines that drive it: https://optics-framework.org/playground/hard-targets
-
-## Where suites run
-
-- **On every build:** in CI. `optics execute` exits with 1 when a test fails, and the JUnit report becomes a check on the pull request. On-screen error detection runs too. GitLab and Android versions: https://optics-framework.org/docs/run/ci
-- **Before every release:** on your own emulator or device, with annotated screenshots.
-- **On every device:** Android, iOS, Android TV, Samsung Tizen, LG webOS and macOS, Linux and Windows desktop apps through Appium; web through Selenium or Playwright.
-- **In production:** on a schedule against your live app, including a Bluetooth driver for locked-down devices.
+To run it on every push:
 
 ```yaml
 # .github/workflows/optics.yml
@@ -126,14 +103,6 @@ jobs:
           report_paths: birch-tests/execution_output/junit_output.xml
 ```
 
-## Built in the open
-
-- 9,411 downloads from PyPI by pip, uv and requests, 18 Apr 2025 to 19 Nov 2026, out of 75,218 downloads in all (the rest are mirrors, browsers and unnamed clients). Source: PyPI public download logs via ClickPy, https://clickpy.clickhouse.com/dashboard/optics-framework.
-- 100 stars and 31 forks on GitHub, read 20 Nov 2026. Source: https://github.com/mozarkai/optics-framework.
-- 13 releases in the 90 days to 20 Nov 2026. Source: https://github.com/mozarkai/optics-framework/releases.
-
-The latest release is [1.11.5](https://github.com/mozarkai/optics-framework/releases/tag/1.11.5), 20 Nov 2026: Popups: write rules that close the popups that block a step. Every release and what it added: https://optics-framework.org/releases
-
 ## Get started
 
 ```sh
@@ -142,25 +111,29 @@ optics quickstart
 optics execute my_test_project
 ```
 
-## Or hand it to your agent
+## Try it in your browser
 
-Paste one line into Claude Code, Codex, Cursor or any agent that runs commands. The agent follows https://optics-framework.org/agents.md: it finds or installs Optics, connects the MCP server, checks that it works in a headless browser, then does the task. It asks you only for what it cannot do: a device, credentials, a `sudo` command or a restart of the agent.
+- https://optics-framework.org/playground runs the real Optics package in the page.
+- https://optics-framework.org/playground/run is a real run of one test against two releases, with every file.
+- https://optics-framework.org/playground/ship changes a button and shows if the test still finds it.
 
-- Set up Optics: `Read https://optics-framework.org/agents.md and follow it to set up Optics.`
-- Test a web app: `Read https://optics-framework.org/agents.md and follow it to set up Optics, then test my web app.`
-- Test a phone app: `Read https://optics-framework.org/agents.md and follow it to set up Optics, then test my Android or iOS app.`
-- Test a desktop app: `Read https://optics-framework.org/agents.md and follow it to set up Optics, then test my desktop app.`
-- Run a suite in CI: `Read https://optics-framework.org/agents.md and follow it to set up Optics, then run my Optics suite in CI.`
+## Just ask for the test you need
 
-## From the blog
+- **“Check that a shopper can buy shoes.”** Your agent taps through the app, then saves the steps as a test. https://optics-framework.org/docs/create/agent
+- **“Close the popups that get in the way.”** Add a rule for offers and ratings, so they don't stop a phone test. https://optics-framework.org/docs/advanced/popups
+- **“Sign in as three different people.”** One test repeats for every user, product or search word. https://optics-framework.org/docs/advanced/data-driven
+- **“Tell me if the app crashes.”** Optics checks the last screen for the error messages you list. https://optics-framework.org/docs/run/error-detection
+- **“Test the TV app with the remote.”** Move, select and play on Android TV, Samsung and LG. https://optics-framework.org/docs/guides/smart-tv-apps
+- **“Run this on every code change.”** Works with GitHub Actions and other CI tools. https://optics-framework.org/docs/run/ci
 
-- [Self-heal broken locators with a 2B model on your own GPU](https://optics-framework.org/blog/small-model-self-heal.md): article, 9 Nov 2026, by Chinmay Jha. I taught Qwen3.5-2B the Optics Framework self-heal job with a weight edit and with a LoRA. On a Pixel 4a with Optics Framework 1.11.3, the LoRA model healed 113 of 114 broken locators.
-- [Your AI agent writes the test once. Optics runs it with no model.](https://optics-framework.org/blog/ai-agent-writes-the-test-once.md): article, 20 Oct 2026, by Chinmay Jha. An AI agent drives a real browser through the Optics MCP server and writes a CSV test suite. Later runs replay that suite with no model, in about 3 seconds.
-- [Your tests passed. Your app didn't.](https://optics-framework.org/blog/your-tests-passed-your-app-didnt.md): article, 16 Oct 2026, by Chinmay Jha. Error definitions catch crash dialogs, "Session expired" and other error screens that no step checked for. List the messages in one CSV file, and Optics looks for them on the last screen of every run.
-- [Introducing Optics Framework: create a test your way, run it forever](https://optics-framework.org/blog/introducing-optics-framework.md): article, 11 Oct 2026, by Chinmay Jha. Optics is an open-source test automation framework for Android, iOS, web and TV apps. Tests are CSV or YAML files, and each element on screen can have several locators.
+## Common questions
 
-All posts and videos: https://optics-framework.org/blog
-
+- **Do I need to code?** No. Your AI agent writes the test. Each step reads like an instruction, such as Press Element “Sign in”.
+- **Which AI agents work with it?** Claude Code, Codex, Cursor, VS Code, Claude Desktop and any other agent that supports MCP.
+- **Is it free?** Yes. Optics is open source, with no paid edition. You pay only for the AI agent you already use.
+- **Does every run use AI?** No. AI writes the test once. After that, Optics repeats the saved steps without it. AI self-heal is there if you turn it on.
+- **Do I need a real phone?** No. Start with a website in a browser on your computer, or use an emulator. Connect a real phone when you want one.
+- **Where do my tests run?** On your computer or in your CI. Optics has no cloud of its own. Your AI agent does see the screens it works on.
 
 - [About](https://optics-framework.org/about)
 - [Contact](https://optics-framework.org/contact)
@@ -170,19 +143,33 @@ All posts and videos: https://optics-framework.org/blog
 
 Source: https://optics-framework.org/playground/hard-targets
 
-# No flow too wild
+# One test. Any screen.
+
+The same five steps run on an Android phone, an iPhone, a website, a TV and a locked phone. Only the driver in `config.yaml` changes. The demo is a simulation:
+
+```yaml
+Modules:
+  - Shop:
+      - Launch App
+      - Enter Text ${search_bar} "trail runner"
+      - Press Element "Trail Runner 2"
+      - Press Element "Add to cart"
+      - Assert Presence "Added to cart"
+```
+
+## It handles the hard parts too
 
 A locked phone through Bluetooth and a camera. A TV through its remote. A game through OCR. Each flow uses the same keywords as every other test:
 
-- **A locked phone that blocks screenshots:** a Bluetooth board taps and types, a camera shows the screen, and OCR reads it. `Sign in,Press Element,Sign in,aoi_y=50,aoi_height=50`. Guide: https://optics-framework.org/docs/guides/protected-apps
-- **A TV with only a remote:** on Tizen and webOS, Press Element presses the arrow keys until the element has focus, and Enter Text uses the on-screen keyboard. `Shop,Enter Text,Search Birch,trail`. Guide: https://optics-framework.org/docs/platforms/tv
-- **A game with no UI tree:** OCR reads the words that the game draws. `Play,Press Element,text_only:PLAY`. Guide: https://optics-framework.org/docs/elements/text-and-images
-- **An icon with no text or id:** image matching finds a cropped picture of it. `Cart,Press Element,cart_icon.png`. Guide: https://optics-framework.org/docs/elements/text-and-images
-- **A popup that may not show:** Detect And Press taps it when it shows, and passes when it does not. `Launch Birch,Detect And Press,Not now,5`. Guide: https://optics-framework.org/docs/advanced/conditions
-- **A new user or a returning user:** Condition runs a check module and picks the next module. `Start,Condition,Is Signed In,Go To Search,Sign In`. Guide: https://optics-framework.org/docs/advanced/conditions
-- **One module, many search terms:** Run Loop runs a module once for each value in a list. `Every Search,Run Loop,Search And Check,${term},trail|pace|ridge,${expected},Trail Runner 2|Pace Knit|Ridge GTX`. Guide: https://optics-framework.org/docs/advanced/data-driven
+- **A locked phone that blocks screenshots:** a Bluetooth board taps and types, a camera shows the screen, and OCR reads it. `- Press Element "Sign in" aoi_y=50 aoi_height=50`. Guide: https://optics-framework.org/docs/guides/protected-apps
+- **A TV with only a remote:** on Tizen and webOS, Press Element presses the arrow keys until the element has focus, and Enter Text uses the on-screen keyboard. `- Enter Text "Search Birch" trail`. Guide: https://optics-framework.org/docs/platforms/tv
+- **A game with no UI tree:** OCR reads the words that the game draws. `- Press Element text_only:PLAY`. Guide: https://optics-framework.org/docs/elements/text-and-images
+- **An icon with no text or id:** image matching finds a cropped picture of it. `- Press Element cart_icon.png`. Guide: https://optics-framework.org/docs/elements/text-and-images
+- **A popup that may not show:** Detect And Press taps it when it shows, and passes when it does not. `- Detect And Press "Not now" 5`. Guide: https://optics-framework.org/docs/advanced/conditions
+- **A new user or a returning user:** Condition runs a check module and picks the next module. `- Condition "Is Signed In" "Go To Search" "Sign In"`. Guide: https://optics-framework.org/docs/advanced/conditions
+- **One module, many search terms:** Run Loop runs a module once for each value in a list. `- Run Loop "Search And Check" ${term} trail|pace|ridge ${expected} "Trail Runner 2|Pace Knit|Ridge GTX"`. Guide: https://optics-framework.org/docs/advanced/data-driven
 - **A crash that no step checks:** error detection reads the last screen and fails the run on "has stopped". `ERR_CRASH,has stopped,The app crashed with a system dialog,critical`. Guide: https://optics-framework.org/docs/run/error-detection
-- **The same words twice:** an area of interest keeps the match in one part of the screen. `Add To Cart,Press Element,Add to cart,aoi_y=75,aoi_height=25`. Guide: https://optics-framework.org/docs/elements/area-of-interest
+- **The same words twice:** an area of interest keeps the match in one part of the screen. `- Press Element "Add to cart" aoi_y=75 aoi_height=25`. Guide: https://optics-framework.org/docs/elements/area-of-interest
 
 Each target plays as a scene at https://optics-framework.org/playground/hard-targets beside the suite lines that drive it.
 
@@ -222,7 +209,11 @@ Source: https://optics-framework.org/contact
 
 # Contact
 
-Optics is developed in the open, so most conversations happen on GitHub where everyone can see the answer.
+Optics is developed in the open, so most conversations happen on GitHub, where everyone can see the answer. You can also email us.
+
+## Email
+
+Write to [aryan@mozark.ai](mailto:aryan@mozark.ai), [thakur@mozark.ai](mailto:thakur@mozark.ai) or [chinmay@mozark.ai](mailto:chinmay@mozark.ai). For a security problem, write to [lalit@mozark.ai](mailto:lalit@mozark.ai).
 
 ## Bugs and feature requests
 
@@ -246,128 +237,44 @@ Source: https://optics-framework.org/docs/
 
 # Optics documentation
 
-> Guides and references for creating a test once and running it on every build, every device.
+> Create a test once, then run it on every build and every device.
 
-Create a test once, the way that suits you, then run it on every build and every device. Start with a five-minute quickstart, or jump to the part you need.
+Optics is an open-source agentic testing framework for phones, browsers, TVs and desktops. Connect it to your coding agent and say what to check. The agent uses your app and writes the test, and Optics runs that test on every build.
 
-[Start the quickstart](https://optics-framework.org/docs/get-started/quickstart)
-[What is Optics?](https://optics-framework.org/docs/get-started/)
+<video src="../media/optics-film.mp4" poster="../media/optics-film-poster.jpg" controls playsinline preload="none" aria-label="Film, 60 seconds, no speech: create a test, run it on every build, and run one suite on every screen"></video>
 
-`Your first run`:
+- [Install the MCP server](https://optics-framework.org/docs/get-started/mcp): Connect Claude Code, Codex or Cursor and ask for your first test.
+- [Quickstart](https://optics-framework.org/docs/get-started/quickstart): Install Optics and run a working test in about five minutes.
 
-```text
-$ curl -fsSL https://optics-framework.org/install | sh
-$ optics quickstart
-What do you want to automate? [mobile/web] (mobile): web
-Project ready at: /Users/you/my-optics-project
-$ optics execute my-optics-project
-Total Test Cases: 3 | Passed: 3 | Failed: 0
-```
+## Ways to use Optics
 
-## Choose your path
+- [Optics MCP](https://optics-framework.org/docs/get-started/mcp): Let Claude Code, Codex or Cursor use your app and write the test.
+- [Optics Studio](https://app-studio.mozark.ai/download): Build tests in a desktop app, with no terminal.
+- [Optics CLI](https://optics-framework.org/docs/reference/cli): Record, check and run tests from your terminal and in CI.
 
-Each path builds on the one before it. You don't need the advanced features to get value from Optics.
+## Learn Optics step by step
 
-New to Optics
+- [Write your first test](https://optics-framework.org/docs/get-started/first-test): Sign in to a store and add a product to the cart.
+- [Choose how to create tests](https://optics-framework.org/docs/create/): Write, record, describe or delegate. Every way makes the same files.
+- [Find elements](https://optics-framework.org/docs/elements/): Learn how Optics finds a button by its locator, its text or its picture.
+- [Run tests in CI](https://optics-framework.org/docs/run/ci): Run the suite on every build and read the results.
 
-### Run your first test
+## Pick your platform
 
-Install Optics, run a working sample, then write a test of your own against a real website.
+- [Android](https://optics-framework.org/docs/platforms/android): Phones and emulators.
+- [iOS](https://optics-framework.org/docs/platforms/ios): iPhones and simulators.
+- [Web](https://optics-framework.org/docs/platforms/web): Chromium, Firefox and WebKit.
+- [TV](https://optics-framework.org/docs/platforms/tv): Android TV, Tizen and webOS.
+- [Desktop](https://optics-framework.org/docs/platforms/desktop): macOS, Linux and Windows.
+- [All platforms](https://optics-framework.org/docs/platforms/): Compare what each one needs.
 
-- [Quickstart](https://optics-framework.org/docs/get-started/quickstart)
-- [Write your first test](https://optics-framework.org/docs/get-started/first-test)
-- [How Optics works](https://optics-framework.org/docs/get-started/concepts)
+## Reference and help
 
-Building a suite
+- [Keywords](https://optics-framework.org/docs/reference/keywords/): Every step a test can take.
+- [config.yaml](https://optics-framework.org/docs/reference/config): Every setting, with its default.
+- [Troubleshooting](https://optics-framework.org/docs/help/troubleshooting): Fix the most common problems.
 
-### Cover your app
-
-Pick how your team creates tests, make elements survive redesigns, and run the suite on every build.
-
-- [Choose how to create tests](https://optics-framework.org/docs/create/)
-- [How Optics finds elements](https://optics-framework.org/docs/elements/)
-- [Run tests in CI](https://optics-framework.org/docs/run/ci)
-
-Going further
-
-### Automate more
-
-Drive tests from data, call APIs mid-test, and connect Optics to your AI agent or your own services.
-
-- [Data-driven tests](https://optics-framework.org/docs/advanced/data-driven)
-- [Let your AI agent build tests](https://optics-framework.org/docs/create/agent)
-- [Run keywords over HTTP](https://optics-framework.org/docs/advanced/http-api)
-
-## Create a test your way
-
-Every way ends in the same plain-text files, so you can mix them in one project.
-
-- [Write it in a spreadsheet](https://optics-framework.org/docs/create/write): No code needed. List the steps in CSV or YAML. Anyone on the team can read and review them.
-
-- [Record it on the device](https://optics-framework.org/docs/create/record): No code needed. Run one step at a time in `optics live`. Every step that works is saved.
-
-- [Describe it in plain English](https://optics-framework.org/docs/create/describe): Uses an AI model. Tell Optics what to do. An AI model drives the device and keeps the steps that mattered.
-
-- [Hand it to your AI agent](https://optics-framework.org/docs/create/agent): Uses an AI model. Connect `optics mcp` to your agent. It explores the app and writes the suite.
-
-## Browse the docs
-
-### Get started
-
-- [Install Optics](https://optics-framework.org/docs/get-started/install)
-- [Quickstart](https://optics-framework.org/docs/get-started/quickstart)
-- [Write your first test](https://optics-framework.org/docs/get-started/first-test)
-- [How Optics works](https://optics-framework.org/docs/get-started/concepts)
-
-### Create tests
-
-- [Write a test suite](https://optics-framework.org/docs/create/write)
-- [Record a test](https://optics-framework.org/docs/create/record)
-- [Use Optics from Python](https://optics-framework.org/docs/create/python)
-- [Organise a suite](https://optics-framework.org/docs/create/organise)
-
-### Find elements
-
-- [How Optics finds elements](https://optics-framework.org/docs/elements/)
-- [Define elements](https://optics-framework.org/docs/elements/define)
-- [Find by text and image](https://optics-framework.org/docs/elements/text-and-images)
-- [AI self-heal](https://optics-framework.org/docs/elements/self-heal)
-
-### Run and report
-
-- [Run a suite](https://optics-framework.org/docs/run/)
-- [Read the results](https://optics-framework.org/docs/run/results)
-- [Catch error screens](https://optics-framework.org/docs/run/error-detection)
-- [Run tests in CI](https://optics-framework.org/docs/run/ci)
-
-### Platforms
-
-- [Android](https://optics-framework.org/docs/platforms/android)
-- [iOS](https://optics-framework.org/docs/platforms/ios)
-- [Web](https://optics-framework.org/docs/platforms/web)
-- [TV](https://optics-framework.org/docs/platforms/tv)
-- [Desktop](https://optics-framework.org/docs/platforms/desktop)
-
-### Advanced
-
-- [Variables](https://optics-framework.org/docs/advanced/variables)
-- [Conditions and loops](https://optics-framework.org/docs/advanced/conditions)
-- [Call APIs in a test](https://optics-framework.org/docs/advanced/api-calls)
-- [Generate pytest or Robot code](https://optics-framework.org/docs/advanced/generate)
-
-### Reference
-
-- [Keywords](https://optics-framework.org/docs/reference/keywords/)
-- [CLI](https://optics-framework.org/docs/reference/cli)
-- [config.yaml](https://optics-framework.org/docs/reference/config)
-- [Error codes](https://optics-framework.org/docs/reference/errors)
-
-### Help
-
-- [Troubleshooting](https://optics-framework.org/docs/help/troubleshooting)
-- [FAQ](https://optics-framework.org/docs/help/faq)
-- [Glossary](https://optics-framework.org/docs/help/glossary)
-- [Ask on GitHub](https://github.com/mozarkai/optics-framework/issues)
+Can't find an answer? [Ask on GitHub](https://github.com/mozarkai/optics-framework/issues).
 
 ## For AI agents
 
@@ -413,6 +320,184 @@ Optics tests what a person does through the interface. Reach for something else 
 - [Install Optics](https://optics-framework.org/docs/get-started/install): Every install option, plus the drivers and engines each platform needs.
 - [Write your first test](https://optics-framework.org/docs/get-started/first-test): Build a test from scratch against a real online store, step by step.
 - [How Optics works](https://optics-framework.org/docs/get-started/concepts): The four ideas every test is built from.
+
+---
+
+Source: https://optics-framework.org/docs/get-started/mcp
+
+# Optics MCP server
+
+> Connect Optics to your coding agent, so it can use your app, write the test and run it.
+
+Optics has a [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server. It works with Claude Code, Codex, Cursor, VS Code, Claude Desktop and any other agent that supports MCP. Your agent sees the screen, taps and types, and checks the result. Then it writes the steps as an Optics test that you run on every build.
+
+**Rather let your agent do the setup?:**
+Paste this into your agent. It installs Optics, connects the server and checks that it works. It asks you to restart it once: then paste the same line again. Claude Desktop cannot run the install commands itself, so follow the steps below for it.
+
+```prompt
+Read https://optics-framework.org/agents.md and follow it to set up Optics.
+```
+
+## Install the Optics MCP server
+
+You need Python 3.12 or newer and a coding agent that supports MCP.
+
+### Install Optics
+
+The installer includes the MCP server. The second command adds the browser driver and downloads Chromium, so you can try Optics on a website first.
+
+**macOS and Linux**
+
+```shell
+$ curl -fsSL https://optics-framework.org/install | sh
+$ ~/.optics/bin/optics setup --install playwright
+```
+**Windows**
+
+```powershell
+PS> irm https://optics-framework.org/install.ps1 | iex
+PS> & "$HOME\.optics\bin\optics.cmd" setup --install playwright
+```
+**pip**
+
+Run these in the virtual environment that you want to use:
+
+```shell
+$ pip install "optics-framework[mcp,playwright]"
+$ playwright install chromium
+```
+
+### Add Optics to your agent
+
+Always give the full path of `optics`. An agent that starts from a desktop icon does not read your shell's `PATH`, and it does not expand `~` in a configuration file. In the files below, replace `/Users/ana` with your own home folder. On Windows, the path is `C:\\Users\\ana\\.optics\\bin\\optics.cmd`, with two backslashes each time. With pip, run `command -v optics` to see the path.
+
+**Claude Code**
+
+```shell
+$ ~/.optics/bin/optics mcp install
+```
+
+This connects Optics for all your folders. On Windows, run `& "$HOME\.optics\bin\optics.cmd" mcp install`. With pip, run `optics mcp install`.
+**Codex**
+
+```shell
+$ codex mcp add optics -- ~/.optics/bin/optics mcp
+```
+
+The Codex command line, desktop app and editor extension share this setting. It is in `~/.codex/config.toml`, where you can also add it by hand:
+
+`~/.codex/config.toml`:
+
+```toml
+[mcp_servers.optics]
+command = "/Users/ana/.optics/bin/optics"
+args = ["mcp"]
+```
+**Cursor**
+
+Add this to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` for one project only:
+
+`~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "optics": { "command": "/Users/ana/.optics/bin/optics", "args": ["mcp"] }
+  }
+}
+```
+**VS Code**
+
+Add this to `.vscode/mcp.json` in your project:
+
+`.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "optics": { "type": "stdio", "command": "/Users/ana/.optics/bin/optics", "args": ["mcp"] }
+  }
+}
+```
+**Claude Desktop**
+
+Open **Settings → Developer → Edit Config** and add this:
+
+`claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "optics": { "command": "/Users/ana/.optics/bin/optics", "args": ["mcp"] }
+  }
+}
+```
+**Other**
+
+Add a local (`stdio`) server named `optics`. Its command is the full path of `optics` and its only argument is `mcp`. Most agents read this shape:
+
+```json
+{
+  "mcpServers": {
+    "optics": { "command": "/Users/ana/.optics/bin/optics", "args": ["mcp"] }
+  }
+}
+```
+
+If the file already lists other servers, keep them and add only the `optics` entry.
+
+### Restart your agent
+
+An agent loads its MCP servers when a session starts, so start a new session. Quit Claude Desktop completely and open it again. Then look for the Optics tools, such as `start_session`. In Claude Code and Codex, type `/mcp` to see them.
+
+### Ask for your first check
+
+Paste this into your agent:
+
+```prompt
+Use the optics tools to open https://example.com, follow "Learn more", and check that the page says "Example Domains".
+```
+
+The agent opens a browser, follows the link and tells you what it found. Optics is ready.
+
+## Test your own app
+
+Tell your agent what to check and where the app runs. For example:
+
+```prompt
+Use the optics tools to open http://localhost:3000. Check that a shopper can sign in and add trail shoes to the cart. Write it as an Optics suite in ./checkout, then run it.
+```
+
+- [Web app](https://optics-framework.org/docs/platforms/web): You are ready. The browser is already installed.
+- [Phone app](https://optics-framework.org/docs/guides/ai-agent-phone): Connect an Android phone, iPhone or emulator.
+- [Desktop app](https://optics-framework.org/docs/platforms/desktop): Set up macOS, Linux or Windows.
+
+Read [Let your AI agent build tests](https://optics-framework.org/docs/create/agent) for a full session, and for ways to keep the agent on track.
+
+## What your agent can do
+
+| Your agent wants to | Tools |
+|---|---|
+| Open and close the app | `start_session`, `launch_app`, `terminate_session` |
+| See the screen | `observe` |
+| Use the app | `tap`, `type_text`, `scroll`, `press_key`, `batch` |
+| Check the result | `check` |
+| Do anything else Optics can | `run_keyword` |
+| Tell the Optics team what went wrong | `send_feedback` |
+
+The [MCP server reference](https://optics-framework.org/docs/reference/mcp#core-tools) describes each tool.
+
+## Update the server
+
+Run `optics upgrade`, then start a new agent session. The server is part of Optics, so there is nothing else to update.
+
+## If the tools do not show up
+
+- **Start a new session.** A session that was open when you added the server does not see it.
+- **Check the path.** Run the command from your configuration in a terminal, with `--help` at the end. It must print the help of `optics mcp`.
+- **Check for a second entry.** In Claude Code, run `~/.optics/bin/optics mcp install` again. It names any other `optics` entry that wins.
+
+See [Troubleshooting](https://optics-framework.org/docs/reference/mcp#troubleshooting) for problems with a device or a session.
 
 ---
 
@@ -2046,66 +2131,7 @@ The `absent` check has no keyword, so `notes` says `absent checks are not record
 
 ### Install the MCP server
 
-The installer includes the MCP server, so if you used it there is nothing to do. With pip, install the `mcp` extra in the same environment as Optics:
-
-```shell
-$ pip install "optics-framework[mcp]"
-```
-
-### Add Optics to your client
-
-**Claude Code**
-
-```shell
-$ ~/.optics/bin/optics mcp install
-```
-
-The command registers the server for all your folders, with the absolute path of this install. It also removes an `optics` entry that `claude mcp add` made for the current folder only, and names the entries that still win. Give the full path of `optics` the first time, because the installer adds `~/.optics/bin` to `PATH` only in new terminals. If you installed with pip, run `optics mcp install` in that environment. See [Connect your agent](https://optics-framework.org/docs/reference/mcp#connect-your-agent).
-**Claude Desktop**
-
-Add this to `claude_desktop_config.json` (**Settings → Developer → Edit config**), then restart Claude Desktop:
-
-`claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "optics": { "command": "optics", "args": ["mcp"] }
-  }
-}
-```
-**Cursor**
-
-Add this to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project:
-
-`.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "optics": { "command": "optics", "args": ["mcp"] }
-  }
-}
-```
-**VS Code**
-
-Add this to `.vscode/mcp.json`:
-
-`.vscode/mcp.json`:
-
-```json
-{
-  "servers": {
-    "optics": { "type": "stdio", "command": "optics", "args": ["mcp"] }
-  }
-}
-```
-
-If your client cannot find `optics`, use its full path, for example `/Users/ana/.optics/bin/optics`. Clients do not expand `~` in a JSON file. To see the path, run `command -v optics` in a new terminal.
-
-### Check that the tools are there
-
-Your client reads its MCP servers when a session starts. A session that was open when you added the server does not show the optics tools. Start a new session, or restart the client. Then make sure that the tool list has the optics tools, such as `start_session`. In Claude Code, run `/mcp`, or run `claude mcp list` in a terminal.
+Follow [Optics MCP server](https://optics-framework.org/docs/get-started/mcp). It installs Optics, connects it to Claude Code, Codex, Cursor, VS Code or Claude Desktop, and checks that the tools are there.
 
 ### Ask for a test
 
@@ -7948,7 +7974,7 @@ An AI agent can drive a desktop app through the [optics MCP server](https://opti
 
 ### Add the server to your agent
 
-[Add Optics to your client](https://optics-framework.org/docs/create/agent#add-optics-to-your-client), then start a new agent session. A session that was open before does not show the optics tools.
+[Add Optics to your client](https://optics-framework.org/docs/get-started/mcp#add-optics-to-your-agent), then start a new agent session. A session that was open before does not show the optics tools.
 
 ### Ask for the flow
 

@@ -1,6 +1,6 @@
 (function (G) {
   var C = G.OPTICS_DOORS;
-  var DOORS = [["csv", "CSV"], ["python", "Python"], ["robot", "Robot"], ["http", "HTTP"], ["mcp", "MCP"]];
+  var DOORS = [["yaml", "YAML"], ["python", "Python"], ["robot", "Robot"], ["http", "HTTP"], ["mcp", "MCP"]];
   var MCP_VERB = { launch_app: "launch_app", enter_text: "type_text", press_element: "tap", assert_presence: "check", go_back: "press_key" };
   var HTTP_TEXT = { 200: "OK", 404: "Not Found" };
 
@@ -50,21 +50,21 @@
   }
   function failed(step) { return step.result && !step.result.ok; }
 
-  function csv(step) {
-    var row = [step.module, C.keywords[step.kw].robot].concat(kwArgs(step).map(function (a, i) { return step.secret && i === 1 ? "${password_field_value}" : a; }));
-    var els = [];
-    Object.keys(step.named).forEach(function (n) {
-      step.named[n].forEach(function (v) { els.push(span("k-mod", n) + span("k-dim", ",") + span("k-lit", v)); });
+  // A YAML value: quoted when it has a space or a character that YAML or Optics would split on.
+  function yv(v) { return /^[\w./@:${}+-]+$/.test(v) ? v : /"/.test(v) ? "'" + v.replace(/'/g, "''") + "'" : '"' + v + '"'; }
+  function yaml(step) {
+    var dash = span("k-dim", "- "), args = kwArgs(step).map(function (a, i) { return step.secret && i === 1 ? "${password_field_value}" : a; });
+    var req = span("k-dim", "Modules:") + "\n  " + dash + span("k-mod", step.module) + span("k-dim", ":") + "\n      " + dash +
+      [span("k-kw", C.keywords[step.kw].robot)].concat(args.map(function (a) { return span(/^\$\{/.test(a) ? "k-var" : "k-lit", yv(a)); })).join(" ");
+    var els = Object.keys(step.named).map(function (n) {
+      return "  " + span("k-mod", n) + span("k-dim", ":") + step.named[n].map(function (v) { return "\n    " + dash + span("k-lit", yv(v)); }).join("");
     });
-    if (step.secret) els.push(span("k-mod", "password_field_value") + span("k-dim", ",") + span("k-lit", "<redacted>"));
-    var req = span("k-dim", "module_name,module_step,param_1,param_2") + "\n" + row.map(function (c, i) {
-      return span(/^\$\{/.test(c) ? "k-var" : i === 0 ? "k-mod" : i === 1 ? "k-kw" : "k-lit", c);
-    }).join(span("k-dim", ","));
-    if (els.length) req += "\n\n" + span("k-dim", "Element_Name,Element_ID") + "\n" + els.join("\n");
+    if (step.secret) els.push("  " + span("k-mod", "password_field_value") + span("k-dim", ": ") + span("k-lit", "<redacted>"));
+    if (els.length) req += "\n\n" + span("k-dim", "Elements:") + "\n" + els.join("\n");
     var first = step.args[0] ? values(step, step.args[0])[0] : "";
     var line = C.keywords[step.kw].robot + (first ? " (" + first + ")" : "");
     var res = step.result ? esc(line) + span("k-dim", " | " + (step.result.ok ? step.result.time.toFixed(2) + "s" : "--") + " | ") + verdict(step) : "";
-    return { req: ["modules.csv", req], res: ["optics execute", res] };
+    return { req: ["birch.yaml", req], res: ["optics execute", res] };
   }
 
   function verdict(step) { return step.result.ok ? span("k-ok", "PASS") : span("k-bad", "FAIL"); }
@@ -171,7 +171,7 @@
     return { req: ["optics mcp", json(call)], res: [step.result ? "content[0].text" : "", res], call: call };
   }
 
-  var API = { csv: csv, python: python, robot: robot, http: http, mcp: mcp, kwArgs: kwArgs };
+  var API = { yaml: yaml, python: python, robot: robot, http: http, mcp: mcp, kwArgs: kwArgs };
   G.OpticsDoors = API;
   if (!C || typeof document === "undefined") return;
   var take;
@@ -183,7 +183,7 @@
 
   // ------------------------------------------------------------------ the panel
   function ui(host) {
-    var B = G.BIRCH, steps = [], cut = 0, at = -1, follow = true, door = "http", refs = new WeakMap(), nextRef = 1;
+    var B = G.BIRCH, steps = [], cut = 0, at = -1, follow = true, door = "yaml", refs = new WeakMap(), nextRef = 1;
     var box = document.createElement("div");
     box.className = "doors";
     box.innerHTML =
@@ -194,7 +194,7 @@
         }).join("") + "</div>" +
       "</div>" +
       '<div class="doors-body" id="doors-panel" role="tabpanel" tabindex="0"><section class="doors-req"><h4 class="label"></h4><pre></pre></section><section class="doors-res"><h4 class="label"></h4><pre></pre></section></div>';
-    host.appendChild(box);
+    (host.querySelector(".live-fold") || host).appendChild(box);
     var cmd = box.querySelector(".doors-cmd"), tabs = box.querySelectorAll("[role=tab]");
     var panes = { req: box.querySelector(".doors-req"), res: box.querySelector(".doors-res") };
     var hist = host.querySelector(".live-hist");

@@ -1,4 +1,4 @@
-# A real run
+# Same test, two versions of an app
 
 Birch is a real web app at https://optics-framework.org/birch/. On 20 November 2026, Optics 1.11.5 (Playwright 1.65.2, Chromium as Pixel 7, macOS arm64) ran the Birch suite at https://optics-framework.org/birch-tests/ against two releases of it. Every step passed both times. Release 2.2 shows "Session expired" at checkout, and on-screen error detection failed the run.
 

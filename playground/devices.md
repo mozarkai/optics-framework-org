@@ -1,4 +1,4 @@
-# Two devices, one run
+# Test on two phones at once
 
 Unreleased: on the `main` branch of Optics, not in a release yet.
 

@@ -114,16 +114,15 @@
     }).join("\n");
   }
   function what(r) {
-    if (r.sensitive) return "sensitive · stop the run";
-    var a = r.action || {}, t = a.type === "tap" ? "tap " + (a.target.charAt(0) === "/" ? "XPath" : '"' + a.target + '"') + (a.fallback ? ' or "' + a.fallback + '"' : "") : a.type === "module" ? "run " + a.target : a.type;
-    return (r.check === "before_every_step" ? "before each step · " : "") + t;
+    if (r.sensitive) return "Stops and leaves it to a person";
+    var a = r.action || {};
+    return a.type === "tap" ? "Taps " + (a.target.charAt(0) === "/" ? "the close button" : "“" + (a.fallback || a.target) + "”") : a.type === "module" ? "Signs in again" : "Goes back";
   }
   deck.innerHTML = POPUPS.map(function (p) {
-    return '<li class="pp-row" data-id="' + p.id + '"><i class="pp-dot pp-dot-' + p.look + '" aria-hidden="true"></i>' +
-      '<span class="pp-name"><b>' + esc(p.name) + "</b><small>" + esc(SLOTS[p.slot]) + "</small></span>" +
-      '<label class="pp-sw"><input type="checkbox" data-k="show"><span>Show</span></label>' +
-      '<label class="pp-sw"><input type="checkbox" data-k="rules"><span>Rule</span></label>' +
-      '<code class="pp-what">' + esc(what(p.rule)) + "</code></li>";
+    return '<li class="pp-row" data-id="' + p.id + '"><span class="pp-name"><b>' + esc(p.name) + "</b><small>" + esc(SLOTS[p.slot]) + "</small></span>" +
+      '<label class="pp-sw"><input type="checkbox" data-k="show"><span>Shows up</span></label>' +
+      '<label class="pp-sw"><input type="checkbox" data-k="rules"><span>Optics handles it</span></label>' +
+      '<span class="pp-what">' + esc(what(p.rule)) + "</span></li>";
   }).join("");
   function render() {
     $$(".pp-row", deck).forEach(function (row) {
@@ -136,7 +135,11 @@
     files.suite.innerHTML = paintYaml(SUITE);
   }
   function busy() { return lab.dataset.state === "running" || lab.dataset.state === "loading" || lab.dataset.state === "off"; }
-  function press(name) { $$(".pp-presets button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.preset === name)); }); }
+  function press(name) {
+    $$(".pp-presets button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.preset === name)); });
+    var on = $('.pp-presets [aria-pressed="true"]');
+    $(".eng-hint").textContent = on ? on.dataset.hint : "Your own mix. Press Run to see what happens.";
+  }
   deck.addEventListener("change", function (e) {
     var box = e.target, row = box.closest(".pp-row");
     if (lab.dataset.state === "running") { box.checked = !box.checked; return; }
@@ -153,22 +156,6 @@
     if (!busy()) $('.eng-btn[data-mode="execute"]').click();
   });
   render();
-
-  // ---------------------------------------------------------------- the score
-  var score = { handled: 0, unknown: 0, stopped: 0, fastest: null };
-  var board = $(".pp-score");
-  function tally() {
-    $('[data-s="handled"]', board).textContent = score.handled;
-    $('[data-s="unknown"]', board).textContent = score.unknown;
-    $('[data-s="stopped"]', board).textContent = score.stopped;
-    $('[data-s="fastest"]', board).textContent = score.fastest == null ? "–" : score.fastest + " ms";
-  }
-  function bump(key) {
-    var cell = $('[data-s="' + key + '"]', board).parentNode;
-    cell.classList.remove("bump");
-    void cell.offsetWidth;
-    cell.classList.add("bump");
-  }
 
   // ---------------------------------------------------------------- the popups on the phone
   function node(parent, tag, cls, data, text) {
@@ -228,8 +215,8 @@
   }
 
   window.OPTICS_LAB = {
-    files: function () {
-      var f = { "config.yaml": "driver_sources:\n  - birch:\n      enabled: true\nelements_sources:\n  - birch_page_source:\n      enabled: true\nexecution_output_path: ./output\n", "checkout.yaml": SUITE };
+    files: function (config) {
+      var f = { "config.yaml": config, "checkout.yaml": SUITE };
       if (rules().length) f["popup_rules.json"] = rulesJson();
       return f;
     },
@@ -251,7 +238,7 @@
       function close(item, text) {
         stack.splice(stack.indexOf(item), 1);
         if (item.p.clingy) back.push({ p: item.p, reads: 2 });
-        stamp(item.el, text || "Dismissed", "ok");
+        stamp(item.el, text || "Closed", "ok");
         item.el.classList.add("out");
         item.el.removeAttribute("data-tag");
         setTimeout(function () { item.el.remove(); }, B.reduced ? 0 : 900);
@@ -320,26 +307,20 @@
         },
         event: function (p) {
           var item = top() || stack[stack.length - 1];
-          if (p.verdict === "handled") {
-            score.handled++;
-            bump("handled");
-            if (p.dismissed_in_ms != null && (score.fastest == null || p.dismissed_in_ms < score.fastest)) score.fastest = p.dismissed_in_ms;
-          } else if (p.verdict === "unknown") {
-            score.unknown++;
-            bump("unknown");
-            if (item) stamp(item.el, "No rule", "bad");
-          } else {
-            score.stopped++;
-            bump("stopped");
-            if (item) stamp(item.el, p.code === "E0407" ? "Too clingy" : p.stop_run ? "Hands off" : "Stopped", "bad");
-          }
-          tally();
+          if (p.verdict !== "handled" && item) stamp(item.el, p.verdict === "unknown" ? "Not known" : p.code === "E0407" ? "Back again" : p.stop_run ? "Needs a person" : "Stopped", "bad");
+          var known = POPUPS.filter(function (x) { return x.rule.name === p.rule; })[0];
+          return known && known.name;
+        },
+        // Why a step failed, when a popup is the reason.
+        blocking: function (error) {
+          var item = top();
+          if (/too often|E0407/.test(error)) return "The popup keeps coming back, so Optics stopped.";
+          if (!item) return "";
+          return "The “" + item.p.name + "” popup is in the way. " + (state.rules[item.p.id] && item.p.rule.sensitive ? "It needs a person, so Optics stopped." : "Optics has no instructions for it.");
         },
         reset: function () {
           host.innerHTML = "";
           stack = []; back = []; fired = {};
-          score = { handled: 0, unknown: 0, stopped: 0, fastest: null };
-          tally();
         },
       };
     },

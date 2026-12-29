@@ -2,6 +2,7 @@
 from typing import Any, Optional
 
 import js
+from pyodide.ffi import run_sync
 
 from optics_framework.common.driver_interface import DriverInterface
 from optics_framework.engines.drivers.appium_popup import AppiumScreen
@@ -13,6 +14,11 @@ def device():
 
 def read_screen() -> str:
     return str(device().source())
+
+
+def photograph():
+    """The phone's screen as the page's ImageData."""
+    return run_sync(device().photograph())
 
 
 class BirchElement:

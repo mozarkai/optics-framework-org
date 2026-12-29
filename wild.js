@@ -23,23 +23,32 @@
     return next();
   }
 
-  // Colour a suite line by its CSV cells. Values in a | list, and cells named in
-  // data-pick, become tokens a scene can light up.
-  function csvLine(text, pick) {
-    return text.split(",").map(function (c, i) {
-      var cls = /^\$\{/.test(c) ? "c-var" : i === 0 ? "c-mod" : i === 1 ? "wk" : "c-lit";
-      var inner = c.indexOf("|") > -1
-        ? c.split("|").map(function (v) { return '<span class="wv">' + esc(v) + "</span>"; }).join('<span class="c-dim">|</span>')
-        : pick.indexOf(String(i)) > -1 ? '<span class="wv">' + esc(c) + "</span>" : esc(c);
-      return '<span class="' + cls + '">' + inner + "</span>";
-    }).join('<span class="c-dim">,</span><wbr>');
+  // Colour a suite step: its keyword, then its values. Values in a | list, and values
+  // numbered in data-pick, become tokens that a scene can light up.
+  var KEYWORD = /^(\s*(?:- )?)(Press Element|Enter Text|Assert Presence|Launch App|Detect And Press|Condition|Run Loop|Clear Element Text)(?= |$)/;
+  function values(cells, pick) {
+    return cells.map(function (c, i) {
+      var q = /^".*"$/.test(c) ? '"' : "", v = q ? c.slice(1, -1) : c;
+      var inner = v.indexOf("|") > -1
+        ? v.split("|").map(function (x) { return '<span class="wv">' + esc(x) + "</span>"; }).join('<span class="c-dim">|</span>')
+        : pick.indexOf(String(i + 1)) > -1 ? '<span class="wv">' + esc(v) + "</span>" : esc(v);
+      return '<span class="' + (/^\$\{/.test(c) ? "c-var" : "c-lit") + '">' + q + inner + q + "</span>";
+    });
   }
+  function stepLine(text, pick) {
+    var m = text.match(KEYWORD);
+    if (!m) return null;
+    var cells = text.slice(m[0].length).match(/"[^"]*"|\S+/g) || [];
+    return ['<span class="c-dim">' + m[1] + '</span><span class="wk">' + m[2] + "</span>"].concat(values(cells, pick)).join(" ");
+  }
+  // Error definitions are the one file Optics reads only as CSV.
+  function csvLine(text) { return values(text.split(","), []).join('<span class="c-dim">,</span><wbr>'); }
   function paint(code) {
     Array.prototype.forEach.call(code.querySelectorAll(".wl"), function (line) {
       var text = line.textContent;
       line.innerHTML = line.dataset.end || line.classList.contains("wl-cmd")
         ? text.replace(/^([$├└─ ]+)(.*)$/, function (m, a, b) { return '<span class="c-dim">' + esc(a) + "</span>" + esc(b); })
-        : csvLine(text, (line.dataset.pick || "").split(" "));
+        : line.hasAttribute("data-csv") ? csvLine(text) : stepLine(text, (line.dataset.pick || "").split(" "));
     });
   }
   function paintFile(fig) {
@@ -47,8 +56,8 @@
     if (!code) return;
     var lines = code.textContent.split("\n"), csv = /\.csv$/.test(fig.querySelector("figcaption").textContent);
     code.innerHTML = lines.map(function (l, n) {
-      if (csv) return n ? csvLine(l, []) : '<span class="c-dim">' + esc(l) + "</span>";
-      return esc(l).replace(/^(\s*(?:- )?)(\S+?):( |$)/, '$1<span class="c-dim">$2:</span>$3');
+      if (csv) return n ? csvLine(l) : '<span class="c-dim">' + esc(l) + "</span>";
+      return stepLine(l, []) || esc(l).replace(/^(\s*(?:- )?)([^"]+?):( |$)/, '$1<span class="c-dim">$2:</span>$3');
     }).join("\n");
   }
 
@@ -473,7 +482,7 @@
     dlg.innerHTML =
       '<button class="wd-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '<div class="wd-show"><div class="wild-stage" aria-hidden="true"></div></div>' +
-      '<div class="wd-read"><p class="label wild-how">' + esc(t.querySelector(".wild-how").textContent) + '</p><h3 class="wd-h" id="wild-dlg-h">' + esc(a.textContent) + "</h3></div>";
+      '<div class="wd-read"><p class="wild-how">' + esc(t.querySelector(".wild-how").textContent) + '</p><h3 class="wd-h" id="wild-dlg-h">' + esc(a.textContent) + "</h3></div>";
     var show = dlg.querySelector(".wd-show"), read = dlg.querySelector(".wd-read");
     var code = t.querySelector(".wild-code").cloneNode(true);
     show.appendChild(code);

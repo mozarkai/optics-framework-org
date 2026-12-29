@@ -157,7 +157,6 @@
       var action = el.matches(".sc-restart") ? "replay" : /pause/i.test(el.getAttribute("aria-label")) ? "pause" : "play";
       track("scene", (scene ? scene.dataset.scene : "scene") + ":" + action);
     }
-    else if (el.matches(".film-open")) track("film", "open");
     else if (el.matches(".menu-toggle, .search-open")) track("ui", el.classList.contains("menu-toggle") ? "menu" : "search-open");
     if (el.matches("a[href]")) link(el);
   }
@@ -189,7 +188,7 @@
 
 
   // ---- the demo film ---------------------------------------------------------------
-  var film = document.getElementById("film-video");
+  var film = document.querySelector('video[src*="optics-film"]');
   if (film) {
     var marks = {};
     on(film, "play", function () { track("film", "play", film.currentTime); });
@@ -199,7 +198,6 @@
       var part = Math.floor((film.currentTime / film.duration) * 4) * 25;
       if (part >= 25 && part < 100 && !marks[part]) { marks[part] = true; track("film", String(part)); }
     });
-    on(document.querySelector(".film-dialog"), "close", function () { track("film", "close", film.currentTime); });
   }
 
   // ---- errors in the site's own scripts --------------------------------------------

@@ -1,4 +1,4 @@
-# Explain an Optics suite, row by row
+# Read a test in plain words
 
 This page moved to https://optics-framework.org/playground/explain. Its Markdown is at https://optics-framework.org/playground/explain.md.
 

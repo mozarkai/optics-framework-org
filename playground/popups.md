@@ -1,6 +1,6 @@
-# Popups, swatted
+# Popups don't stop the test
 
-The popups playground at https://optics-framework.org/playground/popups throws eleven popups at a three-test suite on Birch, a demo shop app drawn in the page. The optics-framework 1.11.5 wheel from PyPI runs on Python in WebAssembly. When a popup blocks a step, its popup guard reads the screen, runs the matching rule and tries the step again. You turn each popup and each rule on or off, then run the suite.
+The popups playground at https://optics-framework.org/playground/popups throws eleven popups at a three-test suite on Birch, a demo shop app drawn in the page. The optics-framework 1.11.5 wheel from PyPI runs on Python in WebAssembly. When a popup blocks a step, its popup guard reads the screen, runs the matching rule and tries the step again. Pick a scenario, or choose the popups and rules yourself, then run the suite.
 
 ## The popups
 
@@ -20,11 +20,11 @@ The popups playground at https://optics-framework.org/playground/popups throws e
 
 ## The scenarios
 
-- **Every rule:** eight popups, eight rules. Every test passes.
-- **No rules:** the same popups and no `popup_rules.json`. Optics does not look for popups, so the steps fail because their elements are not on the screen.
-- **Unknown popup:** Birch Club shows and has no rule. Optics sees a dialog that no rule matches and fails the step with E0206.
-- **Clingy:** Spin to win comes back after each dismissal. After two dismissals in one step, Optics stops with E0407.
-- **Hands off:** the sign-in check is `sensitive`. Optics presses nothing on it and stops the run with E0408, so the other tests do not run.
+- **Optics closes them:** eight popups, eight rules. Every test passes.
+- **No instructions:** the same popups and no `popup_rules.json`. Optics does not look for popups, so the steps fail because their elements are not on the screen.
+- **A new popup:** Birch Club shows and has no rule. Optics sees a dialog that no rule matches and fails the step with E0206.
+- **One that keeps coming back:** Spin to win comes back after each dismissal. After two dismissals in one step, Optics stops with E0407.
+- **One that needs a person:** the sign-in check is `sensitive`. Optics presses nothing on it and stops the run with E0408, so the other tests do not run.
 
 ## The suite
 
@@ -85,6 +85,7 @@ Elements:
 
 - **Optics:** the optics-framework 1.11.5 wheel from PyPI, unchanged: the popup guard, `popup_rules.json`, the retry, the limits, the popup events and the error codes.
 - **The popups:** the page draws them. It gives each one the UI tree a real Android app gives: an AlertDialog under `android:id/parentPanel`, a sheet under `design_bottom_sheet`, a permission prompt from the permission controller.
+- **Files:** after each run, the page shows the screenshots, logs and JUnit report that Optics wrote. The screenshots are pictures of the drawn phone, and need a browser with JSPI.
 - **Pace:** the page waits after each step so you can watch the phone. In a browser without JSPI, the page cannot change while Python runs, so the phone shows the taps of a step after the step. A popup that Optics closes and then sees again in the same step can stay hidden.
 - **Reading them:** on a device, the Appium driver reads popups. In the page, the Birch driver hands its page source to the same Appium screen reader, so the guard sees what it would see on a phone.
 
