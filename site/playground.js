@@ -21,6 +21,8 @@
       return s;
     }).join('<span class="k-dim">,</span>') + "</div>";
   }
+  // The site's root, wherever this page sits.
+  var ROOT = new URL(".", document.currentScript.src).href;
   function track(name) { document.dispatchEvent(new CustomEvent("optics:play", { detail: name })); }
 
   // ------------------------------------------------------------------ 1. optics live
@@ -77,7 +79,7 @@
     var f = find(args[0]);
     if (f.err) return Promise.resolve({ ok: false, err: "[E0201] " + f.err });
     var base = f.tag === "XPath" ? rnd(.3, .55) : rnd(.4, .75);
-    X.lock(f.t, f.tag + ": " + (f.def ? args[0].slice(2, -1) : args[0]), "find");
+    X.lock(f.t, FOUND[f.tag], "find");
     return clock.wait(380 * k, g).then(function () {
       var name = f.t.dataset.el;
       if (kw === "assert_presence") {
@@ -106,7 +108,11 @@
   function live(root) {
     var stage, world, dev, clock = new B.Clock();
     root.innerHTML =
-      '<p class="play-tag label" aria-hidden="true"><span>Not a recording.</span> <em>Tap the phone.</em></p>' +
+      '<div class="eng-lab"><div class="eng-dev"><div class="pg-stage"><div class="pg-world"></div></div></div>' +
+        '<div class="eng-out"><div class="eng-bar"><p class="eng-say" role="status"><b></b><span></span></p>' +
+          '<div class="eng-go"><button class="eng-btn" type="button" data-live="over">Start over</button><button class="eng-btn eng-btn-main" type="button" data-live="run" disabled>Run my test</button></div></div>' +
+          '<ol class="eng-steps"></ol></div></div>' +
+      '<details class="eng-facts live-more"><summary>For developers: the terminal and the code</summary><div class="live-fold"><p class="eng-hint">This is a simulation of <code class="ic">optics live</code>. Type a step, or tap the phone above. To run the real thing, <a href="' + ROOT + 'docs/create/record">record a test</a>.</p>' +
       '<div class="live-term">' +
         '<div class="live-tabs" role="tablist" aria-label="Session">' +
           '<button type="button" role="tab" aria-selected="true" data-pane="live">optics live</button>' +
@@ -123,9 +129,10 @@
         '<div class="live-pane live-csv" data-pane="modules" role="tabpanel" aria-label="modules.csv"></div>' +
         '<div class="live-pane live-csv" data-pane="elements" role="tabpanel" aria-label="elements.csv"></div>' +
         '<div class="live-pane live-run" data-pane="run" role="tabpanel" aria-label="optics execute"></div>' +
-      "</div>" +
-      '<div class="live-dev"><div class="pg-stage"><div class="pg-world"></div></div></div>';
-    var hist = root.querySelector(".live-hist"), input = root.querySelector("input"), hint = root.querySelector(".live-hint");
+      "</div></div></details>";
+    var sayEl = root.querySelector(".eng-say"), list = root.querySelector(".eng-steps"), fold = root.querySelector(".live-more");
+    var runBtn = root.querySelector('[data-live="run"]');
+    var hist = root.querySelector(".live-hist"), input = root.querySelector(".live-in input"), hint = root.querySelector(".live-hint");
     var keys = root.querySelector(".live-keys"), runPane = root.querySelector(".live-run");
     stage = root.querySelector(".pg-stage");
     world = root.querySelector(".pg-world");
@@ -135,6 +142,46 @@
     var A = dev.app;
 
     var rec = [], saved = [], past = [], pastAt = 0, busy = false, quitArmed = false, secret = "<redacted>", ran = false;
+
+    // The plain view: what the visitor did, one sentence per step.
+    var after = null;
+    function plain(kw, args) {
+      if (args[0] === "${search_bar}") return "Search for “" + args[1] + "”";
+      if (args[0] === "${password_field}") return "Type the password";
+      return window.OPTICS_PLAIN.step(kw[1], args);
+    }
+    function announce(kind, head, text) {
+      sayEl.className = "eng-say" + (kind ? " " + kind : "");
+      sayEl.innerHTML = "<b>" + esc(head) + "</b><span>" + esc(text || "") + "</span>";
+    }
+    function steps() { return saved.reduce(function (a, m) { return a.concat(m.steps); }, []).concat(rec); }
+    function drawSteps() {
+      list.innerHTML = steps().map(function (s) { return '<li class="pass"><i class="eng-dot"></i><b>' + esc(plain(s.kw, s.args)) + "</b></li>"; }).join("");
+      list.scrollTop = list.scrollHeight;
+    }
+    function guide(n) {
+      runBtn.disabled = busy || steps().length < 2;
+      if (busy) return;
+      if (after) { announce(after[0], after[1], after[2]); after = null; return; }
+      if (!n) return announce("", "Your test is ready", "Now let Optics do it all by itself.");
+      var p = parse(n.cmd);
+      announce("", steps().length < 2 ? "Tap the phone" : "Keep going", "Next: " + plain(p.kw, p.args).replace(/^./, function (c) { return c.toLowerCase(); }) + ".");
+    }
+    root.querySelector(".eng-go").addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b || busy) return;
+      track("live:" + b.dataset.live);
+      if (b.dataset.live === "run") {
+        (rec.length ? send("/save Checkout " + moduleName(), true) : Promise.resolve()).then(execute);
+        return;
+      }
+      saved = [];
+      secret = "<redacted>";
+      busy = true;
+      drawFiles();
+      tab("live");
+      restart(clock.begin()).catch(quiet).then(function () { busy = false; hints(); });
+    });
 
     function tab(name) {
       root.querySelectorAll(".live-tabs [role=tab]").forEach(function (t) {
@@ -167,6 +214,7 @@
       l.querySelector(".m").textContent = r.ok ? "✓" : "✗";
       el(l, "div", "sub", r.ok ? secs(r.time) + (r.tag ? '  <span class="k-dim">[' + r.tag + "]</span>" : "") : '<span class="k-bad">' + esc(r.err) + "</span>");
       hist.scrollTop = hist.scrollHeight;
+      if (!r.ok) after = ["bad", "That did not work", r.err.replace(/^\[E\d+\] /, "")];
     }
     function say(text) { line('<span class="k-info">  • </span>' + text, "note"); }
 
@@ -212,8 +260,9 @@
     function hints() {
       root.querySelectorAll(".hint").forEach(function (h) { h.classList.remove("hint"); });
       keys.innerHTML = "";
-      if (busy) return;
       var n = nextMove(), list = [];
+      guide(n);
+      if (busy) return;
       if (n) { n.t.classList.add("hint"); list.push(n.cmd); }
       if (rec.length > 1) list.push("/save Checkout " + moduleName());
       if (saved.length) list.push("optics execute");
@@ -248,7 +297,7 @@
       input.readOnly = true;
       hints();
       var g = clock.begin();
-      return (typed ? typeIn(cmd, g) : Promise.resolve()).then(function () {
+      return (typed && fold.open ? typeIn(cmd, g) : Promise.resolve()).then(function () {
         input.value = "";
         hint.textContent = "";
         if (cmd.trim()) { past.push(cmd); pastAt = past.length; }
@@ -277,6 +326,7 @@
       return act(dev, clock, g, { kw: p.kw, args: p.args }, false).then(function (r) {
         result(l2, r);
         if (r.ok) rec.push({ kw: p.kw, args: p.args.slice(0, p.kw[2]), text: cmd, screen: screen, secret: secret });
+        drawSteps();
         told(r);
       });
     }
@@ -334,7 +384,7 @@
       rec = [];
       hist.innerHTML = "";
       var l = line('<span class="m"></span> ' + paint("launch_app"), "wait"), told = tell(l, "launch_app", "launch_app", [], false);
-      return act(dev, clock, g, { kw: KEYWORDS[0], args: [] }).then(function (r) { result(l, r); told(r); rec.push({ kw: KEYWORDS[0], args: [], text: "launch_app", screen: "login" }); });
+      return act(dev, clock, g, { kw: KEYWORDS[0], args: [] }).then(function (r) { result(l, r); told(r); rec.push({ kw: KEYWORDS[0], args: [], text: "launch_app", screen: "login" }); drawSteps(); });
     }
 
     function execute() {
@@ -346,6 +396,9 @@
       var g = clock.begin(), runTab = root.querySelector('.live-tabs [data-pane="run"]');
       var fix = secret === "<redacted>" && saved.some(function (m) { return m.steps.some(function (s) { return s.secret; }); });
       var flow = Promise.resolve();
+      drawSteps();
+      announce("", "Optics is using the app", "Nobody is touching the phone.");
+      if (fix && !fold.open) { secret = "correct horse"; fix = false; drawFiles(); }
       if (fix) flow = flow.then(function () {
         tab("elements");
         var v = root.querySelector(".secret .v");
@@ -368,14 +421,19 @@
         var all = [], times = [];
         saved.forEach(function (m) { m.steps.forEach(function (s) { all.push({ m: m, s: s }); }); });
         dev.app.reset("login");
-        var i = 0;
+        var i = 0, rows = list.children;
+        Array.prototype.forEach.call(rows, function (li) { li.className = ""; });
+        list.scrollTop = 0;
         function step() {
           if (i >= all.length) return Promise.resolve();
           var it = all[i];
           now.innerHTML = '<span class="k-dim">▸ ' + esc(it.s.kw[1]) + "</span> " + esc(it.s.args.join(" "));
+          rows[i].className = "run";
+          list.scrollTop = rows[i].offsetTop - list.clientHeight / 2;
           var s = { kw: it.s.kw, args: it.s.args, secretValue: it.s.secret ? secret : null };
           return act(dev, clock, g, s, true).then(function (r) {
             times.push(r);
+            rows[i].className = r.ok ? "pass" : "fail";
             i++;
             var pc = Math.round(i / all.length * 100);
             bar.querySelector("i").style.width = pc + "%";
@@ -387,6 +445,8 @@
         return step().then(function () { return times; }, function (r) { if (r === STOP) throw r; return times; }).then(function (t) {
           now.remove();
           report(out, all, t);
+          var ok = t.length === all.length && t.every(function (r) { return r.ok; });
+          after = ok ? ["ok", "Passed", "All " + all.length + " steps worked. You just made a test."] : ["bad", "Problem found", "Optics stopped at step " + t.length + "."];
           ran = true;
         });
       }).catch(quiet).then(function () { busy = false; input.readOnly = false; hints(); });
@@ -482,243 +542,222 @@
     restart(clock.begin()).catch(quiet).then(function () { busy = false; hints(); });
   }
 
-  // ------------------------------------------------------------------ 2. break the build
+  // ------------------------------------------------------------------ 2. what if the button changes
+  // One change at a time. Each says, before it runs, what the new version of the app does.
   var CHANGES = [
-    ["id", "Rename the button’s id"],
-    ["word", "Reword it to “Log in”"],
-    ["pic", "Draw it as a picture"],
-    ["brand", "Paint it in the new brand colour"],
-    ["de", "Translate the app into German"],
-    ["expired", "Ship a sign-out bug"],
-    ["gone", "Delete the sign-in button"],
+    ["same", "Nothing changed", "The app is the same as yesterday.", {}],
+    ["id", "New hidden ID", "A developer renamed the button in the code. It looks the same.", { id: true }],
+    ["pic", "Drawn as a picture", "The button is now a picture, with no text in the code.", { id: true, pic: true }],
+    ["word", "New words", "The button now says “Log in”.", { id: true, word: true }],
+    ["de", "App in German", "The button now says “Anmelden”.", { id: true, de: true }],
+    ["expired", "Sign-in is broken", "The button works, but the app signs you out again.", { id: true, expired: true }],
+    ["gone", "Button removed", "Someone deleted the button by mistake.", { id: true, gone: true }],
   ];
   var TEMPLATE = '<span class="tpl">Sign in</span>';
+  var WAYS = [
+    ["Look for its ID", "The name developers gave it in the code"],
+    ["Look for its words", "“Sign in”, in the app’s own text"],
+    ["Read the screen", "Like a person: the letters it can see"],
+    ["Compare a picture", "Does anything look like the old button?"],
+    ["Ask AI", "“Where would I sign in?”"],
+  ];
 
   function breaker(root) {
-    var rungs = root.querySelector(".rungs");
-    var items = Array.prototype.slice.call(rungs.children);
-    items.forEach(function (li) { el(li, "span", "rung-st", ""); });
-    var devHost = el(root, "div", "brk-dev", '<div class="pg-stage"><div class="pg-world"></div></div>');
-    root.insertBefore(devHost, rungs);
-    var rel = el(root, "form", "brk-rel",
-      '<fieldset class="brk-list"><legend>Change the app</legend>' + CHANGES.map(function (c) {
-        return '<label class="play-switch"><input type="checkbox" name="' + c[0] + '"' + (c[0] === "id" ? " checked" : "") + ">" + c[1] + "</label>";
-      }).join("") + "</fieldset>" +
-      '<label class="play-switch brk-ai"><input type="checkbox" name="ai"><code>ai_self_heal: <span>false</span></code></label>' +
-      '<div class="brk-go"><button class="btn btn-sun brk-ship" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Ship v2.6</span></button>' +
-      '<output class="brk-out" aria-live="polite"></output></div>' +
-      '<button class="btn btn-ghost btn-sm brk-fix" type="button" hidden></button>' +
-      '<p class="brk-score label" aria-live="polite"></p>');
-    var csv = el(root, "figure", "code brk-csv", '<figcaption>test_data/elements.csv</figcaption><pre><code></code></pre>');
-    var stage = devHost.querySelector(".pg-stage"), world = devHost.querySelector(".pg-world");
+    var host = root.closest(".eng");
+    var tryRow = host.querySelector(".eng-try"), hint = host.querySelector(".eng-hint");
+    var lab = root;
+    lab.innerHTML = '<div class="eng-dev"><div class="pg-stage"><div class="pg-world"></div></div></div>' +
+      '<div class="eng-out"><div class="eng-bar"><p class="eng-say" role="status"><b></b><span></span></p>' +
+      '<div class="eng-go"><button class="eng-btn" type="button">Play again</button></div></div>' +
+      '<ol class="eng-steps">' + WAYS.map(function (w) {
+        return '<li><i class="eng-dot"></i><div><b>' + w[0] + '</b><span class="eng-why"></span></div></li>';
+      }).join("") + '</ol><div class="brk-fix" hidden><button class="eng-btn eng-btn-main" type="button" data-fix="ai">Let AI find it</button>' +
+      '<button class="eng-btn" type="button" data-fix="teach"></button></div></div>';
+    var stage = lab.querySelector(".pg-stage"), world = lab.querySelector(".pg-world");
+    var items = lab.querySelectorAll(".eng-steps li"), say = lab.querySelector(".eng-say"), fix = lab.querySelector(".brk-fix");
+    var yaml = host.querySelector("[data-brk-yaml]");
     var dev = B.device(world, "ios"), A = dev.app, X = dev.act;
     dev.el.querySelector(".bz").setAttribute("inert", "");
     B.fit(stage, world, 290, 580, function () { return innerWidth < 900 ? 440 : 560; });
     var clock = new B.Clock();
-    clock.watch(root);
-    var ver = 6, extra = [], stats = { shipped: 0, passed: 0, bugs: 0, falses: 0 }, busy = false;
-    var out = rel.querySelector(".brk-out"), fixBtn = rel.querySelector(".brk-fix"), score = rel.querySelector(".brk-score");
+    clock.watch(lab);
+    var cur = CHANGES[1], ai = false, extra = [];
 
-    function opts() { var o = {}; rel.querySelectorAll("input").forEach(function (i) { o[i.name] = i.checked; }); return o; }
     function label(o) { return o.de ? "Anmelden" : o.word ? "Log in" : "Sign in"; }
+    function tell(kind, head, line) {
+      say.className = "eng-say" + (kind ? " " + kind : "");
+      say.innerHTML = "<b>" + esc(head) + "</b><span>" + esc(line || "") + "</span>";
+    }
+    function mark(i, state, why, bad) {
+      items[i].className = state;
+      var w = items[i].querySelector(".eng-why");
+      w.textContent = why || WAYS[i][1];
+      w.classList.toggle("bad", !!bad);
+    }
     function paintApp() {
-      var o = opts(), btn = A.el("signin");
+      var o = cur[3], btn = A.el("signin");
       A.words(o.de ? "de" : "en");
       btn.querySelector("span").textContent = label(o);
-      btn.classList.toggle("pic", o.pic);
-      btn.classList.toggle("brand", o.brand);
-      btn.classList.toggle("gone", o.gone);
-      rel.querySelector(".brk-ai span").textContent = o.ai ? "true" : "false";
+      btn.classList.toggle("pic", !!o.pic);
+      btn.classList.toggle("gone", !!o.gone);
     }
-    function drawCsv(fresh) {
-      var rows = ['<span class="k-dim">Element_Name,Element_ID,Element_ID_text,Element_ID_image</span>',
-        '<span class="k-mod">sign_in</span><span class="k-dim">,</span><span class="k-lit">//*[@resource-id=\'com.birch.shop:id/login\']</span><span class="k-dim">,</span><span class="k-lit">Sign in</span><span class="k-dim">,</span><span class="k-lit">sign_in.png</span>'];
-      extra.forEach(function (v, i) { rows.push('<span class="' + (fresh && i === extra.length - 1 ? "new" : "") + '"><span class="k-mod">sign_in</span><span class="k-dim">,</span><span class="k-lit">' + esc(v) + "</span></span>"); });
-      csv.querySelector("code").innerHTML = rows.join("\n");
+    function drawYaml() {
+      if (!yaml) return;
+      yaml.innerHTML = ['<span class="k-dim">Elements:</span>', '  <span class="k-mod">sign_in</span><span class="k-dim">:</span>'].concat(
+        ["\"//*[@resource-id='com.birch.shop:id/login']\"", "Sign in", "sign_in.png"].concat(extra).map(function (v) {
+          return '    <span class="k-dim">-</span> <span class="k-lit">' + esc(v) + "</span>";
+        })).join("\n") + '\n\n<span class="k-dim"># config.yaml</span>\n<span class="k-mod">ai_self_heal</span><span class="k-dim">:</span> <span class="k-lit">' + ai + "</span>";
     }
-    function scoreText() {
-      score.textContent = "Shipped " + stats.shipped + " · Passed " + stats.passed + " · Real bugs caught " + stats.bugs + " · False failures " + stats.falses;
-    }
-    function st(i, state, text) {
-      items[i].dataset.st = state;
-      items[i].querySelector(".rung-st").textContent = text || "";
-    }
-    function clearRungs() { items.forEach(function (li, i) { st(i, "", ""); }); }
-
-    function ladder(o) {
-      var lbl = o.gone ? null : label(o), texts = ["Sign in"].concat(extra), has = lbl && texts.some(function (t) { return t.toLowerCase() === lbl.toLowerCase(); });
+    // Whether each way finds the button, and what to say when it does not.
+    function ways(o) {
+      var lbl = label(o), known = ["Sign in"].concat(extra).some(function (t) { return t === lbl; }) && !o.gone;
+      var said = o.gone ? "No “Sign in” anywhere" : "It says “" + lbl + "” now";
       return [
-        { name: "XPath", ok: !o.id && !o.pic && !o.gone, no: o.gone ? "no node with that id" : o.pic ? "a picture has no id" : "the id is now btn_primary", t: rnd(.28, .4) },
-        { name: "Text", ok: !o.pic && has, no: o.gone ? "no “Sign in” in the UI tree" : o.pic ? "only pixels, no UI text" : "the UI tree says “" + lbl + "”", t: rnd(.45, .7) },
-        { name: "OCR", ok: !!has, no: o.gone ? "no “Sign in” on screen" : "the screen says “" + lbl + "”", t: rnd(1.2, 1.7) },
-        { name: "Image", ok: !o.gone && !o.brand && lbl === "Sign in", no: o.gone ? "no match for sign_in.png" : o.brand ? "new colour, no match" : "new label, no match", t: rnd(.8, 1.1) },
+        { ok: !o.id, tag: "Its ID", no: o.gone ? "Nothing has that ID" : o.pic ? "A picture has no ID" : "The ID is different now", yes: "Same ID as before" },
+        { ok: known && !o.pic, tag: "Its words", no: o.pic ? "A picture has no text in the code" : said, yes: "It says “" + lbl + "”" },
+        { ok: known, tag: "Reading the screen", no: said, yes: "It can read “" + lbl + "” on the screen", ms: 1100 },
+        { ok: !o.gone && lbl === "Sign in", tag: "Comparing a picture", no: "Nothing looks like the old button", yes: "It looks the same", ghost: true },
       ];
     }
 
-    function ship() {
-      if (busy) return;
-      busy = true;
-      root.classList.add("running");
-      fixBtn.hidden = true;
-      var g = clock.begin(), o = opts(), btn = A.el("signin"), plan = ladder(o), v = "v2." + ver;
-      track("break:ship");
-      stats.shipped++;
-      clearRungs();
+    function run() {
+      var g = clock.begin(), o = cur[3], plan = ways(o), btn = A.el("signin"), found = -1;
+      fix.hidden = true;
       X.clear();
+      A.modal(false);
       A.reset("login");
       paintApp();
-      out.className = "brk-out";
-      out.textContent = "Running " + v + "…";
-      var found = null, i = 0;
-      function tryRung() {
+      items.forEach(function (li, i) { mark(i, ""); });
+      tell("", "Looking for the button…", "The test wants to press “Sign in”.");
+      function look(i) {
         if (i >= plan.length) return Promise.resolve();
-        var r = plan[i], idx = i;
-        st(idx, "try", "trying…");
-        if (r.name === "OCR") X.scan();
-        if (r.name === "Image") X.ghost(btn, TEMPLATE);
-        X.lock(btn, r.name + ": " + (r.name === "XPath" ? "id=login" : r.name === "Image" ? "sign_in.png" : extra.length && label(o) !== "Sign in" && r.ok ? label(o) : "Sign in"), "find");
-        return clock.wait(r.name === "OCR" ? 1100 : 750, g).then(function () {
-          if (r.ok) { found = r; st(idx, "yes", "✓ found · " + secs(r.t)); X.lock(btn, r.name + " ✓", "yes"); return; }
-          st(idx, "no", "✕ " + r.no);
-          X.lock(btn, r.name + ": no match", "no");
-          i++;
-          return clock.wait(280, g).then(tryRung);
+        var w = plan[i];
+        mark(i, "run");
+        if (i === 2) X.scan();
+        if (w.ghost) X.ghost(btn, TEMPLATE);
+        if (!o.gone) X.lock(btn, w.tag + "?", "find");
+        return clock.wait(w.ms || 850, g).then(function () {
+          if (w.ok) { found = i; mark(i, "pass", "Found. " + w.yes); X.lock(btn, "Found", "yes"); return; }
+          mark(i, "miss", w.no);
+          X.unlock();
+          return clock.wait(300, g).then(function () { return look(i + 1); });
         });
       }
-      return tryRung().then(function () {
-        if (found) { st(4, "skip", "not needed"); return; }
-        if (!o.ai) { st(4, "skip", "off · ai_self_heal: false"); return; }
-        st(4, "try", "reading the screen…");
+      return clock.wait(700, g).then(function () { return look(0); }).then(function () {
+        if (found >= 0 || !ai) return;
+        mark(4, "run");
         X.scan();
-        X.lock(btn, "AI: looking for sign-in", "find");
         return clock.wait(1500, g).then(function () {
-          if (o.gone) { st(4, "no", "✕ nothing to press"); X.lock(btn, "AI: nothing found", "no"); return; }
-          found = { name: "AI", healed: true };
-          st(4, "yes", "✓ healed: pressed “" + label(o) + "”");
-          X.lock(btn, "AI: “" + label(o) + "”", "yes");
+          if (o.gone) return mark(4, "miss", "There is no button to press");
+          found = 4;
+          mark(4, "pass", "Found. “" + label(o) + "” means the same thing");
+          X.lock(btn, "Found with AI", "yes");
         });
       }).then(function () {
-        if (!found) return clock.wait(400, g).then(function () {
-          X.unlock();
-          if (o.gone) return finish("bug", "FAILED · E0201. The button is gone: a real bug, caught.");
-          fixBtn.textContent = "Add “" + label(o) + "” to elements.csv";
-          fixBtn.hidden = false;
-          return finish("false", "FAILED · E0201. The app works, but no value matches.");
-        });
-        return clock.wait(450, g).then(function () {
-          X.unlock();
-          X.tap(btn);
-          return clock.wait(250, g);
-        }).then(function () {
+        for (var i = found < 0 ? 4 : found + 1; i < items.length; i++) {
+          if (!items[i].className) mark(i, "off", found < 0 ? "Turned off" : "Not needed");
+        }
+        return clock.wait(500, g);
+      }).then(function () {
+        X.unlock();
+        if (found < 0 && o.gone) return tell("bad", "Problem found", "The button is gone, so nobody can sign in.");
+        if (found < 0) {
+          fix.querySelector('[data-fix="teach"]').textContent = "Add “" + label(o) + "” to the test";
+          fix.hidden = false;
+          return tell("bad", "Button not found", "The app works, but the test does not know “" + label(o) + "”.");
+        }
+        X.tap(btn);
+        return clock.wait(300, g).then(function () {
           A.show("home");
           if (!o.expired) return clock.wait(500, g).then(function () {
-            finish("pass", found.healed ? "PASSED · healed by AI. Read the log, then fix sign_in." : "PASSED · found by " + found.name + ".");
+            tell("ok", "Passed", found === 0 ? "Optics found the button and signed in." : found === 4 ? "AI found the button. The test kept going." : "The button changed. The test still works.");
           });
-          return clock.wait(900, g).then(function () {
-            A.modal(true);
-            return clock.wait(700, g);
-          }).then(function () {
-            X.scan();
-            X.lock(A.root.querySelector(".bz-modal b"), "ERR_SESSION", "no");
-            return clock.wait(1100, g);
-          }).then(function () { X.unlock(); finish("bug", "FAILED · “Session expired” on the last screen: a real bug, caught."); });
+          return clock.wait(700, g).then(function () { A.modal(true); return clock.wait(700, g); }).then(function () {
+            X.lock(A.root.querySelector(".bz-modal b"), "Problem", "no");
+            tell("bad", "Problem found", "Optics pressed the button, but the app signed the shopper out.");
+          });
         });
-      }).catch(quiet).then(function () {
-        busy = false;
-        root.classList.remove("running");
-      });
-      function finish(kind, text) {
-        if (kind === "pass") stats.passed++;
-        if (kind === "bug") stats.bugs++;
-        if (kind === "false") stats.falses++;
-        out.className = "brk-out is-" + kind;
-        out.textContent = text;
-        scoreText();
-        ver++;
-        rel.querySelector(".brk-ship span").textContent = "Ship v2." + ver;
-      }
+      }).catch(quiet);
     }
 
-    rel.addEventListener("change", function (e) {
-      if (busy) return;
-      X.clear();
-      clearRungs();
-      A.reset("login");
-      paintApp();
-      fixBtn.hidden = true;
-      out.textContent = "";
-      track("break:" + e.target.name + ":" + (e.target.checked ? "on" : "off"));
+    function choose(c, by) {
+      cur = c;
+      ai = false;
+      extra = [];
+      tryRow.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.value === c[0])); });
+      hint.textContent = c[2];
+      drawYaml();
+      if (by) track("break:" + c[0]);
+      run();
+    }
+    tryRow.innerHTML = CHANGES.map(function (c) { return '<button type="button" value="' + c[0] + '">' + c[1] + "</button>"; }).join("");
+    tryRow.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b) choose(CHANGES.filter(function (c) { return c[0] === b.value; })[0], true);
     });
-    rel.addEventListener("submit", function (e) { e.preventDefault(); ship(); });
-    fixBtn.addEventListener("click", function () {
-      var o = opts();
-      extra.push(label(o));
-      drawCsv(true);
-      track("break:fix");
-      ver--;
-      stats.shipped--;
-      stats.falses--;
-      ship();
+    lab.querySelector(".eng-go button").addEventListener("click", function () { track("break:again"); run(); });
+    fix.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.fix === "ai") ai = true; else extra.push(label(cur[3]));
+      track("break:fix:" + b.dataset.fix);
+      drawYaml();
+      run();
     });
-    drawCsv();
-    paintApp();
-    scoreText();
+    choose(cur);
   }
 
   // ------------------------------------------------------------------ 3. every screen
+  // sees: how Optics finds what each step needs. pace: seconds a step takes on that kind of device.
   var DEVICES = [
-    { id: "android", name: "Android", driver: "appium · UiAutomator2", how: "Press Element taps the element.", sees: ["XPath", "Text", "Text", "Text"], pace: [.45, .8] },
-    { id: "ios", name: "iOS", driver: "appium · XCUITest", how: "Press Element taps the element.", sees: ["XPath", "Text", "Text", "Text"], pace: [.5, .9] },
-    { id: "web", name: "Web", driver: "playwright · chromium", how: "Press Element clicks the element.", sees: ["Text", "Text", "Text", "Text"], pace: [.08, .25] },
-    { id: "tv", name: "TV", driver: "appium · TizenTV", how: "Press Element presses the arrow keys until the element has focus, then ENTER.", sees: ["Text", "Text", "Text", "Text"], pace: [1.2, 1.8], speed: 16 },
-    { id: "ble", name: "Production", driver: "ble · camera_screenshot", how: "Press Element moves a Bluetooth mouse and clicks.", sees: ["OCR", "OCR", "Image", "OCR"], pace: [1.4, 2.4] },
+    { id: "android", name: "Android phone", how: "Optics taps the screen, like a finger.", driver: "appium", sees: ["XPath", "Text", "Text", "Text"], pace: [.45, .8] },
+    { id: "ios", name: "iPhone", how: "Optics taps the screen, like a finger.", driver: "appium", sees: ["XPath", "Text", "Text", "Text"], pace: [.5, .9] },
+    { id: "web", name: "Website", how: "Optics clicks, like a mouse.", driver: "playwright", sees: ["Text", "Text", "Text", "Text"], pace: [.08, .25] },
+    { id: "tv", name: "TV", how: "Optics presses the arrow keys, like a remote.", driver: "appium", sees: ["Text", "Text", "Text", "Text"], pace: [1.2, 1.8], speed: 16 },
+    { id: "ble", name: "Locked phone", how: "Optics watches through a camera and moves a Bluetooth mouse.", driver: "ble", sees: ["OCR", "OCR", "Image", "OCR"], pace: [1.4, 2.4] },
   ];
   var SUITE = [
-    ["Shop", "Launch App", "", ""],
-    ["Shop", "Enter Text", "${search_bar}", "trail runner"],
-    ["Shop", "Press Element", "Trail Runner 2", ""],
-    ["Shop", "Press Element", "Add to cart", ""],
-    ["Shop", "Assert Presence", "Added to cart", ""],
+    ["Shop", "Launch App", "", "", "Open the app"],
+    ["Shop", "Enter Text", "${search_bar}", "trail runner", "Search for “trail runner”"],
+    ["Shop", "Press Element", "Trail Runner 2", "", "Choose “Trail Runner 2”"],
+    ["Shop", "Press Element", "Add to cart", "", "Add it to the cart"],
+    ["Shop", "Assert Presence", "Added to cart", "", "Check that “Added to cart” shows"],
   ];
 
+  var FOUND = { XPath: "Found by its ID", Text: "Found by its words", OCR: "Found by reading the screen", Image: "Found by its picture" };
+
   function screens(root) {
+    var host = root.closest(".eng"), tryRow = host.querySelector(".eng-try"), hint = host.querySelector(".eng-hint");
     root.innerHTML =
-      '<div class="scr-side"><figure class="code scr-csv"><figcaption>modules/modules.csv</figcaption><div class="scr-rows"></div></figure>' +
-      '<dl class="scr-read"><div><dt class="label">Driver</dt><dd class="scr-driver"></dd></div><div><dt class="label">On this screen</dt><dd class="scr-how"></dd></div></dl></div>' +
-      '<div class="scr-main"><div class="pg-stage scr-stage"><div class="pg-world"><span class="scr-ff label" hidden></span><div class="scr-remote" aria-hidden="true"></div></div></div>' +
-      '<div class="rail" role="slider" tabindex="0" aria-label="Device" aria-valuemin="0" aria-valuemax="4"><div class="rail-track"><i class="rail-fill"></i></div><i class="rail-knob"></i>' +
-      DEVICES.map(function (d, i) { return '<button type="button" class="rail-stop" data-i="' + i + '" tabindex="-1">' + d.name + "</button>"; }).join("") + "</div></div>";
+      '<div class="eng-dev"><div class="pg-stage scr-stage"><div class="pg-world"><span class="scr-ff label" hidden></span><div class="scr-remote" aria-hidden="true"></div></div></div></div>' +
+      '<div class="eng-out"><div class="eng-bar"><p class="eng-say" role="status"><b></b><span></span></p><div class="eng-go"><button class="eng-btn" type="button">Play again</button></div></div>' +
+      '<ol class="eng-steps">' + SUITE.map(function (r) { return '<li><i class="eng-dot"></i><b>' + r[4] + "</b></li>"; }).join("") + "</ol></div>";
+    tryRow.innerHTML = DEVICES.map(function (d, i) { return '<button type="button" value="' + i + '">' + d.name + "</button>"; }).join("");
+    var sayEl = root.querySelector(".eng-say"), drv = host.querySelector("[data-scr-driver]");
+    function tell(kind, head, text) {
+      sayEl.className = "eng-say" + (kind ? " " + kind : "");
+      sayEl.innerHTML = "<b>" + esc(head) + "</b><span>" + esc(text) + "</span>";
+    }
     var stage = root.querySelector(".scr-stage"), world = stage.querySelector(".pg-world");
     var dev = B.device(world, "android"), A = dev.app, X = dev.act;
     dev.el.querySelector(".bz").setAttribute("inert", "");
     B.fit(stage, world, 840, 560);
-    var rowsEl = root.querySelector(".scr-rows"), ff = world.querySelector(".scr-ff"), remote = world.querySelector(".scr-remote");
-    var rail = root.querySelector(".rail"), knob = rail.querySelector(".rail-knob"), fill = rail.querySelector(".rail-fill");
-    rowsEl.innerHTML = '<div class="k-dim">module_name,module_step,param_1,param_2</div>' + SUITE.map(function (r) {
-      return '<div class="scr-row">' + csvRow(r.filter(function (c, i) { return i < 2 || c; })).replace(/^<div class="">|<\/div>$/g, "") + '<span class="scr-st"></span></div>';
-    }).join("");
-    var rows = Array.prototype.slice.call(rowsEl.querySelectorAll(".scr-row"));
+    var ff = world.querySelector(".scr-ff"), remote = world.querySelector(".scr-remote");
+    var rows = Array.prototype.slice.call(root.querySelectorAll(".eng-steps li"));
     var clock = new B.Clock();
     clock.watch(root);
-    var cur = 0;
+    var cur = 0, SAY = { android: "an Android phone", ios: "an iPhone", web: "a website", tv: "a TV", ble: "a locked phone" };
 
-    function pos(i, x) {
-      var p = x != null ? x : i / (DEVICES.length - 1);
-      knob.style.left = p * 100 + "%";
-      fill.style.width = p * 100 + "%";
-    }
     function choose(i, from) {
-      i = Math.max(0, Math.min(DEVICES.length - 1, i));
-      pos(i);
-      rail.setAttribute("aria-valuenow", i);
-      rail.setAttribute("aria-valuetext", DEVICES[i].name);
-      rail.querySelectorAll(".rail-stop").forEach(function (b, k) { b.classList.toggle("on", k === i); });
-      if (i === cur && from !== "init") return;
       cur = i;
+      tryRow.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.value === i)); });
       if (from !== "init") track("screens:" + DEVICES[i].id);
       var d = DEVICES[i];
-      root.querySelector(".scr-driver").textContent = d.driver;
-      root.querySelector(".scr-how").textContent = d.how;
+      root.dataset.dev = d.id;
+      hint.textContent = d.how;
+      if (drv) drv.textContent = d.driver;
+      tell("", "Running on " + SAY[d.id], "Same five steps.");
+      rows.forEach(function (li) { li.className = ""; });
       clock.stop();
       dev.el.classList.add("morph");
       X.clear();
@@ -727,7 +766,6 @@
       setTimeout(function () { dev.el.classList.remove("morph"); loop(); }, B.reduced ? 0 : 760);
     }
 
-    function stamp(k, html) { rows[k].querySelector(".scr-st").innerHTML = html; }
     function press(key, g) {
       remote.textContent = key;
       remote.classList.remove("go");
@@ -774,8 +812,7 @@
     function step(k, g) {
       var d = DEVICES[cur], r = SUITE[k], kw = r[1], tag = d.sees[Math.max(0, k - 1)];
       var t = rnd(d.pace[0], d.pace[1]);
-      rows.forEach(function (row, n) { row.classList.toggle("hl", n === k); });
-      stamp(k, '<span class="k-dim">…</span>');
+      rows[k].className = "run";
       if (kw === "Launch App") {
         X.clear();
         A.reset("home");
@@ -786,7 +823,7 @@
       var target = kw === "Enter Text" ? A.el("search") : A.byText(r[2]);
       if (kw === "Assert Presence") {
         X.scan();
-        X.lock(target, tag + ": " + r[2], "yes");
+        X.lock(target, "Found it", "yes");
         return clock.wait(900, g).then(function () { X.unlock(); return t * .6; });
       }
       if (d.id === "tv") {
@@ -800,7 +837,7 @@
         });
       }
       if (d.id === "ble") X.scan();
-      X.lock(target, tag + ": " + (kw === "Enter Text" ? "search_bar" : r[2]), "find");
+      X.lock(target, FOUND[tag], "find");
       var reach = d.id === "web" || d.id === "ble" ? (X.point(target), clock.wait(d.id === "ble" ? 900 : 550, g)) : clock.wait(450, g);
       return reach.then(function () {
         if (d.id === "web" || d.id === "ble") X.click(); else X.tap(target);
@@ -818,67 +855,30 @@
 
     function loop() {
       var g = clock.begin(), d = DEVICES[cur], k = 0;
-      rows.forEach(function (row) { row.classList.remove("hl"); row.querySelector(".scr-st").innerHTML = ""; });
+      rows.forEach(function (li) { li.className = ""; });
+      tell("", "Running on " + SAY[d.id], "Same five steps.");
       ff.hidden = !d.speed;
-      ff.textContent = d.speed ? "Fast-forward ×" + d.speed : "";
+      ff.textContent = d.speed ? "Sped up" : "";
       function next() {
         if (k >= SUITE.length) return Promise.resolve();
-        var n = k;
-        return step(n, g).then(function (time) {
-          var tag = n ? d.sees[n - 1] : "";
-          stamp(n, '<span class="k-ok">✓</span> ' + secs(time) + (tag ? ' <span class="k-dim">[' + tag + "]</span>" : ""));
+        return step(k, g).then(function () {
+          rows[k].className = "pass";
           k++;
           return clock.wait(250, g).then(next);
         });
       }
-      next().then(function () {
-        rows.forEach(function (row) { row.classList.remove("hl"); });
-        if (B.reduced) return;
-        return clock.wait(2600, g).then(loop);
-      }).catch(quiet);
+      next().then(function () { tell("ok", "Passed", "The same test works on " + SAY[d.id] + "."); }).catch(quiet);
     }
 
-    function fromX(x) {
-      var r = rail.querySelector(".rail-track").getBoundingClientRect();
-      return Math.max(0, Math.min(1, (x - r.left) / r.width));
-    }
-    var drag = false;
-    rail.addEventListener("pointerdown", function (e) {
-      drag = true;
-      rail.setPointerCapture(e.pointerId);
-      rail.classList.add("drag");
-      var p = fromX(e.clientX);
-      pos(0, p);
+    tryRow.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b) choose(+b.value);
     });
-    rail.addEventListener("pointermove", function (e) {
-      if (!drag) return;
-      var p = fromX(e.clientX);
-      pos(0, p);
-      var i = Math.round(p * (DEVICES.length - 1));
-      if (i !== cur) choose(i);
-      pos(0, p);
-    });
-    function end(e) {
-      if (!drag) return;
-      drag = false;
-      rail.classList.remove("drag");
-      choose(Math.round(fromX(e.clientX) * (DEVICES.length - 1)));
-      pos(cur);
-    }
-    rail.addEventListener("pointerup", end);
-    rail.addEventListener("pointercancel", end);
-    rail.addEventListener("keydown", function (e) {
-      var k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-      if (e.key === "Home") k = -cur;
-      if (e.key === "End") k = DEVICES.length - 1 - cur;
-      if (k == null) return;
-      e.preventDefault();
-      choose(cur + k);
-    });
+    root.querySelector(".eng-go button").addEventListener("click", function () { track("screens:again"); loop(); });
     choose(0, "init");
   }
 
-  var p1 = document.querySelector(".pg.live"), p2 = document.querySelector(".pg.brk"), p3 = document.querySelector(".pg.scr");
+  var p1 = document.querySelector(".pg.live"), p2 = document.querySelector("[data-break]"), p3 = document.querySelector("[data-screens]");
   if (p1) live(p1);
   if (p2) breaker(p2);
   if (p3) screens(p3);

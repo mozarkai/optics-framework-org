@@ -1,10 +1,10 @@
-# Ship a release
+# What if the button changes?
 
-Two simulations of Birch, a demo shop app, at https://optics-framework.org/playground/ship. Neither runs Optics. They show how its locator ladder behaves when the app changes.
+Two simulations of Birch, a demo shop app, at https://optics-framework.org/playground/ship. Neither runs Optics. They show how Optics finds a button again after the app changes.
 
-## Break the test
+## Change the button
 
-Pick the changes to make to the sign-in button, then ship the release. Optics tries each identity of the element, cheapest first:
+Pick one change to the sign-in button: a new ID, a picture, a new word, another language, or gone. Optics tries each way to find it, cheapest first:
 
 1. **XPath:** a native query through the accessibility tree.
 2. **Text:** the visible text, CSS or class in the page source.
@@ -14,7 +14,7 @@ Pick the changes to make to the sign-in button, then ship the release. Optics tr
 
 The result says if the test passes, fails on a real bug, or fails when the app still works.
 
-## Ship release after release
+## What about a hundred releases?
 
 Set the odds of each change and bug per release, pick 25, 50 or 100 releases, and compare three suites: one value per element, every value, and every value with AI self-heal.
 

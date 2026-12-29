@@ -1,17 +1,28 @@
-      <h1>Ship a release</h1>
-      <p class="lede">Change the sign-in button and ship it. Optics climbs the ladder until it finds the button, or the test fails.</p>
-      <p class="vh" id="pg-brk-desc">A simulation of a new release of Birch, a demo shop app. It does not run Optics. Select the changes to make to the sign-in button, then select Ship. Each step of the ladder shows if it found the button. The result tells you if the test passes, fails on a real bug, or fails when the app still works.</p>
-      <div class="pg brk" role="group" aria-label="Playground: break the test" aria-describedby="pg-brk-desc">
-        <p class="play-tag label" aria-hidden="true"><span>Your release.</span> <em>Try to break the test.</em></p>
-      <ol class="rungs">
-        <li><span class="rung-n">1</span><div><b>XPath</b><span>A native query through the accessibility tree.</span></div></li>
-        <li><span class="rung-n">2</span><div><b>Text</b><span>The visible text, CSS or class in the page source.</span></div></li>
-        <li><span class="rung-n">3</span><div><b>OCR</b><span>Reads the screenshot with Apple Vision, RapidOCR, EasyOCR, Tesseract or Google Vision.</span></div></li>
-        <li><span class="rung-n">4</span><div><b>Image</b><span>Matches a reference picture of the element on screen.</span></div></li>
-        <li class="rung-opt"><span class="rung-n">5</span><div><b>AI self-heal, if you switch it on</b><span>An LLM reads the screen and recovers with the same keywords, in <code class="ic">optics live</code> and <code class="ic">optics execute</code>.</span></div></li>
-      </ol>
-      </div>
-      <div class="pg sim" id="simulator"></div>
+      <section class="eng" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">What if the button changes?</h1>
+          <p class="eng-lede">Apps change all the time, and most tests break when they do. Pick a change and see if Optics still finds the button.</p>
+        </header>
+        <div class="eng-try" role="group" aria-label="What changed in the app"></div>
+        <p class="eng-hint" aria-live="polite"></p>
+        <div class="eng-lab brk" data-break role="group" aria-label="A demo of Optics looking for a button that changed"></div>
+        <noscript><p class="body-text">This demo needs JavaScript.</p></noscript>
+
+        <details class="eng-facts" id="hundred">
+          <summary>What about a hundred releases?</summary>
+          <p class="eng-hint">Ship release after release and count how often each test fails for no good reason.</p>
+          <div class="pg sim" id="simulator"></div>
+        </details>
+        <details class="eng-facts">
+          <summary>For developers: how it works</summary>
+          <dl>
+            <div><dt>One element, many values</dt><dd>Optics tries the values in order: XPath, text in the page source, text on the screenshot (OCR), then an image match. The first match wins.</dd></div>
+            <div><dt>AI self-heal</dt><dd>With <code class="ic">ai_self_heal: true</code>, a model reads the screen when every value fails. It is off by default. <a href="docs/elements/self-heal">Read about self-heal</a>.</dd></div>
+            <div><dt>This is a simulation</dt><dd>It does not run Optics. <a href="playground">The Browser playground</a> does.</dd></div>
+          </dl>
+          <figure class="code brk-yaml"><figcaption>birch.yaml</figcaption><pre><code data-brk-yaml></code></pre></figure>
+        </details>
+      </section>
       <script src="birch.js" defer></script>
       <script src="playground.js" defer></script>
       <script src="sim.js" defer></script>

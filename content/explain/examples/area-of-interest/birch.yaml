@@ -1,0 +1,17 @@
+Test Cases:
+  - Suite Setup:
+      - Open Birch
+  - Add the second shoe to the cart:
+      - Add Second Shoe
+Modules:
+  - Open Birch:
+      - Launch App com.birch.shop
+  - Add Second Shoe:
+      - Enter Text ${search_bar} "trail runner"
+      - Press Element "Trail Runner 2" index=1
+      - Press Element "Add to cart" aoi_y=75 aoi_height=25
+      - Press Element cart_icon.png aoi_x=67 aoi_width=33 aoi_height=15
+      - Get Text ${cart_total} aoi_y=50 aoi_height=50 store_as=total
+Elements:
+  search_bar: "//*[@resource-id='com.birch.shop:id/search']"
+  cart_total: ["//*[@resource-id='com.birch.shop:id/total']", "text_only:Total"]

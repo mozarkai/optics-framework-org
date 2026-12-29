@@ -1,13 +1,10 @@
-      <div class="xp">
-        <div class="xp-intro">
-          <h1>Explain a suite</h1>
-          <p class="lede body-text">Edit a suite and move through its rows. Each row is explained as you go, and the dry run updates as you type.</p>
-        </div>
-        <div class="xp-bar">
-          <div class="xp-examples" role="group" aria-label="Examples"></div>
-          <button class="xp-copy btn btn-ghost btn-sm" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span>Copy link</span></button>
-        </div>
-        <div class="xp-bench">
+      <section class="eng xp" aria-labelledby="eng-h">
+        <header class="eng-head">
+          <h1 class="eng-h" id="eng-h">Read a test in plain words</h1>
+          <p class="eng-lede">A test file, and what it does step by step. Change the file and see the words change.</p>
+        </header>
+        <div class="eng-try xp-examples" role="group" aria-label="Examples"></div>
+        <div class="eng-lab xp-bench">
           <section class="xp-editor" aria-label="Suite files">
             <div class="xp-tabs" role="tablist" aria-label="Files"></div>
             <div class="xp-code">
@@ -18,17 +15,29 @@
                 <textarea class="xp-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="File contents"></textarea>
               </div>
             </div>
-            <p class="xp-status"><span class="xp-where"></span><span>Rules of optics {{version}}. Assumes a driver is on in config.yaml.</span></p>
+            <p class="xp-status"><span class="xp-where"></span></p>
           </section>
-          <section class="xp-explain" aria-label="The row under the cursor"></section>
-          <section class="xp-run" aria-label="Predicted optics dry_run">
+          <div class="eng-out">
+            <div class="eng-bar"><p class="eng-say" role="status"><b></b><span></span></p><div class="eng-go"><button class="xp-copy eng-btn" type="button"><span>Copy link</span></button></div></div>
+            <ol class="eng-steps xp-plain"></ol>
+          </div>
+        </div>
+        <details class="eng-facts xp-more">
+          <summary>For developers: the selected line in detail</summary>
+          <p class="eng-hint">Select a line or a step above. This page checks a test the way <code class="ic">optics dry_run</code> {{version}} does, without a phone.</p>
+          <div class="eng-try xp-examples" role="group" aria-label="More examples"></div>
+          <div class="xp-dev">
+            <section class="xp-explain" aria-label="The selected line"></section>
+  <section class="xp-run" aria-label="Predicted optics dry_run">
             <p class="xp-run-h"><span>$ optics dry_run</span><span>Predicted</span></p>
             <div class="xp-run-out"></div>
             <div class="xp-notes" hidden><p class="xp-run-h"><span>When it runs</span><span>Not checked by dry_run</span></p><ul></ul></div>
           </section>
-        </div>
+          </div>
+        </details>
         <script type="application/json" id="xp-data">{{data}}</script>
-      </div>
+      </section>
+      <script src="plain.js" defer></script>
       <script src="suite.js" defer></script>
       <script src="suite-explain.js" defer></script>
       <script src="explain.js" defer></script>

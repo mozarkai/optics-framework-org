@@ -71,33 +71,37 @@ test("collecting reads PyPI by installer and month, and keeps only published rel
   }
 });
 
-test("the homepage shows the committed PyPI, GitHub and release numbers with their dates and sources", () => {
+test("/releases shows the committed PyPI and GitHub numbers with their dates and sources", () => {
   const { pypi, github } = proof();
-  const html = read("index.html");
+  const html = read("releases.html");
   const section = html.match(/<section[^>]+id="proof"[\s\S]*?<\/section>/)?.[0];
-  assert.ok(section, "the homepage has no proof section");
+  assert.ok(section, "/releases has no proof section");
   const installs = REAL_INSTALLERS.reduce((sum, name) => sum + (pypi.installers[name] ?? 0), 0);
   const all = Object.values(pypi.installers).reduce((a, b) => a + b, 0);
   assert.ok(section.includes(grouped(installs)), `installs ${installs} missing`);
   assert.ok(section.includes(grouped(all)), `all downloads ${all} missing`);
   assert.ok(section.includes(`>${grouped(github.stars)}<`), "stars missing");
   for (const date of [pypi.to, pypi.retrieved, github.retrieved]) assert.ok(section.includes(`datetime="${date}"`), `date ${date} missing`);
-  assert.ok(section.includes(`href="${github.releases[0].url}"`), "latest release missing");
-  assert.ok(!section.includes(`href="${github.releases[1].url}"`), "older releases belong on /releases");
-  assert.match(section, /<a [^>]*href="releases"[^>]*>All releases<\/a>/);
   for (const source of ["https://clickpy.clickhouse.com/dashboard/optics-framework", "https://github.com/mozarkai/optics-framework", "https://github.com/mozarkai/optics-framework/releases"]) {
     assert.ok(section.includes(`href="${source}"`), `source ${source} not linked`);
   }
-  assert.doesNotMatch(html, /<!-- proof -->/);
 });
 
-test("index.md carries the same numbers for agents", () => {
+test("every top menu shows the GitHub mark with the committed star count", () => {
   const { github } = proof();
-  const md = read("index.md");
+  for (const file of ["index.html", "about.html", "releases.html", "docs/index.html", "docs/run/ci.html"]) {
+    const link = read(file).match(/<a class="nav-stars"[^>]*aria-label="([^"]+)"[\s\S]*?<\/a>/);
+    assert.ok(link, `${file} has no star count`);
+    assert.ok(link[1].includes(`${grouped(github.stars)} stars`), file);
+    assert.doesNotMatch(read(file), /\{\{stars\}\}/, file);
+  }
+});
+
+test("releases.md carries the same numbers for agents", () => {
+  const { github } = proof();
+  const md = read("releases.md");
   assert.match(md, new RegExp(`${grouped(github.stars)} stars`));
   assert.ok(md.includes(github.releases[0].url));
-  assert.ok(md.includes("https://optics-framework.org/releases"));
-  assert.doesNotMatch(md, /<!-- proof -->/);
 });
 
 test("/releases lists every release newest first, each with its notes, in HTML and Markdown", () => {

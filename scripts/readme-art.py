@@ -23,7 +23,8 @@ def typed(page, text, at, gap=70):
 
 
 def live(page):
-    page.goto(BASE + "#playground")
+    page.goto(BASE + "playground/live")
+    page.evaluate("document.querySelector('.live-more').open = true")
     root = page.locator(".pg.live")
     field = root.locator(".live-in input")
     tap = lambda name: lambda: root.locator(f'[data-el="{name}"]').first.dispatch_event("click")
@@ -55,7 +56,9 @@ def run(page):
 def engine(page):
     page.goto(BASE + "playground")
     page.locator(".eng-load").click()
-    page.locator('.eng-btn-main:not([disabled])').wait_for(timeout=240000)
+    # The first load runs the test by itself. Wait for that run to end, then record a second one.
+    page.locator('.eng-lab[data-state="running"]').wait_for(timeout=240000)
+    page.locator('.eng-lab[data-state="ready"]').wait_for(timeout=240000)
     root = page.locator(".eng-lab")
     return root, [(400, lambda: root.locator(".eng-btn-main").click())], 14000
 

@@ -518,7 +518,7 @@ An AI agent can drive a desktop app through the [optics MCP server](/docs/create
 :::steps
 ### Add the server to your agent
 
-[Add Optics to your client](/docs/create/agent#add-optics-to-your-client), then start a new agent session. A session that was open before does not show the optics tools.
+[Add Optics to your client](/docs/get-started/mcp#add-optics-to-your-agent), then start a new agent session. A session that was open before does not show the optics tools.
 
 ### Ask for the flow
 

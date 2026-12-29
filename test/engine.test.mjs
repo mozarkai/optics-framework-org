@@ -96,3 +96,15 @@ test("the popup guard reads Birch as an Android screen: a rule taps the dialog a
   assert.deepEqual(popups(), [[null, "unknown", "", "E0206"]]);
   assert.deepEqual(club.taps, []);
 });
+
+test("each run hands the page the logs and pictures Optics wrote, and only its own", { timeout: 120000 }, async () => {
+  const page = await load();
+  const config = CONFIG.replace("execution_output_path", "file_log: true\njson_log: true\nexecution_output_path");
+  phone("Enjoying Birch?", "Not now");
+  for (const run of ["first", "second"]) {
+    await page.run("dry_run", JSON.stringify({ "config.yaml": config, "checkout.yaml": suite("Press Element") }));
+    const files = new Map(JSON.parse(page.files()).map((f) => [f.name, f]));
+    for (const name of ["execution_logs.log", "internal_logs.log", "logs.json", "junit_output.xml"]) assert.ok(files.has(name), `${run} run: ${name}`);
+    assert.ok(files.get("execution_logs.log").text, `${run} run: an empty log`);
+  }
+});

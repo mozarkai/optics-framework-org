@@ -33,10 +33,15 @@ test("the catalogue matches the keywords optics list prints", () => {
   assert.equal(catalogue.keywords.press_element.title, "Press Element");
 });
 
+test("a cell with no header above it is reported as dropped", () => {
+  const notes = OpticsExplain.notes(OpticsSuite.load(loadProject("test/fixtures/explain/csv-quirks"), catalogue));
+  assert.ok(notes.some((n) => n.level === "warn" && /header/.test(n.text)), JSON.stringify(notes));
+});
+
 test("only the broken example has problems that show when it runs, each at its row", () => {
   for (const ex of loadExamples()) {
     const notes = OpticsExplain.notes(OpticsSuite.load(ex.files, catalogue)).map((n) => `${n.level} ${n.at.file}:${n.at.line}`);
-    const expected = ex.slug === "broken" ? ["warn modules/modules.csv:6", "fail modules/modules.csv:7", "warn modules/modules.csv:8"] : [];
+    const expected = ex.slug === "broken" ? ["fail birch.yaml:22", "warn birch.yaml:23"] : [];
     assert.deepEqual(notes, expected, ex.slug);
   }
 });

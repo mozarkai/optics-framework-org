@@ -1,0 +1,29 @@
+Test Cases:
+  - Suite Setup:
+      - Open Birch
+  - Sign in with email:
+      - Sign In
+      - Check Greeting
+  - Suite Teardown:
+      - Close Birch
+Modules:
+  - Open Birch:
+      - Launch App com.birch.shop
+  - Sign In:
+      - Assert Presence ${email_field} 15
+      - Enter Text ${email_field} ${email}
+      - Enter Text ${password_field} ${password}
+      - Press Element ${sign_in}
+  - Check Greeting:
+      - Assert Presence "Welcome back" 20
+      - Get Text ${greeting} store_as=greeting_text
+      - Assert Equality ${greeting_text} "Welcome back"
+  - Close Birch:
+      - Close And Terminate App
+Elements:
+  email_field: ["//*[@resource-id='com.birch.shop:id/email']", "Email"]
+  password_field: ["//*[@resource-id='com.birch.shop:id/password']", "Password"]
+  sign_in: ["//*[@resource-id='com.birch.shop:id/login']", "Sign in", "sign_in.png"]
+  greeting: "//*[@resource-id='com.birch.shop:id/greeting']"
+  email: ava@birch.shop
+  password: "@:correct-horse"

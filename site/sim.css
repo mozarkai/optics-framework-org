@@ -81,11 +81,11 @@ span.sim-rel { cursor: default; }
 .sim-score caption { margin-bottom: 12px; text-align: left; color: var(--ink-3); }
 .sim-score thead td { width: 38%; }
 .sim-score thead th { padding: 0 0 10px 6px; vertical-align: bottom; }
-.sim-score thead button { width: 100%; min-height: 48px; padding: 8px; border: 1.5px solid var(--line-2); background: transparent; color: var(--ink-2); font: 500 .6875rem/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; text-align: left; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+.sim-score thead button { width: 100%; min-height: 48px; padding: 8px; border: 1.5px solid var(--line-2); background: transparent; color: var(--ink-2); font: 560 .6875rem/1.25 var(--sans); letter-spacing: 0; text-align: left; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
 .sim-score thead button:hover { border-color: var(--ink); color: var(--ink); }
 .sim-score thead button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .sim-score tbody th { padding: 9px 8px 9px 0; border-top: 1px solid var(--line); font-size: .875rem; font-weight: 450; line-height: 1.3; text-align: left; color: var(--ink-2); }
-.sim-score tbody td { padding: 6px 0 6px 8px; border-top: 1px solid var(--line); font: 900 clamp(1.3rem, 1rem + .9vw, 1.75rem)/1 var(--sans); font-stretch: 75%; font-variant-numeric: tabular-nums; color: var(--ink-3); transition: color .2s ease; }
+.sim-score tbody td { padding: 6px 0 6px 8px; border-top: 1px solid var(--line); font: 700 clamp(1.3rem, 1rem + .9vw, 1.75rem)/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink-3); transition: color .2s ease; }
 .sim-score tbody td.on { color: var(--ink); }
 .sim-score td small { margin-left: 1px; font-size: .55em; font-weight: 600; color: var(--ink-3); }
 .sim-score tr[data-k="false"] td.on.hot { color: var(--delegate-t); }
@@ -93,7 +93,7 @@ span.sim-rel { cursor: default; }
 .sim-detail { grid-area: detail; min-width: 0; padding: 20px clamp(16px, 1.8vw, 24px); }
 .sim-empty { color: var(--ink-3); }
 .sim-dh { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-bottom: 14px; }
-.sim-dh b { font: 900 1.75rem/1 var(--sans); font-stretch: 75%; font-variant-numeric: tabular-nums; }
+.sim-dh b { font: 700 1.75rem/1 var(--sans); font-variant-numeric: tabular-nums; }
 .sim-v { padding: 5px 8px; background: color-mix(in srgb, var(--code-pass) 30%, transparent); color: var(--ink); }
 .sim-v.v-healed { background: color-mix(in srgb, var(--sun) 45%, transparent); }
 .sim-v.v-false { background: color-mix(in srgb, var(--delegate) 40%, transparent); }
@@ -147,3 +147,7 @@ span.sim-rel { cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .sim-rel.on { animation: none; }
 }
+
+/* ---------- corners ---------- */
+.sim-n label span, .sim-nav, .sim-score thead button, .sim-v { border-radius: var(--r-s); }
+.sim-board { border-radius: var(--r-m); }

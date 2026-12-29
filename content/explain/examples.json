@@ -1,10 +1,10 @@
 [
-  { "slug": "sign-in", "title": "Sign in", "focus": "modules/modules.csv:5" },
-  { "slug": "data-driven", "title": "Data-driven", "focus": "modules/modules.csv:3" },
-  { "slug": "popups", "title": "Optional pop-ups", "focus": "modules/modules.csv:6" },
-  { "slug": "api", "title": "API mid-test", "focus": "modules/modules.csv:4" },
-  { "slug": "area-of-interest", "title": "Area of interest", "focus": "modules/modules.csv:5" },
-  { "slug": "error-screens", "title": "Error screens", "focus": "test_data/error_definitions.csv:2" },
-  { "slug": "yaml", "title": "YAML", "focus": "birch.yaml:12" },
-  { "slug": "broken", "title": "Find the bugs", "focus": "modules/modules.csv:3" }
+  {"slug": "sign-in", "title": "Sign in", "focus": "birch.yaml:16"},
+  {"slug": "yaml", "title": "Add to the cart", "focus": "birch.yaml:12"},
+  {"slug": "popups", "title": "Close a popup", "focus": "birch.yaml:12"},
+  {"slug": "broken", "title": "Find the mistakes", "focus": "birch.yaml:16"},
+  {"slug": "data-driven", "title": "Repeat with many words", "focus": "birch.yaml:12", "more": true},
+  {"slug": "api", "title": "Ask the server", "focus": "birch.yaml:12", "more": true},
+  {"slug": "area-of-interest", "title": "Look in one part of the screen", "focus": "birch.yaml:12", "more": true},
+  {"slug": "error-screens", "title": "Spot error screens", "focus": "test_data/error_definitions.csv:2", "more": true}
 ]

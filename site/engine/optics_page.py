@@ -1,8 +1,10 @@
 """Runs optics-framework for optics-framework.org/playground: writes the project, runs it, streams its events to the page."""
 import asyncio
+import base64
 import contextlib
 import io
 import json
+import logging
 import os
 import shutil
 import sys
@@ -13,6 +15,7 @@ import js
 from pyodide.ffi import can_run_sync, run_sync
 
 from optics_framework.common.events import Event, EventSubscriber, get_event_manager
+from optics_framework.common.logging_config import logging_manager
 from optics_framework.common.popup_guard import PopupGuard
 from optics_framework.common.runner.test_runnner import TestRunner
 from optics_framework.engines.drivers import birch
@@ -69,7 +72,7 @@ async def pause(shown):
     global paced
     start = real_clock()
     try:
-        await shown
+        return await shown
     finally:
         paced += real_clock() - start
 
@@ -97,7 +100,15 @@ def shown_screen() -> str:
     return read_screen()
 
 
+def picture():
+    # Drawing the phone is the page's work, so it is not part of any keyword's time either.
+    if not can_run_sync():
+        raise RuntimeError("This browser cannot take a screenshot while Optics runs.")
+    return run_sync(pause(js.opticsBirch.photograph()))
+
+
 read_screen = birch.read_screen
+birch.photograph = picture
 birch.read_screen = shown_screen
 TestRunner._execute_keyword = paced_keyword
 TestRunner._dry_run_keyword = announced_dry_run
@@ -113,6 +124,11 @@ def about() -> str:
 
 
 def write_project(files: dict) -> None:
+    # Each run of the command line is a new process; here the last run's log files are still open.
+    for logger in (logging_manager.internal_logger, logging_manager.execution_logger):
+        for handler in [h for h in logger.handlers if isinstance(h, logging.FileHandler)]:
+            logger.removeHandler(handler)
+            handler.close()
     shutil.rmtree(PROJECT, ignore_errors=True)
     os.makedirs(PROJECT)
     for name, text in files.items():
@@ -126,6 +142,21 @@ def output(name: str) -> str:
         return ""
     with open(path, encoding="utf-8") as f:
         return f.read()
+
+
+def files() -> str:
+    """Every file the last run wrote to its output folder, oldest first: text as text, pictures in base64."""
+    folder = os.path.join(PROJECT, "output")
+    found = [e for e in os.scandir(folder) if e.is_file()] if os.path.isdir(folder) else []
+    listed = []
+    for entry in sorted(found, key=lambda e: (e.stat().st_mtime_ns, e.name)):
+        with open(entry.path, "rb") as f:
+            data = f.read()
+        if entry.name.endswith((".jpg", ".png")):
+            listed.append({"name": entry.name, "size": len(data), "image": base64.b64encode(data).decode()})
+        else:
+            listed.append({"name": entry.name, "size": len(data), "text": data.decode("utf-8", "replace")})
+    return json.dumps(listed)
 
 
 async def run(mode: str, files_json: str) -> str:

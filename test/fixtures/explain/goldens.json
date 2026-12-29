@@ -41,8 +41,8 @@
     "name": "Sign up",
     "kind": "test",
     "status": "FAIL",
-    "code": "E0201",
-    "message": "${sign_up} is not defined in the project's elements"
+    "code": "E0402",
+    "message": "'Pres Element \"Sign up\"' is not a keyword. Did you mean 'Press Element'?"
    },
    {
     "name": "Say hello",

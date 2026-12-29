@@ -247,7 +247,7 @@
   S.agent = {
     w: 880, h: 500,
     build: function (w, tl) {
-      var T = K.term(w, { x: 24, y: 22, w: 588, h: 456, title: "your AI agent  ·  connected to optics mcp", top: true });
+      var T = K.term(w, { x: 24, y: 22, w: 588, h: 456, title: "Your AI agent  ·  connected to Optics MCP", top: true });
       T.body.style.fontSize = "12.5px";
       var P = K.phone(w, 636, 20, 0.82);
       P.start("login2");
