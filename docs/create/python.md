@@ -247,6 +247,7 @@ These methods run a keyword. The keyword page gives what each parameter does. Py
 | `close_and_terminate_app()` | [Close And Terminate App](/docs/reference/keywords/app#close-and-terminate-app) |
 | `force_terminate_app(app_name, event_name=None)` | [Force Terminate App](/docs/reference/keywords/app#force-terminate-app) |
 | `get_app_version(app_package=None)` | [Get App Version](/docs/reference/keywords/app#get-app-version) |
+| `get_logs(level="info", since_last_call=False, contains=None, max_lines="100")` | [Get Logs](/docs/reference/keywords/app#get-logs) |
 | `press_element(element, repeat="1", offset_x="0", offset_y="0", index="0", aoi_x=None, aoi_y=None, aoi_width=None, aoi_height=None, event_name=None)` | [Press Element](/docs/reference/keywords/actions#press-element) |
 | `press_by_percentage(percent_x, percent_y, repeat="1", event_name=None)` | [Press By Percentage](/docs/reference/keywords/actions#press-by-percentage) |
 | `press_by_coordinates(coor_x, coor_y, repeat="1", event_name=None)` | [Press By Coordinates](/docs/reference/keywords/actions#press-by-coordinates) |
